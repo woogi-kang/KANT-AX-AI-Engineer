@@ -20,92 +20,92 @@ Error occurred when checking code style in the above file.
 
 $ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text examples/profile-start/index.html
 Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-From line 4, column 5; to line 4, column 28 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/examples/profile-start/index.html
+From line 4, column 5; to line 4, column 28 in resource file:examples/profile-start/index.html
 Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-From line 16, column 5; to line 16, column 59 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/examples/profile-start/index.html
+From line 16, column 5; to line 16, column 59 in resource file:examples/profile-start/index.html
 Document checking completed. No errors found.
 
 $ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text examples/profile-div/index.html
 Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-From line 4, column 5; to line 4, column 28 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/examples/profile-div/index.html
+From line 4, column 5; to line 4, column 28 in resource file:examples/profile-div/index.html
 Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-From line 22, column 9; to line 22, column 63 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/examples/profile-div/index.html
+From line 22, column 9; to line 22, column 63 in resource file:examples/profile-div/index.html
 Document checking completed. No errors found.
 
 $ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text examples/profile/index.html
 Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-From line 4, column 5; to line 4, column 28 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/examples/profile/index.html
+From line 4, column 5; to line 4, column 28 in resource file:examples/profile/index.html
 Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-From line 22, column 9; to line 22, column 63 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/examples/profile/index.html
+From line 22, column 9; to line 22, column 63 in resource file:examples/profile/index.html
 Document checking completed. No errors found.
 
 $ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text examples/cafe-site/index.html
 Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-From line 4, column 5; to line 4, column 28 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/examples/cafe-site/index.html
+From line 4, column 5; to line 4, column 28 in resource file:examples/cafe-site/index.html
 Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-From line 20, column 11; to line 20, column 67 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/examples/cafe-site/index.html
+From line 20, column 11; to line 20, column 67 in resource file:examples/cafe-site/index.html
 Document checking completed. No errors found.
 
 $ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text tools/samples/blockinline.html
 Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-From line 4, column 5; to line 4, column 28 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/blockinline.html
+From line 4, column 5; to line 4, column 28 in resource file:tools/samples/blockinline.html
 Warning: This document has heading elements but none of them has a computed heading level of 1.
-From line 8, column 5; to line 8, column 8 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/blockinline.html
+From line 8, column 5; to line 8, column 8 in resource file:tools/samples/blockinline.html
 Document checking completed. No errors found.
 
 $ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text tools/samples/e-div-in-p.html
 Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-From line 4, column 5; to line 4, column 28 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/e-div-in-p.html
+From line 4, column 5; to line 4, column 28 in resource file:tools/samples/e-div-in-p.html
 Error: No “p” element in scope but a “p” end tag seen.
-From line 11, column 5; to line 11, column 8 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/e-div-in-p.html
+From line 11, column 5; to line 11, column 8 in resource file:tools/samples/e-div-in-p.html
 Document checking completed.
 
 $ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text tools/samples/e-dup-id.html
 Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-From line 4, column 5; to line 4, column 28 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/e-dup-id.html
+From line 4, column 5; to line 4, column 28 in resource file:tools/samples/e-dup-id.html
 Error: Duplicate ID “contact”.
-From line 13, column 5; to line 13, column 26 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/e-dup-id.html
+From line 13, column 5; to line 13, column 26 in resource file:tools/samples/e-dup-id.html
 Warning: The first occurrence of ID “contact” was here.
-From line 9, column 5; to line 9, column 26 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/e-dup-id.html
+From line 9, column 5; to line 9, column 26 in resource file:tools/samples/e-dup-id.html
 Warning: This document has heading elements but none of them has a computed heading level of 1.
-From line 10, column 7; to line 10, column 10 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/e-dup-id.html
+From line 10, column 7; to line 10, column 10 in resource file:tools/samples/e-dup-id.html
 Document checking completed.
 
 $ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text tools/samples/e-id-space.html
 Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-From line 4, column 5; to line 4, column 28 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/e-id-space.html
+From line 4, column 5; to line 4, column 28 in resource file:tools/samples/e-id-space.html
 Error: Bad value “my skills” for attribute “id” on element “section”: An ID must not contain whitespace.
-From line 8, column 5; to line 8, column 28 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/e-id-space.html
+From line 8, column 5; to line 8, column 28 in resource file:tools/samples/e-id-space.html
 Warning: This document has heading elements but none of them has a computed heading level of 1.
-From line 9, column 7; to line 9, column 10 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/e-id-space.html
+From line 9, column 7; to line 9, column 10 in resource file:tools/samples/e-id-space.html
 Document checking completed.
 
 $ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text tools/samples/e-no-heading.html
 Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-From line 4, column 5; to line 4, column 28 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/e-no-heading.html
+From line 4, column 5; to line 4, column 28 in resource file:tools/samples/e-no-heading.html
 Warning: Section lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all sections, or else use a “div” element instead for any cases where no heading is needed.
-From line 9, column 7; to line 9, column 15 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/e-no-heading.html
+From line 9, column 7; to line 9, column 15 in resource file:tools/samples/e-no-heading.html
 Document checking completed. No errors found.
 
 $ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text tools/samples/e-two-main.html
 Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-From line 4, column 5; to line 4, column 28 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/e-two-main.html
+From line 4, column 5; to line 4, column 28 in resource file:tools/samples/e-two-main.html
 Error: A document must not include more than one visible “main” element.
-From line 12, column 5; to line 12, column 10 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/e-two-main.html
+From line 12, column 5; to line 12, column 10 in resource file:tools/samples/e-two-main.html
 Warning: This document has heading elements but none of them has a computed heading level of 1.
-From line 9, column 7; to line 9, column 10 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/e-two-main.html
+From line 9, column 7; to line 9, column 10 in resource file:tools/samples/e-two-main.html
 Document checking completed.
 
 $ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text tools/samples/mini.html
 Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-From line 4, column 5; to line 4, column 28 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/mini.html
+From line 4, column 5; to line 4, column 28 in resource file:tools/samples/mini.html
 Document checking completed. No errors found.
 
 $ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text tools/samples/no-lang.html
 Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
-From line 4, column 5; to line 4, column 28 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/no-lang.html
+From line 4, column 5; to line 4, column 28 in resource file:tools/samples/no-lang.html
 Warning: Consider adding a “lang” attribute to the “html” start tag to declare the language of this document.
-From line 1, column 16; to line 2, column 6 in resource file:/home/user/TeamSparta-KANT-AX-AI-Engineer/59-html-semantic/tools/samples/no-lang.html
+From line 1, column 16; to line 2, column 6 in resource file:tools/samples/no-lang.html
 Document checking completed. No errors found.
 
 $ node tools/shots.js tools/out

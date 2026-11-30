@@ -8,7 +8,8 @@ WORK=${1:-/tmp/html-tools}
 mkdir -p "$WORK" && cd "$WORK" || exit 1
 [ -d node_modules/vnu-jar ] || npm i -s vnu-jar@26.11.28 prettier@3.10.1 >/dev/null
 VNU="java -jar $WORK/node_modules/vnu-jar/build/dist/vnu.jar"
-run() { echo; echo "\$ $*"; eval "$@" 2>&1 | grep -v -E '^Picked up'; }
+# vnu prints the absolute file: URL; keep only the path inside the chapter folder.
+run() { echo; echo "\$ $*"; eval "$@" 2>&1 | grep -v -E '^Picked up' | sed "s#file:$CH/#file:#g"; }
 cd "$CH"
 run npx --prefix "$WORK" prettier --version
 run npx --prefix "$WORK" prettier --check examples/*/index.html

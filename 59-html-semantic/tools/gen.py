@@ -451,7 +451,7 @@ def plan(left, top, w, h, attrs=lambda k: "", fs=24, names=True):
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">KANT AX/AI 엔지니어 트랙 · 보충 학습 자료</p>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 59</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">의미 있는 태그로<br>페이지 완성하기</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">프로필 페이지의 상자마다<br>무슨 칸인지 이름을 붙여요</p>']
 cov.append(f'<div id="cov-card" style="position:absolute;left:1120px;top:170px;width:660px;height:740px;background:#FFFFFF;border-radius:24px"></div>')
