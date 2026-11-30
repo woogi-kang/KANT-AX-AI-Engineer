@@ -569,7 +569,7 @@ def code_line(x, y, html_, size=40, attrs="", color=INK):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#7FD1C8", "KANT AX/AI 엔지니어 트랙 · 32"),
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#7FD1C8", "풀스택 AI/AX 엔지니어 · 32"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">데이터베이스 기초</h1>',
        p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "표, 타입, 기본 키,<br>SQL 맛보기"),
        p("position:absolute;left:128px;top:680px;font-size:32px;line-height:1.5;color:#BFC6D4", "MySQL과 PostgreSQL에서 똑같이 도는 SQL을 읽어요")]
@@ -1060,7 +1060,7 @@ W("r-day", o, "오늘 들어온 주문서 두 장을 표에 넣고, 라테 주�
 
 o = frame("r-menu", EB4, "예제 2 · 메뉴판을 보고 menu 표를 설계해요", C4)
 o.append(f'<div id="rm-board" style="position:absolute;left:96px;top:214px;width:480px;height:330px;box-sizing:border-box;background:#2B3A33;border:10px solid #7A5A3A;border-radius:16px;padding:28px 36px;display:flex;flex-direction:column;gap:18px">'
-         + p("font-size:30px;font-weight:700;color:#F6F5F1", "KANT 카페 메뉴")
+         + p("font-size:30px;font-weight:700;color:#F6F5F1", "우리 카페 메뉴")
          + "".join(f'<div style="display:flex;flex-direction:row;justify-content:space-between;gap:20px">' + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:#F6F5F1", n_) + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:#F2C46D", pr_) + '</div>'
                    for n_, pr_ in [("americano", "4000"), ("latte", "4500"), ("cake", "5500")]) + '</div>')
 o.append(line_arrow(596, 380, 676, 380, C4, 1))

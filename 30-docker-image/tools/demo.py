@@ -69,7 +69,7 @@ fresh()
 rec("run-web", "docker run -d --name web -p 8080:80 nginx", CAFE, tty=True)
 OUT["page-default"] = page()
 rec("exec", "docker exec -it web bash", CAFE, tty=True,
-    inputs=["ls", "cd /usr/share/nginx/html", "ls", 'echo "<h1>KANT Cafe</h1>" > index.html', "cat index.html", "exit"])
+    inputs=["ls", "cd /usr/share/nginx/html", "ls", 'echo "<h1>My Cafe</h1>" > index.html', "cat index.html", "exit"])
 OUT["page-exec"] = page()
 rec("gone", "docker stop web", CAFE)
 rec("gone", "docker rm web", CAFE)
@@ -83,7 +83,7 @@ sh("docker rm web")
 V = "docker run -d --name web -p 8080:80 -v cafe-html:/usr/share/nginx/html nginx"
 rec("vol", V, CAFE)
 rec("vol", "docker exec -it web bash", CAFE, tty=True,
-    inputs=["cd /usr/share/nginx/html", 'echo "<h1>KANT Cafe</h1>" > index.html', "exit"])
+    inputs=["cd /usr/share/nginx/html", 'echo "<h1>My Cafe</h1>" > index.html', "exit"])
 rec("vol", "docker stop web", CAFE)
 rec("vol", "docker rm web", CAFE)
 rec("vol", V, CAFE)

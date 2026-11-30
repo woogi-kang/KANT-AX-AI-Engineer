@@ -102,7 +102,7 @@ docker exec -it web bash
 ```bash
 cd /usr/share/nginx/html
 ls
-echo "<h1>KANT Cafe</h1>" > index.html
+echo "<h1>My Cafe</h1>" > index.html
 exit
 ```
 
@@ -111,7 +111,7 @@ root@0828f05b4674:/usr/share/nginx/html# ls
 50x.html  index.html
 ```
 
-브라우저에서 `localhost:8080`을 새로 고치면 KANT Cafe가 보여요. 이제 지우고 다시 띄워 봐요.
+브라우저에서 `localhost:8080`을 새로 고치면 My Cafe가 보여요. 이제 지우고 다시 띄워 봐요.
 
 ```bash
 docker stop web
@@ -147,7 +147,7 @@ DRIVER    VOLUME NAME
 local     cafe-html
 ```
 
-새로 고치면 KANT Cafe가 그대로 있어요.
+새로 고치면 My Cafe가 그대로 있어요.
 
 ### 3. 내 폴더 연결하기
 
@@ -155,7 +155,7 @@ local     cafe-html
 
 ```html
 <meta charset="utf-8">
-<h1>KANT 카페 메뉴</h1>
+<h1>우리 카페 메뉴</h1>
 <p>아메리카노 4,500원</p>
 ```
 
@@ -281,7 +281,7 @@ node ../tools/build_player.js slides docker-image-slides.html
 node ../tools/export.js slides docker-image-slides.pdf
 ```
 
-출력은 Docker 29.9.2, Compose v5.6.1에서 `/home/kim/cafe`를 두고 실행한 결과예요. 친구 예제는 `/home/lee`에 `cafe`를 clone하고, nginx 이미지를 지운 상태에서 `docker compose up -d`를 쳐요.
+출력은 Docker 29.9.3, Compose v5.7.1에서 `/home/kim/cafe`를 두고 실행한 결과예요. 친구 예제는 `/home/lee`에 `cafe`를 clone하고, nginx 이미지를 지운 상태에서 `docker compose up -d`를 쳐요.
 
 범위: `docker exec -it`, 볼륨 `-v 이름:경로`와 `-v ./폴더:경로`, `docker volume ls`와 `rm`, `compose.yaml` 하나짜리 서비스와 `up -d`, `ps`, `down`, compose 폴더를 친구에게 건네기를 다뤄요. 수업에서는 Docker Hub의 공식 이미지만 받아 쓰고, Dockerfile, `docker build`, `.dockerignore`, Docker Hub에 push, 네트워크, 서비스 여러 개인 compose(31에서), Kubernetes는 다루지 않아요.
 
