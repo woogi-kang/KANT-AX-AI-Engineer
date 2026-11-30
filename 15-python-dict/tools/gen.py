@@ -254,7 +254,7 @@ NB = "basics.ipynb"
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 보충 학습 자료</p>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 15</p>',
        '<h1 style="font-size:92px;font-weight:900;line-height:1.1;color:#F6F5F1">파이썬 기초 4<br><span' + SLAM(1) + ' style="display:inline-block">딕셔너리</span></h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">번호 대신 키로<br>값을 찾고 바꾸기</p>']
 cov.append(p(f"position:absolute;left:1010px;top:300px;font-family:{MONO};font-size:44px;font-weight:700;color:#9DBDEB;white-space:pre", e('menu["latte"]')))
