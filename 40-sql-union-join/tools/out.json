@@ -8,7 +8,7 @@
  ],
  "load": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop -f /tmp/sports.sql",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -f /tmp/sports.sql",
    "cwd": "~",
    "out": [
     "psql:/tmp/sports.sql:1: NOTICE:  table \"enrollments\" does not exist, skipping",
@@ -32,13 +32,13 @@
  ],
  "dt": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# \\dt",
+    "shop_demo=# \\dt",
     "             List of tables",
     " Schema |    Name     | Type  |  Owner",
     "--------+-------------+-------+----------",
@@ -49,20 +49,20 @@
     " public | sports      | table | postgres",
     "(5 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "why": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT * FROM enrollments",
-    "kant_shop-# WHERE course_id = 6 AND enroll_month = '2026-11';",
+    "shop_demo=# SELECT * FROM enrollments",
+    "shop_demo-# WHERE course_id = 6 AND enroll_month = '2026-11';",
     " enrollment_id | member_id | course_id | enroll_month | status | pay_amount",
     "---------------+-----------+-----------+--------------+--------+------------",
     "           159 |         3 |         6 | 2026-11      | 신청   |     120000",
@@ -71,8 +71,8 @@
     "           162 |        30 |         6 | 2026-11      | 신청   |     120000",
     "(4 rows)",
     "",
-    "kant_shop=# SELECT member_id, name FROM members",
-    "kant_shop-# WHERE member_id IN (3, 24, 14, 30);",
+    "shop_demo=# SELECT member_id, name FROM members",
+    "shop_demo-# WHERE member_id IN (3, 24, 14, 30);",
     " member_id |  name",
     "-----------+--------",
     "         3 | 박도현",
@@ -81,56 +81,56 @@
     "        30 | 노채원",
     "(4 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "min": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT name FROM instructors WHERE instructor_id = 5",
-    "kant_shop-# UNION ALL",
-    "kant_shop-# SELECT name FROM members WHERE member_id = 1;",
+    "shop_demo=# SELECT name FROM instructors WHERE instructor_id = 5",
+    "shop_demo-# UNION ALL",
+    "shop_demo-# SELECT name FROM members WHERE member_id = 1;",
     "  name",
     "--------",
     " 정민재",
     " 김민준",
     "(2 rows)",
     "",
-    "kant_shop=# SELECT c.course_name, i.name",
-    "kant_shop-# FROM courses c",
-    "kant_shop-# JOIN instructors i ON c.instructor_id = i.instructor_id",
-    "kant_shop-# WHERE c.course_id = 10;",
+    "shop_demo=# SELECT c.course_name, i.name",
+    "shop_demo-# FROM courses c",
+    "shop_demo-# JOIN instructors i ON c.instructor_id = i.instructor_id",
+    "shop_demo-# WHERE c.course_id = 10;",
     " course_name |  name",
     "-------------+--------",
     " 테니스 입문 | 정민재",
     "(1 row)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "u-sep": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT member_id FROM enrollments WHERE course_id = 4 AND enroll_month = '2026-09';",
+    "shop_demo=# SELECT member_id FROM enrollments WHERE course_id = 4 AND enroll_month = '2026-09';",
     " member_id",
     "-----------",
     "        27",
     "        17",
     "(2 rows)",
     "",
-    "kant_shop=# SELECT member_id FROM enrollments WHERE course_id = 4 AND enroll_month = '2026-10';",
+    "shop_demo=# SELECT member_id FROM enrollments WHERE course_id = 4 AND enroll_month = '2026-10';",
     " member_id",
     "-----------",
     "        11",
@@ -140,25 +140,25 @@
     "        20",
     "(5 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "u-all": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT member_id",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE course_id = 4 AND enroll_month = '2026-09'",
-    "kant_shop-# UNION ALL",
-    "kant_shop-# SELECT member_id",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE course_id = 4 AND enroll_month = '2026-10';",
+    "shop_demo=# SELECT member_id",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE course_id = 4 AND enroll_month = '2026-09'",
+    "shop_demo-# UNION ALL",
+    "shop_demo-# SELECT member_id",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE course_id = 4 AND enroll_month = '2026-10';",
     " member_id",
     "-----------",
     "        27",
@@ -170,30 +170,30 @@
     "        20",
     "(7 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "u-all3": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT member_id",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE course_id = 4 AND enroll_month = '2026-09'",
-    "kant_shop-# UNION ALL",
-    "kant_shop-# SELECT member_id",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE course_id = 4 AND enroll_month = '2026-10'",
-    "kant_shop-# UNION ALL",
-    "kant_shop-# SELECT member_id",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE course_id = 4 AND enroll_month = '2026-11'",
-    "kant_shop-# ORDER BY member_id;",
+    "shop_demo=# SELECT member_id",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE course_id = 4 AND enroll_month = '2026-09'",
+    "shop_demo-# UNION ALL",
+    "shop_demo-# SELECT member_id",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE course_id = 4 AND enroll_month = '2026-10'",
+    "shop_demo-# UNION ALL",
+    "shop_demo-# SELECT member_id",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE course_id = 4 AND enroll_month = '2026-11'",
+    "shop_demo-# ORDER BY member_id;",
     " member_id",
     "-----------",
     "         1",
@@ -210,30 +210,30 @@
     "        38",
     "(12 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "u-union": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT member_id",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE course_id = 4 AND enroll_month = '2026-09'",
-    "kant_shop-# UNION",
-    "kant_shop-# SELECT member_id",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE course_id = 4 AND enroll_month = '2026-10'",
-    "kant_shop-# UNION",
-    "kant_shop-# SELECT member_id",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE course_id = 4 AND enroll_month = '2026-11'",
-    "kant_shop-# ORDER BY member_id;",
+    "shop_demo=# SELECT member_id",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE course_id = 4 AND enroll_month = '2026-09'",
+    "shop_demo-# UNION",
+    "shop_demo-# SELECT member_id",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE course_id = 4 AND enroll_month = '2026-10'",
+    "shop_demo-# UNION",
+    "shop_demo-# SELECT member_id",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE course_id = 4 AND enroll_month = '2026-11'",
+    "shop_demo-# ORDER BY member_id;",
     " member_id",
     "-----------",
     "         1",
@@ -248,25 +248,25 @@
     "        38",
     "(10 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "u-label": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT '강사' AS 구분, name, phone",
-    "kant_shop-# FROM instructors",
-    "kant_shop-# WHERE sport_id = 4",
-    "kant_shop-# UNION ALL",
-    "kant_shop-# SELECT '회원' AS 구분, name, phone",
-    "kant_shop-# FROM members",
-    "kant_shop-# WHERE region = '영등포구';",
+    "shop_demo=# SELECT '강사' AS 구분, name, phone",
+    "shop_demo-# FROM instructors",
+    "shop_demo-# WHERE sport_id = 4",
+    "shop_demo-# UNION ALL",
+    "shop_demo-# SELECT '회원' AS 구분, name, phone",
+    "shop_demo-# FROM members",
+    "shop_demo-# WHERE region = '영등포구';",
     " 구분 |  name  |     phone",
     "------+--------+---------------",
     " 강사 | 정민재 | 010-2105-3305",
@@ -285,33 +285,33 @@
     " 회원 | 진우성 | 010-4406-7014",
     "(14 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "u-rule": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT name, phone FROM instructors",
-    "kant_shop-# UNION ALL",
-    "kant_shop-# SELECT name FROM members;",
+    "shop_demo=# SELECT name, phone FROM instructors",
+    "shop_demo-# UNION ALL",
+    "shop_demo-# SELECT name FROM members;",
     "ERROR:  each UNION query must have the same number of columns",
     "LINE 3: SELECT name FROM members;",
     "               ^",
-    "kant_shop=# SELECT name FROM instructors",
-    "kant_shop-# UNION ALL",
-    "kant_shop-# SELECT birth_year FROM members;",
+    "shop_demo=# SELECT name FROM instructors",
+    "shop_demo-# UNION ALL",
+    "shop_demo-# SELECT birth_year FROM members;",
     "ERROR:  UNION types character varying and integer cannot be matched",
     "LINE 3: SELECT birth_year FROM members;",
     "               ^",
-    "kant_shop=# SELECT name AS 이름 FROM instructors WHERE sport_id = 4",
-    "kant_shop-# UNION ALL",
-    "kant_shop-# SELECT course_name FROM courses WHERE sport_id = 4;",
+    "shop_demo=# SELECT name AS 이름 FROM instructors WHERE sport_id = 4",
+    "shop_demo-# UNION ALL",
+    "shop_demo-# SELECT course_name FROM courses WHERE sport_id = 4;",
     "       이름",
     "------------------",
     " 정민재",
@@ -321,29 +321,29 @@
     " 테니스 고급 레슨",
     "(5 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "u-order": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT name FROM instructors WHERE sport_id = 4",
-    "kant_shop-# ORDER BY name",
-    "kant_shop-# UNION ALL",
-    "kant_shop-# SELECT name FROM members WHERE member_id = 1;",
+    "shop_demo=# SELECT name FROM instructors WHERE sport_id = 4",
+    "shop_demo-# ORDER BY name",
+    "shop_demo-# UNION ALL",
+    "shop_demo-# SELECT name FROM members WHERE member_id = 1;",
     "ERROR:  syntax error at or near \"UNION\"",
     "LINE 3: UNION ALL",
     "        ^",
-    "kant_shop=# SELECT name FROM instructors WHERE sport_id = 4",
-    "kant_shop-# UNION ALL",
-    "kant_shop-# SELECT name FROM members WHERE member_id = 1",
-    "kant_shop-# ORDER BY name;",
+    "shop_demo=# SELECT name FROM instructors WHERE sport_id = 4",
+    "shop_demo-# UNION ALL",
+    "shop_demo-# SELECT name FROM members WHERE member_id = 1",
+    "shop_demo-# ORDER BY name;",
     "  name",
     "--------",
     " 김민준",
@@ -351,22 +351,22 @@
     " 한지우",
     "(3 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "j-long": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT enrollments.member_id, enrollments.course_id, members.name",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# JOIN members ON enrollments.member_id = members.member_id",
-    "kant_shop-# WHERE enrollments.course_id = 6 AND enrollments.enroll_month = '2026-11';",
+    "shop_demo=# SELECT enrollments.member_id, enrollments.course_id, members.name",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# JOIN members ON enrollments.member_id = members.member_id",
+    "shop_demo-# WHERE enrollments.course_id = 6 AND enrollments.enroll_month = '2026-11';",
     " member_id | course_id |  name",
     "-----------+-----------+--------",
     "         3 |         6 | 박도현",
@@ -375,22 +375,22 @@
     "        30 |         6 | 노채원",
     "(4 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "j-basic": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT e.member_id, e.course_id, m.name",
-    "kant_shop-# FROM enrollments e",
-    "kant_shop-# JOIN members m ON e.member_id = m.member_id",
-    "kant_shop-# WHERE e.course_id = 6 AND e.enroll_month = '2026-11';",
+    "shop_demo=# SELECT e.member_id, e.course_id, m.name",
+    "shop_demo-# FROM enrollments e",
+    "shop_demo-# JOIN members m ON e.member_id = m.member_id",
+    "shop_demo-# WHERE e.course_id = 6 AND e.enroll_month = '2026-11';",
     " member_id | course_id |  name",
     "-----------+-----------+--------",
     "         3 |         6 | 박도현",
@@ -399,23 +399,23 @@
     "        30 |         6 | 노채원",
     "(4 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "j-many": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT m.name, e.course_id, e.enroll_month, e.status",
-    "kant_shop-# FROM members m",
-    "kant_shop-# JOIN enrollments e ON m.member_id = e.member_id",
-    "kant_shop-# WHERE m.member_id = 11",
-    "kant_shop-# ORDER BY e.enroll_month, e.course_id;",
+    "shop_demo=# SELECT m.name, e.course_id, e.enroll_month, e.status",
+    "shop_demo-# FROM members m",
+    "shop_demo-# JOIN enrollments e ON m.member_id = e.member_id",
+    "shop_demo-# WHERE m.member_id = 11",
+    "shop_demo-# ORDER BY e.enroll_month, e.course_id;",
     "  name  | course_id | enroll_month | status",
     "--------+-----------+--------------+--------",
     " 한수아 |         1 | 2026-09      | 완료",
@@ -428,22 +428,22 @@
     " 한수아 |        13 | 2026-11      | 신청",
     "(8 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "j-inner": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT c.course_id, c.course_name, i.name",
-    "kant_shop-# FROM courses c",
-    "kant_shop-# JOIN instructors i ON c.instructor_id = i.instructor_id",
-    "kant_shop-# ORDER BY c.course_id;",
+    "shop_demo=# SELECT c.course_id, c.course_name, i.name",
+    "shop_demo-# FROM courses c",
+    "shop_demo-# JOIN instructors i ON c.instructor_id = i.instructor_id",
+    "shop_demo-# ORDER BY c.course_id;",
     " course_id |    course_name     |  name",
     "-----------+--------------------+--------",
     "         1 | 수영 초급 아침반   | 박서연",
@@ -461,22 +461,52 @@
     "        14 | 필라테스 중급      | 오세린",
     "(13 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
+   ]
+  }
+ ],
+ "j-3": [
+  {
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
+   "cwd": "~",
+   "out": [
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
+    "Type \"help\" for help.",
+    "",
+    "shop_demo=# SELECT m.name, c.course_name, e.enroll_month, e.status",
+    "shop_demo-# FROM enrollments e",
+    "shop_demo-# JOIN members m ON e.member_id = m.member_id",
+    "shop_demo-# JOIN courses c ON e.course_id = c.course_id",
+    "shop_demo-# WHERE e.member_id = 11",
+    "shop_demo-# ORDER BY e.enroll_month, e.course_id;",
+    "  name  |    course_name     | enroll_month | status",
+    "--------+--------------------+--------------+--------",
+    " 한수아 | 수영 초급 아침반   | 2026-09      | 완료",
+    " 한수아 | 아쿠아로빅         | 2026-09      | 취소",
+    " 한수아 | 수영 고급반        | 2026-10      | 완료",
+    " 한수아 | 아침 요가          | 2026-10      | 완료",
+    " 한수아 | 요가 중급          | 2026-10      | 완료",
+    " 한수아 | 수영 초급 저녁반   | 2026-11      | 신청",
+    " 한수아 | 수영 고급반        | 2026-11      | 신청",
+    " 한수아 | 필라테스 기구 초급 | 2026-11      | 신청",
+    "(8 rows)",
+    "",
+    "shop_demo=# \\q"
    ]
   }
  ],
  "l-left": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT c.course_id, c.course_name, i.name",
-    "kant_shop-# FROM courses c",
-    "kant_shop-# LEFT JOIN instructors i ON c.instructor_id = i.instructor_id",
-    "kant_shop-# ORDER BY c.course_id;",
+    "shop_demo=# SELECT c.course_id, c.course_name, i.name",
+    "shop_demo-# FROM courses c",
+    "shop_demo-# LEFT JOIN instructors i ON c.instructor_id = i.instructor_id",
+    "shop_demo-# ORDER BY c.course_id;",
     " course_id |    course_name     |  name",
     "-----------+--------------------+--------",
     "         1 | 수영 초급 아침반   | 박서연",
@@ -495,22 +525,22 @@
     "        14 | 필라테스 중급      | 오세린",
     "(14 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "l-swap": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT i.instructor_id, i.name, c.course_name",
-    "kant_shop-# FROM instructors i",
-    "kant_shop-# LEFT JOIN courses c ON i.instructor_id = c.instructor_id",
-    "kant_shop-# ORDER BY i.instructor_id, c.course_id;",
+    "shop_demo=# SELECT i.instructor_id, i.name, c.course_name",
+    "shop_demo-# FROM instructors i",
+    "shop_demo-# LEFT JOIN courses c ON i.instructor_id = c.instructor_id",
+    "shop_demo-# ORDER BY i.instructor_id, c.course_id;",
     " instructor_id |  name  |    course_name",
     "---------------+--------+--------------------",
     "             1 | 박서연 | 수영 초급 아침반",
@@ -529,22 +559,22 @@
     "             8 | 윤태호 |",
     "(14 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "f-full": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT c.course_id, c.course_name, i.name",
-    "kant_shop-# FROM courses c",
-    "kant_shop-# FULL JOIN instructors i ON c.instructor_id = i.instructor_id",
-    "kant_shop-# ORDER BY c.course_id;",
+    "shop_demo=# SELECT c.course_id, c.course_name, i.name",
+    "shop_demo-# FROM courses c",
+    "shop_demo-# FULL JOIN instructors i ON c.instructor_id = i.instructor_id",
+    "shop_demo-# ORDER BY c.course_id;",
     " course_id |    course_name     |  name",
     "-----------+--------------------+--------",
     "         1 | 수영 초급 아침반   | 박서연",
@@ -564,94 +594,94 @@
     "           |                    | 윤태호",
     "(15 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "l-count": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT COUNT(*) FROM courses c JOIN instructors i ON c.instructor_id = i.instructor_id;",
+    "shop_demo=# SELECT COUNT(*) FROM courses c JOIN instructors i ON c.instructor_id = i.instructor_id;",
     " count",
     "-------",
     "    13",
     "(1 row)",
     "",
-    "kant_shop=# SELECT COUNT(*) FROM courses c LEFT JOIN instructors i ON c.instructor_id = i.instructor_id;",
+    "shop_demo=# SELECT COUNT(*) FROM courses c LEFT JOIN instructors i ON c.instructor_id = i.instructor_id;",
     " count",
     "-------",
     "    14",
     "(1 row)",
     "",
-    "kant_shop=# SELECT COUNT(*) FROM courses c FULL JOIN instructors i ON c.instructor_id = i.instructor_id;",
+    "shop_demo=# SELECT COUNT(*) FROM courses c FULL JOIN instructors i ON c.instructor_id = i.instructor_id;",
     " count",
     "-------",
     "    15",
     "(1 row)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "x-amb": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT member_id, name",
-    "kant_shop-# FROM enrollments e",
-    "kant_shop-# JOIN members m ON e.member_id = m.member_id",
-    "kant_shop-# WHERE e.course_id = 6 AND e.enroll_month = '2026-11';",
+    "shop_demo=# SELECT member_id, name",
+    "shop_demo-# FROM enrollments e",
+    "shop_demo-# JOIN members m ON e.member_id = m.member_id",
+    "shop_demo-# WHERE e.course_id = 6 AND e.enroll_month = '2026-11';",
     "ERROR:  column reference \"member_id\" is ambiguous",
     "LINE 1: SELECT member_id, name",
     "               ^",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "x-alias": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT members.name FROM members m WHERE m.member_id = 1;",
+    "shop_demo=# SELECT members.name FROM members m WHERE m.member_id = 1;",
     "ERROR:  invalid reference to FROM-clause entry for table \"members\"",
     "LINE 1: SELECT members.name FROM members m WHERE m.member_id = 1;",
     "               ^",
     "HINT:  Perhaps you meant to reference the table alias \"m\".",
-    "kant_shop=# SELECT * FROM courses c JOIN instructors i;",
+    "shop_demo=# SELECT * FROM courses c JOIN instructors i;",
     "ERROR:  syntax error at or near \";\"",
     "LINE 1: SELECT * FROM courses c JOIN instructors i;",
     "                                                  ^",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "x-on": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT e.member_id, m.name, c.course_name",
-    "kant_shop-# FROM enrollments e",
-    "kant_shop-# LEFT JOIN members m ON e.member_id = m.member_id",
-    "kant_shop-# LEFT JOIN courses c ON e.member_id = c.course_id",
-    "kant_shop-# WHERE e.course_id = 1 AND e.enroll_month = '2026-11'",
-    "kant_shop-# ORDER BY m.name;",
+    "shop_demo=# SELECT e.member_id, m.name, c.course_name",
+    "shop_demo-# FROM enrollments e",
+    "shop_demo-# LEFT JOIN members m ON e.member_id = m.member_id",
+    "shop_demo-# LEFT JOIN courses c ON e.member_id = c.course_id",
+    "shop_demo-# WHERE e.course_id = 1 AND e.enroll_month = '2026-11'",
+    "shop_demo-# ORDER BY m.name;",
     " member_id |  name  |   course_name",
     "-----------+--------+------------------",
     "        22 | 고은채 |",
@@ -663,31 +693,31 @@
     "        38 | 진우성 |",
     "(7 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "x-nocol": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT FROM members m",
-    "kant_shop-# FULL OUTER JOIN enrollments e",
-    "kant_shop-#     ON m.member_id = e.member_id",
-    "kant_shop-# LIMIT 3;",
+    "shop_demo=# SELECT FROM members m",
+    "shop_demo-# FULL OUTER JOIN enrollments e",
+    "shop_demo-#     ON m.member_id = e.member_id",
+    "shop_demo-# LIMIT 3;",
     "--",
     "(3 rows)",
     "",
-    "kant_shop=# SELECT m.member_id, m.name, e.course_id",
-    "kant_shop-# FROM members m",
-    "kant_shop-# FULL OUTER JOIN enrollments e",
-    "kant_shop-#     ON m.member_id = e.member_id",
-    "kant_shop-# ORDER BY m.member_id DESC",
-    "kant_shop-# LIMIT 3;",
+    "shop_demo=# SELECT m.member_id, m.name, e.course_id",
+    "shop_demo-# FROM members m",
+    "shop_demo-# FULL OUTER JOIN enrollments e",
+    "shop_demo-#     ON m.member_id = e.member_id",
+    "shop_demo-# ORDER BY m.member_id DESC",
+    "shop_demo-# LIMIT 3;",
     " member_id |  name  | course_id",
     "-----------+--------+-----------",
     "        40 | 채윤서 |",
@@ -695,32 +725,32 @@
     "        39 | 엄하늘 |         5",
     "(3 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "x-where": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT c.course_name, i.name",
-    "kant_shop-# FROM courses c",
-    "kant_shop-# LEFT JOIN instructors i ON c.instructor_id = i.instructor_id",
-    "kant_shop-# WHERE i.name <> '박서연' AND c.sport_id = 1;",
+    "shop_demo=# SELECT c.course_name, i.name",
+    "shop_demo-# FROM courses c",
+    "shop_demo-# LEFT JOIN instructors i ON c.instructor_id = i.instructor_id",
+    "shop_demo-# WHERE i.name <> '박서연' AND c.sport_id = 1;",
     "   course_name    |  name",
     "------------------+--------",
     " 수영 초급 저녁반 | 이도윤",
     " 수영 고급반      | 이도윤",
     "(2 rows)",
     "",
-    "kant_shop=# SELECT c.course_name, i.name",
-    "kant_shop-# FROM courses c",
-    "kant_shop-# LEFT JOIN instructors i ON c.instructor_id = i.instructor_id",
-    "kant_shop-# WHERE c.sport_id = 1;",
+    "shop_demo=# SELECT c.course_name, i.name",
+    "shop_demo-# FROM courses c",
+    "shop_demo-# LEFT JOIN instructors i ON c.instructor_id = i.instructor_id",
+    "shop_demo-# WHERE c.sport_id = 1;",
     "   course_name    |  name",
     "------------------+--------",
     " 수영 초급 아침반 | 박서연",
@@ -730,25 +760,25 @@
     " 아쿠아로빅       |",
     "(5 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "e-roster": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT",
-    "kant_shop-#     e.member_id, m.name, c.course_name, e.enroll_month, e.status",
-    "kant_shop-# FROM enrollments e",
-    "kant_shop-# LEFT JOIN members m ON e.member_id = m.member_id",
-    "kant_shop-# LEFT JOIN courses c ON e.course_id = c.course_id",
-    "kant_shop-# WHERE e.course_id = 1 AND e.enroll_month = '2026-11'",
-    "kant_shop-# ORDER BY m.name;",
+    "shop_demo=# SELECT",
+    "shop_demo-#     e.member_id, m.name, c.course_name, e.enroll_month, e.status",
+    "shop_demo-# FROM enrollments e",
+    "shop_demo-# LEFT JOIN members m ON e.member_id = m.member_id",
+    "shop_demo-# LEFT JOIN courses c ON e.course_id = c.course_id",
+    "shop_demo-# WHERE e.course_id = 1 AND e.enroll_month = '2026-11'",
+    "shop_demo-# ORDER BY m.name;",
     " member_id |  name  |   course_name    | enroll_month | status",
     "-----------+--------+------------------+--------------+--------",
     "        22 | 고은채 | 수영 초급 아침반 | 2026-11      | 신청",
@@ -760,49 +790,49 @@
     "        38 | 진우성 | 수영 초급 아침반 | 2026-11      | 취소",
     "(7 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "e-never": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT m.member_id, m.name, m.phone",
-    "kant_shop-# FROM members m",
-    "kant_shop-# LEFT JOIN enrollments e ON m.member_id = e.member_id",
-    "kant_shop-# WHERE e.enrollment_id IS NULL;",
+    "shop_demo=# SELECT m.member_id, m.name, m.phone",
+    "shop_demo-# FROM members m",
+    "shop_demo-# LEFT JOIN enrollments e ON m.member_id = e.member_id",
+    "shop_demo-# WHERE e.enrollment_id IS NULL;",
     " member_id |  name  | phone",
     "-----------+--------+-------",
     "        40 | 채윤서 |",
     "(1 row)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "e-contact": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT '강사' AS 구분, i.name, i.phone",
-    "kant_shop-# FROM courses c",
-    "kant_shop-# JOIN instructors i ON c.instructor_id = i.instructor_id",
-    "kant_shop-# WHERE c.course_id = 4",
-    "kant_shop-# UNION ALL",
-    "kant_shop-# SELECT '회원' AS 구분, m.name, m.phone",
-    "kant_shop-# FROM enrollments e",
-    "kant_shop-# JOIN members m ON e.member_id = m.member_id",
-    "kant_shop-# WHERE e.course_id = 4 AND e.enroll_month = '2026-11'",
-    "kant_shop-#   AND e.status <> '취소';",
+    "shop_demo=# SELECT '강사' AS 구분, i.name, i.phone",
+    "shop_demo-# FROM courses c",
+    "shop_demo-# JOIN instructors i ON c.instructor_id = i.instructor_id",
+    "shop_demo-# WHERE c.course_id = 4",
+    "shop_demo-# UNION ALL",
+    "shop_demo-# SELECT '회원' AS 구분, m.name, m.phone",
+    "shop_demo-# FROM enrollments e",
+    "shop_demo-# JOIN members m ON e.member_id = m.member_id",
+    "shop_demo-# WHERE e.course_id = 4 AND e.enroll_month = '2026-11'",
+    "shop_demo-#   AND e.status <> '취소';",
     " 구분 |  name  |     phone",
     "------+--------+---------------",
     " 강사 | 이도윤 | 010-2102-3302",
@@ -811,7 +841,34 @@
     " 회원 | 진우성 | 010-4406-7014",
     "(4 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
+   ]
+  }
+ ],
+ "e-check": [
+  {
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
+   "cwd": "~",
+   "out": [
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
+    "Type \"help\" for help.",
+    "",
+    "shop_demo=# SELECT '강사 없는 강좌' AS 구분, c.course_name AS 이름",
+    "shop_demo-# FROM courses c",
+    "shop_demo-# LEFT JOIN instructors i ON c.instructor_id = i.instructor_id",
+    "shop_demo-# WHERE i.instructor_id IS NULL",
+    "shop_demo-# UNION ALL",
+    "shop_demo-# SELECT '강좌 없는 강사', i.name",
+    "shop_demo-# FROM instructors i",
+    "shop_demo-# LEFT JOIN courses c ON i.instructor_id = c.instructor_id",
+    "shop_demo-# WHERE c.course_id IS NULL;",
+    "      구분      |    이름",
+    "----------------+------------",
+    " 강사 없는 강좌 | 아쿠아로빅",
+    " 강좌 없는 강사 | 윤태호",
+    "(2 rows)",
+    "",
+    "shop_demo=# \\q"
    ]
   }
  ],
@@ -820,64 +877,7 @@
    "cmd": "",
    "cwd": "~",
    "out": [
-    "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
-   ]
-  }
- ],
- "j-3": [
-  {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
-   "cwd": "~",
-   "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
-    "Type \"help\" for help.",
-    "",
-    "kant_shop=# SELECT m.name, c.course_name, e.enroll_month, e.status",
-    "kant_shop-# FROM enrollments e",
-    "kant_shop-# JOIN members m ON e.member_id = m.member_id",
-    "kant_shop-# JOIN courses c ON e.course_id = c.course_id",
-    "kant_shop-# WHERE e.member_id = 11",
-    "kant_shop-# ORDER BY e.enroll_month, e.course_id;",
-    "  name  |    course_name     | enroll_month | status",
-    "--------+--------------------+--------------+--------",
-    " 한수아 | 수영 초급 아침반   | 2026-09      | 완료",
-    " 한수아 | 아쿠아로빅         | 2026-09      | 취소",
-    " 한수아 | 수영 고급반        | 2026-10      | 완료",
-    " 한수아 | 아침 요가          | 2026-10      | 완료",
-    " 한수아 | 요가 중급          | 2026-10      | 완료",
-    " 한수아 | 수영 초급 저녁반   | 2026-11      | 신청",
-    " 한수아 | 수영 고급반        | 2026-11      | 신청",
-    " 한수아 | 필라테스 기구 초급 | 2026-11      | 신청",
-    "(8 rows)",
-    "",
-    "kant_shop=# \\q"
-   ]
-  }
- ],
- "e-check": [
-  {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
-   "cwd": "~",
-   "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
-    "Type \"help\" for help.",
-    "",
-    "kant_shop=# SELECT '강사 없는 강좌' AS 구분, c.course_name AS 이름",
-    "kant_shop-# FROM courses c",
-    "kant_shop-# LEFT JOIN instructors i ON c.instructor_id = i.instructor_id",
-    "kant_shop-# WHERE i.instructor_id IS NULL",
-    "kant_shop-# UNION ALL",
-    "kant_shop-# SELECT '강좌 없는 강사', i.name",
-    "kant_shop-# FROM instructors i",
-    "kant_shop-# LEFT JOIN courses c ON i.instructor_id = c.instructor_id",
-    "kant_shop-# WHERE c.course_id IS NULL;",
-    "      구분      |    이름",
-    "----------------+------------",
-    " 강사 없는 강좌 | 아쿠아로빅",
-    " 강좌 없는 강사 | 윤태호",
-    "(2 rows)",
-    "",
-    "kant_shop=# \\q"
+    "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
    ]
   }
  ]
