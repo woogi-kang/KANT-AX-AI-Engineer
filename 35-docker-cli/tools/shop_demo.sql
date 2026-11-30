@@ -1,10 +1,10 @@
 -- 1. 데이터베이스 생성
-DROP DATABASE IF EXISTS kant_shop;
+DROP DATABASE IF EXISTS shop_demo;
 
-CREATE DATABASE kant_shop;
+CREATE DATABASE shop_demo;
 
 -- 2. 새로 만든 데이터베이스에 접속 (특정 DB를 사용하겠다.)
-\c kant_shop
+\c shop_demo
 
 -- 3. 상품 테이블 생성
 CREATE TABLE product 
