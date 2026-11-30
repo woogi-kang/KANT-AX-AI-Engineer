@@ -6,7 +6,7 @@ row that breaks a rule is turned away with an ERROR line naming the rule. Part 1
 CHECK and naming a rule, part 3 PRIMARY KEY with SERIAL, IDENTITY and a composite key, part 4 FOREIGN KEY between
 member and orders (RESTRICT, CASCADE, SET NULL), part 5 ALTER TABLE, part 6 errors and traps, then the shopping cart
 of 28 (product, cart) moved into member, product and cart_item tables.
-Names follow 35 and 36: container my-pg, database kant_shop, tables member and product. Products are the ones of 28's
+Names follow 35 and 36: container my-pg, database shop_demo, tables member and product. Products are the ones of 28's
 product.py with English names (psql pads Hangul by two columns and the slide font draws it narrower).
 
 Every psql line comes from tools/demo.py (real postgres:18, in tools/out.json).
@@ -492,7 +492,7 @@ PG, PGBG = "#336791", "#E6EDF5"      # PostgreSQL's own blue
 MY, MYBG = "#00758F", "#E2F1F5"      # MySQL (33), only on the comparison slides
 VO, VOBG = "#B26A00", "#FBF0DF"      # volume (보관함) and the primary key
 US, USBG = "#A23B72", "#F7E6EF"      # accounts
-P_KS = "~/kant-shop"
+P_KS = "~/shop-demo"
 ORD = [("1", "latte", "2"), ("2", "americano", "1")]
 COLS = ["id", "menu", "qty"]
 TYPES = ["INT", "VARCHAR(20)", "INT"]
@@ -713,7 +713,7 @@ def kw(text, color):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "KANT AX/AI 엔지니어 트랙 · 37"),
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 37"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">SQL 2</h1>',
        p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "제약 조건으로 표 설계하기"),
        p("position:absolute;left:128px;top:600px;width:720px;font-size:32px;line-height:1.5;color:#BFC6D4", "잘못된 데이터가 표에 못 들어오게<br>표에 규칙을 붙여요")]
@@ -794,7 +794,7 @@ o.append(under(t, er, '"product_price_check"', 2, OR))
 o += tag(t, er + 1, "막힌 행", RED, 2, gap=48)
 o += tag(t, ok, "맞는 값은 들어가요", OKC, 3, gap=48)
 o.append(caption("열 뒤에 규칙을 적으면, 그 열에 들어오는 값마다 PostgreSQL이 검사해요.", t.y + t.h + 40, 3, size=30))
-W("min", o, "가장 짧은 예부터 봐요. product 표의 price 열 뒤에 CHECK (price > 0)을 붙였어요. 가격은 0보다 커야 한다는 규칙이에요. 이 줄을 빼면 36에서 만든 표와 똑같아요. 이제 -89000원을 넣으면 ERROR가 나요. ERROR 줄의 product_price_check가 걸린 규칙의 이름이에요. 이름은 PostgreSQL이 표 이름, 열 이름, check를 이어서 지었어요. DETAIL 줄에는 막힌 행이 그대로 나와요. 가격을 89000으로 고쳐 넣으면 INSERT 0 1로 들어가요. 오늘 배우는 규칙은 모두 이렇게 열 뒤나 표 끝에 한 줄씩 붙여요. CREATE TABLE에서 줄을 나눠 치면 psql 앞 표시가 kant_shop(#로 바뀌어요. 괄호가 아직 안 닫혔다는 뜻이에요." + REAL)
+W("min", o, "가장 짧은 예부터 봐요. product 표의 price 열 뒤에 CHECK (price > 0)을 붙였어요. 가격은 0보다 커야 한다는 규칙이에요. 이 줄을 빼면 36에서 만든 표와 똑같아요. 이제 -89000원을 넣으면 ERROR가 나요. ERROR 줄의 product_price_check가 걸린 규칙의 이름이에요. 이름은 PostgreSQL이 표 이름, 열 이름, check를 이어서 지었어요. DETAIL 줄에는 막힌 행이 그대로 나와요. 가격을 89000으로 고쳐 넣으면 INSERT 0 1로 들어가요. 오늘 배우는 규칙은 모두 이렇게 열 뒤나 표 끝에 한 줄씩 붙여요. CREATE TABLE에서 줄을 나눠 치면 psql 앞 표시가 shop_demo(#로 바뀌어요. 괄호가 아직 안 닫혔다는 뜻이에요." + REAL)
 
 # =====================================================================
 # part 1: NOT NULL, DEFAULT
