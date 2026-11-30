@@ -311,7 +311,7 @@ SALES_P = [("coffee", "12"), ("latte", "30"), ("cake", "8"), ("tea", "15")]
 # ---------- cover ----------
 def cover(lines, h1, sub, note, accent="#F2B27A", h1size=76):
     cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-           f'<p style="font-size:28px;font-weight:700;color:{accent};letter-spacing:2px">KANT AX/AI 엔지니어 트랙 · 보충 학습 자료</p>',
+           f'<p style="font-size:28px;font-weight:700;color:{accent};letter-spacing:2px">풀스택 AI/AX 엔지니어 · 보충 학습 자료</p>',
            f'<h1{SLAM(1)} style="font-size:{h1size}px;font-weight:900;line-height:1.1;color:#F6F5F1">{h1}</h1>',
            f'<p style="font-size:40px;line-height:1.4;color:#BFC6D4">{sub}</p>',
            '<div id="cov-code" style="position:absolute;left:900px;top:280px;width:1020px;height:520px;background:#252B36;border-radius:24px 0 0 24px;padding:44px 56px;display:flex;flex-direction:column;justify-content:center;gap:16px">']

@@ -637,7 +637,7 @@ def W(name, parts, notes):
 
 # ---------- 1. cover ----------
 c = [sec("cover", bg="#1D2330")]
-c.append(p("position:absolute;left:120px;top:176px;width:1680px;font-size:30px;font-weight:700;color:#8FB4FF", "KANT AX/AI 엔지니어 트랙 · 보충 학습 자료"))
+c.append(p("position:absolute;left:120px;top:176px;width:1680px;font-size:30px;font-weight:700;color:#8FB4FF", "풀스택 AI/AX 엔지니어 · 보충 학습 자료"))
 c.append(f'<h1 style="position:absolute;left:120px;top:236px;width:1680px;font-size:128px;font-weight:900;line-height:1.12;color:#FFFFFF">Git 기본 흐름,<br><span{SLAM(1)} style="display:inline-block">눈으로 보기</span></h1>')
 c.append(p("position:absolute;left:120px;top:548px;width:1680px;font-size:42px;line-height:1.5;color:#C9D1DE", "add, commit, push, pull 할 때<br>내 파일은 어디로 갈까요?"))
 c.append('<div style="position:absolute;left:120px;top:800px;width:1680px;display:flex;flex-direction:row;align-items:center;gap:22px">')
