@@ -342,7 +342,7 @@ def pair(eid, saved=True, path="index.html", fname=None, fs=26, ew=EW, bw=BW, bx
 # ======================================================================
 # cover
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">KANT AX/AI 엔지니어 트랙 · 보충 학습 자료</p>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 55</p>',
        f'<p style="font-size:34px;font-weight:700;color:#9DB8E8">HTML 2</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.14;color:#F6F5F1">글자 태그</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">제목, 문단, 강조, 인용, 코드.<br>글자마다 무엇인지 알려 줘요</p>']
