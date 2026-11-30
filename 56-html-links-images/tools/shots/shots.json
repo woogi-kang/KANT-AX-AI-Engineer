@@ -1,0 +1,184 @@
+{
+ "before": {
+  "title": "김하늘의 프로필",
+  "url": "http://127.0.0.1:3000/index.html",
+  "scrollY": 0,
+  "logs": [],
+  "html": "index.html"
+ },
+ "min-index": {
+  "title": "김하늘의 프로필",
+  "url": "http://127.0.0.1:3000/index.html",
+  "scrollY": 0,
+  "logs": [],
+  "html": "index.html"
+ },
+ "min-about": {
+  "title": "김하늘 소개",
+  "url": "http://127.0.0.1:3000/about.html",
+  "scrollY": 0,
+  "logs": [],
+  "html": "index.html"
+ },
+ "final-index": {
+  "title": "김하늘의 프로필",
+  "url": "http://127.0.0.1:3000/index.html",
+  "scrollY": 0,
+  "logs": [],
+  "html": "index.html"
+ },
+ "final-contact": {
+  "title": "김하늘의 프로필",
+  "url": "http://127.0.0.1:3000/index.html#contact",
+  "scrollY": 118,
+  "logs": [],
+  "html": "index.html"
+ },
+ "final-about": {
+  "title": "김하늘 소개",
+  "url": "http://127.0.0.1:3000/about.html",
+  "scrollY": 0,
+  "logs": [],
+  "html": "about.html"
+ },
+ "final-about-click": {
+  "title": "김하늘의 프로필",
+  "url": "http://127.0.0.1:3000/index.html#contact",
+  "scrollY": 118,
+  "logs": [],
+  "html": "about.html"
+ },
+ "final-first": {
+  "title": "첫 글",
+  "url": "http://127.0.0.1:3000/blog/first.html",
+  "scrollY": 0,
+  "logs": [],
+  "html": "blog/first.html"
+ },
+ "final-first-home": {
+  "title": "김하늘의 프로필",
+  "url": "http://127.0.0.1:3000/index.html",
+  "scrollY": 0,
+  "logs": [],
+  "html": "blog/first.html"
+ },
+ "img-nat": {
+  "title": "김하늘의 프로필",
+  "url": "http://127.0.0.1:3000/nat.html",
+  "scrollY": 0,
+  "logs": [],
+  "html": "nat.html"
+ },
+ "img-w": {
+  "title": "김하늘의 프로필",
+  "url": "http://127.0.0.1:3000/w.html",
+  "scrollY": 0,
+  "logs": [],
+  "html": "w.html"
+ },
+ "img-wh": {
+  "title": "김하늘의 프로필",
+  "url": "http://127.0.0.1:3000/wh.html",
+  "scrollY": 0,
+  "logs": [],
+  "html": "wh.html"
+ },
+ "img-fig": {
+  "title": "김하늘의 프로필",
+  "url": "http://127.0.0.1:3000/fig.html",
+  "scrollY": 0,
+  "logs": [],
+  "html": "fig.html"
+ },
+ "err-broken": {
+  "title": "김하늘의 프로필",
+  "url": "http://127.0.0.1:3000/broken.html",
+  "scrollY": 0,
+  "logs": [
+   "status 404: http://127.0.0.1:3000/img/me.png",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)  (http://127.0.0.1:3000/img/me.png)"
+  ],
+  "html": "broken.html"
+ },
+ "err-noalt": {
+  "title": "김하늘의 프로필",
+  "url": "http://127.0.0.1:3000/noalt.html",
+  "scrollY": 0,
+  "logs": [
+   "status 404: http://127.0.0.1:3000/img/me.png",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)  (http://127.0.0.1:3000/img/me.png)"
+  ],
+  "html": "noalt.html"
+ },
+ "err-case": {
+  "title": "김하늘의 프로필",
+  "url": "http://127.0.0.1:3000/case.html",
+  "scrollY": 0,
+  "logs": [
+   "status 404: http://127.0.0.1:3000/images/Me.png",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)  (http://127.0.0.1:3000/images/Me.png)"
+  ],
+  "html": "case.html"
+ },
+ "err-cpath": {
+  "title": "김하늘의 프로필",
+  "url": "http://127.0.0.1:3000/cpath.html",
+  "scrollY": 0,
+  "logs": [
+   "error: Failed to load resource: net::ERR_UNKNOWN_URL_SCHEME  (c:/Users/haneul/Pictures/me.png)"
+  ],
+  "html": "cpath.html"
+ },
+ "err-space": {
+  "title": "김하늘의 프로필",
+  "url": "http://127.0.0.1:3000/space.html",
+  "scrollY": 0,
+  "logs": [],
+  "html": "space.html"
+ },
+ "err-space-open": {
+  "title": "my photo.png (400×400)",
+  "url": "http://127.0.0.1:3000/images/my%20photo.png",
+  "scrollY": 0,
+  "logs": [],
+  "html": "space.html"
+ },
+ "err-404": {
+  "title": "File not found",
+  "url": "http://127.0.0.1:3000/abuot.html",
+  "scrollY": 0,
+  "logs": [
+   "status 404: http://127.0.0.1:3000/abuot.html",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)  (http://127.0.0.1:3000/abuot.html)"
+  ],
+  "html": "typo.html"
+ },
+ "err-noclose": {
+  "title": "김하늘의 프로필",
+  "url": "http://127.0.0.1:3000/noclose.html",
+  "scrollY": 0,
+  "logs": [],
+  "html": "noclose.html"
+ },
+ "cafe-index": {
+  "title": "카페 하루",
+  "url": "http://127.0.0.1:3000/index.html",
+  "scrollY": 0,
+  "logs": [],
+  "html": "index.html"
+ },
+ "cafe-menu": {
+  "title": "카페 하루 메뉴",
+  "url": "http://127.0.0.1:3000/menu.html",
+  "scrollY": 0,
+  "logs": [],
+  "html": "index.html"
+ },
+ "cafe-location": {
+  "title": "카페 하루 오시는 길",
+  "url": "http://127.0.0.1:3000/location.html",
+  "scrollY": 0,
+  "logs": [],
+  "html": "location.html"
+ }
+}
