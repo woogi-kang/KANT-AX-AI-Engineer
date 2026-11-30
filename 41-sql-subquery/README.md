@@ -23,15 +23,15 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| 컨테이너 `my-pg`, 데이터베이스 `kant_shop`, `docker exec -i ... < 파일` | 35 |
+| 컨테이너 `my-pg`, 데이터베이스 `shop_demo`, `docker exec -i ... < 파일` | 35 |
 | `WHERE`, `IN`, `ORDER BY`, `LIMIT`, `AS` | 36 |
 | `AVG`, `SUM`, `COUNT`, `ROUND`, `GROUP BY`, `HAVING` | 39 |
 | `JOIN ... ON`, `LEFT JOIN`, 표 별명(`members m`) | 40 |
 
-스포츠 센터 데이터 [sports.sql](./sports.sql)을 받아 터미널에서 그 폴더로 옮긴 뒤 `kant_shop`에 넣어요. 38에서 이미 넣었다면 건너뛰어도 돼요. 표 다섯 개(`sports`, `instructors`, `courses`, `members`, `enrollments`)를 지우고 새로 만들어요.
+스포츠 센터 데이터 [sports.sql](./sports.sql)을 받아 터미널에서 그 폴더로 옮긴 뒤 `shop_demo`에 넣어요. 38에서 이미 넣었다면 건너뛰어도 돼요. 표 다섯 개(`sports`, `instructors`, `courses`, `members`, `enrollments`)를 지우고 새로 만들어요.
 
 ```bash
-docker exec -i my-pg psql -U postgres -d kant_shop < sports.sql
+docker exec -i my-pg psql -U postgres -d shop_demo < sports.sql
 ```
 
 ```
@@ -51,7 +51,7 @@ INSERT 0 187
 처음 넣을 때는 아래에 `NOTICE:  table "enrollments" does not exist, skipping` 같은 줄이 더 나와요. 지울 표가 아직 없다는 안내라서 그대로 두면 돼요. 그다음 psql로 들어가요.
 
 ```bash
-docker exec -it my-pg psql -U postgres -d kant_shop
+docker exec -it my-pg psql -U postgres -d shop_demo
 ```
 
 ## 구성
@@ -93,7 +93,7 @@ SELECT 안에 들어간 SELECT를 서브쿼리라고 해요. 바깥쪽은 메인
 ### 쓰는 규칙
 
 - 안쪽 SELECT 끝에는 `;`를 붙이지 않아요. `;`는 바깥 쿼리 끝에 하나만 써요.
-- 괄호를 연 동안에는 psql 앞 표시가 `kant_shop(#`로 바뀌어요. 괄호를 닫아야 문장이 끝나요.
+- 괄호를 연 동안에는 psql 앞 표시가 `shop_demo(#`로 바뀌어요. 괄호를 닫아야 문장이 끝나요.
 - `FROM` 자리에 넣은 서브쿼리에는 닫는 괄호 뒤에 `AS 이름`을 붙이고, 바깥에서 `이름.열`로 불러요.
 - 바깥 `WHERE`와 안쪽 `WHERE`는 따로 일해요. 두 곳 다 거르려면 둘 다 적어요.
 
@@ -217,7 +217,7 @@ FROM courses;
 | `aggregate function calls cannot be nested` | `AVG(SUM(...))`처럼 집계를 겹쳐 썼어요 | 안쪽 집계를 `FROM` 서브쿼리로 빼요 |
 | `missing FROM-clause entry for table "paid"` | `FROM` 서브쿼리에 `AS paid`를 안 붙였어요 | 닫는 괄호 뒤에 `AS paid`를 붙여요 |
 | `syntax error at or near "SELECT"` | 서브쿼리를 괄호로 감싸지 않았어요 | `( )`로 감싸요 |
-| 앞 표시가 `kant_shop(#`에서 안 바뀌어요 | 괄호를 열고 닫지 않았어요 | `)`와 `;`를 마저 쳐요. 처음부터 다시 치려면 `Ctrl+C` |
+| 앞 표시가 `shop_demo(#`에서 안 바뀌어요 | 괄호를 열고 닫지 않았어요 | `)`와 `;`를 마저 쳐요. 처음부터 다시 치려면 `Ctrl+C` |
 | `NOT IN` 결과가 0줄이에요 | 안쪽 목록에 NULL이 섞였어요 | 비어 있지 않은 열(회원 번호 등)로 목록을 만들어요 |
 
 이 챕터는 바깥 줄마다 안쪽을 다시 계산하는 서브쿼리(상관 서브쿼리), `EXISTS`, `ANY`와 `ALL`, `WITH`(CTE)는 다루지 않아요.

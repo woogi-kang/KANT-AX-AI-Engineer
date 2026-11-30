@@ -2,9 +2,9 @@
     sudo -n dockerd &        (once, in the cloud container)
     uv run --with pyte python tools/demo.py              (all scenes)
     uv run --with pyte python tools/demo.py f-wrap       (only these scenes, merged into out.json)
-Real Docker and the official postgres:18 image, with the names of 35: container my-pg, password admin1234, database
-kant_shop. The tables are the class example (a sports center) in tools/sports.sql, shared by the SQL 3-6 decks
-(38-41). Each scene starts from a fresh kant_shop with sports.sql loaded. psql runs in a pseudo-terminal 160 columns
+Real Docker and the official postgres:18 image, with the names of 35: container my-pg, password cafe1234, database
+shop_demo. The tables are the class example (a sports center) in tools/sports.sql, shared by the SQL 3-6 decks
+(38-41). Each scene starts from a fresh shop_demo with sports.sql loaded. psql runs in a pseudo-terminal 160 columns
 wide, and the statements are typed line by line after the prompt shows, the way a student types them."""
 import json, os, subprocess, sys
 
@@ -18,8 +18,8 @@ OUTF = os.path.join(HERE, "out.json")
 ONLY = set(sys.argv[1:])
 OUT = json.load(open(OUTF)) if ONLY and os.path.exists(OUTF) else {}
 PROMPT = rb"(=# |-# |'# |\(# |=> |\$ |# )$"
-RUN = "docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 postgres:18"
-PSQL = "docker exec -it my-pg psql -U postgres -d kant_shop"
+RUN = "docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18"
+PSQL = "docker exec -it my-pg psql -U postgres -d shop_demo"
 SEED = os.path.join(HERE, "sports.sql")
 
 
@@ -28,9 +28,9 @@ def sh(cmd, stdin=None, cwd=HOME):
 
 
 def fresh(seed=True):
-    sh('docker exec my-pg psql -U postgres -c "DROP DATABASE IF EXISTS kant_shop WITH (FORCE)" -c "CREATE DATABASE kant_shop"')
+    sh('docker exec my-pg psql -U postgres -c "DROP DATABASE IF EXISTS shop_demo WITH (FORCE)" -c "CREATE DATABASE shop_demo"')
     if seed:
-        r = sh("docker exec -i my-pg psql -q -U postgres -d kant_shop -v ON_ERROR_STOP=1", open(SEED).read())
+        r = sh("docker exec -i my-pg psql -q -U postgres -d shop_demo -v ON_ERROR_STOP=1", open(SEED).read())
         if r.returncode:
             raise SystemExit(r.stderr)
 
@@ -70,7 +70,7 @@ OUT["version"] = [{"cmd": "", "cwd": "~", "out": [sh('docker exec my-pg psql -U 
 
 # ---------- setup: load the class file ----------
 sh(f"cp {SEED} {HOME}/sports.sql")
-shell("load", "docker exec -i my-pg psql -U postgres -d kant_shop < sports.sql")
+shell("load", "docker exec -i my-pg psql -U postgres -d shop_demo < sports.sql")
 scene("tables", ["\\dt"])
 
 # ---------- intro ----------
