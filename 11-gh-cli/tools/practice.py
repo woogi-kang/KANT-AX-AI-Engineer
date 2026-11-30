@@ -11,13 +11,13 @@ show(K, "gh auth status")
 show(K, "gh auth login", LOGIN)
 show(K, "gh auth status")
 print("== 2")
-show(K + "/kant", "gh repo clone kim/team-intro")
-T = K + "/kant/team-intro"
+show(K + "/practice", "gh repo clone kim/team-intro")
+T = K + "/practice/team-intro"
 for c in ("git remote -v", "gh repo view", "gh browse", "gh repo list"):
     show(T, c)
 print("== 3")
-os.makedirs(K + "/kant/my-notes")
-M = K + "/kant/my-notes"
+os.makedirs(K + "/practice/my-notes")
+M = K + "/practice/my-notes"
 for c in ("git init", "echo '# my-notes' > README.md", "git add README.md", "git commit -m 'docs: README 추가'",
           "gh repo create my-notes --public --source=. --remote=origin", "git remote -v", "git push origin main", "gh repo list"):
     show(M, c)
@@ -29,8 +29,8 @@ for c in ('gh issue create --title "할 일 적기" --body "README에 할 일을
     show(M, c)
 print("== 5")
 CONF = [(b"to confirm deletion", "kim/my-notes+ENTER")]
-show(K + "/kant", "gh repo delete kim/my-notes", CONF)
-show(K + "/kant", "gh auth refresh -h github.com -s delete_repo", [(b"Press Enter", "ENTER")])
-show(K + "/kant", "gh auth status")
-show(K + "/kant", "gh repo delete kim/my-notes", CONF)
-show(K + "/kant", "gh repo list")
+show(K + "/practice", "gh repo delete kim/my-notes", CONF)
+show(K + "/practice", "gh auth refresh -h github.com -s delete_repo", [(b"Press Enter", "ENTER")])
+show(K + "/practice", "gh auth status")
+show(K + "/practice", "gh repo delete kim/my-notes", CONF)
+show(K + "/practice", "gh repo list")

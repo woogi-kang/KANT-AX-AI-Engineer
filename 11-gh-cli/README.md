@@ -116,7 +116,7 @@ gh auth status                        # Logged in to github.com account 내아�
 ### 2. 이미 있는 레포 받고 보기
 
 ```bash
-cd ~/kant
+cd ~/practice
 gh repo clone kim/team-intro          # 06에서 받은 폴더가 이미 있으면 건너뛰어요
 cd team-intro
 git remote -v                         # origin  https://github.com/kim/team-intro.git
@@ -128,7 +128,7 @@ gh repo list                          # 내 레포 목록
 ### 3. 새 레포 만들고 올리기
 
 ```bash
-cd ~/kant
+cd ~/practice
 mkdir my-notes
 cd my-notes
 git init
@@ -163,7 +163,7 @@ git log --oneline                     # 맨 위에 Merge pull request #2
 ### 5. 연습용 레포 지우기
 
 ```bash
-cd ~/kant
+cd ~/practice
 gh repo delete kim/my-notes           # 이름을 한 번 더 치면 HTTP 403
 gh auth refresh -h github.com -s delete_repo
 gh auth status                        # Token scopes에 'delete_repo'
@@ -171,7 +171,7 @@ gh repo delete kim/my-notes           # ✓ Deleted repository kim/my-notes
 gh repo list
 ```
 
-> **주의** 지운 레포는 되돌릴 수 없어요. 연습용 `my-notes`만 지우고, `team-intro`처럼 팀이 쓰는 레포는 지우지 않아요. 내 컴퓨터의 `~/kant/my-notes` 폴더는 남아요.
+> **주의** 지운 레포는 되돌릴 수 없어요. 연습용 `my-notes`만 지우고, `team-intro`처럼 팀이 쓰는 레포는 지우지 않아요. 내 컴퓨터의 `~/practice/my-notes` 폴더는 남아요.
 
 ## 명령어 요약
 

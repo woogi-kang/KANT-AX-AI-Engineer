@@ -291,7 +291,7 @@ LIST2 = LIST_HEAD + ["kim/hello-git                public  about 3 minutes ago",
 LIST3 = ["", "Showing 3 of 3 repositories in @kim", "", "NAME            DESCRIPTION  INFO    UPDATED",
          "kim/hello-git                public  about 3 minutes ago", "kim/my-notes                 public  about 3 minutes ago",
          "kim/team-intro               public  about 3 minutes ago"]
-INIT = "Initialized empty Git repository in /home/kim/kant/my-notes/.git/"
+INIT = "Initialized empty Git repository in /home/kim/practice/my-notes/.git/"
 COMMIT_MN = ["[main (root-commit) f5c3a4c] docs: README 추가", " 1 file changed, 1 insertion(+)", " create mode 100644 README.md"]
 CREATE = ["✓ Created repository kim/my-notes on github.com", "  https://github.com/kim/my-notes", "✓ Added remote https://github.com/kim/my-notes.git"]
 REMOTE_MN = ["origin\thttps://github.com/kim/my-notes.git (fetch)", "origin\thttps://github.com/kim/my-notes.git (push)"]
@@ -324,15 +324,15 @@ GH_HELP = ["Work seamlessly with GitHub from the command line.", "", "USAGE", " 
            "  org:           Manage organizations", "  pr:            Manage pull requests", "  project:       Work with GitHub Projects.",
            "  release:       Manage releases", "  repo:          Manage repositories", "  …"]
 
-P_HOME, P_KANT, P_TI, P_MN = "~", "~/kant", "~/kant/team-intro", "~/kant/my-notes"
+P_HOME, P_PRAC, P_TI, P_MN = "~", "~/practice", "~/practice/team-intro", "~/practice/my-notes"
 MADE = "출력은 tools/demo.sh로 실제 gh를 실행한 결과예요."
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#F2B27A", "KANT AX/AI 엔지니어 트랙 · 11"),
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#F2B27A", "풀스택 AI/AX 엔지니어 · 11"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">터미널에서<br>GitHub 다루기</h1>',
        p("position:absolute;left:128px;top:630px;font-size:40px;line-height:1.4;color:#BFC6D4", "gh로 로그인하고<br>레포 만들고 지우기")]
-t = Term([("$", P_HOME, "gh auth login"), ("g", "✓ Logged in as kim"), ("o", ""), ("$", P_KANT, "gh repo clone kim/team-intro"), ("o", CLONE[0])],
+t = Term([("$", P_HOME, "gh auth login"), ("g", "✓ Logged in as kim"), ("o", ""), ("$", P_PRAC, "gh repo clone kim/team-intro"), ("o", CLONE[0])],
          1060, 330, size=30, w=980, tid="cov-term", bleed=True)
 cov.append(t.html())
 cov.append(shine(2, "cov-term"))
@@ -566,13 +566,13 @@ o.append(underline(1, round(x3 + 6), round(x3 + tw(".git", 40)), 284, RED))
 o.append(p(f"position:absolute;left:96px;top:352px;font-size:24px;font-weight:700;color:{GR}", "gh로 받을 때", bi("fade", 2)))
 o.append(p(f"position:absolute;left:96px;top:394px;font-family:{MONO};font-size:40px;font-weight:700;line-height:1.3;white-space:pre;color:{INK}",
            f'gh repo clone <span id="own-dst" style="color:{GR}" data-build-in="fly order 2" data-from="own-src">kim/team-intro</span>', bi("fade", 2)))
-t = Term([("$", P_KANT, "gh repo clone kim/team-intro")] + [("o", l) for l in CLONE], 96, 520, size=26, w=1728, attrs=bi("rise", 3))
+t = Term([("$", P_PRAC, "gh repo clone kim/team-intro")] + [("o", l) for l in CLONE], 96, 520, size=26, w=1728, attrs=bi("rise", 3))
 o.append(t.html())
 o += tag(t, 1, "git clone과 같은 출력", GR, 3)
 W("clone", o, "06에서 팀 레포 team-intro를 git clone으로 받았어요. gh는 같은 일을 gh repo clone 주인/이름으로 해요. 주소 앞의 https://github.com/와 뒤의 .git을 안 적어도 돼요. 아래 출력의 첫 줄 Cloning into는 git clone과 똑같아요. gh가 속에서 git clone을 부르기 때문이에요. 실습할 땐 kim 자리에 팀장 아이디를 적어요. " + MADE, ("connect", "이미 있는 레포 연결하기"))
 
 o = frame("clone-check", EB2, "gh로 받은 폴더도 git으로 받은 폴더와 똑같아요", GR)
-t = Term([("$", P_KANT, "cd team-intro"), ("$", P_TI, "git remote -v")] + [("o", l) for l in REMOTE_TI] + [("o", ""), ("$", P_TI, "git log --oneline")] + [("o", l) for l in LOG_TI],
+t = Term([("$", P_PRAC, "cd team-intro"), ("$", P_TI, "git remote -v")] + [("o", l) for l in REMOTE_TI] + [("o", ""), ("$", P_TI, "git log --oneline")] + [("o", l) for l in LOG_TI],
          96, 214, size=32, w=1728, lh=1.6)
 t.band(2, 3, order=1)
 t.band(6, 7, order=2)
@@ -616,13 +616,13 @@ for i, (txt, mono) in enumerate(web):
              + p(f"position:absolute;left:80px;top:4px;font-size:{26 if mono else 30}px;font-weight:700;color:{INK};white-space:nowrap;{'font-family:' + MONO + ';' if mono else ''}", e(txt)) + '</div>')
 o.append(f'<div style="position:absolute;left:96px;top:{270 + 4 * 112}px;width:760px;height:1px;background:{LINE}"></div>')
 o.append(svg(arrow_path("M880,290 C930,290 930,290 930,370 L930,640 C930,700 930,718 880,718", TEAL, 4) + arrow_path("M930,504 L1000,504", TEAL, 4) + head_at(1002, 504, 0, TEAL, 14), 5))
-t = Term([("$", P_MN, "gh repo create my-notes"), ("o", "    --public --source=. --remote=origin")], 1030, 420, size=28, w=794, attrs=bi("rise", 5))
+t = Term([("$", P_MN, "gh repo create my-notes"), ("o", "    --public --source=. --remote=origin")], 1030, 420, size=26, w=794, attrs=bi("rise", 5))
 o.append(t.html())
 o.append(caption("만들고 origin에 연결하는 데까지 gh가 해요.<br>push는 지금처럼 git으로 해요.", 760, 5, left=1030, width=794, size=28))
 W("create-why", o, "02에서 레포를 GitHub에 올릴 때 네 단계를 거쳤어요. 웹에서 New를 누르고, 이름을 적고 Create repository를 누르고, 주소를 복사해서 git remote add origin으로 연결했어요. gh repo create는 이 네 단계를 한 줄로 해요. 다만 push는 하지 않아요. push는 지금까지처럼 git push origin main으로 직접 쳐요. 오른쪽 명령은 화면에 맞추려고 두 줄로 나눠 적었어요. 실제로는 한 줄로 쳐요.", ("create", "새 레포 만들기"))
 
 o = frame("create-prep", EB3, "먼저 내 컴퓨터에 저장소와 커밋 하나를 만들어요", TEAL)
-t = Term([("$", P_KANT, "mkdir my-notes"), ("$", P_KANT, "cd my-notes"), ("$", P_MN, "git init"), ("o", INIT),
+t = Term([("$", P_PRAC, "mkdir my-notes"), ("$", P_PRAC, "cd my-notes"), ("$", P_MN, "git init"), ("o", INIT),
           ("$", P_MN, "echo '# my-notes' > README.md"), ("$", P_MN, "git add README.md"), ("$", P_MN, "git commit -m 'docs: README 추가'")] + [("o", l) for l in COMMIT_MN],
          96, 214, size=34, w=1728, lh=1.55)
 t.band(6, 9, order=1)
@@ -653,7 +653,7 @@ o.append(caption("질문 3에서 Yes를 고른 덕분이에요.", t.y + t.h + 44
 W("create-push", o, "git remote -v로 origin이 https://github.com/kim/my-notes.git인지 보고, git push origin main으로 올려요. 비밀번호나 토큰을 묻지 않고 바로 올라가요. 1파트 질문 3에서 Yes를 골라 git이 gh 로그인을 쓰기 때문이에요. 오른쪽 gh repo list에 kim/my-notes가 한 줄 늘었어요. push 출력 가운데는 …로 줄였고, 오른쪽 목록은 화면에 맞추려고 뒤 칸을 잘랐어요.")
 
 o = frame("create-ask", EB3, "옵션이 생각나지 않으면 gh repo create만 쳐요", TEAL)
-t = Term([("$", P_KANT, "gh repo create"), ("y", CREATE_Q[0]), ("sel", CREATE_Q[1]), ("o", CREATE_Q[2]), ("o", CREATE_Q[3])], 96, 214, size=32, w=1728, lh=1.6)
+t = Term([("$", P_PRAC, "gh repo create"), ("y", CREATE_Q[0]), ("sel", CREATE_Q[1]), ("o", CREATE_Q[2]), ("o", CREATE_Q[3])], 96, 214, size=32, w=1728, lh=1.6)
 o.append(t.html())
 o.append(pen_box(1, round(t.tx - 12), round(t.top(4) - 3), round(t.sw(CREATE_Q[3]) + 24), round(t.lp + 6), TEAL))
 o += tag(t, 4, "앞 장에서 한 일", TEAL, 1, at=t.end(4) + 12)
@@ -681,7 +681,7 @@ for k, (_, t_, _) in enumerate(ITEMS):
 o.append(p(f"position:absolute;left:96px;top:{WY + WH + 30}px;font-size:32px;font-weight:700;color:{RED}", "모두 사라지고, GitHub에는 휴지통이 없어요.", bi("fade", 1)))
 o.append(f'<div{bi("rise", 2)} style="position:absolute;left:1280px;top:{WY + 52 + 84}px;width:544px;height:{3 * RH}px;background:#E9F6EE;border-radius:20px;padding:34px 40px;display:flex;flex-direction:column;gap:18px">'
          f'<div style="display:flex;flex-direction:row;gap:14px;align-items:center"><x-icon name="Home" style="width:32px;height:32px;color:{GR}"></x-icon>' + p(f"font-size:28px;font-weight:700;color:#2D5E40", "내 컴퓨터") + '</div>'
-         + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{INK}", "~/kant/my-notes") + p(f"font-size:32px;font-weight:700;color:{GR}", "폴더는 남아요") + '</div>')
+         + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{INK}", "~/practice/my-notes") + p(f"font-size:32px;font-weight:700;color:{GR}", "폴더는 남아요") + '</div>')
 o.append(caption("연습용으로 만든 my-notes만 지워요. team-intro처럼 팀이 쓰는 레포는 지우지 않아요.", 900, 3, size=32))
 W("del-warn", o, "지우는 명령을 치기 전에 무엇이 사라지는지 먼저 봐요. GitHub에 있는 레포, 그 안의 이슈와 PR, 다른 사람이 누른 스타까지 모두 사라져요. 내 컴퓨터의 my-notes 폴더는 남아요. GitHub에는 휴지통이 없어서 지운 레포를 다시 꺼낼 수 없어요. 그래서 오늘은 방금 만든 연습용 my-notes만 지워요. 팀 레포는 절대 지우지 않아요.", ("delete", "레포 지우기"))
 
@@ -752,7 +752,7 @@ t.band(3, order=1)
 o.append(t.html())
 o += tag(t, 3, "지워졌어요", GR, 1)
 o += tag(t, 6, "my-notes가 없어요", GRAY, 1)
-t2 = Term([("$", P_MN, "git push origin main"), ("e", "fatal: repository"), ("e", "'https://github.com/kim/my-notes.git/'"), ("e", "not found")], 1240, 300, size=22, w=584, tid="t-push", attrs=bi("rise", 2))
+t2 = Term([("$", P_MN, "git push origin main"), ("e", "fatal: repository"), ("e", "'https://github.com/kim/my-notes.git/'"), ("e", "not found")], 1240, 300, size=20, w=584, tid="t-push", attrs=bi("rise", 2))
 o.append(t2.html())
 o.append(caption("내 폴더는 남아 있어요. GitHub 쪽이 없어서 push하면 not found가 나요.", t2.y + t2.h + 30, 2, left=1240, width=584, size=26))
 o.append(caption(f"폴더도 필요 없으면 01의 {cmd('rm -r')}로 지워요.", t2.y + t2.h + 150, 2, left=1240, width=584, size=26, color=SUB))
@@ -797,7 +797,7 @@ t = Term([("$", P_TI, "gh pr merge 2 --merge"), ("g", PR_MERGED), ("o", ""), ("$
 t.band(1, order=1)
 o.append(t.html())
 o += tag(t, 1, "합쳤어요", OR, 1)
-t2 = Term([("$", P_TI, "git log --oneline")] + [("o", l[:30] + ("…" if len(l) > 30 else "")) for l in LOG_AFTER], 1350, 214, size=18, w=474, tid="t-log", attrs=SLIDE(2, 300, 0))
+t2 = Term([("$", P_TI, "git log --oneline")] + [("o", l[:30] + ("…" if len(l) > 30 else "")) for l in LOG_AFTER], 1334, 214, size=16, w=490, tid="t-log", attrs=SLIDE(2, 300, 0))
 t2.band(1, order=2)
 o.append(t2.html())
 o.append(caption(f"{cmd('--merge')}는 08에서 본 Merge 버튼 세 가지 중 Create a merge commit이에요.", 480, 3, left=1350, width=474, size=26))
