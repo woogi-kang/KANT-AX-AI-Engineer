@@ -1,6 +1,6 @@
 # 44 · 파이썬에서 PostgreSQL 쓰기 (psycopg)
 
-> 지금까지 psql 창에 직접 치던 SQL을 파이썬 프로그램이 보내게 해요. psycopg로 `my-pg`의 `kant_shop`에 접속해서 강좌 목록을 받아 찍고, 수강 신청을 한 줄 넣어요. 9의 uv, 13~25의 파이썬, 35의 컨테이너, 38부터 쓰는 스포츠 센터 데이터를 이어서 써요.
+> 지금까지 psql 창에 직접 치던 SQL을 파이썬 프로그램이 보내게 해요. psycopg로 `my-pg`의 `shop_demo`에 접속해서 강좌 목록을 받아 찍고, 수강 신청을 한 줄 넣어요. 9의 uv, 13~25의 파이썬, 35의 컨테이너, 38부터 쓰는 스포츠 센터 데이터를 이어서 써요.
 
 <!-- curriculum:top -->
 
@@ -27,15 +27,15 @@
 | 튜플과 리스트, `for`, f-string 포맷(`:>2`, `:,`) | 13 |
 | 딕셔너리(`c["fee"]`) | 15 |
 | `if`, 함수(`def`, `return`) | 17, 19 |
-| 컨테이너 `my-pg`(비밀번호 `admin1234`, `-p 5432:5432`), 데이터베이스 `kant_shop` | 35 |
+| 컨테이너 `my-pg`(비밀번호 `cafe1234`, `-p 5432:5432`), 데이터베이스 `shop_demo` | 35 |
 | `JOIN`, `LEFT JOIN`, `COUNT`, 서브쿼리 | 39~41 |
 | `BEGIN`, `COMMIT`, `ROLLBACK` | 43 |
 
-`my-pg` 컨테이너를 켜고, 스포츠 센터 데이터 [sports.sql](./sports.sql)을 받은 폴더에서 `kant_shop`에 넣어요. 38에서 이미 넣었다면 건너뛰어도 돼요.
+`my-pg` 컨테이너를 켜고, 스포츠 센터 데이터 [sports.sql](./sports.sql)을 받은 폴더에서 `shop_demo`에 넣어요. 38에서 이미 넣었다면 건너뛰어도 돼요.
 
 ```bash
 docker start my-pg
-docker exec -i my-pg psql -U postgres -d kant_shop < sports.sql
+docker exec -i my-pg psql -U postgres -d shop_demo < sports.sql
 ```
 
 ## 구성
@@ -60,7 +60,7 @@ main.py ◀─튜플의 리스트── psycopg ◀──결과 표────�
 
 - psql과 같은 서버, 같은 SQL이에요. 사람 대신 프로그램이 묻는 것만 달라요.
 - 결과 줄 하나가 튜플 하나, 여러 줄은 리스트 하나예요. `dict_row`를 붙이면 줄 하나가 딕셔너리가 돼요.
-- DSN은 `host=localhost port=5432 dbname=kant_shop user=postgres password=admin1234`처럼 `이름=값`을 띄어 쓴 접속 주소예요. 35에서 컨테이너를 켠 명령과 짝이 맞아요.
+- DSN은 `host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234`처럼 `이름=값`을 띄어 쓴 접속 주소예요. 35에서 컨테이너를 켠 명령과 짝이 맞아요.
 - 바뀌는 값은 SQL에 직접 붙이지 않고 `%s` 자리에 튜플로 넘겨요. 값이 하나면 `(값,)`처럼 쉼표를 붙여요.
 - psql은 문장마다 바로 저장해요. psycopg는 `with` 블록이 끝날 때 한 번에 저장(commit)하고, 블록 안에서 오류가 나면 모두 취소(rollback)해요.
 
@@ -96,7 +96,7 @@ Installed 2 packages in 2ms
 ```python
 import psycopg
 
-DSN = "host=localhost port=5432 dbname=kant_shop user=postgres password=admin1234"
+DSN = "host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234"
 
 with psycopg.connect(DSN) as conn:
     row = conn.execute("SELECT current_database(), current_user").fetchone()
@@ -108,7 +108,7 @@ uv run main.py
 ```
 
 ```
-연결 성공: ('kant_shop', 'postgres')
+연결 성공: ('shop_demo', 'postgres')
 ```
 
 ### 3. 강좌 목록 찍기
@@ -117,7 +117,7 @@ uv run main.py
 import psycopg
 from psycopg.rows import dict_row
 
-DSN = "host=localhost port=5432 dbname=kant_shop user=postgres password=admin1234"
+DSN = "host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234"
 
 LIST_SQL = """
 SELECT c.course_id, s.sport_name, c.course_name, c.fee
@@ -155,7 +155,7 @@ with psycopg.connect(DSN, row_factory=dict_row) as conn:
 import psycopg
 from psycopg.rows import dict_row
 
-DSN = "host=localhost port=5432 dbname=kant_shop user=postgres password=admin1234"
+DSN = "host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234"
 MONTH = "2026-11"
 MEMBER_ID = 10
 COURSE_ID = 5
@@ -189,11 +189,11 @@ with psycopg.connect(DSN, row_factory=dict_row) as conn:
 psql에서 확인하면 188번 줄이 새로 생겼어요.
 
 ```bash
-docker exec -it my-pg psql -U postgres -d kant_shop
+docker exec -it my-pg psql -U postgres -d shop_demo
 ```
 
 ```
-kant_shop=# SELECT * FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;
+shop_demo=# SELECT * FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;
  enrollment_id | member_id | course_id | enroll_month | status | pay_amount
 ---------------+-----------+-----------+--------------+--------+------------
            188 |        10 |         5 | 2026-11      | 신청   |      60000
@@ -223,7 +223,7 @@ kant_shop=# SELECT * FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;
 | `ModuleNotFoundError: No module named 'psycopg'` | 이 프로젝트에 psycopg를 안 넣었어요 | `uv add "psycopg[binary]"` 뒤 `uv run main.py` |
 | `ImportError: no pq wrapper available.` | `[binary]` 없이 넣어서 접속 부품(libpq)을 못 찾았어요 | `uv add "psycopg[binary]"` |
 | `connection failed: ... port 5433 failed: Connection refused` | DSN의 포트가 컨테이너와 다르거나 컨테이너가 꺼졌어요 | `docker ps`로 확인하고 `-p` 왼쪽 숫자를 `port=`에 적어요 |
-| `FATAL:  password authentication failed for user "postgres"` | 비밀번호가 `POSTGRES_PASSWORD`와 달라요 | `password=admin1234` |
+| `FATAL:  password authentication failed for user "postgres"` | 비밀번호가 `POSTGRES_PASSWORD`와 달라요 | `password=cafe1234` |
 | `<bound method Cursor.fetchone of ...>`가 찍혀요 | `fetchone` 뒤 괄호를 뺐어요 | `fetchone()` |
 | `TypeError: query parameters should be a sequence or a mapping, got str` | `(MONTH)`처럼 쉼표 없이 넘겨서 튜플이 아니에요 | `(MONTH,)` |
 | `IndeterminateDatatype: could not determine data type of parameter $1` | `'%s'`처럼 `%s`를 따옴표로 감쌌어요 | `= %s` (따옴표는 psycopg가 붙여요) |
@@ -251,7 +251,7 @@ python-postgres-slides.html   배포용 HTML
 python-postgres-slides.pdf    슬라이드 PDF
 ```
 
-출력을 다시 만들려면 Docker를 켠 상태에서 `uv run --with pyte python tools/demo.py`를 쳐요. 장면 이름을 붙이면(`... demo.py enroll`) 그 장면만 다시 실행해요. 장면마다 `kant_shop`을 새로 만들고 `sports.sql`을 넣어서 시작해요. `no pq wrapper` 장면은 libpq가 없는 깨끗한 `python:3.13-slim` 컨테이너에서 같은 uv로 실행했어요.
+출력을 다시 만들려면 Docker를 켠 상태에서 `uv run --with pyte python tools/demo.py`를 쳐요. 장면 이름을 붙이면(`... demo.py enroll`) 그 장면만 다시 실행해요. 장면마다 `shop_demo`를 새로 만들고 `sports.sql`을 넣어서 시작해요. `no pq wrapper` 장면은 libpq가 없는 깨끗한 `python:3.13-slim` 컨테이너에서 같은 uv로 실행했어요.
 
 수업 코드와 달라진 곳: `sport_id`와 `sports_id`가 어긋난 것을 맞췄고, 쓰이지 않던 `LEFT JOIN`과 `DISTINCT`를 뺐고, `fetchone` 괄호를 붙였어요. DSN의 포트는 35처럼 5432로 적었어요. 상태 값은 38 데이터에 맞춰 `'신청'`이에요.
 

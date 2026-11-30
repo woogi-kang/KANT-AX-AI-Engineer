@@ -131,7 +131,7 @@
      "goal": "문장 여러 개를 BEGIN으로 묶고 COMMIT으로 확정하거나 ROLLBACK으로 한꺼번에 되돌려서, 실수한 UPDATE와 DELETE를 살려요",
      "commands": "`BEGIN;` `COMMIT;` `ROLLBACK;` `DELETE ... RETURNING ...;` `kant_shop=*#`", "slides": "sql-transaction-slides.html"},
     {"dir": "44-python-postgres", "title": "파이썬에서 PostgreSQL 쓰기 (psycopg)", "track": "데이터베이스",
-     "goal": "파이썬 프로그램이 psycopg로 kant_shop에 접속해서 강좌 목록을 받아 찍고, %s로 값을 넘겨 수강 신청을 저장해요",
+     "goal": "파이썬 프로그램이 psycopg로 shop_demo에 접속해서 강좌 목록을 받아 찍고, %s로 값을 넘겨 수강 신청을 저장해요",
      "commands": "`uv add \"psycopg[binary]\"` `with psycopg.connect(DSN) as conn:` `conn.execute(SQL).fetchall()` `row_factory=dict_row` `conn.execute(\"... = %s\", (값,))`", "slides": "python-postgres-slides.html"},
     {"dir": "45-numpy-pandas", "title": "NumPy와 pandas 맛보기", "track": "파이썬",
      "goal": "한 달 지출 12건을 NumPy 배열과 pandas 표로 옮겨 합계, 고르기, 정렬, 분류별 합계를 한 줄로 구해요",

@@ -1,6 +1,6 @@
 import psycopg
 
-DSN = "host=localhost port=5432 dbname=kant_shop user=postgres password=admin123"
+DSN = "host=localhost port=5432 dbname=shop_demo user=postgres password=cafe123"
 
 with psycopg.connect(DSN) as conn:
     row = conn.execute("SELECT current_database(), current_user").fetchone()
