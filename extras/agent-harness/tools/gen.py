@@ -217,7 +217,7 @@ EB = ["1 · 왜 필요한가", "2 · AI 엔지니어링의 흐름", "3 · 규칙
 # cover
 # =====================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">KANT AX/AI 엔지니어 트랙 · 번외</p>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 번외</p>',
        f'<h1{SLAM(1)} style="font-size:96px;font-weight:900;line-height:1.1;color:#F6F5F1">AI 에이전트<br>하네스 만들기</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">Claude Code로 보는<br>규칙, 도구, 권한, 검사</p>']
 CX, CY = 1395, 540
