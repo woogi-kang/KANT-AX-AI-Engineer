@@ -159,7 +159,10 @@
      "commands": "`fetch_olivetti_faces(data_home=\"./datasets\")` `plt.imshow(사진, cmap=\"gray\", vmin=0, vmax=1)` `KNeighborsClassifier(n_neighbors=5)` `model.score(X_test, y_test)`", "slides": "face-knn-slides.html"},
     {"dir": "53-logistic-regression", "title": "합격할 확률 구하기 (로지스틱 회귀)", "track": "파이썬",
      "goal": "합격과 불합격처럼 보기 중에 고르는 분류를 배우고, 로지스틱 회귀로 새 학생이 합격할 확률을 구해요",
-     "commands": "`y = df[\"score\"] >= 60` `train_test_split(..., stratify=y)` `LogisticRegression(max_iter=1000)` `model.predict_proba(X)[:, 1]`", "slides": "logistic-regression-slides.html"}
+     "commands": "`y = df[\"score\"] >= 60` `train_test_split(..., stratify=y)` `LogisticRegression(max_iter=1000)` `model.predict_proba(X)[:, 1]`", "slides": "logistic-regression-slides.html"},
+    {"dir": "57-html-lists-tables", "title": "HTML 4: 목록과 표", "track": "웹",
+     "goal": "프로필 페이지에 할 줄 아는 것은 ul 목록으로, 이번 주 시간표는 table 표로 담고 칸을 합쳐요",
+     "commands": "`<ul>` `<ol>` `<li>` `<table>` `<tr>` `<th>` `<td>` `colspan` `rowspan`", "slides": "html-lists-tables-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
