@@ -260,7 +260,7 @@ EB1, EB2, EB3 = "혼자 기록하기", "GitHub과 연결하기", "함께 작업�
 o = frame("s1-init", f"실습 1 · {EB1}", "폴더를 Git 저장소로 만들어요", rm_dim=True, zh=300)
 o += [placeholder("wd", "빈 폴더"), placeholder("st", "비어 있음"), placeholder("lr", "커밋 없음")]
 l, w = span("st", "lr")
-o.append(pop("st", 364, "숨김 폴더 .git이 생겼어요.<br>②와 ③은 이 폴더 안에 있어요.", left=l, width=w))
+o.append(pop("st", 364, "숨김 폴더 .git이 생겼어요.<br>②와 ③은 이 폴더 안에 있어요.", left=l, width=300))
 o += terminal(T := [("$", "mkdir hello-git && cd hello-git"), ("$", "git init"),
                ("o", "Initialized empty Git repository in /Users/kim/hello-git/.git/"),
                ("$", "git status"), ("o", "On branch main"), ("o", ""), ("o", "No commits yet"), ("o", ""),
@@ -428,7 +428,6 @@ write("s13-clone", o, "팀원이 이 저장소에 합류하는 장면이에요. 
 
 o = frame("s14-fetch", "실습 14 · 다시 내 컴퓨터 (팀원이 README를 push했어요)", "GitHub 소식을 받아만 와요", transition="magic", zh=360)
 o.append(file_card("wd-hello", "wd", 0, "hello.md", "Committed · 변경 없음", "gray"))
-o.append(file_card("wd-readme", "wd", 1, "README.md", "pull로 생김", "new", hidden=True, at="lr"))
 o += commits("lr", [(H4, True), (H3, False), (H2, False), (H1, False)], "lc")
 o += commits("rm", [(H4, False), (H3, False), (H2, False), (H1, False)], "rc")
 o.append(tag("lt-origin", "lr", 0, 1, "origin/main", "origin"))
