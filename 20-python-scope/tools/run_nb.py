@@ -44,7 +44,7 @@ run(['def calc():\n    total = 4500 * 2\n    print("안:", total)\n\ncalc()\npri
      'def add_stamp():\n    stamp = 0\n    stamp += 1\n    print("도장", stamp)\n\nadd_stamp()\nadd_stamp()\nadd_stamp()'])
 
 print("=== 4. 전역 변수")
-run(['shop = "KANT 카페"\n\ndef hello():\n    print(f"{shop}에 어서 오세요")\n\nhello()',
+run(['shop = "우리 카페"\n\ndef hello():\n    print(f"{shop}에 어서 오세요")\n\nhello()',
      'price = 4500\n\ndef set_price():\n    price = 5000\n    print("안:", price)\n\nset_price()\nprint("밖:", price)',
      'count = 0\n\ndef visit():\n    count = count + 1\n\nvisit()',
      'count = 0\n\ndef visit():\n    global count\n    count = count + 1\n\nvisit()\nvisit()\nvisit()\nprint(count)',

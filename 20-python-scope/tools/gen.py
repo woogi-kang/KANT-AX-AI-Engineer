@@ -267,7 +267,7 @@ TX = 1180     # tag column for full-width cells
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A">KANT AX/AI 엔지니어 트랙 · 보충 학습 자료</p>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A">풀스택 AI/AX 엔지니어 · 보충 학습 자료</p>',
        f'<h1{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.1;color:#F6F5F1">함수 2<br>기본값과<br>변수 범위</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">자주 쓰는 값은 미리 채워 두고<br>함수 안과 밖의 변수 구분하기</p>']
 cov.append('<div id="cov-code" style="position:absolute;left:940px;top:250px;width:1100px;height:580px;background:#252B36;border-radius:24px 0 0 24px;padding:56px 60px;display:flex;flex-direction:column;justify-content:center;gap:18px">')
@@ -329,7 +329,7 @@ o.append(p(f"position:absolute;left:96px;top:640px;width:700px;font-size:28px;li
 o.append(f'<div style="position:absolute;left:836px;top:226px;width:2px;height:640px;background:{LINE}"></div>')
 o.append(f'<div{at("rise", 2)} style="position:absolute;left:896px;top:226px;width:928px;height:640px;background:{K4BG};border:3px solid {K4};border-radius:26px">'
          + p(f"position:absolute;left:32px;top:24px;font-size:28px;font-weight:700;color:{K4}", "밖: 노트북 셀 (전역 변수)")
-         + f'<div style="position:absolute;left:32px;top:84px;display:flex;flex-direction:row;gap:16px">' + chip('shop = "KANT 카페"', K4, "#FFFFFF", 28) + chip("count = 0", K4, "#FFFFFF", 28) + '</div>'
+         + f'<div style="position:absolute;left:32px;top:84px;display:flex;flex-direction:row;gap:16px">' + chip('shop = "우리 카페"', K4, "#FFFFFF", 28) + chip("count = 0", K4, "#FFFFFF", 28) + '</div>'
          + f'<div style="position:absolute;left:32px;top:220px;width:520px;height:380px;background:{CARD};border:3px solid {K3};border-radius:22px">'
          + p(f"position:absolute;left:28px;top:22px;font-size:28px;font-weight:700;color:{K3}", "안: calc() 몸통 (지역 변수)")
          + f'<div style="position:absolute;left:28px;top:84px;display:flex;flex-direction:column;align-items:flex-start;gap:16px">' + chip("total = 9000", K3, K3BG, 28) + chip("매개변수도 여기", K3, K3BG, 26) + '</div>'
@@ -475,8 +475,8 @@ W("l-life", o, "지역 변수는 부를 때마다 새로 생기고, 끝나면 �
 o = [sec("g-read")] + head(EB4, "함수 밖에서 만든 변수는 안에서 읽을 수 있어요", K4)
 FS[0] = 40
 T = 290
-GRD = ['shop = "KANT 카페"', "", "def hello():", '    print(f"{shop}에 어서 오세요")', "", "hello()"]
-o += cell({"id": "c-g1", "lines": GRD, "n": 1, "out": ["KANT 카페에 어서 오세요"]}, 96, T, 1728)
+GRD = ['shop = "우리 카페"', "", "def hello():", '    print(f"{shop}에 어서 오세요")', "", "hello()"]
+o += cell({"id": "c-g1", "lines": GRD, "n": 1, "out": ["우리 카페에 어서 오세요"]}, 96, T, 1728)
 o.append(bracket(1240, ly(T, 0) - 26, ly(T, 0) + 26, K4, "밖 (전역 변수)", 1, 30))
 o.append(bracket(1240, ly(T, 2) - 26, ly(T, 3) + 26, K3, "hello() 안", 1, 30))
 sx = cx(96, 13) + tw("shop") / 2
@@ -485,7 +485,7 @@ o.append(f'<div{PATH(2, "rd-path")} style="position:absolute;left:{cx(96, 2) - 1
 o.append(tag(sx + 24, ly(T, 1), "안에 없으면 밖에서 찾아요", K4, 2, 28, False))
 o.append(caption("가게 이름처럼 바뀌지 않는 값은 밖에 두고 안에서 읽어도 괜찮아요.", 944, 3))
 FS[0] = 30
-W("g-read", o, "함수 안에서 이름을 찾을 땐 먼저 안을 보고, 없으면 밖을 봐요. shop은 함수 밖에서 만들었어요. 이런 변수를 전역 변수라고 해요. hello 안에는 shop이 없지만 찍어 보면 KANT 카페가 잘 나와요. 그래서 함수 안에서 전역 변수를 읽을 수 있어요. 가게 이름처럼 바뀌지 않는 값은 전역 변수로 두고 읽기만 해도 괜찮아요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p4", "전역 변수"))
+W("g-read", o, "함수 안에서 이름을 찾을 땐 먼저 안을 보고, 없으면 밖을 봐요. shop은 함수 밖에서 만들었어요. 이런 변수를 전역 변수라고 해요. hello 안에는 shop이 없지만 찍어 보면 우리 카페가 잘 나와요. 그래서 함수 안에서 전역 변수를 읽을 수 있어요. 가게 이름처럼 바뀌지 않는 값은 전역 변수로 두고 읽기만 해도 괜찮아요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p4", "전역 변수"))
 
 o = [sec("g-same")] + head(EB4, "안에서 같은 이름에 넣으면 새 지역 변수가 생겨요", K4)
 FS[0] = 32
@@ -706,7 +706,7 @@ W("trouble", o, "빨간 줄은 오류 메시지, 주황 줄은 오류 없이 결
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
 cheat = [('def f(a, b="M"):', "기본값 칸은 def 줄 뒤쪽에", "기본값", K2), ("f(1, b=2)", "키워드 인자는 부를 때 뒤쪽에", "키워드 인자", K2),
-         ("total = 9000", "함수 안에서 만들고, 끝나면 사라져요", "지역 변수", K3), ('shop = "KANT"', "함수 밖에서 만들고, 안에서 읽어요", "전역 변수", K4),
+         ("total = 9000", "함수 안에서 만들고, 끝나면 사라져요", "지역 변수", K3), ('shop = "우리 카페"', "함수 밖에서 만들고, 안에서 읽어요", "전역 변수", K4),
          ("x = f(x)", "global보다 return으로 돌려받아 바꿔요", "바깥 값 바꾸기", K4), ("cart.append(x)", "넘긴 리스트는 원본이 바뀌어요", "리스트, 딕셔너리", K5),
          ("cart.copy()", "원본을 지키려면 복사해서 써요", "원본 지키기", K5)]
 o.append(f'<div style="position:absolute;left:96px;top:210px;width:1728px;height:46px;display:flex;flex-direction:row;gap:24px;border-bottom:3px solid {INK}">'

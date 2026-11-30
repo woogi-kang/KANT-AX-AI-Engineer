@@ -330,7 +330,7 @@ def finish(parts, toc_note, title):
 
 def cover(lines, h1, sub, note, accent="#F2B27A", h1size=92):
     cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-           f'<p style="font-size:28px;font-weight:700;color:{accent};letter-spacing:2px">KANT AX/AI 엔지니어 트랙 · 보충 학습 자료</p>',
+           f'<p style="font-size:28px;font-weight:700;color:{accent};letter-spacing:2px">풀스택 AI/AX 엔지니어 · 보충 학습 자료</p>',
            f'<h1{SLAM(1)} style="font-size:{h1size}px;font-weight:900;line-height:1.1;color:#F6F5F1">{h1}</h1>',
            f'<p style="font-size:40px;line-height:1.4;color:#BFC6D4">{sub}</p>']
     cov.append('<div id="cov-code" style="position:absolute;left:880px;top:290px;width:920px;height:500px;background:#252B36;border-radius:24px;padding:44px 52px;display:flex;flex-direction:column;justify-content:center;gap:16px">')
@@ -903,7 +903,7 @@ def spot_block(order, left, top, i, n, w=1728):
 
 o = [sec("x-card")] + head(EB6, "도장 카드 ①: 틀에 가게와 목표, VIP는 두 배로", K6)
 CFS[0] = 28
-XC = ["class Card:", '    shop = "KANT 카페"', "    goal = 10", "", "    def __init__(self, name):", "        self.name = name", "        self.stamps = 0", "", "    def add(self):", "        self.stamps = self.stamps + 1", "", "    def __str__(self):", "        left = Card.goal - self.stamps", '        return f"[{Card.shop}] {self.name}: 도장 {self.stamps}개, {left}개 남음"', "", "class VipCard(Card):", "    def add(self):", "        self.stamps = self.stamps + 2"]
+XC = ["class Card:", '    shop = "우리 카페"', "    goal = 10", "", "    def __init__(self, name):", "        self.name = name", "        self.stamps = 0", "", "    def add(self):", "        self.stamps = self.stamps + 1", "", "    def __str__(self):", "        left = Card.goal - self.stamps", '        return f"[{Card.shop}] {self.name}: 도장 {self.stamps}개, {left}개 남음"', "", "class VipCard(Card):", "    def add(self):", "        self.stamps = self.stamps + 2"]
 XT = 200
 o += cell({"id": "c-x1", "lines": XC, "n": 1}, 96, XT, 1728)
 for k, (i, n, kind, ti, t_, col) in enumerate([(1, 2, "mark", 1, "모든 카드가 같은 값: 클래스 변수", BL), (11, 3, "run", 11, "남은 도장 수까지 글자로 (25)", GR), (15, 3, "err", 15, "도장 카드의 한 종류, add만 두 개씩", RED)]):
@@ -917,7 +917,7 @@ W("x-card", o, "24에서 만든 도장 카드를 이어서 만들어요. 가게 
 
 o = [sec("x-card2")] + head(EB6, "도장 카드 ②: 같은 add인데 카드마다 다르게", K6)
 XC2 = ['kim = Card("kim")', 'lee = VipCard("lee")', "kim.add()", "kim.add()", "lee.add()", "lee.add()", "print(kim)", "print(lee)"]
-o += cell({"id": "c-x2", "lines": XC2, "n": 2, "out": ["[KANT 카페] kim: 도장 2개, 8개 남음", "[KANT 카페] lee: 도장 4개, 6개 남음"]}, 96, T, 900)
+o += cell({"id": "c-x2", "lines": XC2, "n": 2, "out": ["[우리 카페] kim: 도장 2개, 8개 남음", "[우리 카페] lee: 도장 4개, 6개 남음"]}, 96, T, 900)
 RX, RW = 1040, 784
 o.append(obj("kim", [("name", '"kim"'), ("stamps", "2")], RX, T, RW, cls="Card", color=BL, bg=K1BG, vid={"stamps": ' id="st-kim" data-start="0"'}))
 o.append(obj("lee", [("name", '"lee"'), ("stamps", "4")], RX, T + obj_h(2) + 34, RW, cls="VipCard", color=CR, bg=CRBG, vid={"stamps": ' id="st-lee" data-start="0"'}))

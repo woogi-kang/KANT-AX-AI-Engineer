@@ -33,7 +33,7 @@
 | `class`, `__init__`, 메서드, `__str__` | 24, 25 |
 | 클래스 변수 | 26 |
 
-수업에서 만든 `shopping-cart` 폴더를 VS Code로 열고 터미널에서 따라 쳐요. 코드는 수업 레포 [IndieGameMaker/kant_shopping_cart](https://github.com/IndieGameMaker/kant_shopping_cart)와 같아요.
+수업에서 만든 `shopping-cart` 폴더를 VS Code로 열고 터미널에서 따라 쳐요. 코드는 수업 때 만든 장바구니 예제와 같아요.
 
 ## 구성
 

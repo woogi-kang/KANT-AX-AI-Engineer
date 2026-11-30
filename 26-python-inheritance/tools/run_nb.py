@@ -198,7 +198,7 @@ print(Bread.count)''',
 
 print("=== 6. 실습")
 run(['''class Card:
-    shop = "KANT 카페"
+    shop = "우리 카페"
     goal = 10
 
     def __init__(self, name):
