@@ -70,24 +70,24 @@
 
 ## 실습
 
-터미널을 열고 한 줄씩 쳐요. `#` 뒤는 설명이라 치지 않아도 돼요. 09의 `~/kant/hello-uv`, 06의 `~/kant/team-intro`가 있다고 생각하고 적었어요. 폴더가 없으면 1번만 따라 하고 2번부터는 내 프로젝트 폴더로 바꿔 쳐요.
+터미널을 열고 한 줄씩 쳐요. `#` 뒤는 설명이라 치지 않아도 돼요. 09의 `~/practice/hello-uv`, 06의 `~/practice/team-intro`가 있다고 생각하고 적었어요. 폴더가 없으면 1번만 따라 하고 2번부터는 내 프로젝트 폴더로 바꿔 쳐요.
 
 ### 1. 탐색기와 같이 움직이기
 
 ```bash
-cd ~/kant
+cd ~/practice
 open .                    # Mac. Windows Git Bash는 explorer .
 cd hello-uv               # 탐색기에서도 hello-uv를 더블클릭
 cd ..                     # 위로
 cd -                      # 뒤로. 간 곳을 한 줄 출력해요
-cd -                      # 한 번 더 치면 다시 kant
+cd -                      # 한 번 더 치면 다시 practice
 cd ~                      # 홈
 ```
 
 ### 2. 같은 명령, 다른 폴더
 
 ```bash
-cd ~/kant
+cd ~/practice
 uv run main.py            # error: Failed to spawn: `main.py`
 git status                # fatal: not a git repository
 cd hello-uv
@@ -103,7 +103,7 @@ ls --help                 # Mac은 man ls, 나올 땐 q
 git --help                # 자주 쓰는 git 명령 목록
 git commit -h             # commit 옵션표. -m을 찾아봐요
 git push -h               # 첫 줄의 <repository>, <refspec> 보기
-cd ~/kant/hello-uv
+cd ~/practice/hello-uv
 uv --help                 # uv 명령 목록
 uv tree -h                # tree 사용법
 uv tree
