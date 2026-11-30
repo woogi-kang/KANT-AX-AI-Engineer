@@ -565,7 +565,7 @@ def scatter_plot(P, line=None, color=RED, dots_attrs=""):
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">KANT AX/AI 엔지니어 트랙 · 보충 학습 자료</p>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 49</p>',
        f'<h1{SLAM(1)} style="font-size:100px;font-weight:900;line-height:1.12;color:#F6F5F1">경사 하강법</h1>',
        '<p style="font-size:40px;line-height:1.45;color:#BFC6D4">조금씩 고쳐 가며<br>가장 잘 맞는 직선을 찾아요</p>']
 cov.append(f'<div style="position:absolute;left:1000px;top:190px;width:800px;height:620px;background:#FFFFFF;border-radius:24px"></div>')
