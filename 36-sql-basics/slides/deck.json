@@ -54,7 +54,7 @@
       "start": "cover"
     },
     "p1": {
-      "description": "kant_shop에 들어가기",
+      "description": "shop_demo에 들어가기",
       "start": "s-enter"
     },
     "p2": {
