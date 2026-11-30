@@ -61,6 +61,7 @@ KANT AX/AI 엔지니어 트랙의 공식 학습 자료 저장소예요. 터미�
 | [51 · 처음 보는 데이터로 채점하기 (나누기와 스케일링)](./51-train-test-split) | 파&#8288;이&#8288;썬 | train_test_split으로 학습용과 채점용을 나눠 처음 보는 데이터로 채점하고, StandardScaler로 열의 크기를 맞춰 SGD로 세 열을 학습해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/51-train-test-split/train-test-split-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/51-train-test-split/train-test-split-slides.pdf) |
 | [52 · 사진으로 사람 맞히기 (얼굴 데이터와 KNN)](./52-face-knn) | 파&#8288;이&#8288;썬 | 얼굴 사진이 숫자 표라는 것과 거리를 손으로 계산해 보고, 가장 가까운 사진들의 다수결로 사람을 맞히는 KNN을 학습하고 채점해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/52-face-knn/face-knn-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/52-face-knn/face-knn-slides.pdf) |
 | [53 · 합격할 확률 구하기 (로지스틱 회귀)](./53-logistic-regression) | 파&#8288;이&#8288;썬 | 합격과 불합격처럼 보기 중에 고르는 분류를 배우고, 로지스틱 회귀로 새 학생이 합격할 확률을 구해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/53-logistic-regression/logistic-regression-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/53-logistic-regression/logistic-regression-slides.pdf) |
+| [59 · HTML 6: 의미 있는 태그로 페이지 완성하기](./59-html-semantic) | 웹 | header, nav, main, section, article, aside, footer로 프로필 페이지를 칸으로 나누고 W3C 검사기로 확인해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/59-html-semantic/html-semantic-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/59-html-semantic/html-semantic-slides.pdf) |
 
 <!-- /curriculum:chapters -->
 
