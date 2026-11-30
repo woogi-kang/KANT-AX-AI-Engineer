@@ -31,7 +31,7 @@ const SCENES = [
   { name: 'before', files: { 'index.html': page(T, `${INTRO}\n<h2>연락처</h2>\n<p>메일: haneul@example.com</p>\n<p>GitHub: https://github.com/</p>`) },
     shots: [['before', 'index.html']] },
   { name: 'min', files: { 'index.html': page(T, `${INTRO}\n<p><a href="about.html">소개 보기</a></p>`),
-                          'about.html': page('김하늘 소개', '<h1>소개</h1>\n<p>KANT AX/AI 엔지니어 트랙에서 웹과 AI를 배우고 있어요.</p>') },
+                          'about.html': page('김하늘 소개', '<h1>소개</h1>\n<p>풀스택 AI/AX 엔지니어 과정에서 웹과 AI를 배우고 있어요.</p>') },
     shots: [['min-index', 'index.html'], ['min-about', 'index.html', { click: 'text=소개 보기' }]] },
   { name: 'final', files: {},
     shots: [['final-index', 'index.html'], ['final-contact', 'index.html#contact'], ['final-about', 'about.html'],

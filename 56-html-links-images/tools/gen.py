@@ -288,7 +288,7 @@ def read_ex(rel):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:{BG};font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#8FB4F0;letter-spacing:2px">KANT AX/AI 엔지니어 트랙 · 보충 학습 자료</p>',
+       '<p style="font-size:28px;font-weight:700;color:#8FB4F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 56</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.14;color:{BG}">링크와 이미지</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4;width:820px">눌러서 다른 페이지로 가고,<br>사진을 넣고, 메뉴로 페이지를 이어요</p>']
 cov.append(browser(1040, 250, 760, "final-index", tid="cov-br"))

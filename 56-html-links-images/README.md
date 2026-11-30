@@ -99,7 +99,7 @@ profile/
   </head>
   <body>
     <h1>소개</h1>
-    <p>KANT AX/AI 엔지니어 트랙에서 웹과 AI를 배우고 있어요.</p>
+    <p>풀스택 AI/AX 엔지니어 과정에서 웹과 AI를 배우고 있어요.</p>
     <p><a href="index.html">홈으로 돌아가기</a></p>
   </body>
 </html>
