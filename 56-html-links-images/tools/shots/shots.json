@@ -30,7 +30,7 @@
  "final-contact": {
   "title": "김하늘의 프로필",
   "url": "http://127.0.0.1:3000/index.html#contact",
-  "scrollY": 118,
+  "scrollY": 238,
   "logs": [],
   "html": "index.html"
  },
@@ -44,7 +44,7 @@
  "final-about-click": {
   "title": "김하늘의 프로필",
   "url": "http://127.0.0.1:3000/index.html#contact",
-  "scrollY": 118,
+  "scrollY": 238,
   "logs": [],
   "html": "about.html"
  },

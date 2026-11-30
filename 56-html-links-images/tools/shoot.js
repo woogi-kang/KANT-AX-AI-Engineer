@@ -2,7 +2,7 @@
 // For each scene it copies the example folder to /Users/haneul/<folder> (the address Live Preview would show
 // on a Mac is http://127.0.0.1:3000/..., the folder path only shows on the 404 page), changes the files the scene
 // needs, serves the folder with tools/lpserver.js on port 3000 and opens pages in Playwright Chromium.
-// Writes shots/<name>.png (960x560 page at 2x) and shots/shots.json (title, address, console lines per shot).
+// Writes shots/<name>.png (720x440 page at 2x) and shots/shots.json (title, address, console lines per shot).
 // Usage: node tools/shoot.js
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -12,7 +12,7 @@ const HERE = __dirname;
 const EX = path.join(HERE, '..', 'example');
 const OUT = path.join(HERE, 'shots');
 fs.mkdirSync(OUT, { recursive: true });
-const W = 960, H = 560;
+const W = 720, H = 440;
 
 const page = (title, body) => `<!doctype html>
 <html lang="ko">
