@@ -2,7 +2,7 @@ r"""Generates every slide of the SQL 8 deck (43, transactions) and slides/deck.j
 
 Story: in 36 an UPDATE without WHERE set every price and there was no way back. psql saves each statement the moment
 it runs (autocommit). BEGIN opens a transaction: what follows is kept apart until COMMIT makes it permanent, and
-ROLLBACK throws all of it away at once. The prompt shows the state: kant_shop=*# inside, kant_shop=!# after an error.
+ROLLBACK throws all of it away at once. The prompt shows the state: shop_demo=*# inside, shop_demo=!# after an error.
 Part 1 BEGIN, COMMIT, ROLLBACK and the class-code trap (ROLLBACK without BEGIN), part 2 a second window (uncommitted
 changes are invisible, the same row waits, \q throws away), part 3 all or nothing (moving a course, the aborted
 transaction, DROP TABLE rolled back), part 4 delete safely (SELECT first, compare the row counts), part 5 Git and
@@ -503,7 +503,7 @@ NL, NLBG = "#A23B72", "#F7E6EF"      # NULL (모름)
 PROMPT_RE = re.compile(r"^([a-z0-9_]+)((?:=|-|\(|')[*!]?#|=>) ?(.*)$")
 ERR_RE = re.compile(r"^(ERROR|DETAIL|HINT|LINE \d+:|FATAL|psql: error)")
 P_HOME = "~"
-PS = "kant_shop=#"
+PS = "shop_demo=#"
 
 
 def psql_rows(lines, marks=None):
@@ -823,7 +823,7 @@ C1, C2, C3, C4, C5, C6 = BL, TEAL, OR, MAG, GR, RED
 STAR, BANG = "#F2A65A", "#FF8A80"           # the * and ! of the psql prompt
 WA, WB = BL, GR                              # window 1 and window 2
 REAL2 = " 두 창 화면은 tools/duo.py로 psql 두 개를 동시에 띄워 실제로 친 결과예요."
-PR_ONLY = re.compile(r"^kant_shop[=\-(][*!]?#$")
+PR_ONLY = re.compile(r"^shop_demo[=\-(][*!]?#$")
 
 
 def _row43(self, l):
@@ -905,7 +905,7 @@ def chip_w(text, size=26):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "KANT AX/AI 엔지니어 트랙 · 43"),
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 43"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">SQL 8</h1>',
        p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "트랜잭션으로<br>묶고 되돌리기"),
        p("position:absolute;left:128px;top:680px;width:700px;font-size:30px;line-height:1.5;color:#BFC6D4", "BEGIN으로 묶고, COMMIT으로 확정하고,<br>ROLLBACK으로 한꺼번에 되돌려요")]
@@ -972,15 +972,15 @@ t = PT(L, 96, 214, size=27, w=1728, lh=1.45, tid="t-min", maxb=990)
 b0 = li(t, "BEGIN;")
 rb = li(t, "ROLLBACK;")
 o.append(t.html())
-o.append(rbox(t, b0, "kant_shop=# BEGIN;", 1, STAR))
+o.append(rbox(t, b0, "shop_demo=# BEGIN;", 1, STAR))
 o += tag(t, b0, "저장 지점을 먼저 만들어요", OR, 1, gap=60)
-o.append(rbox(t, b0 + 2, "kant_shop=*#", 2, STAR))
+o.append(rbox(t, b0 + 2, "shop_demo=*#", 2, STAR))
 o += tag(t, li(t, "UPDATE 14"), "같은 실수, 14줄이 0원", RED, 2, gap=60)
-o.append(rbox(t, rb, "kant_shop=*# ROLLBACK;", 3, STAR))
+o.append(rbox(t, rb, "shop_demo=*# ROLLBACK;", 3, STAR))
 o += tag(t, rb, "BEGIN 때로 돌아가요", GR, 3, gap=60)
 o.append(spot_rows(t, li(t, "70000"), li(t, "80000"), 4, x=t.x + 10, w=560))
 o.append(spot_off(5))
-W("min", o, "앞 장과 같은 실수를 이번에는 BEGIN 다음에 해 봤어요. 먼저 BEGIN을 쳤어요. 그러자 프롬프트가 kant_shop=*#으로 바뀌었어요. 별표는 지금 트랜잭션 안에 있다는 표시예요. UPDATE 14가 나왔고, SELECT해 보면 이 창에서는 정말 0원으로 보여요. 이번에는 ROLLBACK이 경고 없이 끝나요. 별표도 사라졌어요. 다시 SELECT하면 7만 원, 7만 원, 8만 원이 그대로 있어요. 오늘 배울 세 명령이 이 화면에 다 있어요." + REAL)
+W("min", o, "앞 장과 같은 실수를 이번에는 BEGIN 다음에 해 봤어요. 먼저 BEGIN을 쳤어요. 그러자 프롬프트가 shop_demo=*#으로 바뀌었어요. 별표는 지금 트랜잭션 안에 있다는 표시예요. UPDATE 14가 나왔고, SELECT해 보면 이 창에서는 정말 0원으로 보여요. 이번에는 ROLLBACK이 경고 없이 끝나요. 별표도 사라졌어요. 다시 SELECT하면 7만 원, 7만 원, 8만 원이 그대로 있어요. 오늘 배울 세 명령이 이 화면에 다 있어요." + REAL)
 
 # =====================================================================
 # DDL, DML, TCL
@@ -1038,13 +1038,13 @@ t = PT(L, 96, 214, size=28, w=1728, lh=1.45, tid="t-begin", maxb=990)
 b0 = li(t, "BEGIN;")
 c0 = li(t, "COMMIT;")
 o.append(t.html())
-o.append(rbox(t, b0 + 2, "kant_shop=*#", 1, STAR, j=li(t, "SELECT course_name")))
+o.append(rbox(t, b0 + 2, "shop_demo=*#", 1, STAR, j=li(t, "SELECT course_name")))
 o += tag(t, b0 + 2, "* : 지금 트랜잭션 안이에요", OR, 1, gap=60)
 o.append(rbox(t, c0, "COMMIT;", 2, GR))
 o += tag(t, c0, "여기서 확정, 저장돼요", GR, 2, gap=60)
-o.append(rbox(t, c0 + 2, "kant_shop=#", 3, "#9DC1E6"))
+o.append(rbox(t, c0 + 2, "shop_demo=#", 3, "#9DC1E6"))
 o += tag(t, c0 + 2, "*가 사라졌어요", C1, 3, gap=60)
-W("begin", o, "같은 UPDATE를 이번에는 BEGIN 다음에 쳤어요. BEGIN을 치면 psql은 BEGIN이라고 대답하고, 프롬프트가 kant_shop=*#으로 바뀌어요. 별표가 보이는 동안은 트랜잭션 안에 있어요. 이 창에서 SELECT하면 65000원으로 보이지만 아직 확정된 값은 아니에요. COMMIT을 치면 COMMIT이라고 대답하고 그때 저장돼요. 프롬프트의 별표도 사라져요. 별표가 보이면 아직 확정하지 않은 변경이 있다고 기억해요." + REAL)
+W("begin", o, "같은 UPDATE를 이번에는 BEGIN 다음에 쳤어요. BEGIN을 치면 psql은 BEGIN이라고 대답하고, 프롬프트가 shop_demo=*#으로 바뀌어요. 별표가 보이는 동안은 트랜잭션 안에 있어요. 이 창에서 SELECT하면 65000원으로 보이지만 아직 확정된 값은 아니에요. COMMIT을 치면 COMMIT이라고 대답하고 그때 저장돼요. 프롬프트의 별표도 사라져요. 별표가 보이면 아직 확정하지 않은 변경이 있다고 기억해요." + REAL)
 
 o = frame("commit-late", EB1, "COMMIT한 뒤에는 ROLLBACK으로 돌아가지 않아요", C1)
 L = P("commit-late")
@@ -1086,7 +1086,7 @@ t1 = PT(L1, 96, 214, size=21, w=849, lh=1.42, tid="t-trap1", maxb=990)
 t2 = PT(L2, 975, 214, size=26, w=849, lh=1.42, tid="t-trap2", maxb=990)
 o.append(t1.html())
 o.append(t2.html())
-o.append(rbox(t1, 0, "kant_shop=#", 1, "#9DC1E6"))
+o.append(rbox(t1, 0, "shop_demo=#", 1, "#9DC1E6"))
 o += tag(t1, 0, "BEGIN 없이 시작", C1, 1, gap=60)
 o += tag(t1, li(t1, "UPDATE 6"), "이 순간 저장", RED, 1, gap=40)
 w_ = li(t2, "WARNING")
@@ -1225,20 +1225,20 @@ r0 = li(t, "ROLLBACK;")
 o.append(t.html())
 o.append(under(t, e1, 'duplicate key value violates unique constraint "enrollments_pkey"', 1, RED))
 o += tag(t, li(t, "already exists"), "187번은 이미 있어요", RED, 1, gap=40)
-o.append(rbox(t, ab - 1, "kant_shop=!#", 2, BANG, j=r0))
+o.append(rbox(t, ab - 1, "shop_demo=!#", 2, BANG, j=r0))
 o.append(under(t, ab, "current transaction is aborted, commands ignored until end of transaction block", 2, RED))
 o.append(rbox(t, r0, "ROLLBACK;", 3, GR))
 o += tag(t, r0, "①도 같이 되돌려요", GR, 3, gap=60)
 o.append(spot_rows(t, li(t, "| 신청"), li(t, "| 신청"), 4, x=t.x + 10, w=1100))
 o.append(spot_off(5))
-W("move-err", o, "이번에는 둘째 문장에서 번호를 187로 잘못 적었어요. 187번은 이미 있어서 기본 키 오류가 나요. 37에서 본 duplicate key 오류예요. 그러자 프롬프트가 kant_shop=!#으로 바뀌었어요. 느낌표는 이 트랜잭션이 실패했다는 표시예요. 이 상태에서는 SELECT를 쳐도 current transaction is aborted가 나오고 아무 문장도 실행되지 않아요. 트랜잭션을 끝낼 때까지 무시한다는 뜻이에요. ROLLBACK을 치면 느낌표가 사라지고, 첫째 문장의 취소도 같이 되돌아가요. 184번은 다시 신청, 15만 원이에요. 번호를 고쳐서 처음부터 다시 하면 돼요." + REAL)
+W("move-err", o, "이번에는 둘째 문장에서 번호를 187로 잘못 적었어요. 187번은 이미 있어서 기본 키 오류가 나요. 37에서 본 duplicate key 오류예요. 그러자 프롬프트가 shop_demo=!#으로 바뀌었어요. 느낌표는 이 트랜잭션이 실패했다는 표시예요. 이 상태에서는 SELECT를 쳐도 current transaction is aborted가 나오고 아무 문장도 실행되지 않아요. 트랜잭션을 끝낼 때까지 무시한다는 뜻이에요. ROLLBACK을 치면 느낌표가 사라지고, 첫째 문장의 취소도 같이 되돌아가요. 184번은 다시 신청, 15만 원이에요. 번호를 고쳐서 처음부터 다시 하면 돼요." + REAL)
 
 o = frame("move-commit", EB3, "오류 뒤에 COMMIT을 쳐도 ROLLBACK이라고 대답해요", C3)
 L = P("move-commit")
 t = PT(L, 96, 214, size=26, w=1728, lh=1.5, tid="t-mcm", maxb=880)
 c0 = li(t, "COMMIT;")
 o.append(t.html())
-o.append(rbox(t, c0, "kant_shop=!# COMMIT;", 1, BANG))
+o.append(rbox(t, c0, "shop_demo=!# COMMIT;", 1, BANG))
 o.append(rbox(t, c0 + 1, "ROLLBACK", 2, RED))
 o += tag(t, c0 + 1, "COMMIT을 쳤는데 ROLLBACK", RED, 2, gap=60)
 o.append(spot_rows(t, li(t, "| 신청"), li(t, "| 신청"), 3, x=t.x + 10, w=800))
@@ -1372,7 +1372,7 @@ o = frame("r-cap", EB6, "실제 상황 2 · 수업 코드를 BEGIN으로 감싸�
 L = P("r-cap")
 t = PT(L, 96, 200, size=23, w=1728, lh=1.4, tid="t-rcap", maxb=990)
 o.append(t.html())
-o.append(rbox(t, 0, "kant_shop=# BEGIN;", 1, STAR))
+o.append(rbox(t, 0, "shop_demo=# BEGIN;", 1, STAR))
 o += tag(t, 0, "이번엔 BEGIN부터", C6, 1, gap=60)
 rr = li(t, "| capacity")
 o.append(spot_rows(t, rr, li(t, "UPDATE 6"), 2, x=t.x + 10, w=520))
@@ -1390,7 +1390,7 @@ ef = li(t, "ERROR")
 o.append(rbox(t, ef, "ERROR:", 1, RED))
 o.append(under(t, li(t, "DETAIL"), "is still referenced from table", 1, RED))
 o.append(rbox(t, li(t, "ROLLBACK;"), "ROLLBACK;", 2, OR))
-o += tag(t, li(t, "ROLLBACK;") + 1, "신청 기록이 남아서 막혔어요 (37 외래 키)", OR, 2, gap=40, at=t.tx + t.sw("kant_shop=!# ROLLBACK;") + 20)
+o += tag(t, li(t, "ROLLBACK;") + 1, "신청 기록이 남아서 막혔어요 (37 외래 키)", OR, 2, gap=40, at=t.tx + t.sw("shop_demo=!# ROLLBACK;") + 20)
 b2 = [i for i, r in enumerate(t.rows) if r[1].endswith("BEGIN;")][1]
 o.append(rbox(t, b2 + 2, "DELETE FROM enrollments", 3, C6))
 o += tag(t, b2 + 2, "자식 표부터", C6, 3, gap=60)
@@ -1412,7 +1412,7 @@ tb, y0 = table(96, 220, ["이럴 때", "이렇게 해요"], rows_, [800, 928], "
 o += tb
 yy = y0 + 4 * 100 + 50
 o.append(p(f"position:absolute;left:96px;top:{yy}px;font-size:26px;font-weight:700;color:{GRAY}", "프롬프트로 상태 읽기", bi("rise", 5)))
-for k, (pr, d_, c) in enumerate([("kant_shop=#", "자동 저장 중", "#9DC1E6"), ("kant_shop=*#", "트랜잭션 안, 아직 확정 전", STAR), ("kant_shop=!#", "실패, ROLLBACK만 받아요", BANG)]):
+for k, (pr, d_, c) in enumerate([("shop_demo=#", "자동 저장 중", "#9DC1E6"), ("shop_demo=*#", "트랜잭션 안, 아직 확정 전", STAR), ("shop_demo=!#", "실패, ROLLBACK만 받아요", BANG)]):
     x = 96 + k * 590
     o.append(p(f"position:absolute;left:{x}px;top:{yy + 50}px;height:56px;padding:0 18px;border-radius:12px;background:{T_BG};font-family:{MONO};font-size:26px;font-weight:700;line-height:56px;color:{c};white-space:nowrap", e(pr), bi("rise", 5) + DELAY(k * 80)))
     o.append(p(f"position:absolute;left:{x}px;top:{yy + 122}px;width:540px;font-size:25px;line-height:1.45;color:{INK}", e(d_), bi("rise", 5) + DELAY(k * 80)))

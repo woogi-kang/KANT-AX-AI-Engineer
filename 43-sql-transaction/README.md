@@ -14,7 +14,7 @@
 
 - SQL 문장을 DDL, DML, TCL로 나누고, 트랜잭션이 DML을 묶는다는 것을 말해요.
 - psql은 `BEGIN`이 없으면 문장마다 바로 저장한다(자동 커밋)는 것을 알고, 고칠 수도 있는 문장 앞에서 `BEGIN`부터 쳐요.
-- 프롬프트의 `kant_shop=#`, `kant_shop=*#`, `kant_shop=!#`로 지금 상태를 읽어요.
+- 프롬프트의 `shop_demo=#`, `shop_demo=*#`, `shop_demo=!#`로 지금 상태를 읽어요.
 - `COMMIT`하기 전의 변경은 다른 창에 안 보이고, `\q`로 나가면 버려진다는 것을 두 창으로 확인해요.
 - 두 문장이 함께 성공해야 하는 일(강좌 옮기기, 회원 탈퇴)을 `BEGIN`과 `COMMIT` 사이에 묶어요.
 - 지우기 전에 같은 `WHERE`로 세고, `BEGIN` 안에서 `DELETE ... RETURNING`으로 줄 수를 맞춘 뒤 `COMMIT`해요.
@@ -23,15 +23,15 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| 컨테이너 `my-pg`, 데이터베이스 `kant_shop`, `docker exec -i ... < 파일` | 35 |
+| 컨테이너 `my-pg`, 데이터베이스 `shop_demo`, `docker exec -i ... < 파일` | 35 |
 | `UPDATE`, `DELETE`, `RETURNING`, `WHERE`를 뺀 `UPDATE` 사고 | 36 |
 | 기본 키 오류(`duplicate key`), 외래 키, `TRUNCATE` | 37 |
 | `AND`와 `OR`의 차이 | 38 |
 
-스포츠 센터 데이터 [sports.sql](./sports.sql)을 받아 터미널에서 그 폴더로 옮긴 뒤 `kant_shop`에 넣어요. 38과 같은 파일이에요. 표 다섯 개를 지우고 새로 만들어서, 앞 챕터에서 바꾼 값도 처음으로 돌아가요.
+스포츠 센터 데이터 [sports.sql](./sports.sql)을 받아 터미널에서 그 폴더로 옮긴 뒤 `shop_demo`에 넣어요. 38과 같은 파일이에요. 표 다섯 개를 지우고 새로 만들어서, 앞 챕터에서 바꾼 값도 처음으로 돌아가요.
 
 ```bash
-docker exec -i my-pg psql -U postgres -d kant_shop < sports.sql
+docker exec -i my-pg psql -U postgres -d shop_demo < sports.sql
 ```
 
 ```
@@ -51,7 +51,7 @@ INSERT 0 187
 처음 넣을 때는 `NOTICE:  table "enrollments" does not exist, skipping` 같은 줄이 더 나와요. 지울 표가 아직 없다는 안내라서 그대로 두면 돼요. 그다음 psql로 들어가요.
 
 ```bash
-docker exec -it my-pg psql -U postgres -d kant_shop
+docker exec -it my-pg psql -U postgres -d shop_demo
 ```
 
 ## 구성
@@ -79,9 +79,9 @@ BEGIN;  ──  UPDATE …  DELETE …  INSERT …  ──┬──  COMMIT;    
 
 | 프롬프트 | 뜻 |
 | --- | --- |
-| `kant_shop=#` | 자동 저장 중 |
-| `kant_shop=*#` | 트랜잭션 안, 아직 확정 전 |
-| `kant_shop=!#` | 트랜잭션 안에서 오류가 났어요. `ROLLBACK`만 받아요 |
+| `shop_demo=#` | 자동 저장 중 |
+| `shop_demo=*#` | 트랜잭션 안, 아직 확정 전 |
+| `shop_demo=!#` | 트랜잭션 안에서 오류가 났어요. `ROLLBACK`만 받아요 |
 
 - 트랜잭션 안에서 오류가 나면 그 뒤 문장은 모두 `current transaction is aborted`로 무시돼요. 이때 `COMMIT`을 쳐도 대답은 `ROLLBACK`이에요.
 - PostgreSQL은 `DROP TABLE`과 `TRUNCATE`도 `ROLLBACK`으로 되돌려요. 모든 데이터베이스가 그렇지는 않아요(MySQL은 치는 순간 저장돼요).
@@ -99,11 +99,11 @@ SELECT course_name, fee FROM courses ORDER BY course_id LIMIT 3;
 ```
 
 ```
-kant_shop=# BEGIN;
+shop_demo=# BEGIN;
 BEGIN
-kant_shop=*# UPDATE courses SET fee = 0;
+shop_demo=*# UPDATE courses SET fee = 0;
 UPDATE 14
-kant_shop=*# SELECT course_name, fee FROM courses ORDER BY course_id LIMIT 3;
+shop_demo=*# SELECT course_name, fee FROM courses ORDER BY course_id LIMIT 3;
    course_name    | fee
 ------------------+-----
  수영 초급 아침반 |   0
@@ -111,9 +111,9 @@ kant_shop=*# SELECT course_name, fee FROM courses ORDER BY course_id LIMIT 3;
  수영 중급 새벽반 |   0
 (3 rows)
 
-kant_shop=*# ROLLBACK;
+shop_demo=*# ROLLBACK;
 ROLLBACK
-kant_shop=# SELECT course_name, fee FROM courses ORDER BY course_id LIMIT 3;
+shop_demo=# SELECT course_name, fee FROM courses ORDER BY course_id LIMIT 3;
    course_name    |  fee
 ------------------+-------
  수영 초급 아침반 | 70000
@@ -124,7 +124,7 @@ kant_shop=# SELECT course_name, fee FROM courses ORDER BY course_id LIMIT 3;
 
 ### 2. 창 두 개로 COMMIT 전후 비교하기
 
-터미널을 하나 더 열고 같은 명령(`docker exec -it my-pg psql -U postgres -d kant_shop`)으로 들어가요. 창 1과 창 2에서 아래 순서대로 쳐요.
+터미널을 하나 더 열고 같은 명령(`docker exec -it my-pg psql -U postgres -d shop_demo`)으로 들어가요. 창 1과 창 2에서 아래 순서대로 쳐요.
 
 | 순서 | 창 1 | 창 2 |
 | :---: | --- | --- |
@@ -149,14 +149,14 @@ SELECT * FROM enrollments WHERE enrollment_id = 184;
 ```
 
 ```
-kant_shop=*# INSERT INTO enrollments VALUES (187, 11, 9, '2026-11', '신청', 75000);
+shop_demo=*# INSERT INTO enrollments VALUES (187, 11, 9, '2026-11', '신청', 75000);
 ERROR:  duplicate key value violates unique constraint "enrollments_pkey"
 DETAIL:  Key (enrollment_id)=(187) already exists.
-kant_shop=!# SELECT * FROM enrollments WHERE enrollment_id = 184;
+shop_demo=!# SELECT * FROM enrollments WHERE enrollment_id = 184;
 ERROR:  current transaction is aborted, commands ignored until end of transaction block
-kant_shop=!# ROLLBACK;
+shop_demo=!# ROLLBACK;
 ROLLBACK
-kant_shop=# SELECT * FROM enrollments WHERE enrollment_id = 184;
+shop_demo=# SELECT * FROM enrollments WHERE enrollment_id = 184;
  enrollment_id | member_id | course_id | enroll_month | status | pay_amount
 ---------------+-----------+-----------+--------------+--------+------------
            184 |        11 |        13 | 2026-11      | 신청   |     150000
@@ -185,7 +185,7 @@ COMMIT;
 (6 rows)
 
 DELETE 6
-kant_shop=*# COMMIT;
+shop_demo=*# COMMIT;
 COMMIT
 ```
 
