@@ -389,7 +389,7 @@ def devbox(x, y, w, h, tag_, size, order, above=False):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">KANT AX/AI 엔지니어 트랙 · 보충 학습 자료</p>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 57</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:84px;font-weight:900;line-height:1.16;color:#F6F5F1;width:820px">HTML 4<br>목록과 표</h1>',
        '<p style="font-size:36px;line-height:1.5;color:#BFC6D4;width:820px">줄줄이 쓰던 글을<br>목록 상자와 표 칸에 담아요</p>']
 cb = Br("cov-br", "x-profile", 1060, 100, s=1.3, url="127.0.0.1:3000/index.html", cw=330, minw=330)
@@ -776,7 +776,7 @@ W("count", o, "rowspan과 colspan이 섞이면 칸을 어떻게 세야 할지 �
 
 o = [sec("vs36")] + head(EB3, "36에서 psql이 보여 준 표와 같은 모양이에요", CBOX)
 plog = open(os.path.join(HERE, "psql.log")).read().split("\n")
-pa = plog.index("kant_shop=# SELECT * FROM week;")
+pa = plog.index("shop_demo=# SELECT * FROM week;")
 P_LINES = plog[pa:pa + 6]
 
 

@@ -1,6 +1,6 @@
 initdb: warning: enabling "trust" authentication for local connections
 initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
-kant_shop=# SELECT * FROM week;
+shop_demo=# SELECT * FROM week;
   day   | period1 | period2 
 --------+---------+---------
  월요일 | 파이썬  | SQL

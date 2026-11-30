@@ -11,13 +11,13 @@ run() { su postgres -s /bin/bash -c "$*"; }
 run "$BIN/initdb -D $D/data -U postgres --locale=C.UTF-8 -E UTF8 >/dev/null"
 run "$BIN/pg_ctl -D $D/data -o '-k $D -p 55432 -c listen_addresses=' -l $D/log start >/dev/null"
 trap 'run "$BIN/pg_ctl -D $D/data stop >/dev/null"; rm -rf "$D"' EXIT
-run "$BIN/psql -h $D -p 55432 -U postgres -q -c 'CREATE DATABASE kant_shop'"
+run "$BIN/psql -h $D -p 55432 -U postgres -q -c 'CREATE DATABASE shop_demo'"
 cat > "$D/week.sql" <<'SQL'
 CREATE TABLE week (day VARCHAR(10), period1 VARCHAR(20), period2 VARCHAR(20));
 INSERT INTO week VALUES ('월요일', '파이썬', 'SQL'), ('화요일', 'Docker', '파이썬');
 SQL
 chown postgres "$D/week.sql"
-run "$BIN/psql -h $D -p 55432 -U postgres -d kant_shop -q -f $D/week.sql"
-echo "kant_shop=# SELECT * FROM week;"
-run "$BIN/psql -h $D -p 55432 -U postgres -d kant_shop -c 'SELECT * FROM week;'"
-run "$BIN/psql -h $D -p 55432 -U postgres -d kant_shop -tAc 'SELECT version();'" | cut -d' ' -f1-2
+run "$BIN/psql -h $D -p 55432 -U postgres -d shop_demo -q -f $D/week.sql"
+echo "shop_demo=# SELECT * FROM week;"
+run "$BIN/psql -h $D -p 55432 -U postgres -d shop_demo -c 'SELECT * FROM week;'"
+run "$BIN/psql -h $D -p 55432 -U postgres -d shop_demo -tAc 'SELECT version();'" | cut -d' ' -f1-2
