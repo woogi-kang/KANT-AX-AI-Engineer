@@ -16,7 +16,7 @@ const sectionOf = (md: string, title: RegExp) => sections(md).find((s) => title.
 const uniq = <T,>(a: T[]) => [...new Set(a)];
 
 /* ---------- 코드 이름(레포 문서 표에 없는 것) ---------- */
-/** 산업 코드 → 한국어 (design/plan/data.mjs의 IND와 같아요) */
+/** 산업 코드 → 한국어 */
 export const IND_KO: Record<string, string> = {
   "public-sector": "공공",
   manufacturing: "제조",

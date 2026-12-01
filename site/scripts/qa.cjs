@@ -7,7 +7,7 @@ const BASE = process.env.BASE || "http://localhost:8766";
 const SHOT = process.env.SHOT; // 폴더를 주면 스크린샷
 const only = process.argv[2];
 const pages = [];
-(function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) { if (!/^(decks|design|img|_next|updates\/.*img)$/.test(f.name)) walk(p); } else if (f.name === "index.html") pages.push("/" + path.relative(OUT, d) + (d === OUT ? "" : "/")); } })(OUT);
+(function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) { if (!/^(decks|img|_next|updates\/.*img)$/.test(f.name)) walk(p); } else if (f.name === "index.html") pages.push("/" + path.relative(OUT, d) + (d === OUT ? "" : "/")); } })(OUT);
 const exists = (u) => { const p = u.split("#")[0].split("?")[0]; if (!p.startsWith("/")) return true; const f = path.join(OUT, decodeURIComponent(p)); return fs.existsSync(f) && (fs.statSync(f).isFile() || fs.existsSync(path.join(f, "index.html"))); };
 (async () => {
   const b = await chromium.launch();
