@@ -187,7 +187,7 @@ css-box-model-slides.pdf    슬라이드 PDF
 
 - 브라우저 화면은 `127.0.0.1:3000`에서 연 실제 Chromium 캡처이고, 리눅스에서 찍어서 나눔고딕으로 보여요. 네 겹 그림, F12 박스 그림, border와 border-radius 견본은 슬라이드에 같은 CSS로 직접 그렸고, F12 그림의 숫자는 브라우저가 계산한 값(`getComputedStyle`)이에요.
 - 14장(전후 비교)과 26장(프로필 가운데 칼럼)은 가운데 막대를 끄는 눌러 보기 장이에요. PDF에는 막대가 놓인 처음 화면이 들어가요.
-- 60의 `style.css`가 `s0.css`와 다르면 `tools/stages/s0.css`를 60의 끝 모양으로 바꾸고 `node tools/shots.js tools/out`을 다시 쳐요.
+- `s0.css`는 60 챕터 브랜치의 실제 끝 CSS예요(글꼴 맑은 고딕, 제목 44px, `.hello` 클래스까지). 60의 `style.css`가 `s0.css`와 다르면 `tools/stages/s0.css`를 60의 끝 모양으로 바꾸고 `node tools/shots.js tools/out`을 다시 쳐요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 

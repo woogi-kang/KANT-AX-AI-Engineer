@@ -1,18 +1,41 @@
 /* 60 챕터까지: 글꼴과 색 */
 body {
-  font-family: "Noto Sans KR", sans-serif;
-  line-height: 1.6;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
   color: #1d2330;
+  line-height: 1.7;
 }
+
+header {
+  background-color: #e5ecfa;
+}
+
 h1 {
   color: #2459c9;
+  font-size: 44px;
 }
+
+.hello {
+  font-size: 22px;
+  font-weight: 700;
+  color: #4a5262;
+}
+
+nav a {
+  color: #2459c9;
+  text-decoration: none;
+}
+
 h2 {
-  color: #2459c9;
-  font-size: 24px;
+  font-size: 30px;
 }
-a {
-  color: #2459c9;
+
+#contact {
+  color: #b26a00;
+}
+
+footer {
+  text-align: center;
+  color: #6a7180;
 }
 
 /* 61-2: 안쪽 여백과 바깥 여백 */

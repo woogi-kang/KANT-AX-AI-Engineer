@@ -466,7 +466,7 @@ o = [sec("why")] + head("왜 필요한가", "60에서 색은 바꿨는데 페이
 br = Br(96, 190, 780, 800, "profile-s0", PROF_LABEL, 0, tid="br-why")
 o.append(br.html())
 S = br.s
-PAINS = [("글자가 창 왼쪽 끝에 붙어 있어요", (0, 104, 470, 120)), ("머리, 본문 사이에 경계가 없어요", (0, 206, 900, 66)), ("사진 모서리가 각져 있어요", (0, 282, 216, 216))]
+PAINS = [("글자가 창 왼쪽 끝에 붙어 있어요", (0, 104, 470, 120)), ("머리 띠가 본문에 딱 붙어 있어요", (0, 206, 900, 66)), ("사진 모서리가 각져 있어요", (0, 282, 216, 216))]
 pcol = [RED, OR, BL]
 for i, (t_, (bx, by, bw, bh)) in enumerate(PAINS):
     o.append(box(i + 1, round(br.X(bx + 4)), round(br.Y(by)), round(bw * S - 4), round(bh * S), pcol[i], 5, 10))
@@ -474,7 +474,7 @@ for i, (t_, (bx, by, bw, bh)) in enumerate(PAINS):
     o.append(f'<div{rise(i + 1)} style="position:absolute;left:1000px;top:{y}px;width:824px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + num(i + 1, pcol[i], 44) + p(f"font-size:36px;font-weight:700;line-height:1.35;color:{INK};word-break:keep-all", e(t_)) + '</div>')
 o.append(f'<div{rise(4)} style="position:absolute;left:1000px;top:830px;width:824px">' + p(f"font-size:30px;line-height:1.5;color:{SUB};word-break:keep-all", "세 가지 모두 여백, 테두리, 모양을 정하면 풀려요. 그 규칙을 박스 모델이 정해요.") + '</div>')
-W("why", o, "60까지 만든 프로필 화면이에요. 색과 글꼴은 바뀌었지만 세 가지가 눈에 걸려요. 첫째, 글자가 창 왼쪽 끝에 바짝 붙어 있어요. 둘째, 머리 부분과 본문을 가르는 선이나 배경이 없어서 한 덩어리로 보여요. 셋째, 사진 모서리가 각져 있어요. 세 가지 모두 태그의 상자를 어떻게 꾸미느냐의 문제예요." + REAL + FONTN)
+W("why", o, "60까지 만든 프로필 화면이에요. 색과 글꼴은 바뀌었지만 세 가지가 눈에 걸려요. 첫째, 글자가 창 왼쪽 끝에 바짝 붙어 있어요. 둘째, 파란 머리 띠와 본문 사이에 간격이 없고 화면 폭 끝까지 늘어나요. 셋째, 사진 모서리가 각져 있어요. 세 가지 모두 태그의 상자를 어떻게 꾸미느냐의 문제예요." + REAL + FONTN)
 
 # ---------- smallest example ----------
 o = [sec("smallest")] + head("가장 작은 예제", "한 줄만 써도 문단이 상자였다는 게 보여요", CSSC)
@@ -591,7 +591,7 @@ S = br.s
 pa, pb = B["pad-margin"]["p"]
 x_, y_, w_, h_ = pa
 # margin outline (dashed orange) and padding band (green frame)
-o.append(obox(br.X(x_ - 40), br.Y(y_ - 40), (w_ + 80) * S, (h_ + 80) * S, OR, rise(2), 4, dash=True, r=6))
+o.append(obox(br.X(x_ - 40), br.Y(y_ - 40), min((w_ + 80) * S, 850 + 970 - 10 - br.X(x_ - 40)), (h_ + 80) * S, OR, rise(2), 4, dash=True, r=6))
 for (xx, yy, ww, hh) in [(x_, y_, w_, 24), (x_, y_ + h_ - 24, w_, 24), (x_, y_ + 24, 24, h_ - 48), (x_ + w_ - 24, y_ + 24, 24, h_ - 48)]:
     o.append(f'<div{rise(1)} style="position:absolute;left:{br.X(xx):.0f}px;top:{br.Y(yy):.0f}px;width:{ww * S:.0f}px;height:{hh * S:.0f}px;background:rgba(31,138,76,0.35)"></div>')
 o.append(dim_v(br.X(x_ + w_ - 12), br.Y(y_), br.Y(y_ + 24), "24px", GR, rise(1), 26, side="l"))
@@ -749,7 +749,7 @@ o.append(b4.html())
 o.append(label(96, 905, "규칙 없음: 창 폭만큼 넓어져요", SUB, 28))
 m4 = B["profile-s4a"]["main"][0]
 S = b4.s
-o.append(dim_h(b4.X(m4[0]), b4.X(m4[0] + m4[2]), b4.Y(305), "max-width: 720px", TEAL, rise(1), 28))
+o.append(dim_h(b4.X(m4[0]), b4.X(m4[0] + m4[2]), 605, "max-width: 720px", TEAL, rise(1), 28))
 o.append(label(984, 905, "max-width: 720px를 준 화면", TEAL, 28, fade(1)))
 ed = Ed(96, 950, 600, ["max-width: 720px;"], fname="style.css", fs=30, nums=[8], tid="ed-w", lh=1.3, h=92, folder="profile", attrs=rise(2))
 o.append(caption("좁은 창에서는 창 폭을 따라 줄어들어요. 그래서 max-width를 써요.", 975, 2, 96, 1500))
@@ -768,9 +768,9 @@ S = bro.s
 m4 = B["profile-s4"]["main"][0]
 o.append(f'<div{rise(2)} style="position:absolute;left:{bro.X(0):.0f}px;top:{bro.Y(0):.0f}px;width:{90 * S:.0f}px;height:{790 - 62}px;background:rgba(224,178,104,0.5)"></div>')
 o.append(f'<div{rise(2)} style="position:absolute;left:{bro.X(810):.0f}px;top:{bro.Y(0):.0f}px;width:{90 * S:.0f}px;height:{790 - 62}px;background:rgba(224,178,104,0.5)"></div>')
-o.append(dim_h(bro.X(0), bro.X(90), bro.Y(330), "90px", OR, rise(2), 26))
-o.append(dim_h(bro.X(810), bro.X(900), bro.Y(330), "90px", OR, rise(2), 26))
-o.append(dim_h(bro.X(90), bro.X(810), bro.Y(330), "720px", TEAL, rise(1), 26))
+o.append(dim_h(bro.X(0), bro.X(90), 668, "90px", OR, rise(2), 26))
+o.append(dim_h(bro.X(810), bro.X(900), 668, "90px", OR, rise(2), 26))
+o.append(dim_h(bro.X(90), bro.X(810), 668, "720px", TEAL, rise(1), 26))
 o.append(f'<div style="position:absolute;left:96px;top:660px;width:640px;display:flex;flex-direction:column;gap:26px">'
          + f'<div{rise(1)} style="display:flex;flex-direction:row;align-items:center;gap:16px">' + num(1, TEAL, 32) + p(f"font-size:32px;font-weight:700;color:{INK}", "width를 먼저 정해요") + '</div>'
          + f'<div{rise(2)} style="display:flex;flex-direction:row;align-items:center;gap:16px">' + num(2, OR, 32) + p(f"font-size:32px;font-weight:700;color:{INK}", "남는 자리를 양옆에 반반") + '</div></div>')
@@ -788,7 +788,7 @@ o.append(bro.html())
 S = bro.s
 sp = B["span-margin"]["span"][0]
 dv = B["span-margin"]["div"][0]
-o.append(ring(1, bro.X(sp[0]) - 10, bro.Y(sp[1]) - 4, sp[2] * S + 20, sp[3] * S + 8, RED, 5))
+o.append(box(1, round(bro.X(sp[0]) - 6), round(bro.Y(sp[1]) - 5), round(sp[2] * S + 12), round(sp[3] * S + 10), RED, 5, 10))
 o.append(tag(bro.X(sp[0] + sp[2]) + 90, bro.Y(sp[1]) + 18, "margin-top 40px인데 줄이 안 내려가요", RED, 1, 28))
 o.append(tag(bro.X(dv[0] + dv[2]) + 30, bro.Y(dv[1]) + 18, "div는 40px 내려가요", GR, 2, 28))
 TB = [("", "블록 (p, div, article)", "인라인 (span, a, strong)"), ("width, height", "✓", "✕  (img는 ✓)"), ("margin 위아래", "✓", "✕"), ("margin 좌우", "✓", "✓"), ("padding", "✓", "좌우만 줄이 밀려요")]
@@ -908,9 +908,17 @@ W("e-auto", o, "margin 0 auto가 안 먹는다면 먼저 width가 있는지 봐�
 
 # ---------- real situations ----------
 CMP2_H = 700
-CMP2_CSS = round(CMP2_H / (CMP_W / SHOT_W))
+CMP2_IW = 1100
+CMP2_CSS = round(CMP2_H / (CMP2_IW / SHOT_W))
+
+
+def cmp2_img(name, bg):
+    im = crop_img(name, 0, CMP2_CSS, CMP2_IW).replace("left:0;", f"left:{(CMP_W - CMP2_IW) // 2}px;", 1)
+    return f'<div style="position:absolute;left:0;top:0;width:{CMP_W}px;height:{CMP2_H}px;background:{bg}">{im}</div>'
+
+
 o = [sec("x-profile")] + head("실제 상황", "프로필 페이지가 가운데 좁은 칼럼이 됐어요", CSSC)
-o.append(compare("cmp2", 96, 196, CMP_W, CMP2_H, crop_img("profile-s0", 0, CMP2_CSS, CMP_W), crop_img("profile-s6", 0, CMP2_CSS, CMP_W), 50))
+o.append(compare("cmp2", 96, 196, CMP_W, CMP2_H, cmp2_img("profile-s0", "#fff"), cmp2_img("profile-s6", "#f6f5f1"), 6))
 o.append(chip("60 끝 화면", "#FFFFFF", RED, 26).replace('<div ', '<div style="position:absolute;left:96px;top:915px" ', 1) if False else f'<div style="position:absolute;left:96px;top:915px">' + chip("60 끝 화면", RED, "#FFFFFF", 26) + '</div>')
 o.append(f'<div style="position:absolute;left:{96 + CMP_W}px;top:915px;transform:translateX(-100%)">' + chip("61 끝 화면", BL, "#FFFFFF", 26) + '</div>')
 o.append(f'<div style="position:absolute;left:96px;top:990px;display:flex;flex-direction:row;align-items:center;gap:14px">'
@@ -922,9 +930,10 @@ o = [sec("x-cards")] + head("실제 상황", "article 규칙 하나가 블로그
 cf = B["cafe"]["article"]
 bl = Br(96, 190, 880, 730, "cafe", "127.0.0.1:3000/index.html", cf[0][1] - 90, tid="br-cards-cafe", title="카페 하루", cw=900)
 o.append(bl.html())
-pr_ = Br(1020, 190, 800, 730, "profile-s6", PROF_LABEL, AR[1] - 130, tid="br-cards-pr")
+AR6 = B["profile-s6"]["article"][0]
+pr_ = Br(1020, 190, 800, 730, "profile-s6", PROF_LABEL, AR6[1] - 130, tid="br-cards-pr")
 o.append(pr_.html())
-for brx, a in [(bl, cf[0]), (bl, cf[1]), (pr_, AR)]:
+for brx, a in [(bl, cf[0]), (bl, cf[1]), (pr_, AR6)]:
     x_, y_, w_, h_ = brx.box(a, 0)
     o.append(obox(x_, y_, w_, h_, PUR, fade(1), 5, r=int(12 * brx.s)))
 o.append(label(96, 935, "카페 하루: 메뉴마다 article", PUR, 28, fade(1)))
@@ -934,9 +943,10 @@ W("x-cards", o, "59에서 article은 떼어 내도 말이 되는 글이라고 �
 
 # header and footer bands
 fl = open(os.path.join(HERE, "stages", "s6.css")).read().rstrip("\n").split("\n")
-BAND = csel(fl, "header {") + csel(fl, "footer {") + ["", "header, main, footer {", "  max-width: 720px;", "  margin: 0 auto;", "  padding: 24px;", "}"]
+f6 = fl[fl.index("/* 61-6: 머리와 바닥 띠 */"):]
+BAND = csel(f6, "header {") + csel(f6, "footer {") + ["", "header, main, footer {", "  max-width: 720px;", "  margin: 0 auto;", "  padding: 24px;", "}"]
 BAND = [l for l in BAND]
-o = [sec("x-band")] + head("실제 상황", "header와 footer에 배경색과 padding으로 띠를 만들어요", CSSC)
+o = [sec("x-band")] + head("실제 상황", "header와 footer를 모서리가 둥근 띠로 만들어요", CSSC)
 ed = Ed(96, 196, 800, BAND, fname="style.css", fs=28, nums=list(range(1, len(BAND) + 1)), tid="ed-band", lh=1.5, folder="profile")
 o.append(ed.html())
 hb = B["profile-s6"]["header"][0]
@@ -949,10 +959,10 @@ x_, y_, w_, h_ = b1_.box(hb, 0)
 o.append(obox(x_, y_, w_, h_ - 2, BL, fade(1), 5, r=int(16 * b1_.s)))
 x_, y_, w_, h_ = b2_.box(fb, 0)
 o.append(obox(x_, y_, w_, h_, SLATE, fade(2), 5, r=int(16 * b2_.s)))
-o.append(label(96, 196 + ed.h + 30, "머리 띠: 배경색, 아래쪽 모서리 둥글게", BL, 28, fade(1)))
+o.append(label(96, 196 + ed.h + 30, "머리 띠: 60의 배경색에 아래쪽 모서리 둥글게", BL, 28, fade(1)))
 o.append(label(96, 196 + ed.h + 80, "바닥 띠: 배경색, 흰 글자, 위쪽 모서리 둥글게", SLATE, 28, fade(2)))
 o.append(label(96, 196 + ed.h + 140, "값 넷은 왼쪽 위, 오른쪽 위, 오른쪽 아래, 왼쪽 아래 순서", GRAY, 24, fade(3)))
-W("x-band", o, "header와 footer는 배경색과 padding만 주면 띠가 돼요. 머리는 연한 파란색, 바닥은 진한 남색에 흰 글자를 줬어요. border-radius도 값 넷을 쓸 수 있어요. 16px이 하나면 네 모서리가 모두 둥글어요. 0 0 16px 16px은 왼쪽 위, 오른쪽 위, 오른쪽 아래, 왼쪽 아래 순서예요. 머리는 아래쪽만, 바닥은 위쪽만 둥글게 했어요." + REAL + FONTN)
+W("x-band", o, "header는 60에서 준 연한 파란 배경에 padding 24px이 더해져 띠가 돼요. 바닥은 진한 남색 배경에 흰 글자를 새로 줬어요. border-radius도 값 넷을 쓸 수 있어요. 16px이 하나면 네 모서리가 모두 둥글어요. 0 0 16px 16px은 왼쪽 위, 오른쪽 위, 오른쪽 아래, 왼쪽 아래 순서예요. 머리는 아래쪽만, 바닥은 위쪽만 둥글게 했어요." + REAL + FONTN)
 
 # the cafe page
 CAFEF = open(os.path.join(HERE, "..", "examples", "cafe-site", "style.css")).read().rstrip("\n").split("\n")
