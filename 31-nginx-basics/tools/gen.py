@@ -6,7 +6,7 @@ got) behind nginx with proxy_pass, all in one compose.yaml, so localhost, localh
 share port 80. Part 3 is the errors (502, 504, nginx -t, the trailing slash, port 80 busy), part 4 two real tasks.
 Analogy: nginx = 카페 카운터 (takes every order at the door), app servers = 주방 (makes the answer).
 
-Every terminal line comes from tools/demo.py (real Docker 29.9.2 and nginx 1.31.8, saved in tools/out.json).
+Every terminal line comes from tools/demo.py (real Docker 29.9.3 and nginx 1.31.10, saved in tools/out.json).
 Layout follows 30: the terminal or the diagram is the one big object, a small colored tag on a line says what it
 means, a browser or editor straddles as a satellite.
 Usage (in 31-nginx-basics): python3 tools/gen.py slides
@@ -409,7 +409,7 @@ def yaml_html(line, marks=None):
 # ---------- pages the browser shows ----------
 def page_home(scale=1.0):
     s = scale
-    return (p(f"font-family:Tahoma, Verdana, Arial, sans-serif;font-size:{38 * s:.0f}px;font-weight:700;line-height:1.2;color:#111111", "KANT 카페")
+    return (p(f"font-family:Tahoma, Verdana, Arial, sans-serif;font-size:{38 * s:.0f}px;font-weight:700;line-height:1.2;color:#111111", "우리 카페")
             + p(f"font-size:{24 * s:.0f}px;line-height:1.4;color:#1A0DAB;text-decoration:underline", "메뉴 보기")
             + p(f"font-size:{24 * s:.0f}px;line-height:1.4;color:#1A0DAB;text-decoration:underline", "주문하기"))
 
@@ -464,7 +464,7 @@ C1, C2, C3, C4 = NG, MAG, RED, OR
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#7FD18B", "KANT AX/AI 엔지니어 트랙 · 31"),
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#7FD18B", "풀스택 AI/AX 엔지니어 · 31"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">nginx 기초</h1>',
        p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "웹 서버와<br>리버스 프록시"),
        p("position:absolute;left:128px;top:680px;font-size:32px;line-height:1.5;color:#BFC6D4", "앱 여러 개를 80번 포트 하나로 묶어요")]

@@ -6,18 +6,18 @@
    "out": [
     "Unable to find image 'nginx:latest' locally",
     "latest: Pulling from library/nginx",
-    "6d2e43921e9e: Pull complete",
-    "512ac5e7ce8e: Pull complete",
-    "37fb86c2a767: Pull complete",
-    "bbb080c71d50: Pull complete",
-    "1724c05f72c6: Pull complete",
-    "1962e1ff75b4: Pull complete",
-    "7cb4701ce7cd: Pull complete",
-    "4582dace95e2: Download complete",
-    "d2c7e31f04a3: Download complete",
-    "Digest: sha256:165ddde8751e75a1c907d24ef10d9f6deb08b57e0fe56caf67512486aff76d82",
+    "96b93a1524c5: Pull complete",
+    "cf84a1d9ec18: Pull complete",
+    "2930fe57ac18: Pull complete",
+    "0e963785aec6: Pull complete",
+    "7863f34d5b18: Pull complete",
+    "9c2c223cd436: Pull complete",
+    "40748add9f4f: Pull complete",
+    "93dea5ffef3a: Download complete",
+    "49964ceee462: Download complete",
+    "Digest: sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3",
     "Status: Downloaded newer image for nginx:latest",
-    "0828f05b4674b6a7e52e35a9383e86efb2ab65d31e1eba65aa420d58ab973f01"
+    "b349aaad33c084dd4aa0c5a15ad1d188ae3197986eb6ec8e5d74a73910e1489f"
    ]
   }
  ],
@@ -27,22 +27,22 @@
    "cmd": "docker exec -it web bash",
    "cwd": "~/cafe",
    "out": [
-    "root@0828f05b4674:/# ls",
+    "root@b349aaad33c0:/# ls",
     "bin   docker-entrypoint.d   home   media  proc  sbin  tmp",
     "boot  docker-entrypoint.sh  lib    mnt    root  srv   usr",
     "dev   etc                   lib64  opt    run   sys   var",
-    "root@0828f05b4674:/# cd /usr/share/nginx/html",
-    "root@0828f05b4674:/usr/share/nginx/html# ls",
+    "root@b349aaad33c0:/# cd /usr/share/nginx/html",
+    "root@b349aaad33c0:/usr/share/nginx/html# ls",
     "50x.html  index.html",
-    "root@0828f05b4674:/usr/share/nginx/html# echo \"<h1>KANT Cafe</h1>\" > index.html",
-    "root@0828f05b4674:/usr/share/nginx/html# cat index.html",
-    "<h1>KANT Cafe</h1>",
-    "root@0828f05b4674:/usr/share/nginx/html# exit",
+    "root@b349aaad33c0:/usr/share/nginx/html# echo \"<h1>My Cafe</h1>\" > index.html",
+    "root@b349aaad33c0:/usr/share/nginx/html# cat index.html",
+    "<h1>My Cafe</h1>",
+    "root@b349aaad33c0:/usr/share/nginx/html# exit",
     "exit"
    ]
   }
  ],
- "page-exec": "<h1>KANT Cafe</h1>\n",
+ "page-exec": "<h1>My Cafe</h1>\n",
  "gone": [
   {
    "cmd": "docker stop web",
@@ -62,7 +62,7 @@
    "cmd": "docker run -d --name web -p 8080:80 nginx",
    "cwd": "~/cafe",
    "out": [
-    "f52feff89539cab9fd7733b5d12efee72401513a506e138f2336a44649f61dcc"
+    "3be523008fba16243003e172cdd9b3bd8d3ea37c855473ea26cbdf44b229fb2e"
    ]
   }
  ],
@@ -79,8 +79,8 @@
    "cmd": "docker exec -it web bash",
    "cwd": "~/cafe",
    "out": [
-    "Error response from daemon: container f52feff89539cab9fd7733b5d12efee72401513a50",
-    "6e138f2336a44649f61dcc is not running"
+    "Error response from daemon: container 3be523008fba16243003e172cdd9b3bd8d3ea37c85",
+    "5473ea26cbdf44b229fb2e is not running"
    ]
   }
  ],
@@ -89,16 +89,16 @@
    "cmd": "docker run -d --name web -p 8080:80 -v cafe-html:/usr/share/nginx/html nginx",
    "cwd": "~/cafe",
    "out": [
-    "74a1a1c605522a5125ecb9c000c93abce7ecd116871300a6f052be67b636f9eb"
+    "1cecae0ceef6bdcb38209b2145017acd5372a17296099edcc107aed8d4669ee7"
    ]
   },
   {
    "cmd": "docker exec -it web bash",
    "cwd": "~/cafe",
    "out": [
-    "root@74a1a1c60552:/# cd /usr/share/nginx/html",
-    "root@74a1a1c60552:/usr/share/nginx/html# echo \"<h1>KANT Cafe</h1>\" > index.html",
-    "root@74a1a1c60552:/usr/share/nginx/html# exit",
+    "root@1cecae0ceef6:/# cd /usr/share/nginx/html",
+    "root@1cecae0ceef6:/usr/share/nginx/html# echo \"<h1>My Cafe</h1>\" > index.html",
+    "root@1cecae0ceef6:/usr/share/nginx/html# exit",
     "exit"
    ]
   },
@@ -120,11 +120,11 @@
    "cmd": "docker run -d --name web -p 8080:80 -v cafe-html:/usr/share/nginx/html nginx",
    "cwd": "~/cafe",
    "out": [
-    "5eb2f44d2736ae268339144abfd81d70a8d89cb84c548a0888b383c318190bfc"
+    "7be6b59c8534b9b172248a6e38958432334dbf1d10ecffbd5e9364c8769b8e47"
    ]
   }
  ],
- "page-vol": "<h1>KANT Cafe</h1>\n",
+ "page-vol": "<h1>My Cafe</h1>\n",
  "vol-ls": [
   {
    "cmd": "docker volume ls",
@@ -147,18 +147,18 @@
    "cmd": "docker run -d --name web -p 8080:80 -v ./site:/usr/share/nginx/html nginx",
    "cwd": "~/cafe",
    "out": [
-    "3e31b385089825bae2d34a89c113d60c2a71057ec671f857c20edceb507a7391"
+    "6d4f0ce051bfae431340738f56f761fc45a5eefbc4183120d28fd8d426fa6d35"
    ]
   }
  ],
- "page-bind1": "<meta charset=\"utf-8\">\n<h1>KANT 카페 메뉴</h1>\n<p>아메리카노 4,500원</p>\n",
- "page-bind2": "<meta charset=\"utf-8\">\n<h1>KANT 카페 메뉴</h1>\n<p>아메리카노 4,500원</p>\n<p>카페라테 5,000원</p>\n",
+ "page-bind1": "<meta charset=\"utf-8\">\n<h1>우리 카페 메뉴</h1>\n<p>아메리카노 4,500원</p>\n",
+ "page-bind2": "<meta charset=\"utf-8\">\n<h1>우리 카페 메뉴</h1>\n<p>아메리카노 4,500원</p>\n<p>카페라테 5,000원</p>\n",
  "bind-typo": [
   {
    "cmd": "docker run -d --name web -p 8080:80 -v site:/usr/share/nginx/html nginx",
    "cwd": "~/cafe",
    "out": [
-    "960cc30556270fd3538cb66b68a080aec342867b29a94d79035d6595b911d61a"
+    "e088c3657acec85eef0dbd13fa479a3904d95649466ce404d2da5a5e0978c798"
    ]
   },
   {
@@ -203,14 +203,14 @@
    ]
   }
  ],
- "page-compose": "<meta charset=\"utf-8\">\n<h1>KANT 카페 메뉴</h1>\n<p>아메리카노 4,500원</p>\n",
+ "page-compose": "<meta charset=\"utf-8\">\n<h1>우리 카페 메뉴</h1>\n<p>아메리카노 4,500원</p>\n",
  "port-busy": [
   {
    "cmd": "docker run -d --name web -p 8080:80 nginx",
    "cwd": "~/cafe",
    "out": [
-    "d9e7faca2fea3fce726d54b2d30b1f2b5ff28c607d1096311f1f79bd895ffd17",
-    "docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint web (1807d8fbf76a1f96cf9aa20f9b0b1d0e15fd8a274e059bb2c75f032b75b72e1b): Bind for 0.0.0.0:8080 failed: port is already allocated",
+    "744370bd4a6a5ce3149f95ea6d5cc0307eada7f204c813273366027fc695854c",
+    "docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint web (f3d32cf17244a342662ae63c22add389baa3d1ff4cbb5b4606656ae06d3ef9bc): Bind for 0.0.0.0:8080 failed: port is already allocated",
     "",
     "Run 'docker run --help' for more information"
    ]
@@ -250,9 +250,9 @@
    "cwd": "~/cafe",
    "out": [
     "[+] up 12/12",
-    " ✔ Image nginx          Pulled                                              2.7s",
+    " ✔ Image nginx          Pulled                                              2.4s",
     " ✔ Network cafe_default Created                                             0.0s",
-    " ✔ Container cafe-web-1 Started                                             0.5s"
+    " ✔ Container cafe-web-1 Started                                             0.4s"
    ]
   },
   {
@@ -269,11 +269,11 @@
    "out": [
     "[+] down 2/2",
     " ✔ Container cafe-web-1 Removed                                             0.2s",
-    " ✔ Network cafe_default Removed                                             0.2s"
+    " ✔ Network cafe_default Removed                                             0.1s"
    ]
   }
  ],
- "page-friend": "<meta charset=\"utf-8\">\n<h1>KANT 카페 메뉴</h1>\n<p>아메리카노 4,500원</p>\n",
+ "page-friend": "<meta charset=\"utf-8\">\n<h1>우리 카페 메뉴</h1>\n<p>아메리카노 4,500원</p>\n",
  "clean": [
   {
    "cmd": "docker ps -a",
@@ -311,7 +311,7 @@
    "cwd": "~/cafe",
    "out": [
     "IMAGE          ID             DISK USAGE   CONTENT SIZE   EXTRA",
-    "nginx:latest   165ddde8751e        243MB         66.8MB        "
+    "nginx:latest   6a3df739b631        243MB         66.8MB        "
    ]
   }
  ]

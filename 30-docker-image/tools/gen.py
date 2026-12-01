@@ -7,7 +7,7 @@ Part 4 is the errors, part 5 real tasks (menu, handing the folder to a friend, c
 The class only uses official images from Docker Hub; making an image (Dockerfile, build) is not taught.
 Analogy from 24 (and 29): image = 붕어빵 틀, container = 붕어빵, volume = 붕어빵 밖 보관함.
 
-Every terminal line comes from tools/demo.py (real Docker 29.9.2, saved in tools/out.json).
+Every terminal line comes from tools/demo.py (real Docker 29.9.3, saved in tools/out.json).
 Layout follows 11: the terminal is the one big object, a small colored tag on a line says what it means, and a
 browser or editor straddles the terminal's edge as a satellite.
 Usage (in 30-docker-image): python3 tools/gen.py slides
@@ -264,13 +264,13 @@ def page_nginx(scale=1.0):
             + '<div style="display:flex;flex-direction:column;gap:12px;margin-top:6px">' + bar(round(380 * s)) + bar(round(300 * s)) + bar(round(340 * s)) + '</div>')
 
 
-def page_kant(scale=1.0):
-    return p(f"font-family:Tahoma, Verdana, Arial, sans-serif;font-size:{38 * s:.0f}px;font-weight:700;line-height:1.2;color:#111111", "KANT Cafe") if (s := scale) else ""
+def page_cafe(scale=1.0):
+    return p(f"font-family:Tahoma, Verdana, Arial, sans-serif;font-size:{38 * s:.0f}px;font-weight:700;line-height:1.2;color:#111111", "My Cafe") if (s := scale) else ""
 
 
 def page_menu(extra=False, order=None, scale=1.0):
     s = scale
-    o = (p(f"font-size:{38 * s:.0f}px;font-weight:700;line-height:1.2;color:#111111", "KANT 카페 메뉴")
+    o = (p(f"font-size:{38 * s:.0f}px;font-weight:700;line-height:1.2;color:#111111", "우리 카페 메뉴")
          + p(f"font-size:{24 * s:.0f}px;line-height:1.4;color:#333333", "아메리카노 4,500원"))
     if extra:
         o += p(f"font-size:{24 * s:.0f}px;line-height:1.4;color:#333333;background:#E4F3EA;border-radius:6px;padding:0 8px;margin-left:-8px", "카페라테 5,000원", bi("rise", order))
@@ -413,7 +413,7 @@ NV = "/usr/share/nginx/html"
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#8FB3FF", "KANT AX/AI 엔지니어 트랙 · 30"),
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#8FB3FF", "풀스택 AI/AX 엔지니어 · 30"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">Docker 2</h1>',
        p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "컨테이너 안에 들어가고<br>지워도 남기기"),
        p("position:absolute;left:128px;top:680px;font-size:32px;line-height:1.5;color:#BFC6D4", "exec, 볼륨, compose")]
@@ -435,7 +435,7 @@ o.append(p(f"position:absolute;left:96px;top:226px;font-size:30px;font-weight:90
 o.append(p(f"position:absolute;left:140px;top:222px;font-size:34px;font-weight:700;color:{INK}", "컨테이너를 지우면 안에서 바꾼 것도 사라져요"))
 o.append(p(f"position:absolute;left:140px;top:276px;font-size:26px;color:{SUB}", "지워도 남게 하려면 어떻게 할까요?"))
 cx0 = 140
-o.append(container_box(cx0, 340, 420, 190, "web", p(f"font-family:Tahoma, Verdana, Arial, sans-serif;font-size:30px;font-weight:700;color:#111111;background:#FFFFFF;border-radius:10px;padding:16px 20px", "KANT Cafe"), bid="why-c1"))
+o.append(container_box(cx0, 340, 420, 190, "web", p(f"font-family:Tahoma, Verdana, Arial, sans-serif;font-size:30px;font-weight:700;color:#111111;background:#FFFFFF;border-radius:10px;padding:16px 20px", "My Cafe"), bid="why-c1"))
 o.append(harrow(cx0 + 440, cx0 + 620, 435, GRAY, 1))
 o.append(p(f"position:absolute;left:{cx0 + 446}px;top:380px;width:170px;text-align:center;font-family:{MONO};font-size:24px;font-weight:700;color:{GRAY}", "rm", bi("fade", 1)))
 o.append(container_box(cx0 + 640, 340, 420, 190, "web", p(f"font-family:Tahoma, Verdana, Arial, sans-serif;font-size:30px;font-weight:700;color:#111111;background:#FFFFFF;border-radius:10px;padding:16px 20px", "Welcome to nginx!"), bid="why-c2", attrs=bi("rise", 1)))
@@ -550,9 +550,9 @@ for k, (a_, b_, ti, txt, c_) in enumerate(steps):
 o.append(t.html())
 for k, (a_, b_, ti, txt, c_) in enumerate(steps):
     o += tag(t, ti, txt, c_, k + 1, at=t.x + 760)
-o.append(browser(1290, 600, 534, 300, "localhost:8080", page_kant(0.9), "br-in", attrs=SLIDE(3, 300, 0)))
+o.append(browser(1290, 600, 534, 300, "localhost:8080", page_cafe(0.9), "br-in", attrs=SLIDE(3, 300, 0)))
 o.append(p(f"position:absolute;left:1290px;top:924px;width:534px;font-size:26px;font-weight:700;line-height:1.45;color:{OR}", "새로 고치면 바뀐 페이지가 보여요.", bi("fade", 3)))
-W("e-inside", o, "들어간 뒤 ls를 치면 리눅스의 맨 위 폴더가 보여요. 내 컴퓨터의 폴더가 아니라 컨테이너 안이에요. nginx는 /usr/share/nginx/html 폴더의 index.html을 웹 페이지로 보여 줘요. 그 폴더로 cd 해서 01에서 배운 echo와 >로 index.html 내용을 KANT Cafe 한 줄로 바꿔요. cat으로 바뀐 내용을 보고, 브라우저를 새로 고치면 페이지가 바로 바뀌어요. 다 봤으면 exit로 컨테이너 밖, 내 컴퓨터 터미널로 돌아와요. 이때 컨테이너는 멈추지 않고 계속 돌아요." + REAL)
+W("e-inside", o, "들어간 뒤 ls를 치면 리눅스의 맨 위 폴더가 보여요. 내 컴퓨터의 폴더가 아니라 컨테이너 안이에요. nginx는 /usr/share/nginx/html 폴더의 index.html을 웹 페이지로 보여 줘요. 그 폴더로 cd 해서 01에서 배운 echo와 >로 index.html 내용을 My Cafe 한 줄로 바꿔요. cat으로 바뀐 내용을 보고, 브라우저를 새로 고치면 페이지가 바로 바뀌어요. 다 봤으면 exit로 컨테이너 밖, 내 컴퓨터 터미널로 돌아와요. 이때 컨테이너는 멈추지 않고 계속 돌아요." + REAL)
 
 o = frame("e-gone", EB1, "컨테이너를 지우면 안에서 바꾼 것도 같이 사라져요", BL)
 g_ = D["gone"]
@@ -561,13 +561,13 @@ t = Term([("$", P_CAFE, g_[0]["cmd"]), ("o", g_[0]["out"][0]), ("$", P_CAFE, g_[
 t.band(4, 5, order=1)
 o.append(t.html())
 o += tag(t, 5, "같은 이름, 새 컨테이너", GR, 1, at=t.x + 1200)
-o.append(browser(96, t.y + t.h + 40, 700, 340, "localhost:8080", page_kant(0.9), "br-before"))
+o.append(browser(96, t.y + t.h + 40, 700, 340, "localhost:8080", page_cafe(0.9), "br-before"))
 o.append(browser(1124, t.y + t.h + 40, 700, 340, "localhost:8080", page_nginx(0.8), "br-after", attrs=bi("rise", 2)))
 o.append(harrow(820, 1100, t.y + t.h + 210, GRAY, 2))
 o.append(p(f"position:absolute;left:812px;top:{t.y + t.h + 140}px;width:300px;text-align:center;font-size:24px;font-weight:700;color:{GRAY}", "지우고 다시 run", bi("fade", 2)))
 o.append(shake(3, "br-after"))
 o.append(caption("안에서 바꾼 파일은 그 붕어빵에만 있었어요.", t.y + t.h + 410, 3, color=RED, size=30))
-W("e-gone", o, "29에서 배운 대로 stop, rm으로 컨테이너를 지우고 같은 명령으로 다시 만들어요. 이름은 web으로 같지만 ID가 달라요. 같은 틀로 새로 찍은 붕어빵이에요. 브라우저를 새로 고치면 KANT Cafe가 사라지고 처음 환영 페이지가 다시 나와요. exec로 바꾼 파일은 지운 붕어빵 안에만 있었기 때문이에요. 틀인 nginx 이미지는 한 번도 바뀌지 않았어요. 다음 파트에서 이 문제를 볼륨으로 풀어요." + REAL)
+W("e-gone", o, "29에서 배운 대로 stop, rm으로 컨테이너를 지우고 같은 명령으로 다시 만들어요. 이름은 web으로 같지만 ID가 달라요. 같은 틀로 새로 찍은 붕어빵이에요. 브라우저를 새로 고치면 My Cafe가 사라지고 처음 환영 페이지가 다시 나와요. exec로 바꾼 파일은 지운 붕어빵 안에만 있었기 때문이에요. 틀인 nginx 이미지는 한 번도 바뀌지 않았어요. 다음 파트에서 이 문제를 볼륨으로 풀어요." + REAL)
 
 # =====================================================================
 # part 2: volumes
@@ -600,9 +600,9 @@ o.append(pen_box(1, round(vx - 6), round(t.top(0) - 2), round(t.sw("-v cafe-html
 o.append(pen_box(3, round(t.sx(len(lines) - 2, "-v ") - 6), round(t.top(len(lines) - 2) - 2), round(t.sw("-v cafe-html:" + NV) + 12), round(t.lp + 4), GR))
 o += tag(t, 4, "1파트처럼 index.html 바꾸기", OR, 2, at=t.x + 1100)
 o += tag(t, 7, "지우고", RED, 2, at=t.x + 1100)
-o.append(browser(1180, t.y + t.h + 30, 644, 1000 - (t.y + t.h + 30), "localhost:8080", page_kant(0.9), "br-vn", attrs=bi("rise", 4)))
-o.append(caption("지웠다 다시 만들어도<br>KANT Cafe가 그대로예요.", t.y + t.h + 60, 4, width=1000, size=34, color=GR))
-W("v-named", o, "1파트와 같은 순서를 볼륨을 붙여서 다시 해요. 차이는 docker run 뒤에 붙인 -v cafe-html:/usr/share/nginx/html 하나예요. cafe-html이라는 볼륨을 nginx가 페이지를 읽는 폴더에 붙였어요. 볼륨이 없으면 Docker가 처음에 만들어 줘요. exec로 들어가서 index.html을 바꾸고, stop과 rm으로 지워요. 세미콜론(;)은 두 명령을 한 줄에 이어 친 거예요. 같은 -v를 붙여 다시 만들면 브라우저에 KANT Cafe가 그대로 나와요. 긴 ID는 화면에 맞추려고 앞 12글자만 적었어요." + REAL)
+o.append(browser(1180, t.y + t.h + 30, 644, 1000 - (t.y + t.h + 30), "localhost:8080", page_cafe(0.9), "br-vn", attrs=bi("rise", 4)))
+o.append(caption("지웠다 다시 만들어도<br>My Cafe가 그대로예요.", t.y + t.h + 60, 4, width=1000, size=34, color=GR))
+W("v-named", o, "1파트와 같은 순서를 볼륨을 붙여서 다시 해요. 차이는 docker run 뒤에 붙인 -v cafe-html:/usr/share/nginx/html 하나예요. cafe-html이라는 볼륨을 nginx가 페이지를 읽는 폴더에 붙였어요. 볼륨이 없으면 Docker가 처음에 만들어 줘요. exec로 들어가서 index.html을 바꾸고, stop과 rm으로 지워요. 세미콜론(;)은 두 명령을 한 줄에 이어 친 거예요. 같은 -v를 붙여 다시 만들면 브라우저에 My Cafe가 그대로 나와요. 긴 ID는 화면에 맞추려고 앞 12글자만 적었어요." + REAL)
 
 o = frame("v-ls", EB2, "docker volume ls로 남아 있는 볼륨을 봐요", GR)
 t = Term([("$", P_CAFE, C("vol-ls"))] + [("o", l) for l in R("vol-ls")], 96, 214, size=40, w=1000, lh=1.6)
