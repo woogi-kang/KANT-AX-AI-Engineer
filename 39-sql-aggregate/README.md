@@ -23,7 +23,7 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| 컨테이너 `my-pg`, 데이터베이스 `kant_shop`, `docker cp`, `psql -f` | 35 |
+| 컨테이너 `my-pg`, 데이터베이스 `shop_demo`, `docker cp`, `psql -f` | 35 |
 | `SELECT`, `WHERE`, `AS`, `DISTINCT`, `COUNT(*)`로 줄 수 세기, `ORDER BY`, `LIMIT` | 36 |
 | 스포츠 센터 데이터베이스 넣기 | 38 |
 | 딕셔너리로 개수 세기(`counts.get(r, 0) + 1`) | 15 |
@@ -32,8 +32,8 @@
 
 ```bash
 docker cp sports.sql my-pg:/tmp/sports.sql
-docker exec -it my-pg psql -U postgres -d kant_shop -f /tmp/sports.sql
-docker exec -it my-pg psql -U postgres -d kant_shop
+docker exec -it my-pg psql -U postgres -d shop_demo -f /tmp/sports.sql
+docker exec -it my-pg psql -U postgres -d shop_demo
 ```
 
 | 표 | 줄 수 | 주요 열 |
@@ -96,7 +96,7 @@ PostgreSQL은 적은 순서와 다른 순서로 실행해요.
 
 ## 실습
 
-`docker exec -it my-pg psql -U postgres -d kant_shop`으로 들어가서 순서대로 쳐요. 출력은 실제 `postgres:18`에서 실행한 결과예요.
+`docker exec -it my-pg psql -U postgres -d shop_demo`으로 들어가서 순서대로 쳐요. 출력은 실제 `postgres:18`에서 실행한 결과예요.
 
 ### 1. 집계 함수 다섯 개를 한 번에
 
@@ -297,7 +297,7 @@ sql-aggregate-slides.html  배포용 HTML
 sql-aggregate-slides.pdf   슬라이드 PDF
 ```
 
-출력은 `docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 postgres:18`로 켠 컨테이너에서 `uv run --with pyte python tools/demo.py`로 만들었어요. 장면 하나만 다시 만들려면 장면 이름을 뒤에 적어요(예: `tools/demo.py g-month`). 15 비교 장의 파이썬 출력은 `uv run count.py`로 실제로 실행한 결과예요.
+출력은 `docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 postgres:18`로 켠 컨테이너에서 `uv run --with pyte python tools/demo.py`로 만들었어요. 장면 하나만 다시 만들려면 장면 이름을 뒤에 적어요(예: `tools/demo.py g-month`). 15 비교 장의 파이썬 출력은 `uv run count.py`로 실제로 실행한 결과예요.
 
 검사, HTML, PDF를 만드는 공용 도구는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 
