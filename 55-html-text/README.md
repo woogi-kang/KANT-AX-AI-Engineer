@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/55-html-text/html-text-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/55-html-text/html-text-slides.pdf) | [53 · 합격할 확률 구하기 (로지스틱 회귀)](../53-logistic-regression) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/55-html-text/html-text-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/55-html-text/html-text-slides.pdf) | [54 · 웹 페이지의 뼈대 (HTML 1)](../54-html-basics) | 준비 중 |
 
 <!-- /curriculum:top -->
 
@@ -226,6 +226,6 @@ node ../tools/export.js slides html-text-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 53 · 합격할 확률 구하기 (로지스틱 회귀)](../53-logistic-regression) · [커리큘럼](../README.md)
+[← 이전: 54 · 웹 페이지의 뼈대 (HTML 1)](../54-html-basics) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->
