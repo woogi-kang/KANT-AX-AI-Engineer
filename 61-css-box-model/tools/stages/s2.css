@@ -1,0 +1,29 @@
+/* 60 챕터까지: 글꼴과 색 */
+body {
+  font-family: "Noto Sans KR", sans-serif;
+  line-height: 1.6;
+  color: #1d2330;
+}
+h1 {
+  color: #2459c9;
+}
+h2 {
+  color: #2459c9;
+  font-size: 24px;
+}
+a {
+  color: #2459c9;
+}
+
+/* 61-2: 안쪽 여백과 바깥 여백 */
+body {
+  margin: 0;
+}
+header,
+main,
+footer {
+  padding: 24px;
+}
+section {
+  margin-bottom: 32px;
+}

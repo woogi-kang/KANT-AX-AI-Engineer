@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>box-sizing</title>
+    <style>
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        line-height: 1.6;
+        color: #1d2330;
+        margin: 0;
+        padding: 24px;
+        background: #ffffff;
+      }
+      div { width: 300px; padding: 20px; border: 10px solid #2459c9; background-color: #cfe0ff; margin-bottom: 24px; }
+      .bb { box-sizing: border-box; }
+    </style>
+  </head>
+  <body>
+    <div>width: 300px</div>
+    <div class="bb">width: 300px, border-box</div>
+  </body>
+</html>

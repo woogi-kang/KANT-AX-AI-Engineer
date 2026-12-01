@@ -67,6 +67,7 @@
 | [57 · HTML 4: 목록과 표](./57-html-lists-tables) | 웹 | 프로필 페이지에 할 줄 아는 것은 ul 목록으로, 이번 주 시간표는 table 표로 담고 칸을 합쳐요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/57-html-lists-tables/html-lists-tables-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/57-html-lists-tables/html-lists-tables-slides.pdf) |
 | [58 · HTML 5: 입력 폼](./58-html-forms) | 웹 | form과 input, label, select, textarea, button으로 방문자가 적어 보내는 페이지를 만들고, 보낸 값이 주소에 이름=값 짝으로 실리는 것을 읽어요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/58-html-forms/html-forms-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/58-html-forms/html-forms-slides.pdf) |
 | [59 · HTML 6: 의미 있는 태그로 페이지 완성하기](./59-html-semantic) | 웹 | header, nav, main, section, article, aside, footer로 프로필 페이지를 칸으로 나누고 W3C 검사기로 확인해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/59-html-semantic/html-semantic-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/59-html-semantic/html-semantic-slides.pdf) |
+| [61 · CSS 2: 박스 모델로 여백과 테두리 주기](./61-css-box-model) | 웹 | 모든 태그가 content, padding, border, margin 네 겹 상자라는 것을 이해하고 여백, 테두리, 가운데 놓기, box-sizing으로 프로필 페이지의 모양을 잡아요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/61-css-box-model/css-box-model-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/61-css-box-model/css-box-model-slides.pdf) |
 
 <!-- /curriculum:chapters -->
 
