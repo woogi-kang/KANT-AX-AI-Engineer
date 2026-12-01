@@ -1,0 +1,88 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-01T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "CSS 2: 박스 모델로 여백과 테두리 주기",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why",
+    "smallest",
+    "map",
+    "layers",
+    "f12",
+    "defaults",
+    "pad-margin",
+    "values",
+    "clockwise",
+    "one-side",
+    "before-after",
+    "border",
+    "radius",
+    "card",
+    "width",
+    "auto",
+    "blockinline",
+    "bs-problem",
+    "bs-fix",
+    "e-collapse",
+    "e-nosolid",
+    "e-auto",
+    "x-profile",
+    "x-cards",
+    "x-band",
+    "x-cafe",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가와 큰 그림",
+      "start": "why"
+    },
+    "p2": {
+      "description": "안쪽 여백과 바깥 여백",
+      "start": "pad-margin"
+    },
+    "p3": {
+      "description": "테두리와 카드",
+      "start": "border"
+    },
+    "p4": {
+      "description": "크기",
+      "start": "width"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e-collapse"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-profile"
+    },
+    "end": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

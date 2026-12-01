@@ -68,6 +68,7 @@
 | [58 · HTML 5: 입력 폼](./58-html-forms) | 웹 | form과 input, label, select, textarea, button으로 방문자가 적어 보내는 페이지를 만들고, 보낸 값이 주소에 이름=값 짝으로 실리는 것을 읽어요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/58-html-forms/html-forms-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/58-html-forms/html-forms-slides.pdf) |
 | [59 · HTML 6: 의미 있는 태그로 페이지 완성하기](./59-html-semantic) | 웹 | header, nav, main, section, article, aside, footer로 프로필 페이지를 칸으로 나누고 W3C 검사기로 확인해요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/59-html-semantic/html-semantic-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/59-html-semantic/html-semantic-slides.pdf) |
 | [60 · CSS 1: 글자와 색](./60-css-basics) | 웹 | style.css를 붙이고 태그, 클래스, 아이디 선택자로 글자 크기, 굵기, 글꼴, 색을 바꿔요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/60-css-basics/css-basics-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/60-css-basics/css-basics-slides.pdf) |
+| [61 · CSS 2: 박스 모델로 여백과 테두리 주기](./61-css-box-model) | 웹 | 모든 태그가 content, padding, border, margin 네 겹 상자라는 것을 이해하고 여백, 테두리, 가운데 놓기, box-sizing으로 프로필 페이지의 모양을 잡아요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/61-css-box-model/css-box-model-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/61-css-box-model/css-box-model-slides.pdf) |
 
 <!-- /curriculum:chapters -->
 
