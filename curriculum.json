@@ -165,7 +165,10 @@
      "commands": "`<!doctype html>` `<meta charset=\"UTF-8\" />` `<h1>김하늘</h1>` `! + Tab` `F5` `F12`", "slides": "html-basics-slides.html"},
     {"dir": "55-html-text", "title": "HTML 2: 글자 태그", "track": "웹",
      "goal": "제목, 문단, 강조, 인용, 코드, 특수 문자 태그로 글마다 무엇인지 알려 주고, 수업 과제인 프로필 페이지를 HTML 태그만으로 채워요",
-     "commands": "`<h1>` `<p>` `<br />` `<strong>` `<blockquote>` `<code>` `&lt;` `&nbsp;`", "slides": "html-text-slides.html"}
+     "commands": "`<h1>` `<p>` `<br />` `<strong>` `<blockquote>` `<code>` `&lt;` `&nbsp;`", "slides": "html-text-slides.html"},
+    {"dir": "56-html-links-images", "title": "HTML 3: 링크와 이미지", "track": "웹",
+     "goal": "a의 href로 다른 페이지와 같은 페이지의 자리로 가고, img로 사진을 넣고, 메뉴로 두 페이지를 이어 프로필 페이지를 완성해요",
+     "commands": "`<a href=\"about.html\">` `href=\"../index.html\"` `target=\"_blank\"` `<img src=\"images/me.png\" alt=\"...\" width=\"200\" />` `href=\"index.html#contact\"`", "slides": "html-links-images-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],

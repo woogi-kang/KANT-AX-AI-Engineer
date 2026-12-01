@@ -63,6 +63,7 @@ KANT AX/AI 엔지니어 트랙의 공식 학습 자료 저장소예요. 터미�
 | [53 · 합격할 확률 구하기 (로지스틱 회귀)](./53-logistic-regression) | 파&#8288;이&#8288;썬 | 합격과 불합격처럼 보기 중에 고르는 분류를 배우고, 로지스틱 회귀로 새 학생이 합격할 확률을 구해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/53-logistic-regression/logistic-regression-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/53-logistic-regression/logistic-regression-slides.pdf) |
 | [54 · 웹 페이지의 뼈대 (HTML 1)](./54-html-basics) | 웹 | 태그로 제목과 문단을 나누고 doctype, head, body로 뼈대를 세운 뒤, Live Preview와 수업 launch.json으로 Chrome에서 열어 봐요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/54-html-basics/html-basics-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/54-html-basics/html-basics-slides.pdf) |
 | [55 · HTML 2: 글자 태그](./55-html-text) | 웹 | 제목, 문단, 강조, 인용, 코드, 특수 문자 태그로 글마다 무엇인지 알려 주고, 수업 과제인 프로필 페이지를 HTML 태그만으로 채워요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/55-html-text/html-text-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/55-html-text/html-text-slides.pdf) |
+| [56 · HTML 3: 링크와 이미지](./56-html-links-images) | 웹 | a의 href로 다른 페이지와 같은 페이지의 자리로 가고, img로 사진을 넣고, 메뉴로 두 페이지를 이어 프로필 페이지를 완성해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/56-html-links-images/html-links-images-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/56-html-links-images/html-links-images-slides.pdf) |
 
 <!-- /curriculum:chapters -->
 
