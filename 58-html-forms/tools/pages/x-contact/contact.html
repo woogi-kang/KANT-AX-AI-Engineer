@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>메시지 보내기</title>
+  </head>
+  <body>
+    <p>
+      <a href="index.html">홈</a> | <a href="about.html">소개</a> |
+      <a href="index.html#contact">연락처</a> |
+      <a href="contact.html">메시지 보내기</a>
+    </p>
+    <h1>메시지 보내기</h1>
+    <form action="thanks.html">
+      <p>
+        <label for="name">이름</label>
+        <input type="text" id="name" name="name" required />
+      </p>
+      <p>
+        <label for="email">이메일</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="haneul@example.com"
+          required
+        />
+      </p>
+      <p>
+        <label for="topic">무엇에 대한 이야기인가요</label>
+        <select id="topic" name="topic">
+          <option value="hello">인사</option>
+          <option value="study">같이 공부하기</option>
+          <option value="job">일 제안</option>
+        </select>
+      </p>
+      <p>
+        답장
+        <label>
+          <input type="radio" name="reply" value="yes" checked />
+          받을래요
+        </label>
+        <label><input type="radio" name="reply" value="no" /> 괜찮아요</label>
+      </p>
+      <p><label for="msg">하고 싶은 말</label></p>
+      <textarea id="msg" name="msg" rows="4" cols="40"></textarea>
+      <p><button>보내기</button></p>
+    </form>
+  </body>
+</html>

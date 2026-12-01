@@ -1,0 +1,96 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-30T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "HTML 5 (입력 폼)",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "start",
+    "why",
+    "big",
+    "min",
+    "anat",
+    "name",
+    "ph",
+    "pw",
+    "email",
+    "num",
+    "date",
+    "label",
+    "prettier",
+    "check",
+    "radio",
+    "select",
+    "textarea",
+    "submit",
+    "required",
+    "get",
+    "post",
+    "vs",
+    "e-radio",
+    "e-label",
+    "e-name",
+    "e-value",
+    "e-outside",
+    "x-contact",
+    "x-cafe",
+    "x-read",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "글자 칸 만들기",
+      "start": "anat"
+    },
+    "p3": {
+      "description": "고르는 칸",
+      "start": "check"
+    },
+    "p4": {
+      "description": "보내기",
+      "start": "submit"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e-radio"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-contact"
+    },
+    "trouble": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "recap": {
+      "description": "정리",
+      "start": "recap"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
