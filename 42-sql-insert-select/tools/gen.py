@@ -503,7 +503,7 @@ NL, NLBG = "#A23B72", "#F7E6EF"      # NULL (모름)
 PROMPT_RE = re.compile(r"^([a-z0-9_]+)(=#|-#|\(#|'#|=>) ?(.*)$")
 ERR_RE = re.compile(r"^(ERROR|DETAIL|HINT|LINE \d+:|FATAL|psql: error)")
 P_HOME = "~"
-PS = "kant_shop=#"
+PS = "shop_demo=#"
 
 
 def psql_rows(lines, marks=None):
@@ -848,7 +848,7 @@ def sp(text, color, bold=True, attrs=""):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "KANT AX/AI 엔지니어 트랙 · 42"),
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 42"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">SQL 7</h1>',
        p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "다른 표를 보고<br>넣고, 고치고, 지우기"),
        p("position:absolute;left:128px;top:680px;width:700px;font-size:30px;line-height:1.5;color:#BFC6D4", "SELECT로 고른 줄을<br>INSERT, UPDATE, DELETE에 바로 써요")]

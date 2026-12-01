@@ -25,17 +25,17 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| 컨테이너 `my-pg`, 데이터베이스 `kant_shop`, `docker exec -i ... < 파일` | 35 |
+| 컨테이너 `my-pg`, 데이터베이스 `shop_demo`, `docker exec -i ... < 파일` | 35 |
 | `INSERT`, `UPDATE ... SET ... WHERE`, `DELETE`, `RETURNING`, `AS` | 36 |
 | `SERIAL`, `NOT NULL`, `DEFAULT`, 외래 키, `TRUNCATE ... RESTART IDENTITY` | 37 |
 | `GROUP BY`, `HAVING`, `COUNT(*)` | 39 |
 | `UNION`, `JOIN`, 표 별명(`members m`) | 40 |
 | `IN (서브쿼리)`, `NOT IN` | 41 |
 
-스포츠 센터 데이터 [sports.sql](./sports.sql)을 받아 터미널에서 그 폴더로 옮긴 뒤 `kant_shop`에 넣어요. 이 챕터는 표를 고치고 지우니, 앞 챕터에서 넣어 둔 표가 있어도 다시 넣고 시작해요. 표 다섯 개(`sports`, `instructors`, `courses`, `members`, `enrollments`)를 지우고 새로 만들어요.
+스포츠 센터 데이터 [sports.sql](./sports.sql)을 받아 터미널에서 그 폴더로 옮긴 뒤 `shop_demo`에 넣어요. 이 챕터는 표를 고치고 지우니, 앞 챕터에서 넣어 둔 표가 있어도 다시 넣고 시작해요. 표 다섯 개(`sports`, `instructors`, `courses`, `members`, `enrollments`)를 지우고 새로 만들어요.
 
 ```bash
-docker exec -i my-pg psql -U postgres -d kant_shop < sports.sql
+docker exec -i my-pg psql -U postgres -d shop_demo < sports.sql
 ```
 
 ```
@@ -55,7 +55,7 @@ INSERT 0 187
 처음 넣을 때는 아래에 `NOTICE:  table "enrollments" does not exist, skipping` 같은 줄이 더 나와요. 지울 표가 아직 없다는 안내라서 그대로 두면 돼요. 그다음 psql로 들어가요.
 
 ```bash
-docker exec -it my-pg psql -U postgres -d kant_shop
+docker exec -it my-pg psql -U postgres -d shop_demo
 ```
 
 ## 구성
