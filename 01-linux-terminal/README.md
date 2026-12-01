@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/01-linux-terminal/linux-terminal-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/01-linux-terminal/linux-terminal-slides.pdf) | 없음 | [02 · Git 기본 흐름](../02-git-basics) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/01-linux-terminal/linux-terminal-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/01-linux-terminal/linux-terminal-slides.pdf) | 없음 | [02 · Git 기본 흐름](../02-git-basics) |
 
 <!-- /curriculum:top -->
 

@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/41-sql-subquery/sql-subquery-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/41-sql-subquery/sql-subquery-slides.pdf) | [40 · SQL 5 (UNION과 JOIN으로 결과 합치기)](../40-sql-union-join) | [42 · SQL 7 (다른 표를 보고 넣고, 고치고, 지우기)](../42-sql-insert-select) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/41-sql-subquery/sql-subquery-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/41-sql-subquery/sql-subquery-slides.pdf) | [40 · SQL 5 (UNION과 JOIN으로 결과 합치기)](../40-sql-union-join) | [42 · SQL 7 (다른 표를 보고 넣고, 고치고, 지우기)](../42-sql-insert-select) |
 
 <!-- /curriculum:top -->
 

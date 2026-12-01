@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/55-html-text/html-text-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/55-html-text/html-text-slides.pdf) | [54 · 웹 페이지의 뼈대 (HTML 1)](../54-html-basics) | [56 · HTML 3: 링크와 이미지](../56-html-links-images) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/55-html-text/html-text-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/55-html-text/html-text-slides.pdf) | [54 · 웹 페이지의 뼈대 (HTML 1)](../54-html-basics) | [56 · HTML 3: 링크와 이미지](../56-html-links-images) |
 
 <!-- /curriculum:top -->
 

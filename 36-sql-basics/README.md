@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/36-sql-basics/sql-basics-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/36-sql-basics/sql-basics-slides.pdf) | [35 · Docker 5 (명령어 한눈에 보기)](../35-docker-cli) | [37 · SQL 2 (제약 조건으로 표 설계하기)](../37-sql-constraints) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/36-sql-basics/sql-basics-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/36-sql-basics/sql-basics-slides.pdf) | [35 · Docker 5 (명령어 한눈에 보기)](../35-docker-cli) | [37 · SQL 2 (제약 조건으로 표 설계하기)](../37-sql-constraints) |
 
 <!-- /curriculum:top -->
 

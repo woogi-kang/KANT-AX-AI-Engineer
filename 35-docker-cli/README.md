@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/35-docker-cli/docker-cli-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/35-docker-cli/docker-cli-slides.pdf) | [34 · Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기)](../34-docker-postgres) | [36 · SQL 1 (골라 보기, 고치기, 자료형)](../36-sql-basics) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/35-docker-cli/docker-cli-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/35-docker-cli/docker-cli-slides.pdf) | [34 · Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기)](../34-docker-postgres) | [36 · SQL 1 (골라 보기, 고치기, 자료형)](../36-sql-basics) |
 
 <!-- /curriculum:top -->
 
