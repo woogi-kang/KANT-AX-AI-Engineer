@@ -585,7 +585,7 @@ RUNV = C("v-run")
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "KANT AX/AI 엔지니어 트랙 · 34"),
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 34"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">Docker 4</h1>',
        p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "PostgreSQL 컨테이너로<br>데이터베이스 쓰기"),
        p("position:absolute;left:128px;top:680px;font-size:32px;line-height:1.5;color:#BFC6D4", "33의 MySQL과 같은 일을 PostgreSQL로 해요")]

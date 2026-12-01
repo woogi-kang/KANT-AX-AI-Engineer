@@ -1,8 +1,8 @@
 """Runs every SQL of the SQL 3 deck (38) for real and saves what the student would see in tools/out.json.
     sudo -n dockerd &        (once, in the cloud container)
     uv run --with pyte python tools/demo.py
-Real Docker and the official postgres:18 image, with the class names of 35: container my-pg, password admin1234,
-database kant_shop. The tables come from ../sports.sql (sports, instructors, courses, members, enrollments), the
+Real Docker and the official postgres:18 image, with the class names of 35: container my-pg, password cafe1234,
+database shop_demo. The tables come from ../sports.sql (sports, instructors, courses, members, enrollments), the
 example database 38 to 41 share. psql runs in a pseudo-terminal of 160 columns and every SQL line is typed after the
 prompt shows, so the screen is what a student sees."""
 import json, os, shutil, subprocess, sys, time
@@ -15,8 +15,8 @@ HOME = "/home/kim"
 ENV = {"HOME": HOME, "NO_COLOR": "1"}
 OUT = {}
 PROMPT = rb"(=# |-# |'# |\(# |=> |: |\$ |# )$"
-RUN = "docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18"
-KS = "docker exec -it my-pg psql -U postgres -d kant_shop"
+RUN = "docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18"
+KS = "docker exec -it my-pg psql -U postgres -d shop_demo"
 
 
 def sh(cmd, cwd=HOME):
@@ -50,10 +50,10 @@ sh("docker rm -f $(docker ps -aq) 2>/dev/null")
 sh("docker volume rm $(docker volume ls -q) 2>/dev/null")
 shutil.copy(os.path.join(HERE, "..", "sports.sql"), os.path.join(HOME, "sports.sql"))
 
-# my-pg and kant_shop exist since 35 and 36
+# my-pg and shop_demo exist since 35 and 36
 sh(RUN)
 ready()
-sh("docker exec my-pg psql -U postgres -c 'CREATE DATABASE kant_shop;'")
+sh("docker exec my-pg psql -U postgres -c 'CREATE DATABASE shop_demo;'")
 
 # ---------- setup: load the class tables ----------
 rec("load", "docker cp sports.sql my-pg:/tmp/", tty=True)

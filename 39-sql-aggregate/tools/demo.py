@@ -3,8 +3,8 @@ student would see in tools/out.json.
     sudo -n dockerd &        (once, in the cloud container)
     uv run --with pyte python tools/demo.py              (all scenes)
     uv run --with pyte python tools/demo.py g-month      (only these scenes, merged into out.json)
-Real Docker and the official postgres:18 image, with the names of 35 (the class repo): container my-pg, password
-admin1234, database kant_shop. The tables are the class sports-center database of 38 to 41 (sports.sql in the chapter folder, made by
+Real Docker and the official postgres:18 image, with the names of 35 : container my-pg, password
+cafe1234, database shop_demo. The tables are the class sports-center database of 38 to 41 (sports.sql in the chapter folder, made by
 tools/make_sports.py with a fixed seed): sports, instructors, courses, members, enrollments. psql runs in a
 pseudo-terminal 160 columns wide and every statement is typed line by line after the prompt shows."""
 import json, os, subprocess, sys
@@ -19,8 +19,8 @@ OUTF = os.path.join(HERE, "out.json")
 ONLY = set(sys.argv[1:])
 OUT = json.load(open(OUTF)) if ONLY and os.path.exists(OUTF) else {}
 PROMPT = rb"(=# |-# |'# |\(# |=> |\$ |# )$"
-RUN = "docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 postgres:18"
-PSQL = "docker exec -it my-pg psql -U postgres -d kant_shop"
+RUN = "docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18"
+PSQL = "docker exec -it my-pg psql -U postgres -d shop_demo"
 
 
 def sh(cmd, stdin=None):
@@ -45,8 +45,8 @@ for _ in range(240):
         break
     subprocess.run("sleep 0.5", shell=True)
 subprocess.run("sleep 1", shell=True)
-sh('docker exec my-pg psql -U postgres -c "CREATE DATABASE kant_shop"')
-r = sh("docker exec -i my-pg psql -U postgres -d kant_shop -q -v ON_ERROR_STOP=1", open(os.path.join(HERE, "..", "sports.sql")).read())
+sh('docker exec my-pg psql -U postgres -c "CREATE DATABASE shop_demo"')
+r = sh("docker exec -i my-pg psql -U postgres -d shop_demo -q -v ON_ERROR_STOP=1", open(os.path.join(HERE, "..", "sports.sql")).read())
 if r.returncode:
     raise SystemExit(r.stderr)
 OUT["version"] = [{"cmd": "", "cwd": "~", "out": [sh('docker exec my-pg psql -U postgres -tAc "SELECT version()"').stdout.strip()]}]

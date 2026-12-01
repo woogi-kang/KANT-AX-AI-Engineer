@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds /home/kim like the course (kant/hello-uv from 09, kant/team-intro from 06) and runs
+# Builds /home/kim like the course (practice/hello-uv from 09, practice/team-intro from 06) and runs
 # every command the deck shows, so the slides carry real output.
 # Needs root (it makes /home/kim). Usage: bash tools/demo.sh > /tmp/path-help.log 2>&1
 set -u
@@ -8,7 +8,7 @@ unset VIRTUAL_ENV UV_NATIVE_TLS
 export HOME=/home/kim NO_COLOR=1 GIT_PAGER=cat PAGER=cat UV_CACHE_DIR=$(mktemp -d)
 [ -f /root/.ccr/ca-bundle.crt ] && export UV_SYSTEM_CERTS=1
 BARE=$(mktemp -d)/team-intro.git
-mkdir -p /home/kim/Desktop /home/kim/Documents /home/kim/kant
+mkdir -p /home/kim/Desktop /home/kim/Documents /home/kim/practice
 touch /home/kim/Desktop/photo.png /home/kim/Documents/report.pdf
 git config --global user.name kim
 git config --global user.email kim@example.com
@@ -17,7 +17,7 @@ git config --global pull.rebase false
 run() { echo; echo "\$ $*"; eval "$@" 2>&1; }
 
 # setup (not shown): hello-uv from 09, team-intro cloned from GitHub in 06
-cd /home/kim/kant
+cd /home/kim/practice
 uv init -q hello-uv
 (cd hello-uv && uv sync -q)
 rm -f hello-uv/uv.lock
@@ -29,7 +29,7 @@ echo "== part 1: moving around"
 cd /home/kim
 run pwd
 run ls
-run cd kant
+run cd practice
 run ls
 run cd hello-uv
 run ls
@@ -41,7 +41,7 @@ run 'cd ~'
 run pwd
 
 echo "== part 2: same command, different folder"
-cd /home/kim/kant
+cd /home/kim/practice
 run pwd
 run uv run main.py
 run git status
@@ -63,7 +63,7 @@ run rm -rf .git
 run git status
 
 echo "== part 3: names"
-cd /home/kim/kant/team-intro
+cd /home/kim/practice/team-intro
 run git remote -v
 run git branch
 run cd ../hello-uv
@@ -73,7 +73,7 @@ run uv -V
 run git push -h '|' head -1
 
 echo "== part 4: help"
-cd /home/kim/kant/hello-uv
+cd /home/kim/practice/hello-uv
 run ls --help '|' head -8
 run git --help
 run git commit -h

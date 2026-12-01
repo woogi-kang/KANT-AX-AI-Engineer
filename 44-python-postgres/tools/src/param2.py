@@ -1,7 +1,7 @@
 import psycopg
 from psycopg.rows import dict_row
 
-DSN = "host=localhost port=5432 dbname=kant_shop user=postgres password=admin1234"
+DSN = "host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234"
 SQL = "SELECT course_name, fee FROM courses WHERE fee BETWEEN %s AND %s ORDER BY fee"
 
 with psycopg.connect(DSN, row_factory=dict_row) as conn:

@@ -51,7 +51,7 @@ $ [~] cat ~/.gitconfig
 [rc=0]
 == part 3 clone
 
-$ [~/kant] gh repo clone kim/team-intro
+$ [~/practice] gh repo clone kim/team-intro
 Cloning into 'team-intro'...
 remote: Enumerating objects: 6, done.
 remote: Counting objects: 100% (6/6), done.
@@ -60,17 +60,17 @@ remote: Total 6 (delta 0), reused 0 (delta 0), pack-reused 0
 Unpacking objects: 100% (6/6), 512 bytes | 512.00 KiB/s, done.
 [rc=0]
 
-$ [~/kant/team-intro] git remote -v
+$ [~/practice/team-intro] git remote -v
 origin	https://github.com/kim/team-intro.git (fetch)
 origin	https://github.com/kim/team-intro.git (push)
 [rc=0]
 
-$ [~/kant/team-intro] git log --oneline
+$ [~/practice/team-intro] git log --oneline
 1baff03 (HEAD -> main, origin/main, origin/HEAD) feat: kim 소개 추가
 a2a187e docs: README 추가
 [rc=0]
 
-$ [~/kant/team-intro] gh repo view
+$ [~/practice/team-intro] gh repo view
 kim/team-intro
 No description provided
 
@@ -84,7 +84,7 @@ No description provided
 View this repository on GitHub: https://github.com/kim/team-intro
 [rc=0]
 
-$ [~/kant/team-intro] gh browse
+$ [~/practice/team-intro] gh browse
 Opening https://github.com/kim/team-intro in your browser.
 [rc=0]
 
@@ -98,28 +98,28 @@ kim/team-intro               public  about 3 minutes ago
 [rc=0]
 == part 4 create
 
-$ [~/kant/my-notes] git init
-Initialized empty Git repository in /home/kim/kant/my-notes/.git/
+$ [~/practice/my-notes] git init
+Initialized empty Git repository in /home/kim/practice/my-notes/.git/
 [rc=0]
 
-$ [~/kant/my-notes] echo '# my-notes' > README.md && git add README.md && git commit -m 'docs: README 추가'
+$ [~/practice/my-notes] echo '# my-notes' > README.md && git add README.md && git commit -m 'docs: README 추가'
 [main (root-commit) f5c3a4c] docs: README 추가
  1 file changed, 1 insertion(+)
  create mode 100644 README.md
 [rc=0]
 
-$ [~/kant/my-notes] gh repo create my-notes --public --source=. --remote=origin
+$ [~/practice/my-notes] gh repo create my-notes --public --source=. --remote=origin
 ✓ Created repository kim/my-notes on github.com
   https://github.com/kim/my-notes
 ✓ Added remote https://github.com/kim/my-notes.git
 [rc=0]
 
-$ [~/kant/my-notes] git remote -v
+$ [~/practice/my-notes] git remote -v
 origin	https://github.com/kim/my-notes.git (fetch)
 origin	https://github.com/kim/my-notes.git (push)
 [rc=0]
 
-$ [~/kant/my-notes] git push origin main
+$ [~/practice/my-notes] git push origin main
 Enumerating objects: 3, done.
 Counting objects: 100% (3/3), done.
 Writing objects: 100% (3/3), 230 bytes | 230.00 KiB/s, done.
@@ -177,19 +177,19 @@ kim/hello-git                public  about 3 minutes ago
 kim/team-intro               public  about 3 minutes ago
 [rc=0]
 
-$ [~/kant/my-notes] git push origin main
+$ [~/practice/my-notes] git push origin main
 fatal: repository 'https://github.com/kim/my-notes.git/' not found
 [rc=128]
 == part 6 simple
 
-$ [~/kant/team-intro] gh issue create --title "소개 페이지에 사진 넣기" --body "각자 사진 한 장씩 넣어요"
+$ [~/practice/team-intro] gh issue create --title "소개 페이지에 사진 넣기" --body "각자 사진 한 장씩 넣어요"
 
 Creating issue in kim/team-intro
 
 https://github.com/kim/team-intro/issues/1
 [rc=0]
 
-$ [~/kant/team-intro] gh issue list
+$ [~/practice/team-intro] gh issue list
 
 Showing 1 of 1 open issue in kim/team-intro
 
@@ -197,16 +197,16 @@ ID  TITLE                    LABELS  UPDATED
 #1  소개 페이지에 사진 넣기          less than a minute ago
 [rc=0]
 
-$ [~/kant/team-intro] git checkout -b feature/kim-hobby
+$ [~/practice/team-intro] git checkout -b feature/kim-hobby
 Switched to a new branch 'feature/kim-hobby'
 [rc=0]
 
-$ [~/kant/team-intro] echo '취미: 등산' >> kim.md && git add kim.md && git commit -m 'feat: kim 취미 추가'
+$ [~/practice/team-intro] echo '취미: 등산' >> kim.md && git add kim.md && git commit -m 'feat: kim 취미 추가'
 [feature/kim-hobby 8039736] feat: kim 취미 추가
  1 file changed, 1 insertion(+)
 [rc=0]
 
-$ [~/kant/team-intro] git push origin feature/kim-hobby
+$ [~/practice/team-intro] git push origin feature/kim-hobby
 Enumerating objects: 5, done.
 Counting objects: 100% (5/5), done.
 Delta compression using up to 4 threads
@@ -217,14 +217,14 @@ To https://github.com/kim/team-intro.git
  * [new branch]      feature/kim-hobby -> feature/kim-hobby
 [rc=0]
 
-$ [~/kant/team-intro] gh pr create --title "feat: kim 취미 추가" --body "kim.md에 취미를 적었어요"
+$ [~/practice/team-intro] gh pr create --title "feat: kim 취미 추가" --body "kim.md에 취미를 적었어요"
 
 Creating pull request for feature/kim-hobby into main in kim/team-intro
 
 https://github.com/kim/team-intro/pull/2
 [rc=0]
 
-$ [~/kant/team-intro] gh pr list
+$ [~/practice/team-intro] gh pr list
 
 Showing 1 of 1 open pull request in kim/team-intro
 
@@ -232,7 +232,7 @@ ID  TITLE                BRANCH             CREATED AT
 #2  feat: kim 취미 추가  feature/kim-hobby  less than a minute ago
 [rc=0]
 
-$ [~/kant/team-intro] gh pr view 2
+$ [~/practice/team-intro] gh pr view 2
 feat: kim 취미 추가 kim/team-intro#2
 Open • kim (kim) wants to merge 1 commit into main from feature/kim-hobby • less than a minute ago
 +1 -0 • No checks
@@ -244,16 +244,16 @@ Open • kim (kim) wants to merge 1 commit into main from feature/kim-hobby • 
 View this pull request on GitHub: https://github.com/kim/team-intro/pull/2
 [rc=0]
 
-$ [~/kant/team-intro] gh pr merge 2 --merge
+$ [~/practice/team-intro] gh pr merge 2 --merge
 ✓ Merged pull request kim/team-intro#2 (feat: kim 취미 추가)
 [rc=0]
 
-$ [~/kant/team-intro] git checkout main
+$ [~/practice/team-intro] git checkout main
 Switched to branch 'main'
 Your branch is up to date with 'origin/main'.
 [rc=0]
 
-$ [~/kant/team-intro] git pull origin main
+$ [~/practice/team-intro] git pull origin main
 remote: Enumerating objects: 1, done.
 remote: Counting objects: 100% (1/1), done.
 remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0
@@ -267,7 +267,7 @@ Fast-forward
  1 file changed, 1 insertion(+)
 [rc=0]
 
-$ [~/kant/team-intro] git log --oneline
+$ [~/practice/team-intro] git log --oneline
 5487d25 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #2 from kim/feature/kim-hobby
 8039736 (origin/feature/kim-hobby, feature/kim-hobby) feat: kim 취미 추가
 1baff03 feat: kim 소개 추가

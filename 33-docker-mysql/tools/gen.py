@@ -406,7 +406,7 @@ def yaml_html(line, marks=None):
 # ---------- pages the browser shows ----------
 def page_home(scale=1.0):
     s = scale
-    return (p(f"font-family:Tahoma, Verdana, Arial, sans-serif;font-size:{38 * s:.0f}px;font-weight:700;line-height:1.2;color:#111111", "KANT 카페")
+    return (p(f"font-family:Tahoma, Verdana, Arial, sans-serif;font-size:{38 * s:.0f}px;font-weight:700;line-height:1.2;color:#111111", "우리 카페")
             + p(f"font-size:{24 * s:.0f}px;line-height:1.4;color:#1A0DAB;text-decoration:underline", "메뉴 보기")
             + p(f"font-size:{24 * s:.0f}px;line-height:1.4;color:#1A0DAB;text-decoration:underline", "주문하기"))
 
@@ -581,7 +581,7 @@ def session(scene, k=0, keep=None):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#7FD1C8", "KANT AX/AI 엔지니어 트랙 · 33"),
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#7FD1C8", "풀스택 AI/AX 엔지니어 · 33"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">Docker 3</h1>',
        p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "MySQL 컨테이너로<br>데이터베이스 쓰기"),
        p("position:absolute;left:128px;top:680px;font-size:32px;line-height:1.5;color:#BFC6D4", "주문을 표에 담고, 지워도 남게 해요")]

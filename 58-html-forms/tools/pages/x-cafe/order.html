@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>카페 하루 주문</title>
+  </head>
+  <body>
+    <p>
+      <a href="index.html">홈</a> | <a href="menu.html">메뉴</a> |
+      <a href="location.html">오시는 길</a> |
+      <a href="order.html">주문하기</a>
+    </p>
+    <h1>카페 하루 주문서</h1>
+    <form action="thanks.html">
+      <p>
+        <label for="menu">메뉴</label>
+        <select id="menu" name="menu">
+          <option value="americano">아메리카노 4000원</option>
+          <option value="latte">카페라테 4500원</option>
+        </select>
+      </p>
+      <p>
+        크기
+        <label>
+          <input type="radio" name="size" value="regular" checked />
+          보통
+        </label>
+        <label><input type="radio" name="size" value="large" /> 크게</label>
+      </p>
+      <p>
+        추가
+        <label><input type="checkbox" name="add" value="shot" /> 샷</label>
+        <label><input type="checkbox" name="add" value="syrup" /> 시럽</label>
+      </p>
+      <p>
+        <label for="qty">수량</label>
+        <input type="number" id="qty" name="qty" min="1" max="10" value="1" />
+      </p>
+      <p>
+        <label for="day">찾으러 갈 날</label>
+        <input type="date" id="day" name="day" required />
+      </p>
+      <p><button>주문하기</button></p>
+    </form>
+  </body>
+</html>

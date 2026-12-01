@@ -82,8 +82,8 @@ Claude Code는 유료 구독이나 API 키가 있어야 로그인돼요. 설치�
 ### 1. 연습 프로젝트 만들기
 
 ```bash
-mkdir -p ~/kant
-cd ~/kant
+mkdir -p ~/practice
+cd ~/practice
 uv init cafe-order
 cd cafe-order
 ```

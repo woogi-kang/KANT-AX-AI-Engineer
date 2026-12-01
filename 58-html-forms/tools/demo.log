@@ -1,0 +1,52 @@
+[why-about] http://127.0.0.1:3000/about.html
+[min-0] http://127.0.0.1:3000/contact.html
+[min-1] http://127.0.0.1:3000/contact.html
+[min-2] http://127.0.0.1:3000/thanks.html?nickname=haneul
+[name-1] http://127.0.0.1:3000/contact.html
+[name-2] http://127.0.0.1:3000/thanks.html?nickname=haneul&city=seoul
+[ph-1] http://127.0.0.1:3000/contact.html
+[ph-2] http://127.0.0.1:3000/thanks.html?nickname=&city=seoul
+[pw-1] http://127.0.0.1:3000/contact.html
+[pw-2] http://127.0.0.1:3000/thanks.html?id=haneul&pw=sky1234
+[email-1] http://127.0.0.1:3000/contact.html
+[email-1] validationMessage: 이메일 주소에 '@'를 포함해 주세요. 'haneul'에 '@'가 없습니다.
+[email-2] http://127.0.0.1:3000/thanks.html?email=haneul%40example.com
+[num-1] http://127.0.0.1:3000/order.html
+[num-1] validationMessage: 값은 10 이하여야 합니다.
+[date-1] http://127.0.0.1:3000/order.html
+[date-1b] http://127.0.0.1:3000/order.html
+[date-2] http://127.0.0.1:3000/thanks.html?qty=2&day=2026-12-05
+[label-0] http://127.0.0.1:3000/contact.html
+[label-1] http://127.0.0.1:3000/contact.html
+[label-1] focused: email
+[check-1] http://127.0.0.1:3000/contact.html
+[check-2] http://127.0.0.1:3000/thanks.html?like=ai&like=web
+[radio-0] http://127.0.0.1:3000/order.html
+[radio-1] http://127.0.0.1:3000/order.html
+[radio-2] http://127.0.0.1:3000/thanks.html?size=large
+[select-1] http://127.0.0.1:3000/order.html
+[select-2] http://127.0.0.1:3000/order.html
+[select-3] http://127.0.0.1:3000/thanks.html?menu=latte
+[textarea-1] http://127.0.0.1:3000/contact.html
+[textarea-2] http://127.0.0.1:3000/thanks.html?msg=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%0D%0A%EA%B0%99%EC%9D%B4+%EA%B3%B5%EB%B6%80%ED%95%B4%EC%9A%94
+[req-1] http://127.0.0.1:3000/contact.html
+[req-1] validationMessage: 이 입력란을 작성하세요.
+[req-2] http://127.0.0.1:3000/contact.html
+[req-2] validationMessage: 다음 옵션 중 하나를 선택하세요.
+[req-3] http://127.0.0.1:3000/thanks.html?nickname=haneul&reply=email
+[get-1] http://127.0.0.1:3000/contact.html
+[get-2] http://127.0.0.1:3000/thanks.html?nickname=%ED%95%98%EB%8A%98&city=new+york
+[e-radio] http://127.0.0.1:3000/order.html
+[e-label] http://127.0.0.1:3000/contact.html
+[e-label] focused: BODY
+[e-name-1] http://127.0.0.1:3000/contact.html
+[e-name-2] http://127.0.0.1:3000/thanks.html?city=seoul
+[e-value] http://127.0.0.1:3000/thanks.html?like=on
+[e-outside] http://127.0.0.1:3000/contact.html
+[x-contact-1] http://127.0.0.1:3000/contact.html
+[x-contact-2] http://127.0.0.1:3000/thanks.html?name=%EB%B0%95%EC%A7%80%EC%88%98&email=jisu%40example.com&topic=study&reply=yes&msg=%EA%B0%99%EC%9D%B4+HTML+%EA%B3%B5%EB%B6%80%ED%95%B4%EC%9A%94
+[x-cafe-0] http://127.0.0.1:3000/order.html
+[x-cafe-req] http://127.0.0.1:3000/order.html
+[x-cafe-req] validationMessage: 이 입력란을 작성하세요.
+[x-cafe-1] http://127.0.0.1:3000/order.html
+[x-cafe-2] http://127.0.0.1:3000/thanks.html?menu=latte&size=large&add=shot&qty=2&day=2026-12-05

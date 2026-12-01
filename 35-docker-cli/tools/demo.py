@@ -1,9 +1,9 @@
 """Runs every command of the Docker CLI deck (35) for real and saves what the student would see in tools/out.json.
     sudo -n dockerd &        (once, in the cloud container)
     uv run --with pyte python tools/demo.py
-Real Docker and the official postgres:18 image. The example names are the class ones (IndieGameMaker/kant_docker):
-container my-pg, password admin1234, database kant_shop, table product, volume pgdata. The student works in
-~/kant-shop, where kant_shop.sql (the class file) and compose.yaml sit."""
+Real Docker and the official postgres:18 image. The example names are the class ones:
+container my-pg, password cafe1234, database shop_demo, table product, volume pgdata. The student works in
+~/shop-demo, where shop_demo.sql (the class file) and compose.yaml sit."""
 import json, os, pty, select, shutil, signal, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -13,15 +13,15 @@ import pyte  # noqa: E402
 from files import SQL, COMPOSE, COMPOSE_NONAME, COMPOSE_FOUR, COMPOSE_TAB, COMPOSE_MIX, COMPOSE_COLON  # noqa: E402
 
 HOME = "/home/kim"
-KS = f"{HOME}/kant-shop"
+KS = f"{HOME}/shop-demo"
 ENV = {"HOME": HOME, "NO_COLOR": "1"}
 OUT = {}
 PROMPT = rb"(=# |-# |=> |: |\$ |# )$"
-RUN = "docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 postgres:18"
-RUN3 = "docker run -d --name my-pg \\\n-e POSTGRES_PASSWORD=admin1234 \\\n-p 5432:5432 postgres:18"
-RUNSP = "docker run -d --name my-pg \\ \n-e POSTGRES_PASSWORD=admin1234 \\\n-p 5432:5432 postgres:18"
-RUNV = "docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18"
-SEL = 'docker exec -it my-pg psql -U postgres -d kant_shop -c "SELECT * FROM product"'
+RUN = "docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18"
+RUN3 = "docker run -d --name my-pg \\\n-e POSTGRES_PASSWORD=cafe1234 \\\n-p 5432:5432 postgres:18"
+RUNSP = "docker run -d --name my-pg \\ \n-e POSTGRES_PASSWORD=cafe1234 \\\n-p 5432:5432 postgres:18"
+RUNV = "docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18"
+SEL = 'docker exec -it my-pg psql -U postgres -d shop_demo -c "SELECT * FROM product"'
 
 
 def sh(cmd, cwd=KS):
@@ -104,7 +104,7 @@ shutil.rmtree(KS, ignore_errors=True)
 os.makedirs(KS)
 clean()
 sh("docker rmi postgres:18")
-write("kant_shop.sql", SQL)
+write("shop_demo.sql", SQL)
 
 # ---------- part 2: images and containers ----------
 rec("pull", "docker pull postgres:18", tty=True, cols=80)
@@ -115,7 +115,7 @@ ready()
 rec("ps", "docker ps")
 rec("container-ls", "docker container ls")
 rec("conflict", RUN)
-rec("port", "docker run -d --name my-pg2 -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 postgres:18")
+rec("port", "docker run -d --name my-pg2 -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18")
 rec("port-ps", "docker ps -a")
 sh("docker rm my-pg2")
 rec("stop", "docker stop my-pg")
@@ -143,17 +143,17 @@ sh("docker rm -f my-pg")
 rec("run-again", RUN)
 ready()
 rec("ls-before", "docker exec my-pg ls /tmp")
-rec("cp", "docker cp kant_shop.sql my-pg:/tmp/kant_shop.sql", tty=True)
+rec("cp", "docker cp shop_demo.sql my-pg:/tmp/shop_demo.sql", tty=True)
 rec("ls-after", "docker exec my-pg ls /tmp")
-rec("cp-typo", "docker cp kant_shop.sq my-pg:/tmp/kant_shop.sql")
-rec("cp-out", "docker cp my-pg:/tmp/kant_shop.sql ./copy.sql", tty=True)
+rec("cp-typo", "docker cp shop_demo.sq my-pg:/tmp/shop_demo.sql")
+rec("cp-out", "docker cp my-pg:/tmp/shop_demo.sql ./copy.sql", tty=True)
 rec("cp-out-ls", "ls", tty=True)
 os.remove(os.path.join(KS, "copy.sql"))
-rec("f", "docker exec -it my-pg psql -U postgres -f /tmp/kant_shop.sql", tty=True)
-rec("it-redirect", "docker exec -it my-pg psql -U postgres < kant_shop.sql", tty=True)
-rec("i-redirect", "docker exec -i my-pg psql -U postgres < kant_shop.sql", tty=True)
+rec("f", "docker exec -it my-pg psql -U postgres -f /tmp/shop_demo.sql", tty=True)
+rec("it-redirect", "docker exec -it my-pg psql -U postgres < shop_demo.sql", tty=True)
+rec("i-redirect", "docker exec -i my-pg psql -U postgres < shop_demo.sql", tty=True)
 rec("sel", SEL, tty=True)
-rec("enter", "docker exec -it my-pg psql -U postgres -d kant_shop", inputs=["\\dt", "\\d product", "\\q"])
+rec("enter", "docker exec -it my-pg psql -U postgres -d shop_demo", inputs=["\\dt", "\\d product", "\\q"])
 rec("bash", "docker exec -it my-pg bash", inputs=["ls /tmp", "exit"])
 rec("help", "docker cp --help")
 sh("docker rm -f my-pg")
@@ -166,7 +166,7 @@ rec("v-ls", "docker volume ls")
 rec("v-inspect", "docker volume inspect pgdata")
 rec("v-run", RUNV)
 ready()
-rec("v-load", "docker exec -i my-pg psql -U postgres < kant_shop.sql", tty=True)
+rec("v-load", "docker exec -i my-pg psql -U postgres < shop_demo.sql", tty=True)
 rec("v-rm-used", "docker volume rm pgdata")
 rec("v-gone", "docker stop my-pg")
 rec("v-gone", "docker rm my-pg")
@@ -184,8 +184,8 @@ rec("c-up", "docker compose up -d", tty=True, cols=80)
 ready()
 rec("c-ps", "docker compose ps")
 rec("c-dps", "docker ps")
-rec("c-load", "docker exec -i my-pg psql -U postgres < kant_shop.sql", tty=True)
-rec("c-exec", 'docker compose exec db psql -U postgres -d kant_shop -c "SELECT * FROM product"')
+rec("c-load", "docker exec -i my-pg psql -U postgres < shop_demo.sql", tty=True)
+rec("c-exec", 'docker compose exec db psql -U postgres -d shop_demo -c "SELECT * FROM product"')
 rec("c-logs", "docker compose logs --tail 3")
 rec_ctrl_c("c-logs-f", "docker compose logs -f --tail 2", "ready to accept connections\r\n", cols=160)
 rec("c-stop", "docker compose stop", tty=True, cols=80)
@@ -199,7 +199,7 @@ rec("c-down", "docker compose down", tty=True, cols=80)
 rec("c-vol", "docker volume ls")
 rec("c-up2", "docker compose up -d", tty=True, cols=80)
 ready(fresh=False)
-rec("c-kept", 'docker compose exec db psql -U postgres -d kant_shop -c "SELECT * FROM product"')
+rec("c-kept", 'docker compose exec db psql -U postgres -d shop_demo -c "SELECT * FROM product"')
 rec("c-downv", "docker compose down -v", tty=True, cols=80)
 rec("c-vol2", "docker volume ls")
 
@@ -226,7 +226,7 @@ write("compose.yaml", COMPOSE)
 # the whole class flow with compose, then clean up
 rec("e-up", "docker compose up -d", tty=True, cols=80)
 ready()
-rec("e-load", "docker exec -i my-pg psql -U postgres < kant_shop.sql", tty=True)
+rec("e-load", "docker exec -i my-pg psql -U postgres < shop_demo.sql", tty=True)
 rec("e-sel", SEL, tty=True)
 rec("e-down", "docker compose down -v", tty=True, cols=80)
 rec("e-psa", "docker ps -a")
