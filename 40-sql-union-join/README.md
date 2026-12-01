@@ -25,7 +25,7 @@
 | 할 일 | 챕터 |
 | --- | :---: |
 | `postgres:18` 컨테이너 켜기, `psql`로 들어가기, `\dt` `\q` | 34 |
-| 컨테이너 `my-pg`, 데이터베이스 `kant_shop`, `docker cp`, `psql -f` | 35 |
+| 컨테이너 `my-pg`, 데이터베이스 `shop_demo`, `docker cp`, `psql -f` | 35 |
 | `SELECT`, `WHERE`, `AS`, `ORDER BY`, `IS NULL`, `DISTINCT`, `COUNT(*)` | 36 |
 | 기본 키와 외래 키(`REFERENCES`) | 37 |
 | 13의 리스트 더하기, 15의 딕셔너리와 `get()`, 16의 집합 합치기 | 13, 15, 16 |
@@ -34,8 +34,8 @@
 
 ```bash
 docker cp sports.sql my-pg:/tmp/
-docker exec -it my-pg psql -U postgres -d kant_shop -f /tmp/sports.sql
-docker exec -it my-pg psql -U postgres -d kant_shop
+docker exec -it my-pg psql -U postgres -d shop_demo -f /tmp/sports.sql
+docker exec -it my-pg psql -U postgres -d shop_demo
 ```
 
 | 표 | 별명 | 줄 수 | 열 |
