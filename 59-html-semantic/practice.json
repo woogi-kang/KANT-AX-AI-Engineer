@@ -1,0 +1,55 @@
+{
+  "v": 1,
+  "kind": "html",
+  "source": "수업 덱의 코드를 브라우저 안에서 바로 고쳐 보는 칸이에요",
+  "cells": [
+    {
+      "id": "h59a",
+      "page": 5,
+      "part": "1. div와 이름 있는 태그",
+      "title": "div로만 묶은 페이지",
+      "goal": "화면은 칸이 없어도 똑같아 보여요. 끝 태그가 전부 </div>라 읽기 어려워요.",
+      "code": "<div>\n  <div>\n    <h1>김하늘</h1>\n  </div>\n  <div>\n    <p>본문</p>\n  </div>\n  <div>\n    <p>&copy; 2026 김하늘</p>\n  </div>\n</div>\n"
+    },
+    {
+      "id": "h59b",
+      "page": 11,
+      "part": "1. div와 이름 있는 태그",
+      "title": "가장 작은 칸 나누기",
+      "goal": "div를 header, main, footer로 바꿔 보세요. 화면은 그대로예요.",
+      "code": "<header>\n  <h1>김하늘</h1>\n</header>\n<main>\n  <p>본문</p>\n</main>\n<footer>\n  <p>&copy; 2026 김하늘</p>\n</footer>\n"
+    },
+    {
+      "id": "h59c",
+      "page": 19,
+      "part": "2. 칸 태그 하나씩",
+      "title": "프로필 페이지를 칸으로 나누기",
+      "goal": "article이나 aside를 지우고 화면이 바뀌는지 봐요. 칸 태그는 화면을 바꾸지 않아요.",
+      "code": "<header>\n  <h1>김하늘</h1>\n  <nav>\n    <ul>\n      <li><a href=\"index.html\">홈</a></li>\n      <li><a href=\"about.html\">소개</a></li>\n    </ul>\n  </nav>\n</header>\n<main>\n  <section>\n    <h2>할 줄 아는 것</h2>\n    <ul>\n      <li>파이썬</li>\n      <li>SQL</li>\n    </ul>\n  </section>\n  <article>\n    <h2>첫 블로그 글</h2>\n    <p>오늘 HTML을 배웠어요.</p>\n  </article>\n  <aside>\n    <p>덤: 좋아하는 말은 한 걸음부터</p>\n  </aside>\n</main>\n<footer>\n  <p>&copy; 2026 김하늘</p>\n</footer>\n"
+    },
+    {
+      "id": "h59d",
+      "page": 21,
+      "part": "3. 속성",
+      "title": "id와 class",
+      "goal": "id는 페이지에서 하나, class는 여러 태그가 같이 써요. 이름 붙여 두기만 하고 화면은 안 바뀌어요.",
+      "code": "<h2 id=\"contact\">연락처</h2>\n<p class=\"note\">같은 class를 여러 곳에 쓸 수 있어요.</p>\n<p class=\"note\">두 번째 문단이에요.</p>\n"
+    },
+    {
+      "id": "h59e",
+      "page": 26,
+      "part": "4. 오류",
+      "title": "main을 두 번 쓰면",
+      "goal": "main을 하나만 남기세요. 화면은 같지만 검사기가 오류로 알려 줘요.",
+      "code": "<main>\n  <p>첫째 주인공 내용</p>\n</main>\n<main>\n  <p>둘째 주인공 내용</p>\n</main>\n"
+    },
+    {
+      "id": "h59f",
+      "page": 34,
+      "part": "5. 실제 상황",
+      "title": "카페 하루 첫 페이지",
+      "goal": "메뉴를 하나 더 article로 넣어 보세요.",
+      "code": "<header>\n  <h1>카페 하루</h1>\n</header>\n<main>\n  <section>\n    <h2>메뉴</h2>\n    <article>\n      <h3>라떼</h3>\n      <p>4,500원</p>\n    </article>\n    <article>\n      <h3>아메리카노</h3>\n      <p>3,500원</p>\n    </article>\n  </section>\n</main>\n<footer>\n  <p>&copy; 2026 카페 하루</p>\n</footer>\n"
+    }
+  ]
+}

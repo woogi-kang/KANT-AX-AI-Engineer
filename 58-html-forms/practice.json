@@ -1,0 +1,79 @@
+{
+  "v": 1,
+  "kind": "html",
+  "source": "수업 덱의 코드를 브라우저 안에서 바로 고쳐 보는 칸이에요",
+  "cells": [
+    {
+      "id": "h58a",
+      "page": 7,
+      "part": "1. 폼과 input",
+      "title": "가장 작은 폼",
+      "goal": "이 칸에서는 보내기가 막혀 있어요(안전을 위해서예요). 내 컴퓨터에서는 주소가 thanks.html?nickname=…으로 바뀌어요.",
+      "code": "<form action=\"thanks.html\">\n  <input type=\"text\" name=\"nickname\" />\n  <button>보내기</button>\n</form>\n"
+    },
+    {
+      "id": "h58b",
+      "page": 10,
+      "part": "1. 폼과 input",
+      "title": "placeholder와 value",
+      "goal": "placeholder는 흐린 안내 글이고, value는 미리 적어 둔 값이에요.",
+      "code": "<form action=\"thanks.html\">\n  <input type=\"text\" name=\"nickname\" placeholder=\"별명을 적어요\" />\n  <input type=\"text\" name=\"city\" value=\"서울\" />\n  <button>보내기</button>\n</form>\n"
+    },
+    {
+      "id": "h58c",
+      "page": 12,
+      "part": "1. 폼과 input",
+      "title": "email, number, date",
+      "goal": "email 칸에 @ 없이 적고 보내기를 눌러 보세요. 이 칸은 보내기가 막혀서 말풍선만 볼 수 있을 수 있어요.",
+      "code": "<form action=\"thanks.html\">\n  <input type=\"email\" name=\"mail\" />\n  <input type=\"number\" name=\"age\" min=\"1\" max=\"100\" />\n  <input type=\"date\" name=\"day\" />\n  <button>보내기</button>\n</form>\n"
+    },
+    {
+      "id": "h58d",
+      "page": 15,
+      "part": "1. 폼과 input",
+      "title": "label의 for와 input의 id",
+      "goal": "글자 '별명'을 눌러 보세요. 칸이 선택돼요. for와 id를 다르게 하면 안 돼요.",
+      "code": "<label for=\"nick\">별명</label>\n<input type=\"text\" id=\"nick\" name=\"nickname\" />\n"
+    },
+    {
+      "id": "h58e",
+      "page": 17,
+      "part": "2. 고르는 칸",
+      "title": "checkbox는 여러 개",
+      "goal": "체크 칸을 눌러 보세요. 같은 name에 value만 달라요.",
+      "code": "<label><input type=\"checkbox\" name=\"like\" value=\"py\" /> 파이썬</label>\n<label><input type=\"checkbox\" name=\"like\" value=\"sql\" /> SQL</label>\n<label><input type=\"checkbox\" name=\"like\" value=\"html\" /> HTML</label>\n"
+    },
+    {
+      "id": "h58f",
+      "page": 18,
+      "part": "2. 고르는 칸",
+      "title": "radio는 하나만",
+      "goal": "name을 서로 다르게 바꿔 보세요. 둘 다 고를 수 있게 돼요.",
+      "code": "<label><input type=\"radio\" name=\"level\" value=\"basic\" checked /> 입문</label>\n<label><input type=\"radio\" name=\"level\" value=\"mid\" /> 중급</label>\n"
+    },
+    {
+      "id": "h58g",
+      "page": 19,
+      "part": "2. 고르는 칸",
+      "title": "select와 option",
+      "goal": "보이는 글자와 value가 다른 것을 봐요.",
+      "code": "<select name=\"drink\">\n  <option value=\"latte\">라떼</option>\n  <option value=\"americano\">아메리카노</option>\n</select>\n"
+    },
+    {
+      "id": "h58h",
+      "page": 20,
+      "part": "2. 고르는 칸",
+      "title": "textarea",
+      "goal": "rows와 cols를 바꿔 보세요.",
+      "code": "<textarea name=\"msg\" rows=\"4\" cols=\"30\">여러 줄을\n적을 수 있어요.</textarea>\n"
+    },
+    {
+      "id": "h58i",
+      "page": 31,
+      "part": "3. 실제 상황",
+      "title": "프로필 메시지 보내기",
+      "goal": "칸 하나를 더 넣어 보세요.",
+      "code": "<h1>메시지 보내기</h1>\n<form action=\"thanks.html\">\n  <p>\n    <label for=\"nick\">별명</label>\n    <input type=\"text\" id=\"nick\" name=\"nickname\" required />\n  </p>\n  <p>\n    <label for=\"msg\">메시지</label><br />\n    <textarea id=\"msg\" name=\"msg\" rows=\"4\" cols=\"30\"></textarea>\n  </p>\n  <button>보내기</button>\n</form>\n"
+    }
+  ]
+}
