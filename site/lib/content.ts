@@ -5,7 +5,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 export const ROOT = path.resolve(process.cwd(), "..");
-export const REPO_URL = "https://github.com/woogi-kang/KANT-AX-AI-Engineer";
+export const REPO_URL = "https://github.com/woogi-kang/fullstack-ax-ai-engineer";
 
 import { TRACKS, LEVELS, type TrackName, type TrackKey, type LevelName } from "./meta";
 export { TRACKS, LEVELS, type TrackName, type TrackKey, type LevelName };
