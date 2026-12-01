@@ -1,0 +1,124 @@
+
+$ python3 tools/pages.py tools/pages
+29 pages
+
+$ prettier --version
+3.8.1
+
+# messy.html before Prettier
+<ul>
+<li>파이썬
+<ul>
+<li>pandas</li>
+<li>scikit-learn</li>
+</ul>
+</li>
+<li>SQL</li>
+</ul>
+
+$ prettier --write tools/pages/*.html
+tools/pages/colspan.html 34ms
+tools/pages/e-li.html 3ms
+tools/pages/e-rowspan.html 5ms
+tools/pages/e-short.html 3ms
+tools/pages/e-tabletext.html 2ms
+tools/pages/e-ultext.html 2ms
+tools/pages/li-tags.html 2ms
+tools/pages/messy.html 1ms
+tools/pages/nested-ol.html 3ms
+tools/pages/nested.html 2ms
+tools/pages/nested3.html 2ms
+tools/pages/ol-insert.html 2ms
+tools/pages/ol-start.html 2ms
+tools/pages/ol.html 1ms
+tools/pages/rowspan.html 2ms
+tools/pages/table-3x3.html 3ms
+tools/pages/table-caption.html 2ms
+tools/pages/table-min.html 2ms
+tools/pages/table-th.html 2ms
+tools/pages/table-thead.html 3ms
+tools/pages/ul-ol.html 2ms
+tools/pages/ul.html 2ms
+tools/pages/why-br.html 2ms
+tools/pages/why-space.html 2ms
+tools/pages/why-table.html 3ms
+tools/pages/why-ul.html 2ms
+tools/pages/x-cafe.html 5ms
+tools/pages/x-menu-new.html 2ms
+tools/pages/x-menu-old.html 2ms
+tools/pages/x-profile.html 4ms
+
+# messy.html after Prettier
+<ul>
+  <li>
+    파이썬
+    <ul>
+      <li>pandas</li>
+      <li>scikit-learn</li>
+    </ul>
+  </li>
+  <li>SQL</li>
+</ul>
+
+$ node -e "console.log(require('playwright/package.json').version)"
+1.63.0
+
+$ node tools/shoot.js tools/pages tools/img
+colspan 640 110
+e-li 640 163
+e-rowspan 640 110
+e-short 640 110
+e-tabletext 640 106
+e-ultext 640 112
+li-tags 640 112
+nested-ol 640 219
+nested 640 243
+nested3 640 112
+ol-insert 640 195
+ol-start 640 294
+ol 640 171
+rowspan 640 110
+table-3x3 640 110
+table-caption 640 134
+table-min 640 82
+table-th 640 110
+table-thead 640 134
+ul-ol 640 318
+ul 640 112
+why-br 640 171
+why-space 640 171
+why-table 640 177
+why-ul 640 171
+x-cafe 640 466
+x-menu-new 640 225
+x-menu-old 640 177
+x-profile 640 625
+
+$ python3 -c "import pandas; print('pandas', pandas.__version__)"
+pandas 3.0.5
+
+$ python3 tools/frame.py
+        1교시  2교시
+월요일     파이썬  SQL
+화요일  Docker  파이썬
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>1교시</th>
+      <th>2교시</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>월요일</th>
+      <td>파이썬</td>
+      <td>SQL</td>
+    </tr>
+    <tr>
+      <th>화요일</th>
+      <td>Docker</td>
+      <td>파이썬</td>
+    </tr>
+  </tbody>
+</table>

@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/56-html-links-images/html-links-images-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/56-html-links-images/html-links-images-slides.pdf) | [55 · HTML 2: 글자 태그](../55-html-text) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/56-html-links-images/html-links-images-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/56-html-links-images/html-links-images-slides.pdf) | [55 · HTML 2: 글자 태그](../55-html-text) | [57 · HTML 4: 목록과 표](../57-html-lists-tables) |
 
 <!-- /curriculum:top -->
 
@@ -243,6 +243,6 @@ node ../tools/export.js slides html-links-images-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 55 · HTML 2: 글자 태그](../55-html-text) · [커리큘럼](../README.md)
+[← 이전: 55 · HTML 2: 글자 태그](../55-html-text) · [커리큘럼](../README.md) · [다음: 57 · HTML 4: 목록과 표 →](../57-html-lists-tables)
 
 <!-- /curriculum:nav -->
