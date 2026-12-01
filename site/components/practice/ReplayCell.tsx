@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CornerDownLeft, RotateCcw, Presentation, Lightbulb, ListChecks } from "lucide-react";
 
-export type Step = { cmd: string; out: string[]; cwd?: string; note?: string };
+export type Step = { cmd: string; out: string[]; cwd?: string; note?: string; ps?: string };
 export type ReplayView = { id: string; page?: number; title?: string; steps: Step[]; diff?: string };
 
 // 띄어쓰기 수와 앞뒤 빈칸은 보지 않아요.
@@ -18,6 +18,7 @@ export default function ReplayCell({ cell }: { cell: ReplayView }) {
   const [text, setText] = useState("");
   const [miss, setMiss] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const area = useRef<HTMLTextAreaElement>(null);
   const screen = useRef<HTMLPreElement>(null);
   // 명령 없이 출력만 있는 단계(cmd가 빈 것)는 저절로 지나가요.
   useEffect(() => {
@@ -29,7 +30,9 @@ export default function ReplayCell({ cell }: { cell: ReplayView }) {
   }, [n]);
   const cur = steps[n];
   const done = n >= steps.length;
-  const prompt = (s: Step) => `${s.cwd ? s.cwd + " " : ""}$ `;
+  // ps는 mysql>, cafe=#처럼 클라이언트 프롬프트를 그대로 보여 줄 때 써요.
+  const prompt = (s: Step) => (s.ps ? `${s.ps} ` : `${s.cwd ? s.cwd + " " : ""}$ `);
+  const multi = !!cur && cur.cmd.includes("\n");
 
   const enter = () => {
     if (!cur) return;
@@ -75,6 +78,7 @@ export default function ReplayCell({ cell }: { cell: ReplayView }) {
                 {"\n"}
               </span>
             ))}
+            {s.note && <span className="m">{`# ${s.note}\n`}</span>}
           </span>
         ))}
         {done ? (
@@ -93,22 +97,46 @@ export default function ReplayCell({ cell }: { cell: ReplayView }) {
             enter();
           }}
         >
-          <span aria-hidden="true">$</span>
-          <input
-            ref={input}
-            value={text}
-            onChange={(e) => {
-              setText(e.target.value);
-              setMiss(false);
-            }}
-            aria-label={`명령 ${n + 1} 입력`}
-            placeholder="명령을 쳐 보세요"
-            autoCapitalize="off"
-            autoCorrect="off"
-            autoComplete="off"
-            spellCheck={false}
-            enterKeyHint="send"
-          />
+          <span aria-hidden="true">{cur?.ps ? ">" : "$"}</span>
+          {multi ? (
+            <textarea
+              ref={area}
+              value={text}
+              rows={Math.min(8, cur.cmd.split("\n").length + 1)}
+              onChange={(e) => {
+                setText(e.target.value);
+                setMiss(false);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+                  e.preventDefault();
+                  enter();
+                }
+              }}
+              aria-label={`명령 ${n + 1} 입력`}
+              placeholder="여러 줄을 쳐 보세요. Ctrl+Enter(Mac은 Cmd+Enter)로 실행해요."
+              autoCapitalize="off"
+              autoCorrect="off"
+              autoComplete="off"
+              spellCheck={false}
+            />
+          ) : (
+            <input
+              ref={input}
+              value={text}
+              onChange={(e) => {
+                setText(e.target.value);
+                setMiss(false);
+              }}
+              aria-label={`명령 ${n + 1} 입력`}
+              placeholder="명령을 쳐 보세요"
+              autoCapitalize="off"
+              autoCorrect="off"
+              autoComplete="off"
+              spellCheck={false}
+              enterKeyHint="send"
+            />
+          )}
           <button type="submit" className="btn pri" aria-label="실행">
             <CornerDownLeft aria-hidden="true" />
           </button>
@@ -122,7 +150,7 @@ export default function ReplayCell({ cell }: { cell: ReplayView }) {
             onClick={() => {
               setText(cur.cmd);
               setMiss(false);
-              input.current?.focus();
+              (input.current ?? area.current)?.focus();
             }}
           >
             <Lightbulb aria-hidden="true" />

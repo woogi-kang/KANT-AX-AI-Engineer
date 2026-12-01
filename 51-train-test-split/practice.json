@@ -1,0 +1,823 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "51-train-test-split/tools/demo.log(tools/demo.sh로 실제 uv와 Jupyter 커널에서 실행한 출력)",
+ "cells": [
+  {
+   "id": "setup",
+   "page": 3,
+   "title": "필요한 패키지를 설치해요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "cd ml-basics",
+     "out": []
+    }
+   ]
+  },
+  {
+   "id": "main-1",
+   "page": 4,
+   "title": "맨 위 셀은 50과 같은 학생 10명, 같은 X와 y예요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.linear_model import LinearRegression, SGDRegressor\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score",
+     "out": []
+    },
+    {
+     "cmd": "df = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52]\n})\nfeatures = [\"study_hours\", \"sleep_hours\", \"practice_count\"]\nX = df[features]\ny = df[\"score\"]",
+     "out": []
+    },
+    {
+     "cmd": "df",
+     "out": [
+      "   study_hours  sleep_hours  practice_count  score",
+      "0            1            6              10     47",
+      "1            2            8              15     58",
+      "2            3            5              20     60",
+      "3            4            7              25     76",
+      "4            5            8              30     87",
+      "5            2            5              12     49",
+      "6            3            8              28     73",
+      "7            5            6              22     77",
+      "8            4            6              32     79",
+      "9            1            8               8     52"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-2",
+   "page": 5,
+   "title": "50의 R² 0.99는 학습한 10명으로 다시 친 시험이에요",
+   "part": "1 · 왜 필요한가",
+   "steps": [
+    {
+     "cmd": "model = LinearRegression()\nmodel.fit(X, y)\ny_pred = model.predict(X)\nprint(f\"MAE: {mean_absolute_error(y, y_pred):.4f}\")\nprint(f\"R2: {r2_score(y, y_pred):.4f}\")",
+     "out": [
+      "MAE: 1.1739",
+      "R2: 0.9900"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-5",
+   "page": 7,
+   "title": "나누기는 X와 y를 만든 뒤, fit 하기 전에 해요",
+   "part": "1 · 왜 필요한가",
+   "steps": [
+    {
+     "cmd": "X_test",
+     "out": [
+      "   study_hours  sleep_hours  practice_count",
+      "8            4            6              32",
+      "1            2            8              15",
+      "5            2            5              12"
+     ]
+    },
+    {
+     "cmd": "y_test",
+     "out": [
+      "8    79",
+      "1    58",
+      "5    49",
+      "Name: score, dtype: int64"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-3",
+   "page": 9,
+   "title": "train_test_split은 네 가지를 X 두 개, y 두 개 순서로 돌려줘요",
+   "part": "2 · 나눠서 채점하기",
+   "steps": [
+    {
+     "cmd": "from sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X,\n    y,\n    test_size=0.3,\n    random_state=42\n)\n\nprint(\"X_train:\", X_train.shape)\nprint(\"X_test:\", X_test.shape)\nprint(\"y_train:\", y_train.shape)\nprint(\"y_test:\", y_test.shape)",
+     "out": [
+      "X_train: (7, 3)",
+      "X_test: (3, 3)",
+      "y_train: (7,)",
+      "y_test: (3,)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sizes",
+   "page": 10,
+   "title": "test_size 바꿔 보기",
+   "part": "2 · 나눠서 채점하기",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.linear_model import LinearRegression, SGDRegressor\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score",
+     "out": []
+    },
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"\nplt.rcParams[\"axes.unicode_minus\"] = False",
+     "out": []
+    },
+    {
+     "cmd": "df = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52]\n})\nfeatures = [\"study_hours\", \"sleep_hours\", \"practice_count\"]\nX = df[features]\ny = df[\"score\"]",
+     "out": []
+    },
+    {
+     "cmd": "from sklearn.model_selection import train_test_split",
+     "out": []
+    },
+    {
+     "cmd": "for size in [0.2, 0.3, 0.5]:\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=size, random_state=42)\n    print(size, \"→ 학습용\", len(X_train), \"명, 채점용\", len(X_test), \"명\")",
+     "out": [
+      "0.2 → 학습용 8 명, 채점용 2 명",
+      "0.3 → 학습용 7 명, 채점용 3 명",
+      "0.5 → 학습용 5 명, 채점용 5 명"
+     ]
+    },
+    {
+     "cmd": "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=3, random_state=42)\nprint(len(X_train), len(X_test))",
+     "out": [
+      "7 3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-4",
+   "page": 11,
+   "title": "나누기 전에 섞어요. 채점용은 8번, 1번, 5번 학생이에요",
+   "part": "2 · 나눠서 채점하기",
+   "steps": [
+    {
+     "cmd": "print(\"학습용 학생:\", list(X_train.index))\nprint(\"채점용 학생:\", list(X_test.index))",
+     "out": [
+      "학습용 학생: [0, 7, 2, 9, 4, 3, 6]",
+      "채점용 학생: [8, 1, 5]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "seed",
+   "page": 12,
+   "title": "random_state 없이 두 번",
+   "part": "2 · 나눠서 채점하기",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.linear_model import LinearRegression, SGDRegressor\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score",
+     "out": []
+    },
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"\nplt.rcParams[\"axes.unicode_minus\"] = False",
+     "out": []
+    },
+    {
+     "cmd": "df = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52]\n})\nfeatures = [\"study_hours\", \"sleep_hours\", \"practice_count\"]\nX = df[features]\ny = df[\"score\"]",
+     "out": []
+    },
+    {
+     "cmd": "from sklearn.model_selection import train_test_split",
+     "out": []
+    },
+    {
+     "cmd": "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)\nprint(\"채점용 학생:\", list(X_test.index))",
+     "out": [
+      "채점용 학생: [7, 0, 2]"
+     ]
+    },
+    {
+     "cmd": "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)\nprint(\"채점용 학생:\", list(X_test.index))",
+     "out": [
+      "채점용 학생: [3, 5, 0]"
+     ]
+    },
+    {
+     "cmd": "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nprint(\"채점용 학생:\", list(X_test.index))",
+     "out": [
+      "채점용 학생: [8, 1, 5]"
+     ]
+    },
+    {
+     "cmd": "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)\nprint(\"채점용 학생:\", list(X_test.index))",
+     "out": [
+      "채점용 학생: [8, 1, 5]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-6",
+   "page": 13,
+   "title": "학습용 7명으로 fit, 채점용 3명으로 채점해요",
+   "part": "2 · 나눠서 채점하기",
+   "steps": [
+    {
+     "cmd": "test_model = LinearRegression()\ntest_model.fit(X_train, y_train)\n\ntest_pred = test_model.predict(X_test)\n\nprint(f\"MAE: {mean_absolute_error(y_test, test_pred):.4f}\")\nprint(f\"MSE: {mean_squared_error(y_test, test_pred):.4f}\")\nprint(f\"R2: {r2_score(y_test, test_pred):.4f}\")",
+     "out": [
+      "MAE: 3.0870",
+      "MSE: 10.6380",
+      "R2: 0.9327"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-16",
+   "page": 13,
+   "title": "학습용 7명으로 fit, 채점용 3명으로 채점해요",
+   "part": "2 · 나눠서 채점하기",
+   "steps": [
+    {
+     "cmd": "test_model = LinearRegression()\ntest_model.fit(X_train, y_train)\n\ntest_pred = test_model.predict(X_test)\n\nprint(f\"MAE: {mean_absolute_error(y_test, test_pred):.4f}\")\nprint(f\"MSE: {mean_squared_error(y_test, test_pred):.4f}\")\nprint(f\"R2: {r2_score(y_test, test_pred):.4f}\")",
+     "out": [
+      "MAE: 3.0870",
+      "MSE: 10.6380",
+      "R2: 0.9327"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-7",
+   "page": 14,
+   "title": "학습한 7명으로 재면 0.9992, 처음 보는 3명은 0.93이에요",
+   "part": "2 · 나눠서 채점하기",
+   "steps": [
+    {
+     "cmd": "train_pred = test_model.predict(X_train)\nprint(f\"학습용 7명 R2: {r2_score(y_train, train_pred):.4f}\")\nprint(f\"채점용 3명 R2: {r2_score(y_test, test_pred):.4f}\")",
+     "out": [
+      "학습용 7명 R2: 0.9992",
+      "채점용 3명 R2: 0.9327"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sgd-raw",
+   "page": 15,
+   "title": "스케일링 없이 SGD",
+   "part": "3 · 열의 크기 맞추기",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.linear_model import LinearRegression, SGDRegressor\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score",
+     "out": []
+    },
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"\nplt.rcParams[\"axes.unicode_minus\"] = False",
+     "out": []
+    },
+    {
+     "cmd": "df = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52]\n})\nfeatures = [\"study_hours\", \"sleep_hours\", \"practice_count\"]\nX = df[features]\ny = df[\"score\"]",
+     "out": []
+    },
+    {
+     "cmd": "from sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X,\n    y,\n    test_size=0.3,\n    random_state=42\n)\n\nprint(\"X_train:\", X_train.shape)\nprint(\"X_test:\", X_test.shape)\nprint(\"y_train:\", y_train.shape)\nprint(\"y_test:\", y_test.shape)",
+     "out": [
+      "X_train: (7, 3)",
+      "X_test: (3, 3)",
+      "y_train: (7,)",
+      "y_test: (3,)"
+     ]
+    },
+    {
+     "cmd": "raw = SGDRegressor(\n    loss=\"squared_error\",\n    learning_rate=\"constant\",\n    eta0=0.01,\n    max_iter=3000,\n    random_state=42\n)\n\nraw.fit(X_train, y_train)\nprint(\"기울기 w:\", raw.coef_)\nprint(\"예측:\", raw.predict(X_test))",
+     "out": [
+      "기울기 w: [ 3.36938078e+10 -4.74775486e+10  1.16018067e+10]",
+      "예측: [ 2.15788250e+11 -1.43785177e+11 -3.61579513e+10]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-8",
+   "page": 16,
+   "title": "describe()로 보면 열마다 숫자가 퍼진 크기가 달라요",
+   "part": "3 · 열의 크기 맞추기",
+   "steps": [
+    {
+     "cmd": "X.describe().round(2)",
+     "out": [
+      "       study_hours  sleep_hours  practice_count",
+      "count        10.00        10.00           10.00",
+      "mean          3.00         6.70           20.20",
+      "std           1.49         1.25            8.63",
+      "min           1.00         5.00            8.00",
+      "25%           2.00         6.00           12.75",
+      "50%           3.00         6.50           21.00",
+      "75%           4.00         8.00           27.25",
+      "max           5.00         8.00           32.00"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-11",
+   "page": 17,
+   "title": "표준화: 평균을 빼고 표준편차로 나눠요. 점 모양은 그대로예요",
+   "part": "3 · 열의 크기 맞추기",
+   "steps": [
+    {
+     "cmd": "x = X_train[\"study_hours\"]\nprint(list(x))\nprint(\"평균:\", x.mean().round(2))\nprint(\"표준편차:\", x.std(ddof=0).round(2))\nprint(\"첫 학생:\", ((x.iloc[0] - x.mean()) / x.std(ddof=0)).round(2))",
+     "out": [
+      "[1, 5, 3, 1, 5, 4, 3]",
+      "평균: 3.14",
+      "표준편차: 1.55",
+      "첫 학생: -1.38"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-9",
+   "page": 18,
+   "title": "StandardScaler: 학습용은 fit_transform, 채점용은 transform",
+   "part": "3 · 열의 크기 맞추기",
+   "steps": [
+    {
+     "cmd": "from sklearn.preprocessing import StandardScaler\n\nscaler = StandardScaler()\n\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)\n\nscaled_df = pd.DataFrame(X_train_scaled, columns=features)\nscaled_df.round(2)",
+     "out": [
+      "   study_hours  sleep_hours  practice_count",
+      "0        -1.38        -0.76           -1.32",
+      "1         1.20        -0.76            0.20",
+      "2        -0.09        -1.65           -0.05",
+      "3        -1.38         1.02           -1.58",
+      "4         1.20         1.02            1.21",
+      "5         0.55         0.13            0.58",
+      "6        -0.09         1.02            0.96"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-10",
+   "page": 19,
+   "title": "fit은 자를 만들고, transform은 그 자로 재요. 채점용도 같은 자예요",
+   "part": "3 · 열의 크기 맞추기",
+   "steps": [
+    {
+     "cmd": "print(\"평균:\", scaler.mean_.round(2))\nprint(\"표준편차:\", scaler.scale_.round(2))",
+     "out": [
+      "평균: [ 3.14  6.86 20.43]",
+      "표준편차: [1.55 1.12 7.89]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-12",
+   "page": 20,
+   "title": "바꾼 학습용 표는 열마다 평균 0, 표준편차 1이에요",
+   "part": "3 · 열의 크기 맞추기",
+   "steps": [
+    {
+     "cmd": "print(\"평균:\", X_train_scaled.mean(axis=0).round(2))\nprint(\"표준편차:\", X_train_scaled.std(axis=0).round(2))",
+     "out": [
+      "평균: [0. 0. 0.]",
+      "표준편차: [1. 1. 1.]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-13",
+   "page": 21,
+   "title": "크기를 맞춘 표로 SGD를 학습하면 채점용 R²가 0.95예요",
+   "part": "4 · SGD로 세 열 배우기",
+   "steps": [
+    {
+     "cmd": "sgd = SGDRegressor(\n    loss=\"squared_error\",\n    learning_rate=\"constant\",\n    eta0=0.01,\n    max_iter=3000,\n    random_state=42\n)\n\nsgd.fit(X_train_scaled, y_train)\n\nsgd_pred = sgd.predict(X_test_scaled)\n\nprint(f\"MAE: {mean_absolute_error(y_test, sgd_pred):.4f}\")\nprint(f\"MSE: {mean_squared_error(y_test, sgd_pred):.4f}\")\nprint(f\"R2: {r2_score(y_test, sgd_pred):.4f}\")",
+     "out": [
+      "MAE: 2.8169",
+      "MSE: 8.5966",
+      "R2: 0.9456"
+     ]
+    },
+    {
+     "cmd": "print(\"반복한 epoch:\", sgd.n_iter_)\nprint(\"기울기 w:\", sgd.coef_.round(2))\nprint(\"절편 b:\", sgd.intercept_.round(2))",
+     "out": [
+      "반복한 epoch: 197",
+      "기울기 w: [9.37 3.47 3.86]",
+      "절편 b: [67.43]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-14",
+   "page": 22,
+   "title": "partial_fit 반복으로 epoch마다 기울기 셋과 MSE를 적어 둬요",
+   "part": "4 · SGD로 세 열 배우기",
+   "steps": [
+    {
+     "cmd": "sgd = SGDRegressor(\n    loss=\"squared_error\",\n    learning_rate=\"constant\",\n    eta0=0.01,\n    random_state=42\n)\n\nepochs = 500\nhistory = []\n\nfor epoch in range(epochs):\n    sgd.partial_fit(X_train_scaled, y_train)\n    pred = sgd.predict(X_train_scaled)\n    history.append({\n        \"epoch\": epoch + 1,\n        \"w1\": sgd.coef_[0],\n        \"w2\": sgd.coef_[1],\n        \"w3\": sgd.coef_[2],\n        \"bias\": sgd.intercept_[0],\n        \"mse\": mean_squared_error(y_train, pred),\n    })\n\nhistory_df = pd.DataFrame(history)\nhistory_df.round(2).tail()",
+     "out": [
+      "     epoch    w1    w2    w3   bias   mse",
+      "495    496  9.92  3.62  3.29  67.42  0.14",
+      "496    497  9.92  3.62  3.29  67.42  0.14",
+      "497    498  9.92  3.62  3.29  67.42  0.14",
+      "498    499  9.93  3.62  3.29  67.42  0.14",
+      "499    500  9.93  3.62  3.29  67.42  0.14"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-15",
+   "page": 23,
+   "title": "기울기 셋이 epoch마다 어떻게 바뀌는지 한 그래프에 그려요",
+   "part": "4 · SGD로 세 열 배우기",
+   "steps": [
+    {
+     "cmd": "fig, ax = plt.subplots(figsize=(10, 5))\n\nax.plot(history_df[\"epoch\"], history_df[\"w1\"], label=\"study\")\nax.plot(history_df[\"epoch\"], history_df[\"w2\"], label=\"sleep\")\nax.plot(history_df[\"epoch\"], history_df[\"w3\"], label=\"count\")\n\nax.set_title(\"기울기 w1, w2, w3의 변화\")\nax.set_xlabel(\"epoch\")\nax.legend()\nax.grid(alpha=0.3)\nplt.show()",
+     "out": [],
+     "note": "그림이 그려져요. 그림은 슬라이드에서 봐요."
+    }
+   ]
+  },
+  {
+   "id": "e-order",
+   "page": 26,
+   "title": "네 칸 순서를 바꿔 적기",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.linear_model import LinearRegression, SGDRegressor\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score",
+     "out": []
+    },
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"\nplt.rcParams[\"axes.unicode_minus\"] = False",
+     "out": []
+    },
+    {
+     "cmd": "df = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52]\n})\nfeatures = [\"study_hours\", \"sleep_hours\", \"practice_count\"]\nX = df[features]\ny = df[\"score\"]",
+     "out": []
+    },
+    {
+     "cmd": "from sklearn.model_selection import train_test_split\n\nX_train, y_train, X_test, y_test = train_test_split(\n    X, y, test_size=0.3, random_state=42\n)\nprint(\"y_train:\", y_train.shape)",
+     "out": [
+      "y_train: (3, 3)"
+     ]
+    },
+    {
+     "cmd": "m = LinearRegression()\nm.fit(X_train, y_train)",
+     "out": [
+      "ValueError: Found input variables with inconsistent numbers of samples: [7, 3]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-refit",
+   "page": 27,
+   "title": "채점용에 fit_transform",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.linear_model import LinearRegression, SGDRegressor\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score",
+     "out": []
+    },
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"\nplt.rcParams[\"axes.unicode_minus\"] = False",
+     "out": []
+    },
+    {
+     "cmd": "df = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52]\n})\nfeatures = [\"study_hours\", \"sleep_hours\", \"practice_count\"]\nX = df[features]\ny = df[\"score\"]",
+     "out": []
+    },
+    {
+     "cmd": "from sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X,\n    y,\n    test_size=0.3,\n    random_state=42\n)\n\nprint(\"X_train:\", X_train.shape)\nprint(\"X_test:\", X_test.shape)\nprint(\"y_train:\", y_train.shape)\nprint(\"y_test:\", y_test.shape)",
+     "out": [
+      "X_train: (7, 3)",
+      "X_test: (3, 3)",
+      "y_train: (7,)",
+      "y_test: (3,)"
+     ]
+    },
+    {
+     "cmd": "from sklearn.preprocessing import StandardScaler\n\nscaler = StandardScaler()\n\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)\n\nscaled_df = pd.DataFrame(X_train_scaled, columns=features)\nscaled_df.round(2)",
+     "out": [
+      "   study_hours  sleep_hours  practice_count",
+      "0        -1.38        -0.76           -1.32",
+      "1         1.20        -0.76            0.20",
+      "2        -0.09        -1.65           -0.05",
+      "3        -1.38         1.02           -1.58",
+      "4         1.20         1.02            1.21",
+      "5         0.55         0.13            0.58",
+      "6        -0.09         1.02            0.96"
+     ]
+    },
+    {
+     "cmd": "sgd = SGDRegressor(\n    loss=\"squared_error\",\n    learning_rate=\"constant\",\n    eta0=0.01,\n    max_iter=3000,\n    random_state=42\n)\n\nsgd.fit(X_train_scaled, y_train)\n\nsgd_pred = sgd.predict(X_test_scaled)\n\nprint(f\"MAE: {mean_absolute_error(y_test, sgd_pred):.4f}\")\nprint(f\"R2: {r2_score(y_test, sgd_pred):.4f}\")",
+     "out": [
+      "MAE: 2.8169",
+      "R2: 0.9456"
+     ]
+    },
+    {
+     "cmd": "wrong = StandardScaler().fit_transform(X_test)\nprint(pd.DataFrame(X_test_scaled, columns=features).round(2))\nprint(pd.DataFrame(wrong, columns=features).round(2))",
+     "out": [
+      "   study_hours  sleep_hours  practice_count",
+      "0         0.55        -0.76            1.47",
+      "1        -0.74         1.02           -0.69",
+      "2        -0.74        -1.65           -1.07",
+      "   study_hours  sleep_hours  practice_count",
+      "0         1.41        -0.27            1.40",
+      "1        -0.71         1.34           -0.53",
+      "2        -0.71        -1.07           -0.87"
+     ]
+    },
+    {
+     "cmd": "wrong_pred = sgd.predict(wrong)\nprint(\"정답:\", list(y_test))\nprint(\"transform:\", sgd_pred.round(1))\nprint(\"fit_transform:\", wrong_pred.round(1))\nprint(f\"R2: {r2_score(y_test, wrong_pred):.4f}\")",
+     "out": [
+      "정답: [79, 58, 49]",
+      "transform: [75.6 61.4 50.7]",
+      "fit_transform: [85.2 63.4 53.7]",
+      "R2: 0.8114"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-noscale",
+   "page": 28,
+   "title": "스케일링 안 한 표를 predict",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.linear_model import LinearRegression, SGDRegressor\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score",
+     "out": []
+    },
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"\nplt.rcParams[\"axes.unicode_minus\"] = False",
+     "out": []
+    },
+    {
+     "cmd": "df = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52]\n})\nfeatures = [\"study_hours\", \"sleep_hours\", \"practice_count\"]\nX = df[features]\ny = df[\"score\"]",
+     "out": []
+    },
+    {
+     "cmd": "from sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X,\n    y,\n    test_size=0.3,\n    random_state=42\n)\n\nprint(\"X_train:\", X_train.shape)\nprint(\"X_test:\", X_test.shape)\nprint(\"y_train:\", y_train.shape)\nprint(\"y_test:\", y_test.shape)",
+     "out": [
+      "X_train: (7, 3)",
+      "X_test: (3, 3)",
+      "y_train: (7,)",
+      "y_test: (3,)"
+     ]
+    },
+    {
+     "cmd": "from sklearn.preprocessing import StandardScaler\n\nscaler = StandardScaler()\n\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)\n\nscaled_df = pd.DataFrame(X_train_scaled, columns=features)\nscaled_df.round(2)",
+     "out": [
+      "   study_hours  sleep_hours  practice_count",
+      "0        -1.38        -0.76           -1.32",
+      "1         1.20        -0.76            0.20",
+      "2        -0.09        -1.65           -0.05",
+      "3        -1.38         1.02           -1.58",
+      "4         1.20         1.02            1.21",
+      "5         0.55         0.13            0.58",
+      "6        -0.09         1.02            0.96"
+     ]
+    },
+    {
+     "cmd": "sgd = SGDRegressor(\n    loss=\"squared_error\",\n    learning_rate=\"constant\",\n    eta0=0.01,\n    max_iter=3000,\n    random_state=42\n)\n\nsgd.fit(X_train_scaled, y_train)\n\nsgd_pred = sgd.predict(X_test_scaled)\n\nprint(f\"MAE: {mean_absolute_error(y_test, sgd_pred):.4f}\")\nprint(f\"R2: {r2_score(y_test, sgd_pred):.4f}\")",
+     "out": [
+      "MAE: 2.8169",
+      "R2: 0.9456"
+     ]
+    },
+    {
+     "cmd": "bad = sgd.predict(X_test)\nprint(\"예측:\", bad.round(1))",
+     "out": [
+      "예측: [249.3 171.9 149.9]",
+      "",
+      "…/site-packages/sklearn/utils/validation.py:2823: UserWarning: X has feature names, but SGDRegressor was fitted without feature names",
+      "  warnings.warn("
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-read",
+   "page": 29,
+   "title": "스케일링한 기울기 읽기",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.linear_model import LinearRegression, SGDRegressor\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score",
+     "out": []
+    },
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"\nplt.rcParams[\"axes.unicode_minus\"] = False",
+     "out": []
+    },
+    {
+     "cmd": "df = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52]\n})\nfeatures = [\"study_hours\", \"sleep_hours\", \"practice_count\"]\nX = df[features]\ny = df[\"score\"]",
+     "out": []
+    },
+    {
+     "cmd": "from sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X,\n    y,\n    test_size=0.3,\n    random_state=42\n)\n\nprint(\"X_train:\", X_train.shape)\nprint(\"X_test:\", X_test.shape)\nprint(\"y_train:\", y_train.shape)\nprint(\"y_test:\", y_test.shape)",
+     "out": [
+      "X_train: (7, 3)",
+      "X_test: (3, 3)",
+      "y_train: (7,)",
+      "y_test: (3,)"
+     ]
+    },
+    {
+     "cmd": "from sklearn.preprocessing import StandardScaler\n\nscaler = StandardScaler()\n\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)\n\nscaled_df = pd.DataFrame(X_train_scaled, columns=features)\nscaled_df.round(2)",
+     "out": [
+      "   study_hours  sleep_hours  practice_count",
+      "0        -1.38        -0.76           -1.32",
+      "1         1.20        -0.76            0.20",
+      "2        -0.09        -1.65           -0.05",
+      "3        -1.38         1.02           -1.58",
+      "4         1.20         1.02            1.21",
+      "5         0.55         0.13            0.58",
+      "6        -0.09         1.02            0.96"
+     ]
+    },
+    {
+     "cmd": "sgd = SGDRegressor(\n    loss=\"squared_error\",\n    learning_rate=\"constant\",\n    eta0=0.01,\n    max_iter=3000,\n    random_state=42\n)\n\nsgd.fit(X_train_scaled, y_train)\n\nsgd_pred = sgd.predict(X_test_scaled)\n\nprint(f\"MAE: {mean_absolute_error(y_test, sgd_pred):.4f}\")\nprint(f\"MSE: {mean_squared_error(y_test, sgd_pred):.4f}\")\nprint(f\"R2: {r2_score(y_test, sgd_pred):.4f}\")",
+     "out": [
+      "MAE: 2.8169",
+      "MSE: 8.5966",
+      "R2: 0.9456"
+     ]
+    },
+    {
+     "cmd": "print(\"공부 시간 표준편차:\", scaler.scale_[0].round(2), \"시간\")\nprint(\"기울기 w1:\", sgd.coef_[0].round(2))",
+     "out": [
+      "공부 시간 표준편차: 1.55 시간",
+      "기울기 w1: 9.37"
+     ]
+    },
+    {
+     "cmd": "a = pd.DataFrame({\"study_hours\": [3, 4], \"sleep_hours\": [7, 7], \"practice_count\": [20, 20]})\npa = sgd.predict(scaler.transform(a))\nprint(\"3시간, 4시간:\", pa.round(2), \"차이:\", (pa[1] - pa[0]).round(2))",
+     "out": [
+      "3시간, 4시간: [66.8  72.83] 차이: 6.04"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x-new",
+   "page": 30,
+   "title": "새 학생 예측",
+   "part": "6 · 실제 상황",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.linear_model import LinearRegression, SGDRegressor\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score",
+     "out": []
+    },
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"\nplt.rcParams[\"axes.unicode_minus\"] = False",
+     "out": []
+    },
+    {
+     "cmd": "df = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52]\n})\nfeatures = [\"study_hours\", \"sleep_hours\", \"practice_count\"]\nX = df[features]\ny = df[\"score\"]",
+     "out": []
+    },
+    {
+     "cmd": "from sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X,\n    y,\n    test_size=0.3,\n    random_state=42\n)\n\nprint(\"X_train:\", X_train.shape)\nprint(\"X_test:\", X_test.shape)\nprint(\"y_train:\", y_train.shape)\nprint(\"y_test:\", y_test.shape)",
+     "out": [
+      "X_train: (7, 3)",
+      "X_test: (3, 3)",
+      "y_train: (7,)",
+      "y_test: (3,)"
+     ]
+    },
+    {
+     "cmd": "from sklearn.preprocessing import StandardScaler\n\nscaler = StandardScaler()\n\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)\n\nscaled_df = pd.DataFrame(X_train_scaled, columns=features)\nscaled_df.round(2)",
+     "out": [
+      "   study_hours  sleep_hours  practice_count",
+      "0        -1.38        -0.76           -1.32",
+      "1         1.20        -0.76            0.20",
+      "2        -0.09        -1.65           -0.05",
+      "3        -1.38         1.02           -1.58",
+      "4         1.20         1.02            1.21",
+      "5         0.55         0.13            0.58",
+      "6        -0.09         1.02            0.96"
+     ]
+    },
+    {
+     "cmd": "sgd = SGDRegressor(\n    loss=\"squared_error\",\n    learning_rate=\"constant\",\n    eta0=0.01,\n    max_iter=3000,\n    random_state=42\n)\n\nsgd.fit(X_train_scaled, y_train)\n\nsgd_pred = sgd.predict(X_test_scaled)\n\nprint(f\"MAE: {mean_absolute_error(y_test, sgd_pred):.4f}\")\nprint(f\"MSE: {mean_squared_error(y_test, sgd_pred):.4f}\")\nprint(f\"R2: {r2_score(y_test, sgd_pred):.4f}\")",
+     "out": [
+      "MAE: 2.8169",
+      "MSE: 8.5966",
+      "R2: 0.9456"
+     ]
+    },
+    {
+     "cmd": "test_model = LinearRegression()\ntest_model.fit(X_train, y_train)\n\ntest_pred = test_model.predict(X_test)\n\nprint(f\"MAE: {mean_absolute_error(y_test, test_pred):.4f}\")\nprint(f\"MSE: {mean_squared_error(y_test, test_pred):.4f}\")\nprint(f\"R2: {r2_score(y_test, test_pred):.4f}\")",
+     "out": [
+      "MAE: 3.0870",
+      "MSE: 10.6380",
+      "R2: 0.9327"
+     ]
+    },
+    {
+     "cmd": "new = pd.DataFrame({\n    \"study_hours\": [4],\n    \"sleep_hours\": [7],\n    \"practice_count\": [30],\n})\nnew_scaled = scaler.transform(new)\nprint(new_scaled.round(2))\nprint(\"SGD:\", sgd.predict(new_scaled).round(2))\nprint(\"LinearRegression:\", test_model.predict(new).round(2))",
+     "out": [
+      "[[0.55 0.13 1.21]]",
+      "SGD: [77.73]",
+      "LinearRegression: [77.32]"
+     ]
+    },
+    {
+     "cmd": "sgd.predict(new)",
+     "out": [
+      "…/site-packages/sklearn/utils/validation.py:2823: UserWarning: X has feature names, but SGDRegressor was fitted without feature names",
+      "  warnings.warn(",
+      "",
+      "array([245.03857652])"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x-seed",
+   "page": 31,
+   "title": "random_state마다 채점 점수",
+   "part": "6 · 실제 상황",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.linear_model import LinearRegression, SGDRegressor\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score",
+     "out": []
+    },
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"\nplt.rcParams[\"axes.unicode_minus\"] = False",
+     "out": []
+    },
+    {
+     "cmd": "df = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52]\n})\nfeatures = [\"study_hours\", \"sleep_hours\", \"practice_count\"]\nX = df[features]\ny = df[\"score\"]",
+     "out": []
+    },
+    {
+     "cmd": "from sklearn.model_selection import train_test_split",
+     "out": []
+    },
+    {
+     "cmd": "for seed in [0, 1, 2, 3, 42]:\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=seed)\n    m = LinearRegression()\n    m.fit(X_train, y_train)\n    r2 = r2_score(y_test, m.predict(X_test))\n    print(f\"random_state={seed:2} 채점용 {list(X_test.index)} R2 {r2:.2f}\")",
+     "out": [
+      "random_state= 0 채점용 [2, 8, 4] R2 0.97",
+      "random_state= 1 채점용 [2, 9, 6] R2 0.89",
+      "random_state= 2 채점용 [4, 1, 5] R2 0.98",
+      "random_state= 3 채점용 [5, 4, 1] R2 0.98",
+      "random_state=42 채점용 [8, 1, 5] R2 0.93"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x-office",
+   "page": 32,
+   "title": "오피스텔 200건 나눠 채점, 스케일링한 SGD",
+   "part": "6 · 실제 상황",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.linear_model import LinearRegression, SGDRegressor\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score",
+     "out": []
+    },
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"\nplt.rcParams[\"axes.unicode_minus\"] = False",
+     "out": []
+    },
+    {
+     "cmd": "df = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52]\n})\nfeatures = [\"study_hours\", \"sleep_hours\", \"practice_count\"]\nX = df[features]\ny = df[\"score\"]",
+     "out": []
+    },
+    {
+     "cmd": "from sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler",
+     "out": []
+    },
+    {
+     "cmd": "office = pd.read_csv(\"datasets/office.csv\")\nXo = office[[\"area\"]]\nyo = office[\"price\"]\n\nXo_train, Xo_test, yo_train, yo_test = train_test_split(Xo, yo, test_size=0.2, random_state=42)\nprint(Xo_train.shape, Xo_test.shape)",
+     "out": [
+      "(160, 1) (40, 1)"
+     ]
+    },
+    {
+     "cmd": "lr = LinearRegression()\nlr.fit(Xo_train, yo_train)\nprint(f\"학습용 R2: {r2_score(yo_train, lr.predict(Xo_train)):.3f}\")\nprint(f\"채점용 R2: {r2_score(yo_test, lr.predict(Xo_test)):.3f}\")\nprint(f\"채점용 MAE: {mean_absolute_error(yo_test, lr.predict(Xo_test)):.0f}\")",
+     "out": [
+      "학습용 R2: 0.784",
+      "채점용 R2: 0.917",
+      "채점용 MAE: 1899"
+     ]
+    },
+    {
+     "cmd": "raw = SGDRegressor(loss=\"squared_error\", learning_rate=\"constant\", eta0=0.01, max_iter=3000, random_state=42)\nraw.fit(Xo_train, yo_train)\nprint(\"스케일링 없이:\", raw.coef_)",
+     "out": [
+      "스케일링 없이: [-4.29642687e+11]"
+     ]
+    },
+    {
+     "cmd": "sc = StandardScaler()\nXo_train_s = sc.fit_transform(Xo_train)\nXo_test_s = sc.transform(Xo_test)\n\nsg = SGDRegressor(loss=\"squared_error\", learning_rate=\"constant\", eta0=0.01, max_iter=3000, random_state=42)\nsg.fit(Xo_train_s, yo_train)\nprint(f\"스케일링하고: 채점용 R2 {r2_score(yo_test, sg.predict(Xo_test_s)):.3f}\")\nprint(f\"채점용 MAE: {mean_absolute_error(yo_test, sg.predict(Xo_test_s)):.0f}\")",
+     "out": [
+      "스케일링하고: 채점용 R2 0.916",
+      "채점용 MAE: 1904"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,669 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "32-database-basics/tools/out.json(tools/demo.py로 실제 mysql:8.4, postgres:18 클라이언트에서 실행한 화면)",
+ "cells": [
+  {
+   "id": "smallest-my",
+   "page": 5,
+   "title": "MySQL: SQL 한 줄을 보내면 서버가 표를 돌려줘요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "SELECT * FROM orders;",
+     "out": [
+      "+----+-----------+------+",
+      "| id | menu      | qty  |",
+      "+----+-----------+------+",
+      "|  1 | latte     |    2 |",
+      "|  2 | americano |    1 |",
+      "|  3 | cake      |    1 |",
+      "|  4 | latte     |    1 |",
+      "|  5 | tea       |    2 |",
+      "+----+-----------+------+",
+      "5 rows in set (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
+   "id": "smallest-pg",
+   "page": 5,
+   "title": "PostgreSQL: SQL 한 줄을 보내면 서버가 표를 돌려줘요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "SELECT * FROM orders;",
+     "out": [
+      " id |   menu    | qty",
+      "----+-----------+-----",
+      "  1 | latte     |   2",
+      "  2 | americano |   1",
+      "  3 | cake      |   1",
+      "  4 | latte     |   1",
+      "  5 | tea       |   2",
+      "(5 rows)"
+     ],
+     "ps": "cafe=#"
+    }
+   ]
+  },
+  {
+   "id": "db-my",
+   "page": 13,
+   "title": "MySQL: CREATE DATABASE로 cafe를 만들고, 그 안으로 들어가요",
+   "part": "2. SQL 네 문장 맛보기",
+   "steps": [
+    {
+     "cmd": "CREATE DATABASE cafe;",
+     "out": [
+      "Query OK, 1 row affected (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "USE cafe;",
+     "out": [
+      "Database changed"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
+   "id": "db-pg",
+   "page": 13,
+   "title": "PostgreSQL: CREATE DATABASE로 cafe를 만들고, 그 안으로 들어가요",
+   "part": "2. SQL 네 문장 맛보기",
+   "steps": [
+    {
+     "cmd": "CREATE DATABASE cafe;",
+     "out": [
+      "CREATE DATABASE"
+     ],
+     "ps": "postgres=#"
+    },
+    {
+     "cmd": "\\c cafe",
+     "out": [
+      "You are now connected to database \"cafe\" as user \"postgres\"."
+     ],
+     "ps": "postgres=#"
+    }
+   ]
+  },
+  {
+   "id": "table-my",
+   "page": 14,
+   "title": "MySQL: CREATE TABLE로 열 이름, 타입, 기본 키를 정해요",
+   "part": "2. SQL 네 문장 맛보기",
+   "steps": [
+    {
+     "cmd": "CREATE TABLE orders (\n  id INT PRIMARY KEY,\n  menu VARCHAR(20),\n  qty INT\n);",
+     "out": [
+      "Query OK, 0 rows affected (0.01 sec)"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
+   "id": "table-pg",
+   "page": 14,
+   "title": "PostgreSQL: CREATE TABLE로 열 이름, 타입, 기본 키를 정해요",
+   "part": "2. SQL 네 문장 맛보기",
+   "steps": [
+    {
+     "cmd": "CREATE TABLE orders (\n  id INT PRIMARY KEY,\n  menu VARCHAR(20),\n  qty INT\n);",
+     "out": [
+      "CREATE TABLE"
+     ],
+     "ps": "cafe=#"
+    }
+   ]
+  },
+  {
+   "id": "insert-my",
+   "page": 15,
+   "title": "MySQL: INSERT로 표에 행을 하나 넣어요",
+   "part": "2. SQL 네 문장 맛보기",
+   "steps": [
+    {
+     "cmd": "INSERT INTO orders VALUES (1, 'latte', 2);",
+     "out": [
+      "Query OK, 1 row affected (0.01 sec)"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
+   "id": "insert-pg",
+   "page": 15,
+   "title": "PostgreSQL: INSERT로 표에 행을 하나 넣어요",
+   "part": "2. SQL 네 문장 맛보기",
+   "steps": [
+    {
+     "cmd": "INSERT INTO orders VALUES (1, 'latte', 2);",
+     "out": [
+      "INSERT 0 1"
+     ],
+     "ps": "cafe=#"
+    }
+   ]
+  },
+  {
+   "id": "insert2-my",
+   "page": 16,
+   "title": "MySQL: 열 이름을 적으면 순서가 보이고, 여러 행을 한 번에 넣어요",
+   "part": "2. SQL 네 문장 맛보기",
+   "steps": [
+    {
+     "cmd": "INSERT INTO orders (id, menu, qty) VALUES (2, 'americano', 1), (3, 'cake', 1);",
+     "out": [
+      "Query OK, 2 rows affected (0.01 sec)",
+      "Records: 2  Duplicates: 0  Warnings: 0"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
+   "id": "insert2-pg",
+   "page": 16,
+   "title": "PostgreSQL: 열 이름을 적으면 순서가 보이고, 여러 행을 한 번에 넣어요",
+   "part": "2. SQL 네 문장 맛보기",
+   "steps": [
+    {
+     "cmd": "INSERT INTO orders (id, menu, qty) VALUES (2, 'americano', 1), (3, 'cake', 1);",
+     "out": [
+      "INSERT 0 2"
+     ],
+     "ps": "cafe=#"
+    }
+   ]
+  },
+  {
+   "id": "select-my",
+   "page": 17,
+   "title": "MySQL: SELECT 뒤에 열을 고르고, WHERE로 행을 골라요",
+   "part": "2. SQL 네 문장 맛보기",
+   "steps": [
+    {
+     "cmd": "SELECT * FROM orders;",
+     "out": [
+      "+----+-----------+------+",
+      "| id | menu      | qty  |",
+      "+----+-----------+------+",
+      "|  1 | latte     |    2 |",
+      "|  2 | americano |    1 |",
+      "|  3 | cake      |    1 |",
+      "+----+-----------+------+",
+      "3 rows in set (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
+   "id": "select-pg",
+   "page": 17,
+   "title": "PostgreSQL: SELECT 뒤에 열을 고르고, WHERE로 행을 골라요",
+   "part": "2. SQL 네 문장 맛보기",
+   "steps": [
+    {
+     "cmd": "SELECT * FROM orders;",
+     "out": [
+      " id |   menu    | qty",
+      "----+-----------+-----",
+      "  1 | latte     |   2",
+      "  2 | americano |   1",
+      "  3 | cake      |   1",
+      "(3 rows)"
+     ],
+     "ps": "cafe=#"
+    }
+   ]
+  },
+  {
+   "id": "select2-my",
+   "page": 17,
+   "title": "MySQL: SELECT 뒤에 열을 고르고, WHERE로 행을 골라요",
+   "part": "2. SQL 네 문장 맛보기",
+   "steps": [
+    {
+     "cmd": "SELECT menu, qty FROM orders;",
+     "out": [
+      "+-----------+------+",
+      "| menu      | qty  |",
+      "+-----------+------+",
+      "| latte     |    2 |",
+      "| americano |    1 |",
+      "| cake      |    1 |",
+      "+-----------+------+",
+      "3 rows in set (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "SELECT * FROM orders WHERE id = 2;",
+     "out": [
+      "+----+-----------+------+",
+      "| id | menu      | qty  |",
+      "+----+-----------+------+",
+      "|  2 | americano |    1 |",
+      "+----+-----------+------+",
+      "1 row in set (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
+   "id": "select2-pg",
+   "page": 17,
+   "title": "PostgreSQL: SELECT 뒤에 열을 고르고, WHERE로 행을 골라요",
+   "part": "2. SQL 네 문장 맛보기",
+   "steps": [
+    {
+     "cmd": "SELECT menu, qty FROM orders;",
+     "out": [
+      "   menu    | qty",
+      "-----------+-----",
+      " latte     |   2",
+      " americano |   1",
+      " cake      |   1",
+      "(3 rows)"
+     ],
+     "ps": "cafe=#"
+    },
+    {
+     "cmd": "SELECT * FROM orders WHERE id = 2;",
+     "out": [
+      " id |   menu    | qty",
+      "----+-----------+-----",
+      "  2 | americano |   1",
+      "(1 row)"
+     ],
+     "ps": "cafe=#"
+    }
+   ]
+  },
+  {
+   "id": "show-my",
+   "page": 19,
+   "title": "MySQL: MySQL과 PostgreSQL은 SQL이 같고, 프로그램 명령 몇 개가 달라요",
+   "part": "2. SQL 네 문장 맛보기",
+   "steps": [
+    {
+     "cmd": "SHOW DATABASES;",
+     "out": [
+      "+--------------------+",
+      "| Database           |",
+      "+--------------------+",
+      "| information_schema |",
+      "| mysql              |",
+      "| performance_schema |",
+      "| sys                |",
+      "+--------------------+",
+      "4 rows in set (0.01 sec)"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
+   "id": "show-pg",
+   "page": 19,
+   "title": "PostgreSQL: MySQL과 PostgreSQL은 SQL이 같고, 프로그램 명령 몇 개가 달라요",
+   "part": "2. SQL 네 문장 맛보기",
+   "steps": [
+    {
+     "cmd": "\\l",
+     "out": [
+      "                                                    List of databases",
+      "   Name    |  Owner   | Encoding | Locale Provider |  Collate   |   Ctype    | Locale | ICU Rules |   Access privileges",
+      "",
+      "-----------+----------+----------+-----------------+------------+------------+--------+-----------+---------------------",
+      "--",
+      " postgres  | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |        |           |",
+      " template0 | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |        |           | =c/postgres",
+      " +",
+      "           |          |          |                 |            |            |        |           | postgres=CTc/postgre",
+      "s",
+      " template1 | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |        |           | =c/postgres",
+      " +",
+      "           |          |          |                 |            |            |        |           | postgres=CTc/postgre",
+      "s",
+      "(3 rows)"
+     ],
+     "ps": "postgres=#"
+    }
+   ]
+  },
+  {
+   "id": "x-dup-my",
+   "page": 20,
+   "title": "MySQL: 이미 있는 기본 키를 또 넣으면 서버가 막아요",
+   "part": "3. 자주 나는 오류",
+   "steps": [
+    {
+     "cmd": "INSERT INTO orders VALUES (1, 'tea', 1);",
+     "out": [
+      "ERROR 1062 (23000): Duplicate entry '1' for key 'orders.PRIMARY'"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
+   "id": "x-dup-pg",
+   "page": 20,
+   "title": "PostgreSQL: 이미 있는 기본 키를 또 넣으면 서버가 막아요",
+   "part": "3. 자주 나는 오류",
+   "steps": [
+    {
+     "cmd": "INSERT INTO orders VALUES (1, 'tea', 1);",
+     "out": [
+      "ERROR:  duplicate key value violates unique constraint \"orders_pkey\"",
+      "DETAIL:  Key (id)=(1) already exists."
+     ],
+     "ps": "cafe=#"
+    }
+   ]
+  },
+  {
+   "id": "x-long-my",
+   "page": 21,
+   "title": "MySQL: 열 타입에 맞지 않는 값도 막아요",
+   "part": "3. 자주 나는 오류",
+   "steps": [
+    {
+     "cmd": "INSERT INTO orders VALUES (4, 'vanilla caramel macchiato', 1);",
+     "out": [
+      "ERROR 1406 (22001): Data too long for column 'menu' at row 1"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
+   "id": "x-long-pg",
+   "page": 21,
+   "title": "PostgreSQL: 열 타입에 맞지 않는 값도 막아요",
+   "part": "3. 자주 나는 오류",
+   "steps": [
+    {
+     "cmd": "INSERT INTO orders VALUES (4, 'vanilla caramel macchiato', 1);",
+     "out": [
+      "ERROR:  value too long for type character varying(20)"
+     ],
+     "ps": "cafe=#"
+    }
+   ]
+  },
+  {
+   "id": "x-type-my",
+   "page": 21,
+   "title": "MySQL: 열 타입에 맞지 않는 값도 막아요",
+   "part": "3. 자주 나는 오류",
+   "steps": [
+    {
+     "cmd": "INSERT INTO orders VALUES (4, 'tea', 'many');",
+     "out": [
+      "ERROR 1366 (HY000): Incorrect integer value: 'many' for column 'qty' at row 1"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
+   "id": "x-type-pg",
+   "page": 21,
+   "title": "PostgreSQL: 열 타입에 맞지 않는 값도 막아요",
+   "part": "3. 자주 나는 오류",
+   "steps": [
+    {
+     "cmd": "INSERT INTO orders VALUES (4, 'tea', 'many');",
+     "out": [
+      "ERROR:  invalid input syntax for type integer: \"many\"",
+      "LINE 1: INSERT INTO orders VALUES (4, 'tea', 'many');",
+      "                                             ^"
+     ],
+     "ps": "cafe=#"
+    }
+   ]
+  },
+  {
+   "id": "x-semi-my",
+   "page": 22,
+   "title": "MySQL: 끝에 ;를 빠뜨리면 다음 줄을 기다려요",
+   "part": "3. 자주 나는 오류",
+   "steps": [
+    {
+     "cmd": "SELECT * FROM orders\n;",
+     "out": [
+      "+----+-----------+------+",
+      "| id | menu      | qty  |",
+      "+----+-----------+------+",
+      "|  1 | latte     |    2 |",
+      "|  2 | americano |    1 |",
+      "|  3 | cake      |    1 |",
+      "+----+-----------+------+",
+      "3 rows in set (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
+   "id": "x-semi-pg",
+   "page": 22,
+   "title": "PostgreSQL: 끝에 ;를 빠뜨리면 다음 줄을 기다려요",
+   "part": "3. 자주 나는 오류",
+   "steps": [
+    {
+     "cmd": "SELECT * FROM orders\n;",
+     "out": [
+      " id |   menu    | qty",
+      "----+-----------+-----",
+      "  1 | latte     |   2",
+      "  2 | americano |   1",
+      "  3 | cake      |   1",
+      "(3 rows)"
+     ],
+     "ps": "cafe=#"
+    }
+   ]
+  },
+  {
+   "id": "x-quote-my",
+   "page": 23,
+   "title": "MySQL: 글자 값에 작은따옴표를 빠뜨리면 열 이름으로 읽어요",
+   "part": "3. 자주 나는 오류",
+   "steps": [
+    {
+     "cmd": "INSERT INTO orders VALUES (4, latte, 1);",
+     "out": [
+      "ERROR 1054 (42S22): Unknown column 'latte' in 'field list'"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
+   "id": "x-quote-pg",
+   "page": 23,
+   "title": "PostgreSQL: 글자 값에 작은따옴표를 빠뜨리면 열 이름으로 읽어요",
+   "part": "3. 자주 나는 오류",
+   "steps": [
+    {
+     "cmd": "INSERT INTO orders VALUES (4, latte, 1);",
+     "out": [
+      "ERROR:  column \"latte\" does not exist",
+      "LINE 1: INSERT INTO orders VALUES (4, latte, 1);",
+      "                                      ^"
+     ],
+     "ps": "cafe=#"
+    }
+   ]
+  },
+  {
+   "id": "x-nodb-my",
+   "page": 24,
+   "title": "MySQL: 데이터베이스를 고르지 않으면 표를 못 찾아요",
+   "part": "3. 자주 나는 오류",
+   "steps": [
+    {
+     "cmd": "SELECT * FROM orders;",
+     "out": [
+      "ERROR 1046 (3D000): No database selected"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
+   "id": "x-nodb-pg",
+   "page": 24,
+   "title": "PostgreSQL: 데이터베이스를 고르지 않으면 표를 못 찾아요",
+   "part": "3. 자주 나는 오류",
+   "steps": [
+    {
+     "cmd": "SELECT * FROM orders;",
+     "out": [
+      "ERROR:  relation \"orders\" does not exist",
+      "LINE 1: SELECT * FROM orders;",
+      "                      ^"
+     ],
+     "ps": "postgres=#"
+    }
+   ]
+  },
+  {
+   "id": "r-day-my",
+   "page": 25,
+   "title": "MySQL: 예제 1 · 오늘 들어온 주문을 넣고, 라테 주문만 골라 봐요",
+   "part": "4. 실제 상황 예제",
+   "steps": [
+    {
+     "cmd": "INSERT INTO orders VALUES (4, 'latte', 1), (5, 'tea', 2);",
+     "out": [
+      "Query OK, 2 rows affected (0.00 sec)",
+      "Records: 2  Duplicates: 0  Warnings: 0"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "SELECT * FROM orders WHERE menu = 'latte';",
+     "out": [
+      "+----+-------+------+",
+      "| id | menu  | qty  |",
+      "+----+-------+------+",
+      "|  1 | latte |    2 |",
+      "|  4 | latte |    1 |",
+      "+----+-------+------+",
+      "2 rows in set (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
+   "id": "r-day-pg",
+   "page": 25,
+   "title": "PostgreSQL: 예제 1 · 오늘 들어온 주문을 넣고, 라테 주문만 골라 봐요",
+   "part": "4. 실제 상황 예제",
+   "steps": [
+    {
+     "cmd": "INSERT INTO orders VALUES (4, 'latte', 1), (5, 'tea', 2);",
+     "out": [
+      "INSERT 0 2"
+     ],
+     "ps": "cafe=#"
+    },
+    {
+     "cmd": "SELECT * FROM orders WHERE menu = 'latte';",
+     "out": [
+      " id | menu  | qty",
+      "----+-------+-----",
+      "  1 | latte |   2",
+      "  4 | latte |   1",
+      "(2 rows)"
+     ],
+     "ps": "cafe=#"
+    }
+   ]
+  },
+  {
+   "id": "r-menu-my",
+   "page": 26,
+   "title": "MySQL: 예제 2 · 메뉴판을 보고 menu 표를 설계해요",
+   "part": "4. 실제 상황 예제",
+   "steps": [
+    {
+     "cmd": "CREATE TABLE menu (id INT PRIMARY KEY, name VARCHAR(20), price INT);",
+     "out": [
+      "Query OK, 0 rows affected (0.01 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "INSERT INTO menu VALUES (1, 'americano', 4000), (2, 'latte', 4500), (3, 'cake', 5500);",
+     "out": [
+      "Query OK, 3 rows affected (0.00 sec)",
+      "Records: 3  Duplicates: 0  Warnings: 0"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "SELECT name, price FROM menu WHERE price < 5000;",
+     "out": [
+      "+-----------+-------+",
+      "| name      | price |",
+      "+-----------+-------+",
+      "| americano |  4000 |",
+      "| latte     |  4500 |",
+      "+-----------+-------+",
+      "2 rows in set (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
+   "id": "r-menu-pg",
+   "page": 26,
+   "title": "PostgreSQL: 예제 2 · 메뉴판을 보고 menu 표를 설계해요",
+   "part": "4. 실제 상황 예제",
+   "steps": [
+    {
+     "cmd": "CREATE TABLE menu (id INT PRIMARY KEY, name VARCHAR(20), price INT);",
+     "out": [
+      "CREATE TABLE"
+     ],
+     "ps": "cafe=#"
+    },
+    {
+     "cmd": "INSERT INTO menu VALUES (1, 'americano', 4000), (2, 'latte', 4500), (3, 'cake', 5500);",
+     "out": [
+      "INSERT 0 3"
+     ],
+     "ps": "cafe=#"
+    },
+    {
+     "cmd": "SELECT name, price FROM menu WHERE price < 5000;",
+     "out": [
+      "   name    | price",
+      "-----------+-------",
+      " americano |  4000",
+      " latte     |  4500",
+      "(2 rows)"
+     ],
+     "ps": "cafe=#"
+    }
+   ]
+  }
+ ]
+}

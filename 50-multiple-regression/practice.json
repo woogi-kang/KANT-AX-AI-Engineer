@@ -1,0 +1,526 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "50-multiple-regression/tools/demo.log(tools/demo.sh로 실제 uv와 Jupyter 커널에서 실행한 출력)",
+ "cells": [
+  {
+   "id": "setup",
+   "page": 3,
+   "title": "필요한 패키지를 설치해요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "cd ml-basics",
+     "out": []
+    }
+   ]
+  },
+  {
+   "id": "main-1",
+   "page": 4,
+   "title": "맨 위 두 셀: 불러오기와 글꼴, 마이너스 한 줄을 더해요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns",
+     "out": []
+    },
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"\nplt.rcParams[\"axes.unicode_minus\"] = False",
+     "out": []
+    }
+   ]
+  },
+  {
+   "id": "main-3",
+   "page": 5,
+   "title": "공부 시간만 보면, 2시간 공부한 두 학생이 둘 다 56.9점이에요",
+   "part": "1 · 왜 필요한가",
+   "steps": [
+    {
+     "cmd": "from sklearn.linear_model import LinearRegression\n\none = LinearRegression()\none.fit(df[[\"study_hours\"]], df[\"score\"])\nprint(\"기울기:\", one.coef_[0], \"절편:\", one.intercept_)\ntwo = df.loc[[1, 5]]\nprint(two)\nprint(\"예측:\", one.predict(two[[\"study_hours\"]]))",
+     "out": [
+      "기울기: 8.899999999999997 절편: 39.10000000000001",
+      "   study_hours  sleep_hours  practice_count  score",
+      "1            2            8              15     58",
+      "5            2            5              12     49",
+      "예측: [56.9 56.9]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-2",
+   "page": 9,
+   "title": "학생 10명의 공부, 수면, 문제 풀이 수와 점수예요",
+   "part": "2 · 그래프로 먼저 보기",
+   "steps": [
+    {
+     "cmd": "df = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52]\n})\ndf",
+     "out": [
+      "   study_hours  sleep_hours  practice_count  score",
+      "0            1            6              10     47",
+      "1            2            8              15     58",
+      "2            3            5              20     60",
+      "3            4            7              25     76",
+      "4            5            8              30     87",
+      "5            2            5              12     49",
+      "6            3            8              28     73",
+      "7            5            6              22     77",
+      "8            4            6              32     79",
+      "9            1            8               8     52"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-16",
+   "page": 11,
+   "title": "plt.subplots(1, 3): 그림판 하나를 그래프 칸 셋으로 나눠요",
+   "part": "2 · 그래프로 먼저 보기",
+   "steps": [
+    {
+     "cmd": "print(type(axes))\nprint(axes.shape)",
+     "out": [
+      "<class 'numpy.ndarray'>",
+      "(3,)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-4",
+   "page": 12,
+   "title": "scatterplot 괄호 네 칸: 어느 표, 가로 열, 세로 열, 몇 번째 칸",
+   "part": "2 · 그래프로 먼저 보기",
+   "steps": [
+    {
+     "cmd": "fig, axes = plt.subplots(1, 3, figsize=(16, 5))\n\nsns.scatterplot(data=df, x=\"study_hours\", y=\"score\", ax=axes[0])\nsns.scatterplot(data=df, x=\"sleep_hours\", y=\"score\", ax=axes[1])\nsns.scatterplot(data=df, x=\"practice_count\", y=\"score\", ax=axes[2])\n\nplt.show()",
+     "out": [],
+     "note": "그림이 그려져요. 그림은 슬라이드에서 봐요."
+    }
+   ]
+  },
+  {
+   "id": "main-5",
+   "page": 14,
+   "title": "df.corr(): 모든 열 짝의 상관계수를 표 하나로 만들어요",
+   "part": "2 · 그래프로 먼저 보기",
+   "steps": [
+    {
+     "cmd": "corr = df.corr()\ncorr.round(2)",
+     "out": [
+      "                study_hours  sleep_hours  practice_count  score",
+      "study_hours            1.00         0.00            0.85   0.93",
+      "sleep_hours            0.00         1.00            0.14   0.29",
+      "practice_count         0.85         0.14            1.00   0.93",
+      "score                  0.93         0.29            0.93   1.00"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-6",
+   "page": 15,
+   "title": "sns.heatmap: 상관계수 표를 색 칸으로 칠해요",
+   "part": "2 · 그래프로 먼저 보기",
+   "steps": [
+    {
+     "cmd": "plt.figure(figsize=(7, 5))\n\nsns.heatmap(\n    corr,\n    annot=True,\n    vmin=-1,\n    vmax=1,\n    fmt=\".2f\"\n)\n\nplt.show()",
+     "out": [],
+     "note": "그림이 그려져요. 그림은 슬라이드에서 봐요."
+    }
+   ]
+  },
+  {
+   "id": "heat-nov",
+   "page": 15,
+   "title": "vmin, vmax 없이",
+   "part": "2 · 그래프로 먼저 보기",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns",
+     "out": []
+    },
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"\nplt.rcParams[\"axes.unicode_minus\"] = False",
+     "out": []
+    },
+    {
+     "cmd": "df = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52]\n})",
+     "out": []
+    },
+    {
+     "cmd": "corr = df.corr()",
+     "out": []
+    },
+    {
+     "cmd": "plt.figure(figsize=(7, 5))\n\nsns.heatmap(\n    corr,\n    annot=True,\n    fmt=\".2f\"\n)\n\nplt.show()",
+     "out": [],
+     "note": "그림이 그려져요. 그림은 슬라이드에서 봐요."
+    }
+   ]
+  },
+  {
+   "id": "heat-nofmt",
+   "page": 15,
+   "title": "annot만",
+   "part": "2 · 그래프로 먼저 보기",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns",
+     "out": []
+    },
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"\nplt.rcParams[\"axes.unicode_minus\"] = False",
+     "out": []
+    },
+    {
+     "cmd": "df = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52]\n})",
+     "out": []
+    },
+    {
+     "cmd": "corr = df.corr()",
+     "out": []
+    },
+    {
+     "cmd": "plt.figure(figsize=(7, 5))\n\nsns.heatmap(\n    corr,\n    annot=True,\n    vmin=-1,\n    vmax=1\n)\n\nplt.show()",
+     "out": [],
+     "note": "그림이 그려져요. 그림은 슬라이드에서 봐요."
+    }
+   ]
+  },
+  {
+   "id": "minus",
+   "page": 15,
+   "title": "unicode_minus 없이",
+   "part": "2 · 그래프로 먼저 보기",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns",
+     "out": []
+    },
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"",
+     "out": []
+    },
+    {
+     "cmd": "df = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52]\n})",
+     "out": []
+    },
+    {
+     "cmd": "corr = df.corr()",
+     "out": []
+    },
+    {
+     "cmd": "plt.figure(figsize=(7, 5))\n\nsns.heatmap(\n    corr,\n    annot=True,\n    vmin=-1,\n    vmax=1,\n    fmt=\".2f\"\n)\n\nplt.show()",
+     "out": [
+      "…/site-packages/seaborn/utils.py:61: UserWarning: Glyph 8722 (\\N{MINUS SIGN}) missing from font(s) NanumGothic.",
+      "  fig.canvas.draw()",
+      "~/ml-basics/.venv/lib/python3.13/site-packages/IPython/core/pylabtools.py:158: UserWarning: Glyph 8722 (\\N{MINUS SIGN}) missing from font(s) NanumGothic.",
+      "  fig.canvas.print_figure(bytes_io, **kw)"
+     ],
+     "note": "그림이 그려져요. 그림은 슬라이드에서 봐요."
+    }
+   ]
+  },
+  {
+   "id": "main-7",
+   "page": 18,
+   "title": "X에 열 셋: 대괄호 두 겹 안에 열 이름 리스트를 넣어요",
+   "part": "3 · 세 열로 학습하기",
+   "steps": [
+    {
+     "cmd": "X = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"]\nprint(X.shape, y.shape)",
+     "out": [
+      "(10, 3) (10,)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-17",
+   "page": 18,
+   "title": "X에 열 셋: 대괄호 두 겹 안에 열 이름 리스트를 넣어요",
+   "part": "3 · 세 열로 학습하기",
+   "steps": [
+    {
+     "cmd": "X.head(3)",
+     "out": [
+      "   study_hours  sleep_hours  practice_count",
+      "0            1            6              10",
+      "1            2            8              15",
+      "2            3            5              20"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-8",
+   "page": 19,
+   "title": "fit은 48과 똑같아요. coef_에 기울기 셋이 X 열 순서대로 들어가요",
+   "part": "3 · 세 열로 학습하기",
+   "steps": [
+    {
+     "cmd": "model = LinearRegression()\nmodel.fit(X, y)\n\nprint(\"기울기 w:\", model.coef_)\nprint(\"절편 b:\", model.intercept_)",
+     "out": [
+      "기울기 w: [5.80222725 2.68100001 0.63219852]",
+      "절편 b: 17.660208080206637"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-19",
+   "page": 20,
+   "title": "기울기 읽기: 나머지 두 열은 그대로 두고, 그 열만 1 늘리면",
+   "part": "3 · 세 열로 학습하기",
+   "steps": [
+    {
+     "cmd": "more = pd.DataFrame({\n    \"study_hours\":    [3, 4, 3, 3],\n    \"sleep_hours\":    [7, 7, 8, 7],\n    \"practice_count\": [20, 20, 20, 21]\n})\nmodel.predict(more).round(2)",
+     "out": [
+      "array([66.48, 72.28, 69.16, 67.11])"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-9",
+   "page": 21,
+   "title": "predict는 열마다 기울기를 곱해서 더하고 b를 더해요",
+   "part": "3 · 세 열로 학습하기",
+   "steps": [
+    {
+     "cmd": "new = pd.DataFrame({\"study_hours\": [3], \"sleep_hours\": [7], \"practice_count\": [20]})\nmodel.predict(new)",
+     "out": [
+      "array([66.4778603])"
+     ]
+    },
+    {
+     "cmd": "w = model.coef_\nb = model.intercept_\nprint(3 * w[0] + 7 * w[1] + 20 * w[2] + b)",
+     "out": [
+      "66.47786029820003"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-18",
+   "page": 21,
+   "title": "predict는 열마다 기울기를 곱해서 더하고 b를 더해요",
+   "part": "3 · 세 열로 학습하기",
+   "steps": [
+    {
+     "cmd": "new",
+     "out": [
+      "   study_hours  sleep_hours  practice_count",
+      "0            3            7              20"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-10",
+   "page": 22,
+   "title": "세 열 모델은 R²가 0.87에서 0.99로, 평균 오차는 4.26점에서 1.17점으로",
+   "part": "3 · 세 열로 학습하기",
+   "steps": [
+    {
+     "cmd": "from sklearn.metrics import mean_absolute_error, r2_score\n\ny_pred = model.predict(X)\nprint(f\"세 열 MAE {mean_absolute_error(y, y_pred):.2f} | R2 {r2_score(y, y_pred):.2f}\")\n\np1 = one.predict(df[[\"study_hours\"]])\nprint(f\"공부 열 MAE {mean_absolute_error(y, p1):.2f} | R2 {r2_score(y, p1):.2f}\")",
+     "out": [
+      "세 열 MAE 1.17 | R2 0.99",
+      "공부 열 MAE 4.26 | R2 0.87"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-11",
+   "page": 23,
+   "title": "열이 셋이면 직선을 못 그려요. 정답과 예측을 점으로 비교해요",
+   "part": "3 · 세 열로 학습하기",
+   "steps": [
+    {
+     "cmd": "plt.figure(figsize=(6, 5))\nplt.scatter(y, y_pred, s=60, label=\"학생 10명\")\nplt.plot([40, 90], [40, 90], color=\"red\", label=\"정답 = 예측\")\nplt.xlabel(\"정답 점수\")\nplt.ylabel(\"예측 점수\")\nplt.legend()\nplt.show()",
+     "out": [],
+     "note": "그림이 그려져요. 그림은 슬라이드에서 봐요."
+    }
+   ]
+  },
+  {
+   "id": "main-12",
+   "page": 24,
+   "title": "혼자 배운 기울기와 같이 배운 기울기는 달라요",
+   "part": "4 · 한 열 모델과 비교",
+   "steps": [
+    {
+     "cmd": "cols = [\"study_hours\", \"sleep_hours\", \"practice_count\"]\nfor col in cols:\n    m = LinearRegression()\n    m.fit(df[[col]], y)\n    r2 = r2_score(y, m.predict(df[[col]]))\n    print(f\"{col:15} 혼자 기울기 {m.coef_[0]:5.2f} | R2 {r2:.2f}\")",
+     "out": [
+      "study_hours     혼자 기울기  8.90 | R2 0.87",
+      "sleep_hours     혼자 기울기  3.29 | R2 0.08",
+      "practice_count  혼자 기울기  1.54 | R2 0.87"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-13",
+   "page": 25,
+   "title": "수면은 혼자 R² 0.08이지만, 세 열에 넣으면 0.94가 0.99로 올라요",
+   "part": "4 · 한 열 모델과 비교",
+   "steps": [
+    {
+     "cmd": "two_cols = [\"study_hours\", \"practice_count\"]\nm2 = LinearRegression()\nm2.fit(df[two_cols], y)\nprint(f\"수면 뺀 두 열 R2 {r2_score(y, m2.predict(df[two_cols])):.2f}\")\nprint(f\"세 열 R2 {r2_score(y, y_pred):.2f}\")",
+     "out": [
+      "수면 뺀 두 열 R2 0.94",
+      "세 열 R2 0.99"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-order",
+   "page": 27,
+   "title": "predict 표의 열 순서와 빠진 열",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns",
+     "out": []
+    },
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"\nplt.rcParams[\"axes.unicode_minus\"] = False",
+     "out": []
+    },
+    {
+     "cmd": "df = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52]\n})",
+     "out": []
+    },
+    {
+     "cmd": "from sklearn.linear_model import LinearRegression\n\none = LinearRegression()\none.fit(df[[\"study_hours\"]], df[\"score\"])",
+     "out": [
+      "LinearRegression()"
+     ]
+    },
+    {
+     "cmd": "X = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"]\nprint(X.shape, y.shape)",
+     "out": [
+      "(10, 3) (10,)"
+     ]
+    },
+    {
+     "cmd": "model = LinearRegression()\nmodel.fit(X, y)",
+     "out": [
+      "LinearRegression()"
+     ]
+    },
+    {
+     "cmd": "model.predict(pd.DataFrame({\"sleep_hours\": [7], \"study_hours\": [3], \"practice_count\": [20]}))",
+     "out": [
+      "ValueError: The feature names should match those that were passed during fit.",
+      "Feature names must be in the same order as they were in fit."
+     ]
+    },
+    {
+     "cmd": "model.predict(pd.DataFrame({\"study_hours\": [3], \"practice_count\": [20]}))",
+     "out": [
+      "ValueError: The feature names should match those that were passed during fit.",
+      "Feature names seen at fit time, yet now missing:",
+      "- sleep_hours"
+     ]
+    },
+    {
+     "cmd": "model.predict(pd.DataFrame({\"study_hours\": [3], \"sleep_hours\": [7], \"practice_count\": [20]}))",
+     "out": [
+      "array([66.4778603])"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e-key",
+   "page": 28,
+   "title": "대괄호 한 겹",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns",
+     "out": []
+    },
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"\nplt.rcParams[\"axes.unicode_minus\"] = False",
+     "out": []
+    },
+    {
+     "cmd": "df = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52]\n})",
+     "out": []
+    },
+    {
+     "cmd": "from sklearn.linear_model import LinearRegression\n\none = LinearRegression()\none.fit(df[[\"study_hours\"]], df[\"score\"])",
+     "out": [
+      "LinearRegression()"
+     ]
+    },
+    {
+     "cmd": "X = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"]\nprint(X.shape, y.shape)",
+     "out": [
+      "(10, 3) (10,)"
+     ]
+    },
+    {
+     "cmd": "model = LinearRegression()\nmodel.fit(X, y)",
+     "out": [
+      "LinearRegression()"
+     ]
+    },
+    {
+     "cmd": "df[\"study_hours\", \"sleep_hours\"]",
+     "out": [
+      "KeyError: ('study_hours', 'sleep_hours')"
+     ]
+    },
+    {
+     "cmd": "model.fit(df[\"study_hours\"], y)",
+     "out": [
+      "ValueError: Expected a 2-dimensional container but got <class 'pandas.Series'> instead. Pass a DataFrame containing a single row (i.e. single sample) or a single column (i.e. single feature) instead."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-14",
+   "page": 31,
+   "title": "다음 시험 계획: 공부, 수면, 문제 중 무엇을 늘리면 좋을까요",
+   "part": "6 · 실제 상황",
+   "steps": [
+    {
+     "cmd": "plan = pd.DataFrame({\n    \"study_hours\":    [2, 3, 2, 2],\n    \"sleep_hours\":    [6, 6, 7, 6],\n    \"practice_count\": [15, 15, 15, 25]\n})\npred = model.predict(plan)\nplan[\"예상 점수\"] = pred.round(1)\nplan",
+     "out": [
+      "   study_hours  sleep_hours  practice_count  예상 점수",
+      "0            2            6              15   54.8",
+      "1            3            6              15   60.6",
+      "2            2            7              15   57.5",
+      "3            2            6              25   61.2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "main-15",
+   "page": 32,
+   "title": "가장 크게 틀린 학생 셋: 최대 2.2점이에요",
+   "part": "6 · 실제 상황",
+   "steps": [
+    {
+     "cmd": "table = df.copy()\ntable[\"예측\"] = y_pred.round(1)\ntable[\"오차\"] = (table[\"score\"] - table[\"예측\"]).round(1)\ntable[\"오차 크기\"] = table[\"오차\"].abs()\ntable.sort_values(by=\"오차 크기\", ascending=False).head(3)",
+     "out": [
+      "   study_hours  sleep_hours  practice_count  score    예측   오차  오차 크기",
+      "1            2            8              15     58  60.2 -2.2    2.2",
+      "9            1            8               8     52  50.0  2.0    2.0",
+      "8            4            6              32     79  77.2  1.8    1.8"
+     ]
+    }
+   ]
+  }
+ ]
+}
