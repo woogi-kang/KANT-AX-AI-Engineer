@@ -234,7 +234,7 @@ NB = "basics.ipynb"
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">KANT AX/AI 엔지니어 트랙 · 보충 학습 자료</p>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 보충 학습 자료</p>',
        f'<h1{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.1;color:#F6F5F1">파이썬 기초 1<br>변수, 타입, 연산</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">값에 이름을 붙이고,<br>계산하고, 비교하기</p>']
 cov.append('<div id="cov-code" style="position:absolute;left:1080px;top:300px;width:720px;height:480px;background:#252B36;border-radius:24px;padding:44px 52px;display:flex;flex-direction:column;justify-content:center;gap:34px">')

@@ -369,7 +369,7 @@ def build():
     global CUR
     CUR = "cover"
     o = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-         '<p style="width:820px;font-size:28px;font-weight:700;color:#F2B27A">KANT AX/AI 엔지니어 트랙 · 보충 학습 자료</p>',
+         '<p style="width:820px;font-size:28px;font-weight:700;color:#F2B27A">풀스택 AI/AX 엔지니어 · 보충 학습 자료</p>',
          '<h1 style="width:980px;font-size:92px;font-weight:900;line-height:1.14;color:#F6F5F1">VS Code에서<br>Jupyter 노트북 쓰기</h1>',
          '<p style="width:820px;font-size:40px;line-height:1.4;color:#BFC6D4">셀 실행하는 법과<br>자주 쓰는 단축키</p>']
     o2, pos, _, _ = scene([C(C_X, n=1), C(C_P, n=2, out=["20"])], s=1.25, toolbar=False, sel="c-p", pre="cv-", x=1180, y=330, right=2100)
