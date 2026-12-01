@@ -1,6 +1,6 @@
 import psycopg
 
-DSN = "host=localhost port=5432 dbname=kant_shop user=postgres password=admin1234"
+DSN = "host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234"
 name = "x' OR '1'='1"
 
 with psycopg.connect(DSN) as conn:

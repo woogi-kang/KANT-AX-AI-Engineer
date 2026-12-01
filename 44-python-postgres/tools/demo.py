@@ -3,10 +3,10 @@ the student would see in tools/out.json.
     sudo -n dockerd &        (once, in the cloud container)
     uv run --with pyte python tools/demo.py              (all scenes)
     uv run --with pyte python tools/demo.py enroll       (only these scenes, merged into out.json)
-Real Docker and the official postgres:18 image with the names of 35 (container my-pg, password admin1234, port 5432,
-database kant_shop) and the class data of 38-41 (sports.sql). The Python programs in tools/src are copied to
+Real Docker and the official postgres:18 image with the names of 35 (container my-pg, password cafe1234, port 5432,
+database shop_demo) and the class data of 38-41 (sports.sql). The Python programs in tools/src are copied to
 ~/sports-app/main.py one by one and run with `uv run main.py`, after `uv init sports-app` and `uv add "psycopg[binary]"`.
-Each scene starts from a fresh kant_shop with sports.sql loaded. The "no pq wrapper" scene runs in a clean
+Each scene starts from a fresh shop_demo with sports.sql loaded. The "no pq wrapper" scene runs in a clean
 python:3.13-slim container (no libpq) with the same uv binary, so the error is the one a computer without libpq shows."""
 import json, os, shutil, subprocess, sys
 
@@ -21,8 +21,8 @@ OUTF = os.path.join(HERE, "out.json")
 ONLY = set(sys.argv[1:])
 OUT = json.load(open(OUTF)) if ONLY and os.path.exists(OUTF) else {}
 PROMPT = rb"(=# |-# |'# |\(# |=> |\$ |# )$"
-RUN = "docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 postgres:18"
-PSQL = "docker exec -it my-pg psql -U postgres -d kant_shop"
+RUN = "docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18"
+PSQL = "docker exec -it my-pg psql -U postgres -d shop_demo"
 SEED = os.path.join(os.path.dirname(HERE), "sports.sql")
 SRC = os.path.join(HERE, "src")
 
@@ -33,9 +33,9 @@ def sh(cmd, stdin=None, cwd=HOME):
 
 
 def fresh(seed=True):
-    sh('docker exec my-pg psql -U postgres -c "DROP DATABASE IF EXISTS kant_shop WITH (FORCE)" -c "CREATE DATABASE kant_shop"')
+    sh('docker exec my-pg psql -U postgres -c "DROP DATABASE IF EXISTS shop_demo WITH (FORCE)" -c "CREATE DATABASE shop_demo"')
     if seed:
-        r = sh("docker exec -i my-pg psql -q -U postgres -d kant_shop -v ON_ERROR_STOP=1", open(SEED).read())
+        r = sh("docker exec -i my-pg psql -q -U postgres -d shop_demo -v ON_ERROR_STOP=1", open(SEED).read())
         if r.returncode:
             raise SystemExit(r.stderr)
 
