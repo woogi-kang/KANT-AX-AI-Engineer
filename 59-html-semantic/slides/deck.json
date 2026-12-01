@@ -1,0 +1,97 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-30T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "의미 있는 태그로 페이지 완성하기 (HTML 6)",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "start",
+    "why",
+    "why-reader",
+    "big",
+    "block",
+    "inline",
+    "divspan",
+    "minimal",
+    "header",
+    "nav",
+    "main",
+    "section",
+    "article",
+    "aside",
+    "footer",
+    "same",
+    "choose",
+    "id",
+    "class",
+    "lang",
+    "title",
+    "validator",
+    "e-two-main",
+    "e-dup-id",
+    "e-no-heading",
+    "e-div-in-p",
+    "e-id-space",
+    "x-morph",
+    "x-final",
+    "x-check",
+    "x-cafe",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "big"
+    },
+    "p2": {
+      "description": "블록과 인라인",
+      "start": "divspan"
+    },
+    "p3": {
+      "description": "뜻이 있는 상자",
+      "start": "minimal"
+    },
+    "p5": {
+      "description": "검사기와 오류",
+      "start": "validator"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-morph"
+    },
+    "trouble": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "recap": {
+      "description": "정리",
+      "start": "recap"
+    },
+    "p4": {
+      "description": "속성",
+      "start": "id"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

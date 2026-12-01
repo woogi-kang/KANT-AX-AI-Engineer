@@ -66,6 +66,7 @@ KANT AX/AI 엔지니어 트랙의 공식 학습 자료 저장소예요. 터미�
 | [56 · HTML 3: 링크와 이미지](./56-html-links-images) | 웹 | a의 href로 다른 페이지와 같은 페이지의 자리로 가고, img로 사진을 넣고, 메뉴로 두 페이지를 이어 프로필 페이지를 완성해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/56-html-links-images/html-links-images-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/56-html-links-images/html-links-images-slides.pdf) |
 | [57 · HTML 4: 목록과 표](./57-html-lists-tables) | 웹 | 프로필 페이지에 할 줄 아는 것은 ul 목록으로, 이번 주 시간표는 table 표로 담고 칸을 합쳐요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/57-html-lists-tables/html-lists-tables-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/57-html-lists-tables/html-lists-tables-slides.pdf) |
 | [58 · HTML 5: 입력 폼](./58-html-forms) | 웹 | form과 input, label, select, textarea, button으로 방문자가 적어 보내는 페이지를 만들고, 보낸 값이 주소에 이름=값 짝으로 실리는 것을 읽어요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/58-html-forms/html-forms-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/58-html-forms/html-forms-slides.pdf) |
+| [59 · HTML 6: 의미 있는 태그로 페이지 완성하기](./59-html-semantic) | 웹 | header, nav, main, section, article, aside, footer로 프로필 페이지를 칸으로 나누고 W3C 검사기로 확인해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/59-html-semantic/html-semantic-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/59-html-semantic/html-semantic-slides.pdf) |
 
 <!-- /curriculum:chapters -->
 

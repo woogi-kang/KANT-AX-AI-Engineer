@@ -174,7 +174,10 @@
      "commands": "`<ul>` `<ol>` `<li>` `<table>` `<tr>` `<th>` `<td>` `colspan` `rowspan`", "slides": "html-lists-tables-slides.html"},
     {"dir": "58-html-forms", "title": "HTML 5: 입력 폼", "track": "웹",
      "goal": "form과 input, label, select, textarea, button으로 방문자가 적어 보내는 페이지를 만들고, 보낸 값이 주소에 이름=값 짝으로 실리는 것을 읽어요",
-     "commands": "`<form action=\"thanks.html\">` `<input type=\"text\" name=\"nickname\" />` `<label for=\"email\">` `required`", "slides": "html-forms-slides.html"}
+     "commands": "`<form action=\"thanks.html\">` `<input type=\"text\" name=\"nickname\" />` `<label for=\"email\">` `required`", "slides": "html-forms-slides.html"},
+    {"dir": "59-html-semantic", "title": "HTML 6: 의미 있는 태그로 페이지 완성하기", "track": "웹",
+     "goal": "header, nav, main, section, article, aside, footer로 프로필 페이지를 칸으로 나누고 W3C 검사기로 확인해요",
+     "commands": "`<header>` `<nav>` `<main>` `<section>` `<article>` `<aside>` `<footer>` `id=\"contact\"`", "slides": "html-semantic-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],

@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/58-html-forms/html-forms-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/58-html-forms/html-forms-slides.pdf) | [57 · HTML 4: 목록과 표](../57-html-lists-tables) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/58-html-forms/html-forms-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/58-html-forms/html-forms-slides.pdf) | [57 · HTML 4: 목록과 표](../57-html-lists-tables) | [59 · HTML 6: 의미 있는 태그로 페이지 완성하기](../59-html-semantic) |
 
 <!-- /curriculum:top -->
 
@@ -351,6 +351,6 @@ node ../tools/export.js slides html-forms-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 57 · HTML 4: 목록과 표](../57-html-lists-tables) · [커리큘럼](../README.md)
+[← 이전: 57 · HTML 4: 목록과 표](../57-html-lists-tables) · [커리큘럼](../README.md) · [다음: 59 · HTML 6: 의미 있는 태그로 페이지 완성하기 →](../59-html-semantic)
 
 <!-- /curriculum:nav -->
