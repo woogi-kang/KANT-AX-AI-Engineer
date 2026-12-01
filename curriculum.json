@@ -1,5 +1,5 @@
 {
-  "pages": "https://woogi-kang.github.io/KANT-AX-AI-Engineer",
+  "pages": "https://woogi-kang.github.io/fullstack-ax-ai-engineer",
   "chapters": [
     {"dir": "01-linux-terminal", "title": "터미널 기초", "track": "터미널",
      "goal": "터미널에서 폴더와 파일을 만들고 옮기고 지워요",

@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/17-python-if/python-if-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/17-python-if/python-if-slides.pdf) | [16 · 파이썬 기초 5 (집합)](../16-python-sets) | [18 · 제어문 2 (반복 제어 while, break)](../18-python-while) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/17-python-if/python-if-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/17-python-if/python-if-slides.pdf) | [16 · 파이썬 기초 5 (집합)](../16-python-sets) | [18 · 제어문 2 (반복 제어 while, break)](../18-python-while) |
 
 <!-- /curriculum:top -->
 

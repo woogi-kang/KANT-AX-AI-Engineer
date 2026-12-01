@@ -37,11 +37,11 @@
 - 챕터, 번외, 릴리스 노트 목록은 `curriculum.json` 한 곳에서만 고쳐요. `python3 tools/build_readme.py`가 맨 위 커리큘럼 표, 번외 표, 챕터 README 맨 위 표와 맨 아래 이동 링크를 만들어요. 만든 내용은 `<!-- curriculum:이름 -->`과 `<!-- /curriculum:이름 -->` 사이에만 들어가요. 그 사이를 README에서 직접 고치지 않아요. 올리기 전에 `python3 tools/build_readme.py --check`가 조용히 끝나는지 봐요.
 - 커리큘럼 표는 챕터, 분류, 한 줄 목표, 슬라이드(`열기`), PDF(`받기`) 다섯 칸이에요. 번외 표는 제목, 다루는 내용, 슬라이드, PDF 네 칸이에요. 분류는 터미널, Git, GitHub, 파이썬, Docker, 데이터베이스, 웹 중 하나예요. 웹은 HTML(54~)부터 써요. 한 줄 목표는 "~해요"로 끝나는 한 문장이에요. 핵심 명령은 표에 넣지 않고 챕터 README 명령어 요약에 적어요(`curriculum.json`의 `commands`는 표에 나오지 않아요).
 - 새 챕터 README는 `templates/chapter-README.md`를 복사해서 시작해요. 절 순서는 학습 목표, 시작하기 전에, 구성, 핵심 개념, 실습, 명령어 요약, 문제 해결, 강사용이에요.
-- HTML 링크는 GitHub Pages 주소(`https://woogi-kang.github.io/KANT-AX-AI-Engineer/폴더/파일.html`)로 걸어요. PDF도 같은 GitHub Pages 주소(`폴더/주제-slides.pdf`)로 걸어요. 수강생이 받는 PDF 링크는 맨 위 커리큘럼 표와 번외 표의 `PDF` 열(`받기`), 챕터와 번외 README 맨 위 표의 `PDF 받기`이고 `tools/build_readme.py`가 만들어요. 그래서 슬라이드를 고치면 PDF도 꼭 다시 만들어 HTML과 쪽 수를 맞춰요.
+- HTML 링크는 GitHub Pages 주소(`https://woogi-kang.github.io/fullstack-ax-ai-engineer/폴더/파일.html`)로 걸어요. PDF도 같은 GitHub Pages 주소(`폴더/주제-slides.pdf`)로 걸어요. 수강생이 받는 PDF 링크는 맨 위 커리큘럼 표와 번외 표의 `PDF` 열(`받기`), 챕터와 번외 README 맨 위 표의 `PDF 받기`이고 `tools/build_readme.py`가 만들어요. 그래서 슬라이드를 고치면 PDF도 꼭 다시 만들어 HTML과 쪽 수를 맞춰요.
 
 ## 수업 규칙 (자료 내용)
 
-- 자료(덱, README, 예제 코드, 샘플 데이터, 파일과 폴더 이름, 이미지, PDF)에 옛 과정 이름(영문 네 글자, 철자 K, A, N, T)과 그 과정 전용 예제를 쓰지 않아요. 대표 예시는 일반 프로그래밍 교재처럼 일반 이름(폴더 `~/practice`, 데이터베이스 `shop_demo`, 상호 "우리 카페" 등)으로 적어요. 표지 브랜드는 "풀스택 AI/AX 엔지니어 · 번호"예요. 모든 권리는 메모리즈에 있어요. 예외는 GitHub Pages 주소에 든 레포 이름뿐이고, 레포를 옮길 때 한 번에 바꿔요. 새 덱은 올리기 전에 `git grep -i "k""ant"`(그림 데이터 `base64`는 제외)와 PDF 글자(`pdftotext`)에서 0건이어야 해요.
+- 자료(덱, README, 예제 코드, 샘플 데이터, 파일과 폴더 이름, 이미지, PDF)에 옛 과정 이름(영문 네 글자, 철자 K, A, N, T)과 그 과정 전용 예제를 쓰지 않아요. 대표 예시는 일반 프로그래밍 교재처럼 일반 이름(폴더 `~/practice`, 데이터베이스 `shop_demo`, 상호 "우리 카페" 등)으로 적어요. 표지 브랜드는 "풀스택 AI/AX 엔지니어 · 번호"예요. 모든 권리는 메모리즈에 있어요. 새 덱은 올리기 전에 `git grep -i "k""ant"`(그림 데이터 `base64`는 제외)와 PDF 글자(`pdftotext`)에서 0건이어야 해요.
 - 모든 장과 PDF의 모든 쪽에 "© 2026 메모리즈(강태욱)" 표기가 있어야 해요. 표기는 위 "저작권 표기" 규칙의 `COVER_LINE` `PLAYER_LINE` `PDF_LINE`으로만 넣고, 새 덱과 고친 덱은 PDF 쪽마다 "메모리즈"가 있는지 확인해요.
 - `git push -u`, `--set-upstream`, `push.autoSetupRemote`는 쓰지 않아요. push와 pull은 항상 `git push origin main`, `git pull origin main`처럼 끝까지 적어요.
 - pull 설정은 `git config --global pull.rebase false`(merge로 합치기) 하나로 통일해요. `git pull --rebase`, `pull.rebase true`, `pull.ff only`는 쓰지 않아요. 08은 이 설정들을 비교로만 보여 주고, 설정을 바꾸게 하지 않아요. pull이 나오는 덱은 이 설정이 없을 때 나는 `fatal: Need to specify how to reconcile divergent branches.`와 해결을 함께 보여 줘요.
