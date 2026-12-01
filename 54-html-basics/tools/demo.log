@@ -1,0 +1,63 @@
+
+$ npx prettier --version
+3.10.1
+
+=== before: emmet.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+
+$ npx prettier emmet.html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body></body>
+</html>
+
+=== before: messy.html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>김하늘의 프로필</title>
+</head>
+<body>
+<!-- 자기소개 -->
+<h1>김하늘</h1>
+      <p>안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.</p>
+</body>
+</html>
+
+$ npx prettier messy.html
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>김하늘의 프로필</title>
+  </head>
+  <body>
+    <!-- 자기소개 -->
+    <h1>김하늘</h1>
+    <p>안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.</p>
+  </body>
+</html>
+
+$ npx prettier --check examples/profile/index.html
+Checking formatting...
+All matched files use Prettier code style!
+
+$ npx prettier --check examples/cafe-site/index.html
+Checking formatting...
+All matched files use Prettier code style!
