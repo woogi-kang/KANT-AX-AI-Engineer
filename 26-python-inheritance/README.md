@@ -152,7 +152,7 @@ print(isinstance(a, Dog))
 
 ```python
 class Card:
-    shop = "KANT 카페"
+    shop = "우리 카페"
     goal = 10
 
     def __init__(self, name):
@@ -178,8 +178,8 @@ lee.add()
 lee.add()
 print(kim)
 print(lee)
-# [KANT 카페] kim: 도장 2개, 8개 남음
-# [KANT 카페] lee: 도장 4개, 6개 남음
+# [우리 카페] kim: 도장 2개, 8개 남음
+# [우리 카페] lee: 도장 4개, 6개 남음
 ```
 
 ### 5. 실습: 붕어빵과 미니 붕어빵 메뉴판

@@ -254,7 +254,7 @@ NB = "basics.ipynb"
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">KANT AX/AI 엔지니어 트랙 · 보충 학습 자료</p>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 15</p>',
        '<h1 style="font-size:92px;font-weight:900;line-height:1.1;color:#F6F5F1">파이썬 기초 4<br><span' + SLAM(1) + ' style="display:inline-block">딕셔너리</span></h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">번호 대신 키로<br>값을 찾고 바꾸기</p>']
 cov.append(p(f"position:absolute;left:1010px;top:300px;font-family:{MONO};font-size:44px;font-weight:700;color:#9DBDEB;white-space:pre", e('menu["latte"]')))
@@ -322,7 +322,7 @@ W("d-why", o, "리스트는 번호로, 딕셔너리는 이름(키)으로 값을 
 # --- d-big: where dictionaries live (step 2: big picture) ---
 o = [sec("d-big")] + head(EB1, "메뉴판이 바로 딕셔너리 모양이에요", K1)
 o.append(f'<div style="position:absolute;left:96px;top:230px;width:640px;height:560px;background:#2B3140;border-radius:24px;padding:44px 52px;display:flex;flex-direction:column;gap:26px">'
-         + p("font-size:36px;font-weight:900;color:#F2B27A;text-align:center;letter-spacing:2px", "KANT 카페")
+         + p("font-size:36px;font-weight:900;color:#F2B27A;text-align:center;letter-spacing:2px", "우리 카페")
          + "".join(f'<div id="bd-r{i}" style="display:flex;flex-direction:row;align-items:baseline;gap:16px;height:84px;align-items:center">'
                    + p(f"font-size:44px;font-weight:700;color:#F6F5F1", k) + '<div style="flex:1;border-bottom:3px dotted #5A6172;margin-top:20px"></div>'
                    + p(f"font-family:{MONO};font-size:44px;font-weight:700;color:#F6F5F1", v) + '</div>'
@@ -740,13 +740,13 @@ o.append(shake(3, "e2-o"))
 o.append(spot_off(4))
 W("x-err", o, "오류 마지막 줄의 KeyError 뒤에는 찾던 키가 나와요. scores[0]은 리스트처럼 번호로 꺼낸 경우예요. 딕셔너리에는 번호가 없어서 0이라는 키를 찾다가 KeyError가 나요. scores[\"Lee\"]는 대문자 L로 적어서 lee와 다른 키예요. orders[\"menu\"]는 리스트에 키를 넣은 경우예요. orders는 바깥이 리스트라 번호부터 적고, 그다음에 키를 적어요. scores와 orders는 4파트에서 만든 것을 그대로 써서 셀 번호가 이어져요. 출력은 실제로 실행한 결과예요.")
 
-RECEIPT = ['print("=" * 33)', "print(f\"{'KANT 카페':^31}\")", "print(f\"{'2026-11-03  14:30':^33}\")", 'print("=" * 33)', "print(f\"{'메뉴명':<7}{'단가':>6}{'수량':>3}{'금액':>8}\")", 'print("-" * 33)',
+RECEIPT = ['print("=" * 33)', "print(f\"{'우리 카페':^31}\")", "print(f\"{'2026-11-03  14:30':^33}\")", 'print("=" * 33)', "print(f\"{'메뉴명':<7}{'단가':>6}{'수량':>3}{'금액':>8}\")", 'print("-" * 33)',
            "total = 0", "count = 0", "for order in orders:", '    amount = order["price"] * order["qty"]', "    print(f\"{order['menu']:<10}{order['price']:>8,}{order['qty']:>5}{amount:>10,}\")",
            "    total += amount", '    count += order["qty"]', 'print("-" * 33)', "print(f\"{'수량':<6}{count:>15}\")", "print(f\"{'합계':<6}{total:>25,}\")", 'print("=" * 33)', "print(f\"{'감사합니다':^28}\")"]
-RC_OUT = ["=================================", "            KANT 카페            ", "        2026-11-03  14:30        ", "=================================", "메뉴명        단가 수량      금액",
+RC_OUT = ["=================================", "             우리 카페             ", "        2026-11-03  14:30        ", "=================================", "메뉴명        단가 수량      금액",
           "---------------------------------", "coffee       4,500    2     9,000", "latte        5,000    1     5,000", "cake         6,500    3    19,500", "---------------------------------",
           "수량                  6", "합계                       33,500", "=================================", "           감사합니다            "]
-o = [sec("x-receipt")] + head(EB5, "KANT 카페 영수증을 딕셔너리로 다시 찍어요", K5)
+o = [sec("x-receipt")] + head(EB5, "우리 카페 영수증을 딕셔너리로 다시 찍어요", K5)
 crc = {"id": "c-rc", "lines": RECEIPT, "n": 7}
 RFS = 20
 o += cell(crc, 96, 210, 1150, sel=True, fs=RFS)
@@ -757,7 +757,7 @@ o.append(f'<div data-build-in="rise order 2" style="position:absolute;left:1250p
          + "".join(p(f"font-family:{MONO};font-size:24px;line-height:1.5;white-space:pre;color:{INK}", WIDE(e(l))) for l in RC_OUT) + '</div>')
 o.append(zoom(3, 1250, 250 + 34 + 6 * 36, 560, 6 * 36, pad=50, max_scale=2.2))
 o.append(zoom_off(4))
-W("x-receipt", o, "13에서 찍은 KANT 카페 영수증을 딕셔너리 리스트로 다시 찍어요. 머리글과 구분선은 13과 같고, 바뀐 곳은 for 안쪽이에요. 13에서는 for menu, price, qty in orders:로 튜플을 나눠 담았어요. 이번에는 order 하나에 딕셔너리가 통째로 들어가서 order[\"price\"]처럼 키로 꺼내요. f-string 중괄호 안에서 키를 적을 때는 바깥 큰따옴표와 겹치지 않게 작은따옴표로 적어요. 결과는 13과 같은 영수증이에요. 영수증의 한글은 영어 두 칸 너비로 그렸어요. 출력은 실제로 실행한 결과예요.")
+W("x-receipt", o, "13에서 찍은 우리 카페 영수증을 딕셔너리 리스트로 다시 찍어요. 머리글과 구분선은 13과 같고, 바뀐 곳은 for 안쪽이에요. 13에서는 for menu, price, qty in orders:로 튜플을 나눠 담았어요. 이번에는 order 하나에 딕셔너리가 통째로 들어가서 order[\"price\"]처럼 키로 꺼내요. f-string 중괄호 안에서 키를 적을 때는 바깥 큰따옴표와 겹치지 않게 작은따옴표로 적어요. 결과는 13과 같은 영수증이에요. 영수증의 한글은 영어 두 칸 너비로 그렸어요. 출력은 실제로 실행한 결과예요.")
 
 o = [sec("x-cart")] + head(EB5, "장바구니에는 수량만, 가격은 메뉴판에서 찾아요", K5)
 ct = {"id": "c-t", "lines": [MENU, 'cart = {"coffee": 2, "cake": 3}', "total = 0", "for name, qty in cart.items():", "    price = menu[name]", '    print(f"{name} {qty}개 {price * qty:,}원")', "    total += price * qty", 'print(f"합계 {total:,}원")'], "n": 8,
