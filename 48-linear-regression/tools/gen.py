@@ -489,7 +489,7 @@ def cap_note():
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">KANT AX/AI 엔지니어 트랙 · 보충 학습 자료</p>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 48</p>',
        f'<h1{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.12;color:#F6F5F1">첫 머신러닝 모델<br>(선형 회귀)</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">scikit-learn으로 직선을 학습하고,<br>예측하고, 채점해요</p>']
 cov.append(f'<div id="cov-card" style="position:absolute;left:1080px;top:200px;width:720px;height:540px;background:#FFFFFF;border-radius:24px;overflow:hidden">'

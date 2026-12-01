@@ -662,7 +662,7 @@ def down(x, y, h=56, attrs=""):
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">KANT AX/AI 엔지니어 트랙 · 보충 학습 자료</p>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 53</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">합격할 확률<br>구하기</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">점수 대신 합격과 불합격을 맞히고,<br>그 확률까지 구해요</p>']
 CP_ = Plot(70, 60, 620, 380, (-5, 5), (0, 1))

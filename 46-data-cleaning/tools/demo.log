@@ -274,7 +274,7 @@ Name: count, dtype: int64
 --- [26] 'import platform\nimport matplotlib.pyplot as plt\n\nos_name = platform.system()\nif os_name == "Windows":\n    plt.rcParams["font.family"] = "Malgun Gothic"\nelif os_name == "Darwin":\n    plt.rcParams["font.family"] = "AppleGothic"'
 --- [27] 'fig, ax = plt.subplots(figsize=(6, 4))\nax.hist(df["age"], bins=20, color="blue", edgecolor="black")\nax.set_title("나이 분포")\nax.set_xlabel("나이(세)")'
 Text(0.5, 0, '나이(세)')
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/46-data-cleaning/tools/img/main-1.png>
+<image saved ~/ml-basics-demo/46-data-cleaning/tools/img/main-1.png>
 <Figure size 1200x800 with 1 Axes>
 === e-dup: 채우는 값에 따라 중복이 달라져요
 --- [1] 'import pandas as pd\nimport seaborn as sns\n\ndf = sns.load_dataset("titanic")\ndf.shape'
@@ -362,7 +362,7 @@ Text(0.5, 0, '나이(세)')
 /tmp/claude-0/demo8/nb-check/.venv/lib/python3.13/site-packages/IPython/core/pylabtools.py:158: UserWarning: Glyph 49464 (\N{HANGUL SYLLABLE SE}) missing from font(s) DejaVu Sans.
   fig.canvas.print_figure(bytes_io, **kw)
 
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/46-data-cleaning/tools/img/broken-1.png>
+<image saved ~/ml-basics-demo/46-data-cleaning/tools/img/broken-1.png>
 <Figure size 1200x800 with 1 Axes>
 === x-hist: 채우기 전과 후
 --- [1] 'import pandas as pd\nimport seaborn as sns\n\ndf = sns.load_dataset("titanic")\ndf.shape'
@@ -370,13 +370,13 @@ Text(0.5, 0, '나이(세)')
 --- [2] 'import platform\nimport matplotlib.pyplot as plt\n\nos_name = platform.system()\nif os_name == "Windows":\n    plt.rcParams["font.family"] = "Malgun Gothic"\nelif os_name == "Darwin":\n    plt.rcParams["font.family"] = "AppleGothic"'
 --- [3] 'fig, ax = plt.subplots(figsize=(6, 4))\nax.hist(df["age"], bins=20, color="blue", edgecolor="black")\nax.set_title("나이 분포")\nax.set_xlabel("나이(세)")'
 Text(0.5, 0, '나이(세)')
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/46-data-cleaning/tools/img/xhist-1.png>
+<image saved ~/ml-basics-demo/46-data-cleaning/tools/img/xhist-1.png>
 <Figure size 1200x800 with 1 Axes>
 --- [4] '(df["age"].round(1) == 29.7).sum()'
 np.int64(0)
 --- [5] 'df.loc[:, "age"] = df["age"].fillna(df["age"].mean())\nfig, ax = plt.subplots(figsize=(6, 4))\nax.hist(df["age"], bins=20, color="blue", edgecolor="black")\nax.set_title("나이 분포 (평균으로 채운 뒤)")\nax.set_xlabel("나이(세)")'
 Text(0.5, 0, '나이(세)')
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/46-data-cleaning/tools/img/xhist-2.png>
+<image saved ~/ml-basics-demo/46-data-cleaning/tools/img/xhist-2.png>
 <Figure size 1200x800 with 1 Axes>
 --- [6] '(df["age"].round(1) == 29.7).sum()'
 np.int64(177)
@@ -425,5 +425,5 @@ Name: count, dtype: int64
 --- [6] 'import platform\nimport matplotlib.pyplot as plt\n\nos_name = platform.system()\nif os_name == "Windows":\n    plt.rcParams["font.family"] = "Malgun Gothic"\nelif os_name == "Darwin":\n    plt.rcParams["font.family"] = "AppleGothic"'
 --- [7] 'fig, ax = plt.subplots(figsize=(6, 4))\nax.hist(df["age"], bins=20, color="blue", edgecolor="black")\nax.set_title("나이 분포")\nax.set_xlabel("나이(세)")'
 Text(0.5, 0, '나이(세)')
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/46-data-cleaning/tools/img/readme-1.png>
+<image saved ~/ml-basics-demo/46-data-cleaning/tools/img/readme-1.png>
 <Figure size 1200x800 with 1 Axes>
