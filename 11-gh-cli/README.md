@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/11-gh-cli/gh-cli-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/11-gh-cli/gh-cli-slides.pdf) | [10 · VS Code에서 Jupyter 노트북 쓰기](../10-vscode-jupyter) | [12 · 파이썬 기초 1 (변수, 타입, 연산)](../12-python-basics) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/11-gh-cli/gh-cli-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/11-gh-cli/gh-cli-slides.pdf) | [10 · VS Code에서 Jupyter 노트북 쓰기](../10-vscode-jupyter) | [12 · 파이썬 기초 1 (변수, 타입, 연산)](../12-python-basics) |
 
 <!-- /curriculum:top -->
 

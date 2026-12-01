@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/14-python-2d-lists/python-2d-lists-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/14-python-2d-lists/python-2d-lists-slides.pdf) | [13 · 파이썬 기초 2 (문자열, 리스트, for)](../13-python-strings-lists) | [15 · 파이썬 기초 4 (딕셔너리)](../15-python-dict) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/14-python-2d-lists/python-2d-lists-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/14-python-2d-lists/python-2d-lists-slides.pdf) | [13 · 파이썬 기초 2 (문자열, 리스트, for)](../13-python-strings-lists) | [15 · 파이썬 기초 4 (딕셔너리)](../15-python-dict) |
 
 <!-- /curriculum:top -->
 

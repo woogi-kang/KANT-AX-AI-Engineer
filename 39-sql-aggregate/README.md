@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/39-sql-aggregate/sql-aggregate-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/39-sql-aggregate/sql-aggregate-slides.pdf) | [38 · SQL 3 (조건 조합과 CASE)](../38-sql-case) | [40 · SQL 5 (UNION과 JOIN으로 결과 합치기)](../40-sql-union-join) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/39-sql-aggregate/sql-aggregate-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/39-sql-aggregate/sql-aggregate-slides.pdf) | [38 · SQL 3 (조건 조합과 CASE)](../38-sql-case) | [40 · SQL 5 (UNION과 JOIN으로 결과 합치기)](../40-sql-union-join) |
 
 <!-- /curriculum:top -->
 

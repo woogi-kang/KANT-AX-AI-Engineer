@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/09-python-uv/python-uv-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/09-python-uv/python-uv-slides.pdf) | [08 · 갈라진 기록 합치는 방법 비교하기](../08-git-merge-ways) | [10 · VS Code에서 Jupyter 노트북 쓰기](../10-vscode-jupyter) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/09-python-uv/python-uv-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/09-python-uv/python-uv-slides.pdf) | [08 · 갈라진 기록 합치는 방법 비교하기](../08-git-merge-ways) | [10 · VS Code에서 Jupyter 노트북 쓰기](../10-vscode-jupyter) |
 
 <!-- /curriculum:top -->
 

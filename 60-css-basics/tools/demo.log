@@ -1,0 +1,65 @@
+
+$ prettier --version
+3.8.1
+
+$ prettier --check examples/profile/style.css examples/cafe-site/style.css examples/profile/index.html examples/cafe-site/index.html
+Checking formatting...
+All matched files use Prettier code style!
+
+$ prettier tools/samples/css/messy.css
+h1 {
+  color: tomato;
+  font-size: 44px;
+}
+
+$ prettier tools/samples/css/e-semicolon.css
+[error] tools/samples/css/e-semicolon.css: SyntaxError: CssSyntaxError: Missed semicolon (2:16)
+[error]   1 | h1 {
+[error] > 2 |   color: tomato
+[error]     |                ^
+[error]   3 |   font-size: 60px;
+[error]   4 |   font-weight: 400;
+[error]   5 | }
+
+$ prettier tools/samples/css/e-unclosed.css
+[error] tools/samples/css/e-unclosed.css: SyntaxError: CssSyntaxError: Unclosed block (1:1)
+[error] > 1 | h1 {
+[error]     | ^
+[error]   2 |   color: tomato;
+[error]   3 |   font-size: 60px;
+[error]   4 |
+
+$ prettier tools/samples/css/e-colour.css
+h1 {
+  colour: tomato;
+}
+steps written: ['cafe-none', 'cafe-tag', 'contact', 'e-404', 'e-class', 'e-dot', 'e-semicolon', 'group', 'h1tomato', 'hello', 'nav', 'none', 'ptag', 'x1', 'x2', 'x3']
+
+$ node tools/shots.js tools/out
+saved to tools/out
+
+### console e-404
+Failed to load resource: the server responded with a status of 404 (Not Found)
+404 Not Found tools/steps/e-404/sytle.css
+
+### computed (examples/profile)
+h1 -> color: rgb(36, 89, 201); font-size: 44px; font-weight: 700; background-color: rgba(0, 0, 0, 0); text-align: start; text-decoration-line: none
+.hello -> color: rgb(74, 82, 98); font-size: 22px; font-weight: 700; background-color: rgba(0, 0, 0, 0); text-align: start; text-decoration-line: none
+body > header -> color: rgb(29, 35, 48); font-size: 16px; font-weight: 400; background-color: rgb(229, 236, 250); text-align: start; text-decoration-line: none
+nav a -> color: rgb(36, 89, 201); font-size: 16px; font-weight: 400; background-color: rgba(0, 0, 0, 0); text-align: start; text-decoration-line: none
+#contact -> color: rgb(178, 106, 0); font-size: 30px; font-weight: 700; background-color: rgba(0, 0, 0, 0); text-align: start; text-decoration-line: none
+footer -> color: rgb(106, 113, 128); font-size: 16px; font-weight: 400; background-color: rgba(0, 0, 0, 0); text-align: center; text-decoration-line: none
+
+### computed (examples/cafe-site)
+.menu-name -> color: rgb(107, 68, 35)
+.price -> color: rgb(194, 65, 12)
+h1 -> color: rgb(107, 68, 35)
+
+### samples
+later1 p -> color: rgb(0, 128, 128); font-family: "Times New Roman"
+later2 p -> color: rgb(255, 99, 71); font-family: "Times New Roman"
+clash p -> color: rgb(90, 59, 184); font-family: "Times New Roman"
+inherit h1 -> color: rgb(90, 59, 184); font-family: serif
+inherit header p -> color: rgb(90, 59, 184); font-family: serif
+inherit main p -> color: rgb(90, 59, 184); font-family: serif
+inherit main a -> color: rgb(0, 0, 238); font-family: serif

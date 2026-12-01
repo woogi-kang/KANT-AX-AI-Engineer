@@ -1,0 +1,67 @@
+/* 60 챕터까지: 글꼴과 색 */
+body {
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.7;
+}
+
+h1 {
+  color: #6b4423;
+}
+
+.menu-name {
+  color: #6b4423;
+  font-size: 26px;
+}
+
+.price {
+  color: #c2410c;
+  font-weight: 700;
+}
+
+footer {
+  color: #6a7180;
+  text-align: center;
+}
+
+/* 61: 상자 모델 */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background-color: #f6f1e8;
+}
+header,
+main,
+footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px;
+}
+header {
+  background-color: #f1dfc4;
+  border-radius: 0 0 16px 16px;
+}
+section {
+  margin-bottom: 32px;
+}
+article {
+  border: 2px solid #d9c3a0;
+  border-radius: 12px;
+  background-color: #ffffff;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+aside {
+  border-left: 6px solid #a23b72;
+  background-color: #f6e7ef;
+  padding: 8px 20px;
+}
+footer {
+  background-color: #5a3a1c;
+  color: #ffffff;
+  border-radius: 16px 16px 0 0;
+}
+footer a {
+  color: #ffffff;
+}

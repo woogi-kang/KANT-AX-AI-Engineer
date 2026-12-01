@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/21-python-lambda/python-lambda-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/21-python-lambda/python-lambda-slides.pdf) | [20 · 함수 2 (기본값, 지역 변수와 전역 변수)](../20-python-scope) | [22 · 정렬과 sorted, max, min 제대로 쓰기](../22-python-sorting) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/21-python-lambda/python-lambda-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/21-python-lambda/python-lambda-slides.pdf) | [20 · 함수 2 (기본값, 지역 변수와 전역 변수)](../20-python-scope) | [22 · 정렬과 sorted, max, min 제대로 쓰기](../22-python-sorting) |
 
 <!-- /curriculum:top -->
 

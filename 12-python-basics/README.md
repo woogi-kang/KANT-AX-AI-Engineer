@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/12-python-basics/python-basics-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/12-python-basics/python-basics-slides.pdf) | [11 · 터미널에서 GitHub 다루기 (gh)](../11-gh-cli) | [13 · 파이썬 기초 2 (문자열, 리스트, for)](../13-python-strings-lists) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/12-python-basics/python-basics-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/12-python-basics/python-basics-slides.pdf) | [11 · 터미널에서 GitHub 다루기 (gh)](../11-gh-cli) | [13 · 파이썬 기초 2 (문자열, 리스트, for)](../13-python-strings-lists) |
 
 <!-- /curriculum:top -->
 

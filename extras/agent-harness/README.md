@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 관련 챕터 | 번외 목록 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/extras/agent-harness/agent-harness-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/extras/agent-harness/agent-harness-slides.pdf) | [09 · uv로 파이썬 시작하기](../../09-python-uv) | [번외 목록](../README.md) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/extras/agent-harness/agent-harness-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/extras/agent-harness/agent-harness-slides.pdf) | [09 · uv로 파이썬 시작하기](../../09-python-uv) | [번외 목록](../README.md) |
 
 <!-- /curriculum:top -->
 

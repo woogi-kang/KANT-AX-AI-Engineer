@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/10-vscode-jupyter/vscode-jupyter-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/10-vscode-jupyter/vscode-jupyter-slides.pdf) | [09 · uv로 파이썬 시작하기](../09-python-uv) | [11 · 터미널에서 GitHub 다루기 (gh)](../11-gh-cli) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/10-vscode-jupyter/vscode-jupyter-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/10-vscode-jupyter/vscode-jupyter-slides.pdf) | [09 · uv로 파이썬 시작하기](../09-python-uv) | [11 · 터미널에서 GitHub 다루기 (gh)](../11-gh-cli) |
 
 <!-- /curriculum:top -->
 
