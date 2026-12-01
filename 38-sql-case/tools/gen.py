@@ -501,7 +501,7 @@ NL, NLBG = "#A23B72", "#F7E6EF"      # NULL (모름)
 PROMPT_RE = re.compile(r"^([a-z0-9_]+)(=#|-#|\(#|'#|=>) ?(.*)$")
 ERR_RE = re.compile(r"^(ERROR|DETAIL|HINT|LINE \d+:|FATAL|psql: error)")
 P_HOME = "~"
-PS = "kant_shop=#"
+PS = "shop_demo=#"
 
 
 def psql_rows(lines, marks=None):
@@ -710,7 +710,7 @@ ROW_OK, ROW_BAD, ROW_HI, ROW_GRAY = "rgba(127,209,139,.20)", "rgba(255,156,148,.
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "KANT AX/AI 엔지니어 트랙 · 38"),
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 38"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">SQL 3</h1>',
        p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "조건을 섞고<br>CASE로 등급 붙이기"),
        p("position:absolute;left:128px;top:680px;font-size:30px;line-height:1.5;color:#BFC6D4", "PostgreSQL · AND와 OR와 괄호, NOT,<br>CASE WHEN, 여러 기준 정렬, NULL 자리")]
@@ -778,7 +778,7 @@ W("big", o, "SELECT 한 문장 안에서 오늘 배울 곳은 세 군데예요. 
 # =====================================================================
 # setup: load the class tables
 # =====================================================================
-o = frame("s-load", "들어가기", "수업 예제 표 다섯 개를 kant_shop에 넣어요", PG)
+o = frame("s-load", "들어가기", "수업 예제 표 다섯 개를 shop_demo에 넣어요", PG)
 ld = ["$ " + D["load"][0]["cmd"]] + R("load", 0) + ["$ " + D["load"][1]["cmd"]] + R("load", 1)
 t = term_q(ld, 96, 214, size=20, tid="t-load", lh=1.5)
 o.append(t.html())
@@ -799,7 +799,7 @@ for k, (nm, ko, n, col) in enumerate(tabs):
              + p(f"position:absolute;left:24px;top:52px;font-size:22px;color:{SUB};white-space:nowrap", f"{ko} {n}줄" + (" · 오늘 써요" if main_ else ""))
              + '</div>')
 o.append(note(RX, 262 + 5 * 112 + 8, 1824 - RX, "sports.sql은 38-sql-case 폴더에 있어요. 39~41도 이 표를 그대로 써요.", SUB, 23, 4))
-W("s-load", o, "수업 예제 표 다섯 개를 kant_shop에 넣어요. 36, 37처럼 35 수업의 my-pg 컨테이너와 kant_shop 데이터베이스를 그대로 써요. 레포 38-sql-case 폴더의 sports.sql을 받아서 그 폴더에서 docker cp로 컨테이너 안 tmp 폴더에 복사해요. 그다음 psql의 -f 옵션으로 파일 안의 SQL을 한 번에 실행해요. 35에서 배운 방법이에요. 처음이라 지울 표가 없다는 NOTICE가 다섯 줄 나오고, 표 다섯 개가 만들어져요. 오늘은 강좌 표 courses와 회원 표 members를 써요. 39부터 41까지도 이 표를 그대로 써요." + REAL)
+W("s-load", o, "수업 예제 표 다섯 개를 shop_demo에 넣어요. 36, 37처럼 35 수업의 my-pg 컨테이너와 shop_demo 데이터베이스를 그대로 써요. 레포 38-sql-case 폴더의 sports.sql을 받아서 그 폴더에서 docker cp로 컨테이너 안 tmp 폴더에 복사해요. 그다음 psql의 -f 옵션으로 파일 안의 SQL을 한 번에 실행해요. 35에서 배운 방법이에요. 처음이라 지울 표가 없다는 NOTICE가 다섯 줄 나오고, 표 다섯 개가 만들어져요. 오늘은 강좌 표 courses와 회원 표 members를 써요. 39부터 41까지도 이 표를 그대로 써요." + REAL)
 
 # =====================================================================
 # setup: courses
@@ -1392,7 +1392,7 @@ tb.band(i9b, i9b + 1, order=2, color=ROW_OK)
 o += [ta.html(), tb.html()]
 o += tag(ta, i9a, "테니스가 수영보다 먼저", RED, 1, at=ta.sx(i9a, "90000") + ta.sw("90000"))
 o += tag(tb, i9b, "가나다 순", GR, 2, at=tb.sx(i9b, "90000") + tb.sw("90000"))
-o.append(caption("kant_shop의 기본 정렬 규칙(en_US.utf8)은 한글을 가나다 순으로 세우지 않을 때가 있어요. 가나다 순이 꼭 필요하면 그 기준 뒤에 COLLATE \"C\"를 붙여요.", ta.y + ta.h + 36, 3, size=26))
+o.append(caption("shop_demo의 기본 정렬 규칙(en_US.utf8)은 한글을 가나다 순으로 세우지 않을 때가 있어요. 가나다 순이 꼭 필요하면 그 기준 뒤에 COLLATE \"C\"를 붙여요.", ta.y + ta.h + 36, 3, size=26))
 W("x-collate", o, "한글 이름은 가나다 순으로 안 설 때가 있어요. 수업 코드 그대로 수강료가 8만 원 이상인 강좌를 비싼 것부터, 같으면 이름순으로 세웠어요. 그런데 9만 원인 두 강좌에서 테니스 입문이 수영 고급반보다 먼저 나왔어요. ㅅ이 ㅌ보다 앞이니 수영이 먼저여야 해요. 데이터베이스를 만들 때 정해진 기본 정렬 규칙이 en_US.utf8인데, 이 규칙은 한글을 가나다 순으로 세우지 않을 때가 있어요. 가나다 순이 꼭 필요하면 오른쪽처럼 그 기준 뒤에 COLLATE C를 붙여요. 글자 번호 순서로 세우는데, 한글 글자 번호는 가나다 순서로 매겨져 있어요." + REAL)
 
 # =====================================================================
@@ -1549,7 +1549,7 @@ o.append(rule(96, 214 + len(plist) * 112, 1728))
 o.append(p(f"position:absolute;left:96px;top:{214 + len(plist) * 112 + 34}px;font-size:26px;color:{SUB}", f"{page['why']}–{page['s-courses']}쪽은 들어가기와 예제 표 넣기, {page['n-next']}–{page['cheatsheet']}쪽은 다음에 배울 것, 막힐 때, 한 장 요약이에요."))
 o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(o) + f"\n<aside>{e('다섯 파트로 나눴어요. 들어가기에서 수업 예제 표를 kant_shop에 넣어요. 1파트에서 AND와 OR를 섞을 때 괄호가 왜 필요한지 보고 NOT으로 뒤집어요. 2파트에서 CASE로 줄마다 등급을 붙이고, 3파트에서 기준 여러 개와 NULL 자리를 정해서 줄을 세워요. 4파트는 자주 나는 오류와 한글 정렬 함정, 5파트는 실제 상황 예제 세 개예요.')}</aside>\n</section>\n")
+    f.write("\n".join(o) + f"\n<aside>{e('다섯 파트로 나눴어요. 들어가기에서 수업 예제 표를 shop_demo에 넣어요. 1파트에서 AND와 OR를 섞을 때 괄호가 왜 필요한지 보고 NOT으로 뒤집어요. 2파트에서 CASE로 줄마다 등급을 붙이고, 3파트에서 기준 여러 개와 NULL 자리를 정해서 줄을 세워요. 4파트는 자주 나는 오류와 한글 정렬 함정, 5파트는 실제 상황 예제 세 개예요.')}</aside>\n</section>\n")
 
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-18T00:00:00Z"}, "lists": "css", "title": "SQL 3 (조건 조합과 CASE)", "order": ORDER,
         "sections": SECTIONS,
