@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/25-python-str-repr/python-str-repr-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/25-python-str-repr/python-str-repr-slides.pdf) | [24 · 클래스 1 (붕어빵 틀과 붕어빵)](../24-python-class) | [26 · 클래스 3 (상속과 클래스 변수)](../26-python-inheritance) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/25-python-str-repr/python-str-repr-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/25-python-str-repr/python-str-repr-slides.pdf) | [24 · 클래스 1 (붕어빵 틀과 붕어빵)](../24-python-class) | [26 · 클래스 3 (상속과 클래스 변수)](../26-python-inheritance) |
 
 <!-- /curriculum:top -->
 

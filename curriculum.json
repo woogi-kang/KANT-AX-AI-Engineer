@@ -1,5 +1,5 @@
 {
-  "pages": "https://woogi-kang.github.io/KANT-AX-AI-Engineer",
+  "pages": "https://woogi-kang.github.io/fullstack-ax-ai-engineer",
   "stages": [
     {"title": "터미널과 Git", "summary": "터미널로 파일을 다루고, Git과 GitHub으로 혼자 또 같이 기록을 남겨요.",
      "groups": [{"title": "터미널", "from": "01", "to": "01"}, {"title": "Git 혼자 쓰기", "from": "02", "to": "05"}, {"title": "Git 같이 쓰기", "from": "06", "to": "08"}, {"title": "터미널에서 GitHub", "from": "11", "to": "11"}]},
@@ -14,7 +14,7 @@
     {"title": "머신러닝", "summary": "scikit-learn으로 선형 회귀, KNN, 로지스틱 회귀 모델을 학습하고, 처음 보는 데이터로 채점해요.",
      "groups": [{"title": "회귀", "from": "48", "to": "50"}, {"title": "나누기와 분류", "from": "51", "to": "53"}]},
     {"title": "웹", "summary": "HTML 태그로 프로필 페이지를 뼈대부터 글, 링크, 목록과 표, 입력 폼, 의미 있는 칸까지 만들어요.",
-     "groups": [{"title": "HTML 기초", "from": "54", "to": "55"}, {"title": "링크, 목록, 표", "from": "56", "to": "57"}, {"title": "폼과 구조", "from": "58", "to": "59"}]}
+     "groups": [{"title": "HTML 기초", "from": "54", "to": "55"}, {"title": "링크, 목록, 표", "from": "56", "to": "57"}, {"title": "폼과 구조", "from": "58", "to": "59"}, {"title": "CSS", "from": "60", "to": "61"}]}
   ],
   "chapters": [
     {"dir": "01-linux-terminal", "title": "터미널 기초", "short": "터미널 기초", "track": "터미널",
@@ -193,7 +193,13 @@
      "commands": "`<form action=\"thanks.html\">` `<input type=\"text\" name=\"nickname\" />` `<label for=\"email\">` `required`", "slides": "html-forms-slides.html", "level": "기초", "keyword": "form · input"},
     {"dir": "59-html-semantic", "title": "HTML 6: 의미 있는 태그로 페이지 완성하기", "short": "의미 있는 태그", "track": "웹",
      "goal": "header, nav, main, section, article, aside, footer로 프로필 페이지를 칸으로 나누고 W3C 검사기로 확인해요",
-     "commands": "`<header>` `<nav>` `<main>` `<section>` `<article>` `<aside>` `<footer>` `id=\"contact\"`", "slides": "html-semantic-slides.html", "level": "기초", "keyword": "header · main · footer"}
+     "commands": "`<header>` `<nav>` `<main>` `<section>` `<article>` `<aside>` `<footer>` `id=\"contact\"`", "slides": "html-semantic-slides.html", "level": "기초", "keyword": "header · main · footer"},
+    {"dir": "60-css-basics", "title": "CSS 1: 글자와 색", "short": "CSS 글자와 색", "track": "웹",
+     "goal": "style.css를 붙이고 태그, 클래스, 아이디 선택자로 글자 크기, 굵기, 글꼴, 색을 바꿔요",
+     "commands": "`<link rel=\"stylesheet\">` `color` `font-size` `font-weight` `font-family` `text-align` `background-color`", "slides": "css-basics-slides.html", "level": "기초", "keyword": "color · font-size"},
+    {"dir": "61-css-box-model", "title": "CSS 2: 박스 모델로 여백과 테두리 주기", "short": "CSS 박스 모델", "track": "웹",
+     "goal": "모든 태그가 content, padding, border, margin 네 겹 상자라는 것을 이해하고 여백, 테두리, 가운데 놓기, box-sizing으로 프로필 페이지의 모양을 잡아요",
+     "commands": "`padding: 24px;` `margin: 0 auto;` `border: 2px solid #c9ced8;` `border-radius: 12px;` `max-width: 720px;` `box-sizing: border-box;`", "slides": "css-box-model-slides.html", "level": "기초", "keyword": "padding · margin"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
