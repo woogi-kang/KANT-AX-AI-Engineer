@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/03-git-branch/git-branch-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/03-git-branch/git-branch-slides.pdf) | [02 · Git 기본 흐름](../02-git-basics) | [04 · Git diff로 확인하기](../04-git-diff) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/03-git-branch/git-branch-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/03-git-branch/git-branch-slides.pdf) | [02 · Git 기본 흐름](../02-git-basics) | [04 · Git diff로 확인하기](../04-git-diff) |
 
 <!-- /curriculum:top -->
 

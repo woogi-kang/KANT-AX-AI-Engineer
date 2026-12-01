@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/29-docker-basics/docker-basics-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/29-docker-basics/docker-basics-slides.pdf) | [28 · 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈)](../28-python-modules) | [30 · Docker 2 (컨테이너 안에 들어가기, 볼륨, compose)](../30-docker-image) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/29-docker-basics/docker-basics-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/29-docker-basics/docker-basics-slides.pdf) | [28 · 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈)](../28-python-modules) | [30 · Docker 2 (컨테이너 안에 들어가기, 볼륨, compose)](../30-docker-image) |
 
 <!-- /curriculum:top -->
 

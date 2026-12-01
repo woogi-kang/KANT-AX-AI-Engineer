@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/24-python-class/python-class-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/24-python-class/python-class-slides.pdf) | [23 · 리스트 컴프리헨션](../23-python-comprehension) | [25 · 클래스 2 (`__str__`과 `__repr__`)](../25-python-str-repr) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/24-python-class/python-class-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/24-python-class/python-class-slides.pdf) | [23 · 리스트 컴프리헨션](../23-python-comprehension) | [25 · 클래스 2 (`__str__`과 `__repr__`)](../25-python-str-repr) |
 
 <!-- /curriculum:top -->
 

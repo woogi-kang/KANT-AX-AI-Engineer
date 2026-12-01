@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/49-gradient-descent/gradient-descent-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/49-gradient-descent/gradient-descent-slides.pdf) | [48 · 첫 머신러닝 모델 (선형 회귀)](../48-linear-regression) | [50 · 다중 선형 회귀와 ML 기초 정리](../50-multiple-regression) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/49-gradient-descent/gradient-descent-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/49-gradient-descent/gradient-descent-slides.pdf) | [48 · 첫 머신러닝 모델 (선형 회귀)](../48-linear-regression) | [50 · 다중 선형 회귀와 ML 기초 정리](../50-multiple-regression) |
 
 <!-- /curriculum:top -->
 
