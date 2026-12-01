@@ -1,0 +1,1281 @@
+{
+ "prettier": "3.8.1",
+ "ex": {
+  "why": {
+   "file": "profile/index.html",
+   "title": "김하늘의 프로필",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <!-- 자기소개 -->\n    김하늘\n    안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.\n    요즘은 파이썬과 HTML을 배우고 있어요.\n  </body>\n</html>\n",
+   "height": 120,
+   "boxes": [],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <!-- 자기소개 -->\n    김하늘 안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요. 요즘은 파이썬과 HTML을\n    배우고 있어요.\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "min": {
+   "file": "profile/index.html",
+   "title": "김하늘의 프로필",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <!-- 자기소개 -->\n    <h1>김하늘</h1>\n    <p>안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.</p>\n    <p>요즘은 파이썬과 HTML을 배우고 있어요.</p>\n  </body>\n</html>\n",
+   "height": 169,
+   "boxes": [
+    [
+     "h1",
+     8,
+     21,
+     544,
+     44,
+     "김하늘"
+    ],
+    [
+     "p",
+     8,
+     87,
+     544,
+     21,
+     "안녕하세요. AI 엔지니어를 꿈꾸는 "
+    ],
+    [
+     "p",
+     8,
+     124,
+     544,
+     21,
+     "요즘은 파이썬과 HTML을 배우고 있"
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <!-- 자기소개 -->\n    <h1>김하늘</h1>\n    <p>안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.</p>\n    <p>요즘은 파이썬과 HTML을 배우고 있어요.</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "heads": {
+   "file": "profile/practice.html",
+   "title": "연습",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <h1>제목 1</h1>\n    <h2>제목 2</h2>\n    <h3>제목 3</h3>\n    <h4>제목 4</h4>\n    <h5>제목 5</h5>\n    <h6>제목 6</h6>\n    <p>글 한 줄</p>\n  </body>\n</html>\n",
+   "height": 357,
+   "boxes": [
+    [
+     "h1",
+     8,
+     21,
+     544,
+     44,
+     "제목 1"
+    ],
+    [
+     "h2",
+     8,
+     87,
+     544,
+     32,
+     "제목 2"
+    ],
+    [
+     "h3",
+     8,
+     139,
+     544,
+     26,
+     "제목 3"
+    ],
+    [
+     "h4",
+     8,
+     186,
+     544,
+     21,
+     "제목 4"
+    ],
+    [
+     "h5",
+     8,
+     229,
+     544,
+     18,
+     "제목 5"
+    ],
+    [
+     "h6",
+     8,
+     272,
+     544,
+     14,
+     "제목 6"
+    ],
+    [
+     "p",
+     8,
+     311,
+     544,
+     21,
+     "글 한 줄"
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <h1>제목 1</h1>\n    <h2>제목 2</h2>\n    <h3>제목 3</h3>\n    <h4>제목 4</h4>\n    <h5>제목 5</h5>\n    <h6>제목 6</h6>\n    <p>글 한 줄</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "outline": {
+   "file": "profile/index.html",
+   "title": "김하늘의 프로필",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <h1>김하늘</h1>\n    <p>안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.</p>\n    <h2>배우고 있는 것</h2>\n    <h3>파이썬</h3>\n    <p>리스트와 딕셔너리를 배웠어요.</p>\n    <h3>HTML</h3>\n    <p>오늘은 글자 태그를 배워요.</p>\n    <h2>좋아하는 것</h2>\n    <p>커피와 산책을 좋아해요.</p>\n  </body>\n</html>\n",
+   "height": 443,
+   "boxes": [
+    [
+     "h1",
+     8,
+     21,
+     544,
+     44,
+     "김하늘"
+    ],
+    [
+     "p",
+     8,
+     87,
+     544,
+     21,
+     "안녕하세요. AI 엔지니어를 꿈꾸는 "
+    ],
+    [
+     "h2",
+     8,
+     128,
+     544,
+     32,
+     "배우고 있는 것"
+    ],
+    [
+     "h3",
+     8,
+     180,
+     544,
+     26,
+     "파이썬"
+    ],
+    [
+     "p",
+     8,
+     224,
+     544,
+     21,
+     "리스트와 딕셔너리를 배웠어요."
+    ],
+    [
+     "h3",
+     8,
+     264,
+     544,
+     22,
+     "HTML"
+    ],
+    [
+     "p",
+     8,
+     305,
+     544,
+     21,
+     "오늘은 글자 태그를 배워요."
+    ],
+    [
+     "h2",
+     8,
+     346,
+     544,
+     32,
+     "좋아하는 것"
+    ],
+    [
+     "p",
+     8,
+     398,
+     544,
+     21,
+     "커피와 산책을 좋아해요."
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <h1>김하늘</h1>\n    <p>안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.</p>\n    <h2>배우고 있는 것</h2>\n    <h3>파이썬</h3>\n    <p>리스트와 딕셔너리를 배웠어요.</p>\n    <h3>HTML</h3>\n    <p>오늘은 글자 태그를 배워요.</p>\n    <h2>좋아하는 것</h2>\n    <p>커피와 산책을 좋아해요.</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "paras": {
+   "file": "profile/practice.html",
+   "title": "연습",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>첫 번째 문단이에요.</p>\n    <p>두 번째 문단이에요. 문단과 문단 사이는 저절로 띄어져요.</p>\n    <p>세 번째 문단이에요.</p>\n  </body>\n</html>\n",
+   "height": 135,
+   "boxes": [
+    [
+     "p",
+     8,
+     16,
+     544,
+     21,
+     "첫 번째 문단이에요."
+    ],
+    [
+     "p",
+     8,
+     53,
+     544,
+     21,
+     "두 번째 문단이에요. 문단과 문단 사"
+    ],
+    [
+     "p",
+     8,
+     90,
+     544,
+     21,
+     "세 번째 문단이에요."
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>첫 번째 문단이에요.</p>\n    <p>두 번째 문단이에요. 문단과 문단 사이는 저절로 띄어져요.</p>\n    <p>세 번째 문단이에요.</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "ws": {
+   "file": "profile/practice.html",
+   "title": "연습",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>엔터를\n    치고     띄어쓰기를\n    \n    여러 번      했어요.</p>\n  </body>\n</html>\n",
+   "height": 120,
+   "boxes": [
+    [
+     "p",
+     8,
+     16,
+     544,
+     21,
+     "엔터를\n    치고     띄어쓰기를"
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>엔터를 치고 띄어쓰기를 여러 번 했어요.</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "fmt": {
+   "file": "profile/index.html",
+   "title": "김하늘의 프로필",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <h1>김하늘</h1><p>안녕하세요.    AI 엔지니어를\n    꿈꾸는 김하늘이에요.</p>\n  </body>\n</html>\n",
+   "height": 132,
+   "boxes": [
+    [
+     "h1",
+     8,
+     21,
+     544,
+     44,
+     "김하늘"
+    ],
+    [
+     "p",
+     8,
+     87,
+     544,
+     21,
+     "안녕하세요.    AI 엔지니어를\n "
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <h1>김하늘</h1>\n    <p>안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "br": {
+   "file": "profile/index.html",
+   "title": "김하늘의 프로필",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <h2>연락처</h2>\n    <p>이메일: haneul@example.com 깃허브: github.com/haneul</p>\n    <p>이메일: haneul@example.com<br>깃허브: github.com/haneul</p>\n  </body>\n</html>\n",
+   "height": 175,
+   "boxes": [
+    [
+     "h2",
+     8,
+     20,
+     544,
+     32,
+     "연락처"
+    ],
+    [
+     "p",
+     8,
+     72,
+     544,
+     21,
+     "이메일: haneul@example."
+    ],
+    [
+     "p",
+     8,
+     109,
+     544,
+     42,
+     "이메일: haneul@example."
+    ],
+    [
+     "br",
+     208,
+     111,
+     0,
+     17,
+     ""
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <h2>연락처</h2>\n    <p>이메일: haneul@example.com 깃허브: github.com/haneul</p>\n    <p>이메일: haneul@example.com<br />깃허브: github.com/haneul</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "hr": {
+   "file": "profile/index.html",
+   "title": "김하늘의 프로필",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <h1>김하늘</h1>\n    <p>안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.</p>\n    <hr>\n    <h2>연락처</h2>\n    <p>이메일: haneul@example.com</p>\n  </body>\n</html>\n",
+   "height": 243,
+   "boxes": [
+    [
+     "h1",
+     8,
+     21,
+     544,
+     44,
+     "김하늘"
+    ],
+    [
+     "p",
+     8,
+     87,
+     544,
+     21,
+     "안녕하세요. AI 엔지니어를 꿈꾸는 "
+    ],
+    [
+     "hr",
+     8,
+     124,
+     544,
+     2,
+     ""
+    ],
+    [
+     "h2",
+     8,
+     146,
+     544,
+     32,
+     "연락처"
+    ],
+    [
+     "p",
+     8,
+     198,
+     544,
+     21,
+     "이메일: haneul@example."
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <h1>김하늘</h1>\n    <p>안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.</p>\n    <hr />\n    <h2>연락처</h2>\n    <p>이메일: haneul@example.com</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "strong": {
+   "file": "profile/practice.html",
+   "title": "연습",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p><strong>매일 30분</strong>씩 코딩해요.</p>\n    <p><b>매일 30분</b>씩 코딩해요.</p>\n  </body>\n</html>\n",
+   "height": 120,
+   "boxes": [
+    [
+     "p",
+     8,
+     16,
+     544,
+     21,
+     "매일 30분씩 코딩해요."
+    ],
+    [
+     "strong",
+     8,
+     18,
+     68,
+     17,
+     "매일 30분"
+    ],
+    [
+     "p",
+     8,
+     53,
+     544,
+     21,
+     "매일 30분씩 코딩해요."
+    ],
+    [
+     "b",
+     8,
+     55,
+     68,
+     17,
+     "매일 30분"
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p><strong>매일 30분</strong>씩 코딩해요.</p>\n    <p><b>매일 30분</b>씩 코딩해요.</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "em": {
+   "file": "profile/practice.html",
+   "title": "연습",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>저는 <em>파이썬</em>이 제일 좋아요.</p>\n    <p>요즘 <i>Clean Code</i>라는 책을 읽어요.</p>\n  </body>\n</html>\n",
+   "height": 120,
+   "boxes": [
+    [
+     "p",
+     8,
+     16,
+     544,
+     21,
+     "저는 파이썬이 제일 좋아요."
+    ],
+    [
+     "em",
+     44,
+     18,
+     48,
+     17,
+     "파이썬"
+    ],
+    [
+     "p",
+     8,
+     53,
+     544,
+     21,
+     "요즘 Clean Code라는 책을 읽"
+    ],
+    [
+     "i",
+     44,
+     55,
+     76,
+     17,
+     "Clean Code"
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>저는 <em>파이썬</em>이 제일 좋아요.</p>\n    <p>요즘 <i>Clean Code</i>라는 책을 읽어요.</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "span": {
+   "file": "profile/practice.html",
+   "title": "연습",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>오늘의 기분: 맑음</p>\n    <p>오늘의 기분: <span>맑음</span></p>\n  </body>\n</html>\n",
+   "height": 120,
+   "boxes": [
+    [
+     "p",
+     8,
+     16,
+     544,
+     21,
+     "오늘의 기분: 맑음"
+    ],
+    [
+     "p",
+     8,
+     53,
+     544,
+     21,
+     "오늘의 기분: 맑음"
+    ],
+    [
+     "span",
+     100,
+     55,
+     32,
+     17,
+     "맑음"
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>오늘의 기분: 맑음</p>\n    <p>오늘의 기분: <span>맑음</span></p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "nest": {
+   "file": "profile/practice.html",
+   "title": "연습",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>과제는 <strong>꼭 <em>금요일</em>까지</strong> 내요.</p>\n  </body>\n</html>\n",
+   "height": 120,
+   "boxes": [
+    [
+     "p",
+     8,
+     16,
+     544,
+     21,
+     "과제는 꼭 금요일까지 내요."
+    ],
+    [
+     "strong",
+     60,
+     18,
+     100,
+     17,
+     "꼭 금요일까지"
+    ],
+    [
+     "em",
+     80,
+     18,
+     48,
+     17,
+     "금요일"
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>\n      과제는 <strong>꼭 <em>금요일</em>까지</strong> 내요.\n    </p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "quote": {
+   "file": "profile/index.html",
+   "title": "김하늘의 프로필",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <h2>좋아하는 말</h2>\n    <blockquote>\n    <p>천 리 길도 한 걸음부터.</p>\n    </blockquote>\n    <p>그래서 매일 조금씩 공부해요.</p>\n  </body>\n</html>\n",
+   "height": 154,
+   "boxes": [
+    [
+     "h2",
+     8,
+     20,
+     544,
+     32,
+     "좋아하는 말"
+    ],
+    [
+     "blockquote",
+     48,
+     72,
+     464,
+     21,
+     "\n    천 리 길도 한 걸음부터.\n"
+    ],
+    [
+     "p",
+     48,
+     72,
+     464,
+     21,
+     "천 리 길도 한 걸음부터."
+    ],
+    [
+     "p",
+     8,
+     109,
+     544,
+     21,
+     "그래서 매일 조금씩 공부해요."
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <h2>좋아하는 말</h2>\n    <blockquote>\n      <p>천 리 길도 한 걸음부터.</p>\n    </blockquote>\n    <p>그래서 매일 조금씩 공부해요.</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "pre": {
+   "file": "profile/practice.html",
+   "title": "연습",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>나는 오늘도\n        한 줄씩\n            코드를 써요.</p>\n    <pre>나는 오늘도\n    한 줄씩\n        코드를 써요.</pre>\n  </body>\n</html>\n",
+   "height": 128,
+   "boxes": [
+    [
+     "p",
+     8,
+     16,
+     544,
+     21,
+     "나는 오늘도\n        한 줄씩\n"
+    ],
+    [
+     "pre",
+     8,
+     53,
+     544,
+     54,
+     "나는 오늘도\n    한 줄씩\n    "
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>나는 오늘도 한 줄씩 코드를 써요.</p>\n    <pre>\n나는 오늘도\n    한 줄씩\n        코드를 써요.</pre\n    >\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "code": {
+   "file": "profile/practice.html",
+   "title": "연습",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>파이썬 파일은 <code>uv run main.py</code>로 실행해요.</p>\n    <pre><code>name = \"김하늘\"\nprint(\"안녕하세요\", name)</code></pre>\n  </body>\n</html>\n",
+   "height": 120,
+   "boxes": [
+    [
+     "p",
+     8,
+     16,
+     544,
+     21,
+     "파이썬 파일은 uv run main."
+    ],
+    [
+     "code",
+     112,
+     20,
+     110,
+     15,
+     "uv run main.py"
+    ],
+    [
+     "pre",
+     8,
+     53,
+     544,
+     36,
+     "name = \"김하늘\"\nprint(\""
+    ],
+    [
+     "code",
+     8,
+     55,
+     182,
+     33,
+     "name = \"김하늘\"\nprint(\""
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>파이썬 파일은 <code>uv run main.py</code>로 실행해요.</p>\n    <pre><code>name = \"김하늘\"\nprint(\"안녕하세요\", name)</code></pre>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "lt": {
+   "file": "profile/practice.html",
+   "title": "연습",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>큰 제목은 <h1>으로 써요.</p>\n    <p>다음 줄이에요.</p>\n  </body>\n</html>\n",
+   "height": 219,
+   "boxes": [
+    [
+     "p",
+     8,
+     16,
+     544,
+     21,
+     "큰 제목은 "
+    ],
+    [
+     "h1",
+     8,
+     58,
+     544,
+     120,
+     "으로 써요.\n    다음 줄이에요.\n"
+    ],
+    [
+     "p",
+     8,
+     134,
+     544,
+     0,
+     ""
+    ],
+    [
+     "p",
+     8,
+     134,
+     544,
+     44,
+     "다음 줄이에요."
+    ]
+   ],
+   "error": "[error] practice.html: SyntaxError: Unexpected closing tag \"p\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags (8:24)\n[error]    6 |   </head>\n[error]    7 |   <body>\n[error] >  8 |     <p>큰 제목은 <h1>으로 써요.</p>\n[error]      |                        ^^^^\n[error]    9 |     <p>다음 줄이에요.</p>\n[error]   10 |   </body>\n[error]   11 | </html>\n"
+  },
+  "ent": {
+   "file": "profile/practice.html",
+   "title": "연습",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>큰 제목은 &lt;h1&gt;으로 써요.</p>\n    <p>카페 &amp; 베이커리</p>\n    <p>&copy; 2026 김하늘</p>\n  </body>\n</html>\n",
+   "height": 135,
+   "boxes": [
+    [
+     "p",
+     8,
+     16,
+     544,
+     21,
+     "큰 제목은 <h1>으로 써요."
+    ],
+    [
+     "p",
+     8,
+     53,
+     544,
+     21,
+     "카페 & 베이커리"
+    ],
+    [
+     "p",
+     8,
+     90,
+     544,
+     21,
+     "© 2026 김하늘"
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>큰 제목은 &lt;h1&gt;으로 써요.</p>\n    <p>카페 &amp; 베이커리</p>\n    <p>&copy; 2026 김하늘</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "nbsp": {
+   "file": "profile/practice.html",
+   "title": "연습",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>이름:      김하늘</p>\n    <p>이름:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;김하늘</p>\n  </body>\n</html>\n",
+   "height": 120,
+   "boxes": [
+    [
+     "p",
+     8,
+     16,
+     544,
+     21,
+     "이름:      김하늘"
+    ],
+    [
+     "p",
+     8,
+     53,
+     544,
+     21,
+     "이름:      김하늘"
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>이름: 김하늘</p>\n    <p>이름:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;김하늘</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "e-close": {
+   "file": "profile/practice.html",
+   "title": "연습",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <h2>시험 안내</h2>\n    <p>시험은 <strong>금요일</p>\n    <p>준비물은 연필이에요.</p>\n    <p>늦지 마세요.</p>\n  </body>\n</html>\n",
+   "height": 191,
+   "boxes": [
+    [
+     "h2",
+     8,
+     20,
+     544,
+     32,
+     "시험 안내"
+    ],
+    [
+     "p",
+     8,
+     72,
+     544,
+     21,
+     "시험은 금요일"
+    ],
+    [
+     "strong",
+     60,
+     74,
+     48,
+     17,
+     "금요일"
+    ],
+    [
+     "strong",
+     8,
+     109,
+     544,
+     58,
+     "\n    준비물은 연필이에요.\n   "
+    ],
+    [
+     "p",
+     8,
+     109,
+     544,
+     21,
+     "준비물은 연필이에요."
+    ],
+    [
+     "p",
+     8,
+     146,
+     544,
+     21,
+     "늦지 마세요."
+    ]
+   ],
+   "error": "[error] practice.html: SyntaxError: Unexpected closing tag \"p\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags (9:23)\n[error]    7 |   <body>\n[error]    8 |     <h2>시험 안내</h2>\n[error] >  9 |     <p>시험은 <strong>금요일</p>\n[error]      |                       ^^^^\n[error]   10 |     <p>준비물은 연필이에요.</p>\n[error]   11 |     <p>늦지 마세요.</p>\n[error]   12 |   </body>\n"
+  },
+  "e-order": {
+   "file": "profile/practice.html",
+   "title": "연습",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p><strong><em>꼭</strong></em> 오세요.</p>\n  </body>\n</html>\n",
+   "height": 120,
+   "boxes": [
+    [
+     "p",
+     8,
+     16,
+     544,
+     21,
+     "꼭 오세요."
+    ],
+    [
+     "strong",
+     8,
+     18,
+     16,
+     17,
+     "꼭"
+    ],
+    [
+     "em",
+     8,
+     18,
+     16,
+     17,
+     "꼭"
+    ]
+   ],
+   "error": "[error] practice.html: SyntaxError: Unexpected closing tag \"strong\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags (8:21)\n[error]    6 |   </head>\n[error]    7 |   <body>\n[error] >  8 |     <p><strong><em>꼭</strong></em> 오세요.</p>\n[error]      |                     ^^^^^^^^^\n[error]    9 |   </body>\n[error]   10 | </html>\n[error]   11 |\n"
+  },
+  "e-ent": {
+   "file": "profile/practice.html",
+   "title": "연습",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>연습</title>\n  </head>\n  <body>\n    <p>이름:&nsbp;&nsbp;&nsbp;김하늘</p>\n  </body>\n</html>\n",
+   "height": 120,
+   "boxes": [
+    [
+     "p",
+     8,
+     16,
+     544,
+     21,
+     "이름:&nsbp;&nsbp;&nsbp"
+    ]
+   ],
+   "error": "[error] practice.html: SyntaxError: Unknown entity \"nsbp\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax (8:11)\n[error]    6 |   </head>\n[error]    7 |   <body>\n[error] >  8 |     <p>이름:&nsbp;&nsbp;&nsbp;김하늘</p>\n[error]      |           ^^^^^^\n[error]    9 |   </body>\n[error]   10 | </html>\n[error]   11 |\n"
+  },
+  "e-head": {
+   "file": "profile/index.html",
+   "title": "김하늘의 프로필",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <h1>김하늘</h1>\n    <h4>배우고 있는 것</h4>\n    <p>파이썬과 HTML을 배워요.</p>\n  </body>\n</html>\n",
+   "height": 175,
+   "boxes": [
+    [
+     "h1",
+     8,
+     21,
+     544,
+     44,
+     "김하늘"
+    ],
+    [
+     "h4",
+     8,
+     87,
+     544,
+     21,
+     "배우고 있는 것"
+    ],
+    [
+     "p",
+     8,
+     129,
+     544,
+     21,
+     "파이썬과 HTML을 배워요."
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <h1>김하늘</h1>\n    <h4>배우고 있는 것</h4>\n    <p>파이썬과 HTML을 배워요.</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "e-head2": {
+   "file": "profile/index.html",
+   "title": "김하늘의 프로필",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <h1>김하늘</h1>\n    <h2>배우고 있는 것</h2>\n    <p>파이썬과 HTML을 배워요.</p>\n  </body>\n</html>\n",
+   "height": 184,
+   "boxes": [
+    [
+     "h1",
+     8,
+     21,
+     544,
+     44,
+     "김하늘"
+    ],
+    [
+     "h2",
+     8,
+     87,
+     544,
+     32,
+     "배우고 있는 것"
+    ],
+    [
+     "p",
+     8,
+     139,
+     544,
+     21,
+     "파이썬과 HTML을 배워요."
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <h1>김하늘</h1>\n    <h2>배우고 있는 것</h2>\n    <p>파이썬과 HTML을 배워요.</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "x-profile": {
+   "file": "profile/index.html",
+   "title": "김하늘의 프로필",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <!-- 자기소개 -->\n    <h1>김하늘</h1>\n    <p>안녕하세요. <strong>AI 엔지니어</strong>를 꿈꾸는 김하늘이에요.</p>\n    <hr>\n    <h2>배우고 있는 것</h2>\n    <p>파이썬, SQL, 그리고 <em>오늘은</em> HTML을 배워요.</p>\n    <h2>좋아하는 말</h2>\n    <blockquote>\n    <p>천 리 길도 한 걸음부터.</p>\n    </blockquote>\n    <h2>연락처</h2>\n    <p>이메일: haneul@example.com<br>깃허브: github.com/haneul</p>\n    <hr>\n    <p>&copy; 2026 김하늘</p>\n  </body>\n</html>\n",
+   "height": 505,
+   "boxes": [
+    [
+     "h1",
+     8,
+     21,
+     544,
+     44,
+     "김하늘"
+    ],
+    [
+     "p",
+     8,
+     87,
+     544,
+     21,
+     "안녕하세요. AI 엔지니어를 꿈꾸는 "
+    ],
+    [
+     "strong",
+     96,
+     89,
+     86,
+     17,
+     "AI 엔지니어"
+    ],
+    [
+     "hr",
+     8,
+     124,
+     544,
+     2,
+     ""
+    ],
+    [
+     "h2",
+     8,
+     146,
+     544,
+     32,
+     "배우고 있는 것"
+    ],
+    [
+     "p",
+     8,
+     198,
+     544,
+     21,
+     "파이썬, SQL, 그리고 오늘은 HT"
+    ],
+    [
+     "em",
+     154,
+     200,
+     48,
+     17,
+     "오늘은"
+    ],
+    [
+     "h2",
+     8,
+     239,
+     544,
+     32,
+     "좋아하는 말"
+    ],
+    [
+     "blockquote",
+     48,
+     291,
+     464,
+     21,
+     "\n    천 리 길도 한 걸음부터.\n"
+    ],
+    [
+     "p",
+     48,
+     291,
+     464,
+     21,
+     "천 리 길도 한 걸음부터."
+    ],
+    [
+     "h2",
+     8,
+     331,
+     544,
+     32,
+     "연락처"
+    ],
+    [
+     "p",
+     8,
+     383,
+     544,
+     42,
+     "이메일: haneul@example."
+    ],
+    [
+     "br",
+     208,
+     385,
+     0,
+     17,
+     ""
+    ],
+    [
+     "hr",
+     8,
+     441,
+     544,
+     2,
+     ""
+    ],
+    [
+     "p",
+     8,
+     459,
+     544,
+     21,
+     "© 2026 김하늘"
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>김하늘의 프로필</title>\n  </head>\n  <body>\n    <!-- 자기소개 -->\n    <h1>김하늘</h1>\n    <p>안녕하세요. <strong>AI 엔지니어</strong>를 꿈꾸는 김하늘이에요.</p>\n    <hr />\n    <h2>배우고 있는 것</h2>\n    <p>파이썬, SQL, 그리고 <em>오늘은</em> HTML을 배워요.</p>\n    <h2>좋아하는 말</h2>\n    <blockquote>\n      <p>천 리 길도 한 걸음부터.</p>\n    </blockquote>\n    <h2>연락처</h2>\n    <p>이메일: haneul@example.com<br />깃허브: github.com/haneul</p>\n    <hr />\n    <p>&copy; 2026 김하늘</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "x-cafe": {
+   "file": "cafe-site/index.html",
+   "title": "카페 하루",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>카페 하루</title>\n  </head>\n  <body>\n    <h1>카페 하루</h1>\n    <h2>12월 영업 시간 안내</h2>\n    <p><strong>12월 25일</strong>은 하루 쉬어요.</p>\n    <p>평일: 오전 8시 ~ 오후 9시<br>주말: 오전 10시 ~ 오후 8시</p>\n    <hr>\n    <h2>오늘의 메뉴</h2>\n    <p>아메리카노 4,000원<br>카페라테 4,500원</p>\n    <p>&lt;겨울 한정&gt; 유자차 5,000원</p>\n    <hr>\n    <p>&copy; 2026 카페 하루</p>\n  </body>\n</html>\n",
+   "height": 466,
+   "boxes": [
+    [
+     "h1",
+     8,
+     21,
+     544,
+     44,
+     "카페 하루"
+    ],
+    [
+     "h2",
+     8,
+     87,
+     544,
+     32,
+     "12월 영업 시간 안내"
+    ],
+    [
+     "p",
+     8,
+     139,
+     544,
+     21,
+     "12월 25일은 하루 쉬어요."
+    ],
+    [
+     "strong",
+     8,
+     141,
+     68,
+     17,
+     "12월 25일"
+    ],
+    [
+     "p",
+     8,
+     176,
+     544,
+     42,
+     "평일: 오전 8시 ~ 오후 9시주말:"
+    ],
+    [
+     "br",
+     185,
+     178,
+     0,
+     17,
+     ""
+    ],
+    [
+     "hr",
+     8,
+     234,
+     544,
+     2,
+     ""
+    ],
+    [
+     "h2",
+     8,
+     256,
+     544,
+     32,
+     "오늘의 메뉴"
+    ],
+    [
+     "p",
+     8,
+     308,
+     544,
+     42,
+     "아메리카노 4,000원카페라테 4,5"
+    ],
+    [
+     "br",
+     144,
+     310,
+     0,
+     17,
+     ""
+    ],
+    [
+     "p",
+     8,
+     366,
+     544,
+     21,
+     "<겨울 한정> 유자차 5,000원"
+    ],
+    [
+     "hr",
+     8,
+     403,
+     544,
+     2,
+     ""
+    ],
+    [
+     "p",
+     8,
+     421,
+     544,
+     21,
+     "© 2026 카페 하루"
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>카페 하루</title>\n  </head>\n  <body>\n    <h1>카페 하루</h1>\n    <h2>12월 영업 시간 안내</h2>\n    <p><strong>12월 25일</strong>은 하루 쉬어요.</p>\n    <p>평일: 오전 8시 ~ 오후 9시<br />주말: 오전 10시 ~ 오후 8시</p>\n    <hr />\n    <h2>오늘의 메뉴</h2>\n    <p>아메리카노 4,000원<br />카페라테 4,500원</p>\n    <p>&lt;겨울 한정&gt; 유자차 5,000원</p>\n    <hr />\n    <p>&copy; 2026 카페 하루</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  },
+  "x-memo": {
+   "file": "profile/memo.html",
+   "title": "HTML 메모",
+   "raw": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>HTML 메모</title>\n  </head>\n  <body>\n    <h1>HTML 메모</h1>\n    <h2>제목 태그</h2>\n    <p>제목은 <code>&lt;h1&gt;</code>부터 <code>&lt;h6&gt;</code>까지 있어요.</p>\n    <pre><code>&lt;h1&gt;김하늘&lt;/h1&gt;\n&lt;h2&gt;배우고 있는 것&lt;/h2&gt;</code></pre>\n    <h2>특수 문자</h2>\n    <p><code>&amp;lt;</code>를 쓰면 &lt;가 보여요.</p>\n  </body>\n</html>\n",
+   "height": 329,
+   "boxes": [
+    [
+     "h1",
+     8,
+     21,
+     544,
+     44,
+     "HTML 메모"
+    ],
+    [
+     "h2",
+     8,
+     87,
+     544,
+     32,
+     "제목 태그"
+    ],
+    [
+     "p",
+     8,
+     139,
+     544,
+     21,
+     "제목은 <h1>부터 <h6>까지 있어"
+    ],
+    [
+     "code",
+     60,
+     143,
+     31,
+     15,
+     "<h1>"
+    ],
+    [
+     "code",
+     127,
+     143,
+     31,
+     15,
+     "<h6>"
+    ],
+    [
+     "pre",
+     8,
+     176,
+     544,
+     36,
+     "<h1>김하늘</h1>\n<h2>배우고"
+    ],
+    [
+     "code",
+     8,
+     178,
+     164,
+     33,
+     "<h1>김하늘</h1>\n<h2>배우고"
+    ],
+    [
+     "h2",
+     8,
+     232,
+     544,
+     32,
+     "특수 문자"
+    ],
+    [
+     "p",
+     8,
+     284,
+     544,
+     21,
+     "&lt;를 쓰면 <가 보여요."
+    ],
+    [
+     "code",
+     8,
+     288,
+     31,
+     15,
+     "&lt;"
+    ]
+   ],
+   "fmt": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>HTML 메모</title>\n  </head>\n  <body>\n    <h1>HTML 메모</h1>\n    <h2>제목 태그</h2>\n    <p>\n      제목은 <code>&lt;h1&gt;</code>부터 <code>&lt;h6&gt;</code>까지 있어요.\n    </p>\n    <pre><code>&lt;h1&gt;김하늘&lt;/h1&gt;\n&lt;h2&gt;배우고 있는 것&lt;/h2&gt;</code></pre>\n    <h2>특수 문자</h2>\n    <p><code>&amp;lt;</code>를 쓰면 &lt;가 보여요.</p>\n  </body>\n</html>\n",
+   "sameAfterSave": true
+  }
+ },
+ "chromium": "158.0.8127.36",
+ "outline": [
+  [
+   "H1",
+   "김하늘"
+  ],
+  [
+   "H2",
+   "배우고 있는 것"
+  ],
+  [
+   "H3",
+   "파이썬"
+  ],
+  [
+   "H3",
+   "HTML"
+  ],
+  [
+   "H2",
+   "좋아하는 것"
+  ]
+ ],
+ "looks": [
+  [
+   "STRONG",
+   "700"
+  ],
+  [
+   "B",
+   "700"
+  ],
+  [
+   "EM",
+   "italic"
+  ],
+  [
+   "I",
+   "italic"
+  ]
+ ],
+ "closeDom": "<h2>시험 안내</h2>\n    <p>시험은 <strong>금요일</strong></p><strong>\n    <p>준비물은 연필이에요.</p>\n    <p>늦지 마세요.</p>\n  \n\n</strong>",
+ "ltDom": "<p>큰 제목은 </p><h1>으로 써요.<p></p>\n    <p>다음 줄이에요.</p>\n  \n\n</h1>"
+}

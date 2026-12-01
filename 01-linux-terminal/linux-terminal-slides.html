@@ -13,10 +13,15 @@ x-shape[kind=ellipse]{border-radius:50%}
 table{border-collapse:collapse;width:100%}
 td,th{padding:0.35em 0.6em;text-align:left;border-bottom:1px solid #ccc;vertical-align:top}
 aside{display:none}
+.cp-cover{position:absolute;bottom:52px;font:400 20px/1.5 'Noto Sans KR',Arial,sans-serif;letter-spacing:0;white-space:pre;pointer-events:none}
 html,body{margin:0;height:100%;background:#E9E7E1;transition:background .3s;overflow:hidden;font-family:'Noto Sans KR',Arial,sans-serif}
 #pl-stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;background:#F6F5F1}
 #pl-stage>section{position:absolute;left:0;top:0;visibility:hidden}
 #pl-stage>section.on{visibility:visible}
+#pl-cp{position:absolute;right:28px;bottom:16px;z-index:40;margin:0;font:400 15px/1.4 'Noto Sans KR',Arial,sans-serif;white-space:nowrap;pointer-events:none;color:rgba(29,35,48,.5)}
+#pl-cp.dark{color:rgba(246,245,241,.5)}
+#pl-cp.off{display:none}
+#pl-cp.chip{padding:2px 10px;border-radius:7px;background:var(--cpbg);right:18px;bottom:14px}
 [data-build-in]{transition:opacity .45s ease,transform .45s ease}
 .pending{opacity:0!important}
 .pending.rise{transform:translateY(40px)!important}
@@ -131,7 +136,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <body>
 <div id="pl-stage">
 <section id="cover" data-transition="fade" style="background:#1D2330;color:#F6F5F1;font-family:'Noto Sans KR', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
-<p style="font-size:28px;font-weight:700;color:#8FB3FF;letter-spacing:2px">KANT AX/AI 엔지니어 트랙 · 보충 학습 자료</p>
+<p style="font-size:28px;font-weight:700;color:#8FB3FF;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 01 · 보충 학습 자료</p>
 <h1 style="font-size:104px;font-weight:900;line-height:1.1;color:#F6F5F1">터미널 기초,<br>눈으로 보기</h1>
 <p style="font-size:40px;line-height:1.4;color:#BFC6D4">cd, mkdir, rm 을 칠 때<br>내 폴더는 어떻게 바뀔까요?</p>
 <div style="display:flex;flex-direction:row;gap:16px;align-items:center">
@@ -144,8 +149,9 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;color:#1D2330;background:#F6DDB0;padding:10px 24px;border-radius:14px">cp</p>
 <p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;color:#1D2330;background:#F6C6C1;padding:10px 24px;border-radius:14px">rm</p>
 </div>
-<aside>명령어를 외우기보다, 명령을 칠 때마다 폴더 지도가 어떻게 바뀌는지 눈으로 따라가요. 실습은 홈 폴더에 kant 폴더 하나를 만들고 그 안에서 이어져요. Mac은 터미널 앱, Windows는 Git Bash를 열고 같이 따라 쳐요.</aside>
-</section>
+<aside>명령어를 외우기보다, 명령을 칠 때마다 폴더 지도가 어떻게 바뀌는지 눈으로 따라가요. 실습은 홈 폴더에 practice 폴더 하나를 만들고 그 안에서 이어져요. Mac은 터미널 앱, Windows는 Git Bash를 열고 같이 따라 쳐요.</aside>
+<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 메모리즈(강태욱). 개인 학습 목적에 한해 볼 수 있어요.
+복제, 재배포, 상업적 이용, AI 학습용 수집은 허락이 필요해요.</p></section>
 <section id="toc" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;word-break:keep-all;padding:128px;display:flex;flex-direction:column">
 <h2 style="position:absolute;left:128px;top:96px;width:1664px;font-size:60px;font-weight:700;line-height:1.15;color:#1D2330">오늘의 순서</h2>
 <div data-build-in="rise order 1" data-delay="0" style="position:absolute;left:128px;top:236px;width:800px;height:176px;border-top:2px solid #E1DED6;display:flex;flex-direction:row;gap:32px;align-items:center"><p style="font-size:64px;font-weight:900;line-height:1;width:56px;color:#3A4150">1</p><div style="flex:1;display:flex;flex-direction:column;gap:10px"><p style="font-size:40px;font-weight:700;line-height:1.25;color:#1D2330">개념 잡기</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:1.4;color:#6A7180">터미널 · 프롬프트 · 폴더 트리</p></div><p style="font-size:26px;font-weight:700;color:#6A7180;white-space:nowrap">3–5쪽</p></div>
@@ -156,7 +162,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div data-build-in="rise order 1" data-delay="350" style="position:absolute;left:992px;top:412px;width:800px;height:176px;border-top:2px solid #E1DED6;display:flex;flex-direction:row;gap:32px;align-items:center"><p style="font-size:64px;font-weight:900;line-height:1;width:56px;color:#1D6B70">6</p><div style="flex:1;display:flex;flex-direction:column;gap:10px"><p style="font-size:40px;font-weight:700;line-height:1.25;color:#1D2330">더 편하게</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:1.4;color:#6A7180">ls -a · ls -al · Tab · 위 화살표</p></div><p style="font-size:26px;font-weight:700;color:#6A7180;white-space:nowrap">28–30쪽</p></div>
 <div data-build-in="rise order 1" data-delay="420" style="position:absolute;left:992px;top:588px;width:800px;height:176px;border-top:2px solid #E1DED6;display:flex;flex-direction:row;gap:32px;align-items:center"><p style="font-size:64px;font-weight:900;line-height:1;width:56px;color:#A33131">7</p><div style="flex:1;display:flex;flex-direction:column;gap:10px"><p style="font-size:40px;font-weight:700;line-height:1.25;color:#1D2330">막힐 때</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:1.4;color:#6A7180">자주 보는 에러 3가지</p></div><p style="font-size:26px;font-weight:700;color:#6A7180;white-space:nowrap">31–33쪽</p></div>
 <div data-build-in="rise order 1" data-delay="490" style="position:absolute;left:992px;top:764px;width:800px;height:176px;border-top:2px solid #E1DED6;display:flex;flex-direction:row;gap:32px;align-items:center"><p style="font-size:64px;font-weight:900;line-height:1;width:56px;color:#1D2330">8</p><div style="flex:1;display:flex;flex-direction:column;gap:10px"><p style="font-size:40px;font-weight:700;line-height:1.25;color:#1D2330">한 장 요약</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:1.4;color:#6A7180">명령 모아 보기</p></div><p style="font-size:26px;font-weight:700;color:#6A7180;white-space:nowrap">34쪽</p></div>
-<aside>6~33쪽은 kant 폴더 하나로 이어지는 실습이에요. 오른쪽 폴더 지도와 파란 현재 위치 표시를 계속 따라가요.</aside>
+<aside>6~33쪽은 practice 폴더 하나로 이어지는 실습이에요. 오른쪽 폴더 지도와 파란 현재 위치 표시를 계속 따라가요.</aside>
 </section>
 <section id="why" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;word-break:keep-all;padding:128px;display:flex;flex-direction:column">
 <h2 style="position:absolute;left:128px;top:96px;width:1664px;font-size:60px;font-weight:700;line-height:1.15;color:#1D2330">터미널은 글자로 다루는 폴더 창이에요</h2>
@@ -171,25 +177,25 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <section id="prompt" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;word-break:keep-all;padding:128px;display:flex;flex-direction:column">
 <h2 style="position:absolute;left:128px;top:96px;width:1664px;font-size:60px;font-weight:700;line-height:1.15;color:#1D2330">프롬프트에 현재 위치가 보여요</h2>
 <div style="position:absolute;left:128px;top:236px;width:1664px;height:200px;background:#1B2029;border-radius:20px"></div>
-<p style="position:absolute;left:192px;top:288px;width:1200px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:72px;font-weight:700;line-height:1.3;white-space:nowrap;color:#D8DEE9"><span style="color:#7FD18B">kim</span>@<span style="color:#F2C46D">laptop</span>:<span style="color:#8FB3FF">~/kant</span><span style="color:#F2C46D">$</span></p>
-<div style="position:absolute;left:1013px;top:298px;width:36px;height:76px;background:#D8DEE9"></div>
+<p style="position:absolute;left:192px;top:288px;width:1200px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:72px;font-weight:700;line-height:1.3;white-space:nowrap;color:#D8DEE9"><span style="color:#7FD18B">kim</span>@<span style="color:#F2C46D">laptop</span>:<span style="color:#8FB3FF">~/practice</span><span style="color:#F2C46D">$</span></p>
+<div style="position:absolute;left:1186px;top:298px;width:36px;height:76px;background:#D8DEE9"></div>
 <div data-build-in="fade order 1" data-delay="0" style="position:absolute;left:252px;top:452px;width:10px;height:10px;border-radius:5px;background:#1A7340"></div>
 <div data-build-in="fade order 1" data-delay="0" style="position:absolute;left:256px;top:458px;width:2px;height:40px;background:#1A7340"></div>
 <p data-build-in="fade order 1" data-delay="0" style="position:absolute;left:107px;top:506px;width:300px;font-size:28px;font-weight:700;line-height:1.3;text-align:center;color:#1A7340">사용자 이름</p>
 <div data-build-in="fade order 1" data-delay="180" style="position:absolute;left:489px;top:452px;width:10px;height:10px;border-radius:5px;background:#8A5200"></div>
 <div data-build-in="fade order 1" data-delay="180" style="position:absolute;left:493px;top:458px;width:2px;height:40px;background:#8A5200"></div>
 <p data-build-in="fade order 1" data-delay="180" style="position:absolute;left:344px;top:506px;width:300px;font-size:28px;font-weight:700;line-height:1.3;text-align:center;color:#8A5200">컴퓨터 이름</p>
-<div data-build-in="fade order 1" data-delay="360" style="position:absolute;left:792px;top:452px;width:10px;height:10px;border-radius:5px;background:#2459C9"></div>
-<div data-build-in="fade order 1" data-delay="360" style="position:absolute;left:796px;top:458px;width:2px;height:40px;background:#2459C9"></div>
-<p data-build-in="fade order 1" data-delay="360" style="position:absolute;left:647px;top:506px;width:300px;font-size:34px;font-weight:700;line-height:1.3;text-align:center;color:#2459C9">현재 위치</p>
-<div data-build-in="fade order 1" data-delay="540" style="position:absolute;left:1029px;top:452px;width:10px;height:10px;border-radius:5px;background:#8A5200"></div>
-<div data-build-in="fade order 1" data-delay="540" style="position:absolute;left:1033px;top:458px;width:2px;height:40px;background:#8A5200"></div>
-<p data-build-in="fade order 1" data-delay="540" style="position:absolute;left:884px;top:506px;width:300px;font-size:28px;font-weight:700;line-height:1.3;text-align:center;color:#8A5200">입력 자리</p>
-<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#5B8DEF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M667,394 L728,397 788,392 848,397 909,392"></path></g></svg>
+<div data-build-in="fade order 1" data-delay="360" style="position:absolute;left:878px;top:452px;width:10px;height:10px;border-radius:5px;background:#2459C9"></div>
+<div data-build-in="fade order 1" data-delay="360" style="position:absolute;left:882px;top:458px;width:2px;height:40px;background:#2459C9"></div>
+<p data-build-in="fade order 1" data-delay="360" style="position:absolute;left:733px;top:506px;width:300px;font-size:34px;font-weight:700;line-height:1.3;text-align:center;color:#2459C9">현재 위치</p>
+<div data-build-in="fade order 1" data-delay="540" style="position:absolute;left:1202px;top:452px;width:10px;height:10px;border-radius:5px;background:#8A5200"></div>
+<div data-build-in="fade order 1" data-delay="540" style="position:absolute;left:1206px;top:458px;width:2px;height:40px;background:#8A5200"></div>
+<p data-build-in="fade order 1" data-delay="540" style="position:absolute;left:1057px;top:506px;width:300px;font-size:28px;font-weight:700;line-height:1.3;text-align:center;color:#8A5200">입력 자리</p>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#5B8DEF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M667,394 L726,397 786,392 845,397 904,392 963,397 1023,392 1082,397"></path></g></svg>
 <div data-build-in="rise order 3" style="position:absolute;left:128px;top:668px;width:1664px;height:2px;background:#E1DED6"></div>
-<div data-build-in="rise order 3" data-delay="0" style="position:absolute;left:128px;top:716px;width:480px;display:flex;flex-direction:column;gap:20px"><p style="font-size:30px;font-weight:700;color:#6A7180">Mac 터미널 앱</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;font-weight:700;line-height:1.5;color:#1D2330">kim@MacBook <span style="color:#2459C9">kant</span> %</p></div>
-<div data-build-in="rise order 3" data-delay="120" style="position:absolute;left:640px;top:716px;width:640px;display:flex;flex-direction:column;gap:20px"><p style="font-size:30px;font-weight:700;color:#6A7180">Windows Git Bash</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;font-weight:700;line-height:1.5;color:#1D2330">kim@DESKTOP MINGW64 <span style="color:#2459C9">~/kant</span><br>$</p></div>
-<div data-build-in="rise order 3" data-delay="240" style="position:absolute;left:1312px;top:716px;width:480px;display:flex;flex-direction:column;gap:20px"><p style="font-size:30px;font-weight:700;color:#2459C9">이 자료에서는</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;font-weight:700;line-height:1.5;color:#1D2330"><span style="color:#2459C9">~/kant</span> $</p></div>
+<div data-build-in="rise order 3" data-delay="0" style="position:absolute;left:128px;top:716px;width:480px;display:flex;flex-direction:column;gap:20px"><p style="font-size:30px;font-weight:700;color:#6A7180">Mac 터미널 앱</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;line-height:1.5;color:#1D2330">kim@MacBook <span style="color:#2459C9">practice</span> %</p></div>
+<div data-build-in="rise order 3" data-delay="120" style="position:absolute;left:640px;top:716px;width:640px;display:flex;flex-direction:column;gap:20px"><p style="font-size:30px;font-weight:700;color:#6A7180">Windows Git Bash</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;line-height:1.5;color:#1D2330">kim@DESKTOP MINGW64 <span style="color:#2459C9">~/practice</span><br>$</p></div>
+<div data-build-in="rise order 3" data-delay="240" style="position:absolute;left:1312px;top:716px;width:480px;display:flex;flex-direction:column;gap:20px"><p style="font-size:30px;font-weight:700;color:#2459C9">이 자료에서는</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;line-height:1.5;color:#1D2330"><span style="color:#2459C9">~/practice</span> $</p></div>
 <aside>프롬프트는 명령을 기다리는 줄이에요. 컴퓨터마다 모양은 달라도 현재 위치가 꼭 들어 있어요. $ 뒤에 명령을 쳐요. 이 자료에서는 화면을 아끼려고 현재 위치와 $ 만 남긴 짧은 모양으로 보여 줘요. Mac은 맨 끝이 $ 대신 % 예요. 자료의 명령을 따라 칠 때 $ 는 치지 않아요.</aside>
 </section>
 <section id="tree-map" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
@@ -298,12 +304,12 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 </section>
 <section id="s3-mkdir" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:40px;width:1728px;font-size:24px;font-weight:700;color:#1A7340">실습 3 · 둘러보기</p>
-<h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">mkdir kant</h2>
+<h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">mkdir practice</h2>
 <div id="term" style="position:absolute;left:96px;top:335px;width:920px;height:243px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~ $</span> <span>mkdir kant</span></p>
+<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~ $</span> <span>mkdir practice</span></p>
 <p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~ $</span> <span>ls</span></p>
-<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">Desktop&nbsp;&nbsp;Documents&nbsp;&nbsp;kant</p>
+<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">Desktop&nbsp;&nbsp;Documents&nbsp;&nbsp;practice</p>
 </div>
 <div id="explain" data-build-in="rise order 2" style="position:absolute;left:96px;top:634px;width:920px;display:flex;flex-direction:column;gap:14px">
 <p style="font-size:44px;font-weight:700;line-height:1.35;color:#1D2330">새 폴더를 만들어요</p>
@@ -318,8 +324,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:620px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:572px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:700px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" data-build-in="pop order 1" style="position:absolute;left:1259px;top:572px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" data-build-in="pop order 1" style="position:absolute;left:1259px;top:780px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" data-build-in="pop order 1" style="position:absolute;left:1259px;top:572px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" data-build-in="pop order 1" style="position:absolute;left:1259px;top:780px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="n-root" style="position:absolute;left:1112px;top:350px;width:103px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">/</p></div>
 <p id="note-root" style="position:absolute;left:1235px;top:364px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">맨 위 폴더</p>
 <div id="n-home" style="position:absolute;left:1172px;top:430px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">home/</p></div>
@@ -329,24 +335,24 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="pin-tag" style="position:absolute;left:1583px;top:523px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:590px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:670px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" data-build-in="pop order 1" style="position:absolute;left:1292px;top:750px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<p data-build-in="fade order 1" style="position:absolute;left:1492px;top:762px;font-size:26px;font-weight:700;line-height:38px;white-space:nowrap;color:#1A7340">← 새로 생김</p>
+<div id="n-practice" data-build-in="pop order 1" style="position:absolute;left:1292px;top:750px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<p data-build-in="fade order 1" style="position:absolute;left:1569px;top:762px;font-size:26px;font-weight:700;line-height:38px;white-space:nowrap;color:#1A7340">← 새로 생김</p>
 <div data-build-in="spot order 1" data-pad="0" data-r="16px" data-dim="0.55" style="position:absolute;left:1092px;top:736px;width:728px;height:90px"></div>
 <div data-build-in="spot-off order 2" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
 <aside>mkdir은 make directory의 줄임말이에요. 디렉터리는 폴더와 같은 말이에요. 아무 출력이 없으면 성공이에요. 리눅스 명령은 대부분 성공하면 조용해요.</aside>
 </section>
 <section id="s4-cd" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:40px;width:1728px;font-size:24px;font-weight:700;color:#1A7340">실습 4 · 둘러보기</p>
-<h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">cd kant</h2>
+<h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">cd practice</h2>
 <div id="term" style="position:absolute;left:96px;top:335px;width:920px;height:243px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~ $</span> <span>cd kant</span></p>
-<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>pwd</span></p>
-<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">/home/kim/kant</p>
+<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~ $</span> <span>cd practice</span></p>
+<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>pwd</span></p>
+<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">/home/kim/practice</p>
 </div>
 <div id="explain" data-build-in="rise order 2" style="position:absolute;left:96px;top:634px;width:920px;display:flex;flex-direction:column;gap:14px">
 <p style="font-size:44px;font-weight:700;line-height:1.35;color:#1D2330">폴더 안으로 들어가요</p>
-<p style="font-size:30px;line-height:1.5;color:#4A5262">프롬프트 앞의 위치도 <span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;color:#2459C9">~</span> 에서 <span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;color:#2459C9">~/kant</span>로 바뀌어요.</p>
+<p style="font-size:30px;line-height:1.5;color:#4A5262">프롬프트 앞의 위치도 <span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;color:#2459C9">~</span> 에서 <span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;color:#2459C9">~/practice</span>로 바뀌어요.</p>
 </div>
 <p id="tree-title" style="position:absolute;left:1112px;top:304px;width:400px;font-size:24px;font-weight:700;line-height:1.2;color:#6A7180">폴더 지도</p>
 <div id="lv-home" style="position:absolute;left:1139px;top:412px;width:2px;height:50px;background:#CFCABF"></div>
@@ -357,8 +363,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:620px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:572px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:700px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:572px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:780px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:572px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:780px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="n-root" style="position:absolute;left:1112px;top:350px;width:103px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">/</p></div>
 <p id="note-root" style="position:absolute;left:1235px;top:364px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">맨 위 폴더</p>
 <div id="n-home" style="position:absolute;left:1172px;top:430px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">home/</p></div>
@@ -366,19 +372,19 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:524px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:590px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:670px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:750px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<div id="pin" data-build-in="fly order 1" data-from="pin-old" style="position:absolute;left:1285px;top:743px;width:194px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
-<p id="pin-tag" data-build-in="fade order 1" data-delay="450" style="position:absolute;left:1492px;top:763px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:750px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<div id="pin" data-build-in="fly order 1" data-from="pin-old" style="position:absolute;left:1285px;top:743px;width:271px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
+<p id="pin-tag" data-build-in="fade order 1" data-delay="450" style="position:absolute;left:1569px;top:763px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div id="pin-old" style="position:absolute;left:1225px;top:503px;width:175px;height:76px;border:3px dashed #9DB6EA;border-radius:17px"></div>
-<aside>cd는 change directory예요. 파란 현재 위치 표시가 kant로 내려가는 걸 보여 주세요. 프롬프트 앞부분이 바뀐 것도 함께 짚어요. 명령을 치기 전에 프롬프트로 지금 위치를 확인하는 습관을 들이면 실수가 줄어요.</aside>
+<aside>cd는 change directory예요. 파란 현재 위치 표시가 practice로 내려가는 걸 보여 주세요. 프롬프트 앞부분이 바뀐 것도 함께 짚어요. 명령을 치기 전에 프롬프트로 지금 위치를 확인하는 습관을 들이면 실수가 줄어요.</aside>
 </section>
 <section id="s5-touch" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:40px;width:1728px;font-size:24px;font-weight:700;color:#1E3F8F">실습 5 · 파일 만들기</p>
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">touch memo.md</h2>
 <div id="term" style="position:absolute;left:96px;top:354px;width:920px;height:243px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>touch memo.md</span></p>
-<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls</span></p>
+<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>touch memo.md</span></p>
+<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls</span></p>
 <p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">memo.md</p>
 </div>
 <div id="explain" data-build-in="rise order 2" style="position:absolute;left:96px;top:653px;width:920px;display:flex;flex-direction:column;gap:14px">
@@ -393,8 +399,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:594px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:546px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:674px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:546px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:754px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:546px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:754px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-memo" style="position:absolute;left:1319px;top:786px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-memo" style="position:absolute;left:1319px;top:834px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="n-root" style="position:absolute;left:1112px;top:324px;width:103px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">/</p></div>
@@ -404,22 +410,22 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:498px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:564px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:644px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:724px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<div id="pin" style="position:absolute;left:1285px;top:717px;width:194px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
-<p id="pin-tag" style="position:absolute;left:1492px;top:737px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:724px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<div id="pin" style="position:absolute;left:1285px;top:717px;width:271px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
+<p id="pin-tag" style="position:absolute;left:1569px;top:737px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div id="n-memo" style="position:absolute;left:1352px;top:804px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">memo.md</p></div>
 <p data-build-in="fade order 1" style="position:absolute;left:1590px;top:816px;font-size:26px;font-weight:700;line-height:38px;white-space:nowrap;color:#1A7340">← 새로 생김</p>
 <div data-build-in="zoom order 1" data-pad="0" data-max="1.8" style="position:absolute;left:1077px;top:464px;width:720px;height:442px"></div>
 <div data-build-in="zoom-off order 2" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
-<aside>touch는 현재 위치에 파일을 만들어요. 그래서 memo.md는 kant 안에 생겨요. 이미 있는 파일에 touch를 쳐도 내용은 지워지지 않아요.</aside>
+<aside>touch는 현재 위치에 파일을 만들어요. 그래서 memo.md는 practice 안에 생겨요. 이미 있는 파일에 touch를 쳐도 내용은 지워지지 않아요.</aside>
 </section>
 <section id="s6-echo" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:40px;width:1728px;font-size:24px;font-weight:700;color:#1E3F8F">실습 6 · 파일 만들기</p>
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">echo "# hello" &gt; memo.md</h2>
 <div id="term" style="position:absolute;left:96px;top:320px;width:920px;height:243px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>echo "# hello" &gt; memo.md</span></p>
-<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>cat memo.md</span></p>
+<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>echo "# hello" &gt; memo.md</span></p>
+<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>cat memo.md</span></p>
 <p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9"># hello</p>
 </div>
 <div id="explain" data-build-in="rise order 2" style="position:absolute;left:96px;top:619px;width:920px;display:flex;flex-direction:column;gap:14px">
@@ -435,8 +441,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:594px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:546px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:674px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:546px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:754px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:546px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:754px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-memo" style="position:absolute;left:1319px;top:786px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-memo" style="position:absolute;left:1319px;top:834px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="n-root" style="position:absolute;left:1112px;top:324px;width:103px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">/</p></div>
@@ -446,9 +452,9 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:498px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:564px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:644px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:724px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<div id="pin" style="position:absolute;left:1285px;top:717px;width:194px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
-<p id="pin-tag" style="position:absolute;left:1492px;top:737px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:724px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<div id="pin" style="position:absolute;left:1285px;top:717px;width:271px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
+<p id="pin-tag" style="position:absolute;left:1569px;top:737px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div id="n-memo" style="position:absolute;left:1352px;top:804px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">memo.md</p></div>
 <p data-build-in="fly order 1" data-from="tl2" style="position:absolute;left:1590px;top:815px;width:133px;height:40px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;font-weight:700;line-height:40px;text-align:center;border-radius:8px;background:#1B2029;color:#F2C46D;white-space:nowrap"># hello</p>
 <aside>echo는 글자를 화면에 그대로 출력하는 명령이에요. 뒤에 &gt; 파일이름을 붙이면 화면 대신 파일로 보내요. &gt; 는 기존 내용을 덮어쓰니 중요한 파일에는 쓰지 않아요. # 은 마크다운에서 제목을 뜻하는 기호예요. 다음 장에서 봐요. 실제 수업에서는 파일 내용을 VS Code 같은 에디터로 고치는 일이 더 많아요.</aside>
@@ -459,7 +465,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p style="position:absolute;left:128px;top:196px;width:800px;font-size:24px;font-weight:700;color:#6A7180">내가 쓰는 글자</p>
 <div style="position:absolute;left:128px;top:236px;width:800px;height:528px;background:#1B2029;border-radius:20px"></div>
 <p style="position:absolute;left:160px;top:256px;width:400px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;color:#9AA3B5">memo.md</p>
-<p style="position:absolute;left:160px;top:304px;width:600px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.4;white-space:pre;color:#F2C46D"># 오늘 배운 것</p><p style="position:absolute;left:752px;top:304px;width:152px;font-size:24px;font-weight:700;line-height:1.4;text-align:center;border-radius:10px;padding:2px 0;color:#1D2330;background:#ECEAE3">큰 제목</p><p style="position:absolute;left:160px;top:360px;width:600px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.4;white-space:pre;color:#F2C46D">## 터미널</p><p style="position:absolute;left:752px;top:360px;width:152px;font-size:24px;font-weight:700;line-height:1.4;text-align:center;border-radius:10px;padding:2px 0;color:#1D2330;background:#ECEAE3">작은 제목</p><p style="position:absolute;left:160px;top:416px;width:600px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.4;white-space:pre;color:#F2C46D">- **rm**은 휴지통 없음</p><p style="position:absolute;left:752px;top:416px;width:152px;font-size:24px;font-weight:700;line-height:1.4;text-align:center;border-radius:10px;padding:2px 0;color:#1D2330;background:#ECEAE3">목록, 굵게</p><div style="position:absolute;left:144px;top:466px;width:6px;height:220px;background:#5B8DEF;border-radius:3px"></div><p style="position:absolute;left:160px;top:472px;width:600px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.4;white-space:pre;color:#F2C46D">```bash</p><p style="position:absolute;left:160px;top:528px;width:600px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:1.4;white-space:pre;color:#E6E9EF">cd ~/kant</p><p style="position:absolute;left:160px;top:584px;width:600px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:1.4;white-space:pre;color:#E6E9EF">ls -al</p><p style="position:absolute;left:160px;top:640px;width:600px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.4;white-space:pre;color:#F2C46D">```</p><p style="position:absolute;left:752px;top:556px;width:152px;font-size:24px;font-weight:700;line-height:1.4;text-align:center;border-radius:10px;padding:2px 0;color:#1D2330;background:#ECEAE3">코드 블록</p><p style="position:absolute;left:160px;top:696px;width:600px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.4;white-space:pre;color:#F2C46D">[GitHub](https://github.com)</p><p style="position:absolute;left:752px;top:696px;width:152px;font-size:24px;font-weight:700;line-height:1.4;text-align:center;border-radius:10px;padding:2px 0;color:#1D2330;background:#ECEAE3">링크</p>
+<p style="position:absolute;left:160px;top:304px;width:600px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.4;white-space:pre;color:#F2C46D"># 오늘 배운 것</p><p style="position:absolute;left:752px;top:304px;width:152px;font-size:24px;font-weight:700;line-height:1.4;text-align:center;border-radius:10px;padding:2px 0;color:#1D2330;background:#ECEAE3">큰 제목</p><p style="position:absolute;left:160px;top:360px;width:600px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.4;white-space:pre;color:#F2C46D">## 터미널</p><p style="position:absolute;left:752px;top:360px;width:152px;font-size:24px;font-weight:700;line-height:1.4;text-align:center;border-radius:10px;padding:2px 0;color:#1D2330;background:#ECEAE3">작은 제목</p><p style="position:absolute;left:160px;top:416px;width:600px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.4;white-space:pre;color:#F2C46D">- **rm**은 휴지통 없음</p><p style="position:absolute;left:752px;top:416px;width:152px;font-size:24px;font-weight:700;line-height:1.4;text-align:center;border-radius:10px;padding:2px 0;color:#1D2330;background:#ECEAE3">목록, 굵게</p><div style="position:absolute;left:144px;top:466px;width:6px;height:220px;background:#5B8DEF;border-radius:3px"></div><p style="position:absolute;left:160px;top:472px;width:600px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.4;white-space:pre;color:#F2C46D">```bash</p><p style="position:absolute;left:160px;top:528px;width:600px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:1.4;white-space:pre;color:#E6E9EF">cd ~/practice</p><p style="position:absolute;left:160px;top:584px;width:600px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:1.4;white-space:pre;color:#E6E9EF">ls -al</p><p style="position:absolute;left:160px;top:640px;width:600px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.4;white-space:pre;color:#F2C46D">```</p><p style="position:absolute;left:752px;top:556px;width:152px;font-size:24px;font-weight:700;line-height:1.4;text-align:center;border-radius:10px;padding:2px 0;color:#1D2330;background:#ECEAE3">코드 블록</p><p style="position:absolute;left:160px;top:696px;width:600px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.4;white-space:pre;color:#F2C46D">[GitHub](https://github.com)</p><p style="position:absolute;left:752px;top:696px;width:152px;font-size:24px;font-weight:700;line-height:1.4;text-align:center;border-radius:10px;padding:2px 0;color:#1D2330;background:#ECEAE3">링크</p>
 <x-shape kind="arrow-right" data-build-in="fade order 1" style="position: absolute; left: 952px; top: 480px; width: 64px; height: 40px; background: none;"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,30 60,30 60,0 100,50 60,100 60,70 0,70" fill="rgb(154, 160, 171)"></polygon></svg></x-shape>
 <p data-build-in="fade order 1" style="position:absolute;left:1040px;top:196px;width:752px;font-size:24px;font-weight:700;color:#6A7180">GitHub, VS Code 미리보기에서 보이는 모습</p>
 <div data-build-in="rise order 1" style="position:absolute;left:1040px;top:236px;width:752px;height:528px;background:#FFFFFF;border:2px solid #D0D7DE;border-radius:16px;display:flex;flex-direction:column">
@@ -470,7 +476,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <ul style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;line-height:1.5;color:#1F2328">
 <li><b>rm</b>은 휴지통 없음</li>
 </ul>
-<div style="background:#F6F8FA;border:2px solid #D0D7DE;border-radius:10px;padding:16px 24px;display:flex;flex-direction:column;gap:4px"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:1.4;color:#1F2328">cd ~/kant</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:1.4;color:#1F2328">ls -al</p></div>
+<div style="background:#F6F8FA;border:2px solid #D0D7DE;border-radius:10px;padding:16px 24px;display:flex;flex-direction:column;gap:4px"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:1.4;color:#1F2328">cd ~/practice</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:1.4;color:#1F2328">ls -al</p></div>
 <p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;color:#0969DA"><u>GitHub</u></p>
 </div>
 </div>
@@ -483,8 +489,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">mkdir notes</h2>
 <div id="term" style="position:absolute;left:96px;top:335px;width:920px;height:243px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>mkdir notes</span></p>
-<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls</span></p>
+<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>mkdir notes</span></p>
+<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls</span></p>
 <p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">memo.md&nbsp;&nbsp;notes</p>
 </div>
 <div id="explain" data-build-in="rise order 2" style="position:absolute;left:96px;top:634px;width:920px;display:flex;flex-direction:column;gap:14px">
@@ -500,8 +506,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:567px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:519px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:647px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-memo" style="position:absolute;left:1319px;top:759px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-memo" style="position:absolute;left:1319px;top:807px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-notes" data-build-in="pop order 1" style="position:absolute;left:1319px;top:759px;width:2px;height:130px;background:#CFCABF"></div>
@@ -513,9 +519,9 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:471px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:537px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:617px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:697px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<div id="pin" style="position:absolute;left:1285px;top:690px;width:194px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
-<p id="pin-tag" style="position:absolute;left:1492px;top:710px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:697px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<div id="pin" style="position:absolute;left:1285px;top:690px;width:271px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
+<p id="pin-tag" style="position:absolute;left:1569px;top:710px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div id="n-memo" style="position:absolute;left:1352px;top:777px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">memo.md</p></div>
 <div id="n-notes" data-build-in="pop order 1" style="position:absolute;left:1352px;top:857px;width:199px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">notes/</p></div>
 <p data-build-in="fade order 1" style="position:absolute;left:1571px;top:869px;font-size:26px;font-weight:700;line-height:38px;white-space:nowrap;color:#1A7340">← 새로 생김</p>
@@ -526,8 +532,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <section id="paths" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:40px;width:1728px;font-size:24px;font-weight:700;color:#5A3BB8">경로 1</p>
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">절대 경로와 상대 경로</h2>
-<div data-build-in="rise order 1" style="position:absolute;left:96px;top:236px;width:880px;display:flex;flex-direction:column;gap:20px"><p style="font-size:34px;font-weight:700;color:#1E3F8F">절대 경로</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">/home/kim/kant/notes</p><p style="font-size:28px;line-height:1.5;color:#4A5262">맨 위 / 부터 끝까지 적어요. 어디서 쳐도 같은 곳이에요.</p></div>
-<div data-build-in="rise order 2" style="position:absolute;left:96px;top:636px;width:880px;display:flex;flex-direction:column;gap:20px"><p style="font-size:34px;font-weight:700;color:#1A7340">상대 경로</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">notes</p><p style="font-size:28px;line-height:1.5;color:#4A5262">현재 위치 kant에서 출발해요. 위치가 바뀌면 가리키는 곳도 바뀌어요.</p></div>
+<div data-build-in="rise order 1" style="position:absolute;left:96px;top:236px;width:880px;display:flex;flex-direction:column;gap:20px"><p style="font-size:34px;font-weight:700;color:#1E3F8F">절대 경로</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">/home/kim/practice/notes</p><p style="font-size:28px;line-height:1.5;color:#4A5262">맨 위 / 부터 끝까지 적어요. 어디서 쳐도 같은 곳이에요.</p></div>
+<div data-build-in="rise order 2" style="position:absolute;left:96px;top:636px;width:880px;display:flex;flex-direction:column;gap:20px"><p style="font-size:34px;font-weight:700;color:#1A7340">상대 경로</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">notes</p><p style="font-size:28px;line-height:1.5;color:#4A5262">현재 위치 practice에서 출발해요. 위치가 바뀌면 가리키는 곳도 바뀌어요.</p></div>
 <p id="tree-title" style="position:absolute;left:1112px;top:251px;width:400px;font-size:24px;font-weight:700;line-height:1.2;color:#6A7180">폴더 지도</p>
 <div id="lv-home" style="position:absolute;left:1139px;top:359px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-home" style="position:absolute;left:1139px;top:407px;width:33px;height:2px;background:#CFCABF"></div>
@@ -537,8 +543,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:567px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:519px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:647px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-memo" style="position:absolute;left:1319px;top:759px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-memo" style="position:absolute;left:1319px;top:807px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-notes" style="position:absolute;left:1319px;top:759px;width:2px;height:130px;background:#CFCABF"></div>
@@ -551,10 +557,10 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p data-build-in="pop order 1" data-delay="360" style="position:absolute;left:1413px;top:470px;width:36px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;border-radius:18px;background:#E3ECFD;color:#1E3F8F">3</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:537px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:617px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:697px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<div id="pin" style="position:absolute;left:1285px;top:690px;width:194px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
-<p id="pin-tag" style="position:absolute;left:1492px;top:710px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
-<p data-build-in="pop order 1" data-delay="540" style="position:absolute;left:1640px;top:710px;width:36px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;border-radius:18px;background:#E3ECFD;color:#1E3F8F">4</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:697px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<div id="pin" style="position:absolute;left:1285px;top:690px;width:271px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
+<p id="pin-tag" style="position:absolute;left:1569px;top:710px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
+<p data-build-in="pop order 1" data-delay="540" style="position:absolute;left:1717px;top:710px;width:36px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;border-radius:18px;background:#E3ECFD;color:#1E3F8F">4</p>
 <div id="n-memo" style="position:absolute;left:1352px;top:777px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">memo.md</p></div>
 <div id="n-notes" style="position:absolute;left:1352px;top:857px;width:199px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">notes/</p></div>
 <p data-build-in="pop order 1" data-delay="720" style="position:absolute;left:1571px;top:870px;width:36px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;border-radius:18px;background:#E3ECFD;color:#1E3F8F">5</p>
@@ -577,8 +583,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:567px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:519px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:647px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-memo" style="position:absolute;left:1319px;top:759px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-memo" style="position:absolute;left:1319px;top:807px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-notes" style="position:absolute;left:1319px;top:759px;width:2px;height:130px;background:#CFCABF"></div>
@@ -590,27 +596,27 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p data-build-in="fade order 3" style="position:absolute;left:1413px;top:466px;width:60px;height:44px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:44px;text-align:center;border-radius:10px;background:#5A3BB8;color:#FFFFFF">~</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:537px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:617px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:697px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<p data-build-in="fade order 2" style="position:absolute;left:1492px;top:706px;width:76px;height:44px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:44px;text-align:center;border-radius:10px;background:#5A3BB8;color:#FFFFFF">..</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:697px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<p data-build-in="fade order 2" style="position:absolute;left:1569px;top:706px;width:76px;height:44px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:44px;text-align:center;border-radius:10px;background:#5A3BB8;color:#FFFFFF">..</p>
 <div id="n-memo" style="position:absolute;left:1352px;top:777px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">memo.md</p></div>
 <div id="n-notes" style="position:absolute;left:1352px;top:857px;width:199px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">notes/</p></div>
 <div id="pin" style="position:absolute;left:1345px;top:850px;width:213px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
 <p id="pin-tag" style="position:absolute;left:1571px;top:870px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <p data-build-in="fade order 1" style="position:absolute;left:1719px;top:866px;width:60px;height:44px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:44px;text-align:center;border-radius:10px;background:#5A3BB8;color:#FFFFFF">.</p>
-<aside>현재 위치가 notes일 때 기준이에요. . 은 지금 폴더, .. 은 바로 위 kant예요. ~ 와 / 는 어디에 있든 늘 같은 곳을 가리켜요. 이 네 기호는 cd뿐 아니라 mv, cp, ls 같은 모든 명령에서 똑같이 써요.</aside>
+<aside>현재 위치가 notes일 때 기준이에요. . 은 지금 폴더, .. 은 바로 위 practice예요. ~ 와 / 는 어디에 있든 늘 같은 곳을 가리켜요. 이 네 기호는 cd뿐 아니라 mv, cp, ls 같은 모든 명령에서 똑같이 써요.</aside>
 </section>
 <section id="s8-cd-rel" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:40px;width:1728px;font-size:24px;font-weight:700;color:#5A3BB8">실습 8 · 경로</p>
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">cd notes</h2>
 <div id="term" style="position:absolute;left:96px;top:320px;width:920px;height:243px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>cd notes</span></p>
-<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant/notes $</span> <span>pwd</span></p>
-<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">/home/kim/kant/notes</p>
+<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>cd notes</span></p>
+<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice/notes $</span> <span>pwd</span></p>
+<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">/home/kim/practice/notes</p>
 </div>
 <div id="explain" data-build-in="rise order 2" style="position:absolute;left:96px;top:619px;width:920px;display:flex;flex-direction:column;gap:14px">
 <p style="font-size:44px;font-weight:700;line-height:1.35;color:#1D2330">지금 위치에서 notes로 들어가요</p>
-<p style="font-size:30px;line-height:1.5;color:#4A5262">kant 안에 notes가 있어서 이름만 적어도 돼요. 이렇게 적는 게 상대 경로예요.</p>
+<p style="font-size:30px;line-height:1.5;color:#4A5262">practice 안에 notes가 있어서 이름만 적어도 돼요. 이렇게 적는 게 상대 경로예요.</p>
 </div>
 <p id="tree-title" style="position:absolute;left:1112px;top:251px;width:400px;font-size:24px;font-weight:700;line-height:1.2;color:#6A7180">폴더 지도</p>
 <div id="lv-home" style="position:absolute;left:1139px;top:359px;width:2px;height:50px;background:#CFCABF"></div>
@@ -621,8 +627,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:567px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:519px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:647px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-memo" style="position:absolute;left:1319px;top:759px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-memo" style="position:absolute;left:1319px;top:807px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-notes" style="position:absolute;left:1319px;top:759px;width:2px;height:130px;background:#CFCABF"></div>
@@ -634,22 +640,22 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:471px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:537px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:617px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:697px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
+<div id="n-practice" style="position:absolute;left:1292px;top:697px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
 <div id="n-memo" style="position:absolute;left:1352px;top:777px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">memo.md</p></div>
 <div id="n-notes" style="position:absolute;left:1352px;top:857px;width:199px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">notes/</p></div>
 <div id="pin" data-build-in="fly order 1" data-from="pin-old" style="position:absolute;left:1345px;top:850px;width:213px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
 <p id="pin-tag" data-build-in="fade order 1" data-delay="450" style="position:absolute;left:1571px;top:870px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
-<div id="pin-old" style="position:absolute;left:1285px;top:690px;width:194px;height:76px;border:3px dashed #9DB6EA;border-radius:17px"></div>
-<aside>notes만 적어도 되는 건 지금 kant 안에 있어서예요. 홈 폴더에서 cd notes를 치면 에러가 나요. 그 경우는 뒤의 막힐 때 파트에서 다시 봐요.</aside>
+<div id="pin-old" style="position:absolute;left:1285px;top:690px;width:271px;height:76px;border:3px dashed #9DB6EA;border-radius:17px"></div>
+<aside>notes만 적어도 되는 건 지금 practice 안에 있어서예요. 홈 폴더에서 cd notes를 치면 에러가 나요. 그 경우는 뒤의 막힐 때 파트에서 다시 봐요.</aside>
 </section>
 <section id="s9-cd-up" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:40px;width:1728px;font-size:24px;font-weight:700;color:#5A3BB8">실습 9 · 경로</p>
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">cd ..</h2>
 <div id="term" style="position:absolute;left:96px;top:320px;width:920px;height:243px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant/notes $</span> <span>cd ..</span></p>
-<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>pwd</span></p>
-<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">/home/kim/kant</p>
+<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice/notes $</span> <span>cd ..</span></p>
+<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>pwd</span></p>
+<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">/home/kim/practice</p>
 </div>
 <div id="explain" data-build-in="rise order 2" style="position:absolute;left:96px;top:619px;width:920px;display:flex;flex-direction:column;gap:14px">
 <p style="font-size:44px;font-weight:700;line-height:1.35;color:#1D2330">한 칸 위 폴더로 올라가요</p>
@@ -664,8 +670,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:567px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:519px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:647px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-memo" style="position:absolute;left:1319px;top:759px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-memo" style="position:absolute;left:1319px;top:807px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-notes" style="position:absolute;left:1319px;top:759px;width:2px;height:130px;background:#CFCABF"></div>
@@ -677,9 +683,9 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:471px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:537px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:617px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:697px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<div id="pin" data-build-in="fly order 1" data-from="pin-old" style="position:absolute;left:1285px;top:690px;width:194px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
-<p id="pin-tag" data-build-in="fade order 1" data-delay="450" style="position:absolute;left:1492px;top:710px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:697px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<div id="pin" data-build-in="fly order 1" data-from="pin-old" style="position:absolute;left:1285px;top:690px;width:271px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
+<p id="pin-tag" data-build-in="fade order 1" data-delay="450" style="position:absolute;left:1569px;top:710px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div id="n-memo" style="position:absolute;left:1352px;top:777px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">memo.md</p></div>
 <div id="n-notes" style="position:absolute;left:1352px;top:857px;width:199px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">notes/</p></div>
 <div id="pin-old" style="position:absolute;left:1345px;top:850px;width:213px;height:76px;border:3px dashed #9DB6EA;border-radius:17px"></div>
@@ -687,12 +693,12 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 </section>
 <section id="s10-cd-abs" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:40px;width:1728px;font-size:24px;font-weight:700;color:#5A3BB8">실습 10 · 경로</p>
-<h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">cd /home/kim/kant/notes</h2>
+<h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">cd /home/kim/practice/notes</h2>
 <div id="term" style="position:absolute;left:96px;top:335px;width:920px;height:243px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>cd /home/kim/kant/notes</span></p>
-<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant/notes $</span> <span>pwd</span></p>
-<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">/home/kim/kant/notes</p>
+<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>cd /home/kim/practice/notes</span></p>
+<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice/notes $</span> <span>pwd</span></p>
+<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">/home/kim/practice/notes</p>
 </div>
 <div id="explain" data-build-in="rise order 3" style="position:absolute;left:96px;top:634px;width:920px;display:flex;flex-direction:column;gap:14px">
 <p style="font-size:44px;font-weight:700;line-height:1.35;color:#1D2330">맨 위부터 적은 주소로 바로 가요</p>
@@ -707,8 +713,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:567px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:519px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:647px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-memo" style="position:absolute;left:1319px;top:759px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-memo" style="position:absolute;left:1319px;top:807px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-notes" style="position:absolute;left:1319px;top:759px;width:2px;height:130px;background:#CFCABF"></div>
@@ -720,12 +726,12 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:471px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:537px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:617px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:697px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
+<div id="n-practice" style="position:absolute;left:1292px;top:697px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
 <div id="n-memo" style="position:absolute;left:1352px;top:777px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">memo.md</p></div>
 <div id="n-notes" style="position:absolute;left:1352px;top:857px;width:199px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">notes/</p></div>
 <div id="pin" data-build-in="fly order 2" data-from="pin-old" style="position:absolute;left:1345px;top:850px;width:213px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
 <p id="pin-tag" data-build-in="fade order 2" data-delay="450" style="position:absolute;left:1571px;top:870px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
-<div id="pin-old" style="position:absolute;left:1285px;top:690px;width:194px;height:76px;border:3px dashed #9DB6EA;border-radius:17px"></div>
+<div id="pin-old" style="position:absolute;left:1285px;top:690px;width:271px;height:76px;border:3px dashed #9DB6EA;border-radius:17px"></div>
 <svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#5A3BB8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M369,440 L427,443 486,438 544,443 602,438 660,443 719,438 777,443"></path></g></svg>
 <aside>/ 로 시작하면 절대 경로예요. 지금 위치와 상관없이 늘 같은 곳으로 가요. 경로가 길어서 직접 치기보다는 Tab 자동 완성을 같이 써요.</aside>
 </section>
@@ -734,7 +740,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">cd ~</h2>
 <div id="term" style="position:absolute;left:96px;top:335px;width:920px;height:243px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant/notes $</span> <span>cd ~</span></p>
+<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice/notes $</span> <span>cd ~</span></p>
 <p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~ $</span> <span>pwd</span></p>
 <p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">/home/kim</p>
 </div>
@@ -751,8 +757,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:567px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:519px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:647px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-memo" style="position:absolute;left:1319px;top:759px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-memo" style="position:absolute;left:1319px;top:807px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-notes" style="position:absolute;left:1319px;top:759px;width:2px;height:130px;background:#CFCABF"></div>
@@ -766,22 +772,22 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="pin-tag" data-build-in="fade order 1" data-delay="450" style="position:absolute;left:1583px;top:470px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:537px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:617px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:697px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
+<div id="n-practice" style="position:absolute;left:1292px;top:697px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
 <div id="n-memo" style="position:absolute;left:1352px;top:777px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">memo.md</p></div>
 <div id="n-notes" style="position:absolute;left:1352px;top:857px;width:199px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">notes/</p></div>
 <div id="pin-old" style="position:absolute;left:1345px;top:850px;width:213px;height:76px;border:3px dashed #9DB6EA;border-radius:17px"></div>
-<aside>cd 뒤에 아무것도 적지 않아도 홈 폴더로 가요. 두 방법 모두 결과가 같아요. 다음 장면은 cd kant로 다시 들어간 뒤 이어져요.</aside>
+<aside>cd 뒤에 아무것도 적지 않아도 홈 폴더로 가요. 두 방법 모두 결과가 같아요. 다음 장면은 cd practice로 다시 들어간 뒤 이어져요.</aside>
 </section>
 <section id="s12-mv" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:40px;width:1728px;font-size:24px;font-weight:700;color:#8A5200">실습 12 · 옮기고 지우기</p>
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">mv memo.md notes/</h2>
 <div id="term" style="position:absolute;left:96px;top:267px;width:920px;height:402px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~ $</span> <span>cd kant</span></p>
-<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>mv memo.md notes/</span></p>
-<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls</span></p>
+<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~ $</span> <span>cd practice</span></p>
+<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>mv memo.md notes/</span></p>
+<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls</span></p>
 <p id="tl3" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">notes</p>
-<p id="tl4" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls notes</span></p>
+<p id="tl4" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls notes</span></p>
 <p id="tl5" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">memo.md</p>
 </div>
 <div id="explain" data-build-in="rise order 2" style="position:absolute;left:96px;top:725px;width:920px;display:flex;flex-direction:column;gap:14px">
@@ -797,8 +803,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:567px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:519px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:647px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-notes" style="position:absolute;left:1319px;top:759px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-notes" style="position:absolute;left:1319px;top:807px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-memo" data-build-in="fade order 1" style="position:absolute;left:1379px;top:839px;width:2px;height:50px;background:#CFCABF"></div>
@@ -810,11 +816,11 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:471px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:537px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:617px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:697px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<div id="pin" style="position:absolute;left:1285px;top:690px;width:194px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
-<p id="pin-tag" style="position:absolute;left:1492px;top:710px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:697px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<div id="pin" style="position:absolute;left:1285px;top:690px;width:271px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
+<p id="pin-tag" style="position:absolute;left:1569px;top:710px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div id="n-notes" style="position:absolute;left:1352px;top:777px;width:199px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">notes/</p></div>
-<div id="n-memo" data-build-in="fly order 1" data-from="n-kant" style="position:absolute;left:1412px;top:857px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">memo.md</p></div>
+<div id="n-memo" data-build-in="fly order 1" data-from="n-practice" style="position:absolute;left:1412px;top:857px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">memo.md</p></div>
 <p data-build-in="fade order 1" data-delay="600" style="position:absolute;left:1650px;top:869px;font-size:26px;font-weight:700;line-height:38px;white-space:nowrap;color:#8A5200">← 옮겨짐</p>
 <aside>mv는 move예요. 첫 번째가 옮길 것, 두 번째가 도착할 곳이에요. ls notes처럼 ls 뒤에 폴더 이름을 주면 들어가지 않고도 그 안을 볼 수 있어요.</aside>
 </section>
@@ -823,10 +829,10 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">cp notes/memo.md plan.md</h2>
 <div id="term" style="position:absolute;left:96px;top:299px;width:920px;height:349px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>cp notes/memo.md plan.md</span></p>
-<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls</span></p>
+<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>cp notes/memo.md plan.md</span></p>
+<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls</span></p>
 <p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">notes&nbsp;&nbsp;plan.md</p>
-<p id="tl3" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>cat plan.md</span></p>
+<p id="tl3" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>cat plan.md</span></p>
 <p id="tl4" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9"># hello</p>
 </div>
 <div id="explain" data-build-in="rise order 2" style="position:absolute;left:96px;top:704px;width:920px;display:flex;flex-direction:column;gap:14px">
@@ -842,8 +848,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:540px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:492px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:620px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:492px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:700px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:492px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:700px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-notes" style="position:absolute;left:1319px;top:732px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-notes" style="position:absolute;left:1319px;top:780px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-memo" style="position:absolute;left:1379px;top:812px;width:2px;height:50px;background:#CFCABF"></div>
@@ -857,9 +863,9 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:444px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:510px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:590px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:670px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<div id="pin" style="position:absolute;left:1285px;top:663px;width:194px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
-<p id="pin-tag" style="position:absolute;left:1492px;top:683px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:670px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<div id="pin" style="position:absolute;left:1285px;top:663px;width:271px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
+<p id="pin-tag" style="position:absolute;left:1569px;top:683px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div id="n-notes" style="position:absolute;left:1352px;top:750px;width:199px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">notes/</p></div>
 <div id="n-memo" style="position:absolute;left:1412px;top:830px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">memo.md</p></div>
 <p data-build-in="fade order 1" style="position:absolute;left:1650px;top:842px;font-size:26px;font-weight:700;line-height:38px;white-space:nowrap;color:#1E3F8F">← 원본</p>
@@ -872,8 +878,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">mv plan.md todo.md</h2>
 <div id="term" style="position:absolute;left:96px;top:320px;width:920px;height:243px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>mv plan.md todo.md</span></p>
-<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls</span></p>
+<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>mv plan.md todo.md</span></p>
+<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls</span></p>
 <p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">notes&nbsp;&nbsp;todo.md</p>
 </div>
 <div id="explain" data-build-in="rise order 2" style="position:absolute;left:96px;top:619px;width:920px;display:flex;flex-direction:column;gap:14px">
@@ -889,8 +895,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:540px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:492px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:620px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:492px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:700px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:492px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:700px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-notes" style="position:absolute;left:1319px;top:732px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-notes" style="position:absolute;left:1319px;top:780px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-memo" style="position:absolute;left:1379px;top:812px;width:2px;height:50px;background:#CFCABF"></div>
@@ -904,9 +910,9 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:444px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:510px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:590px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:670px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<div id="pin" style="position:absolute;left:1285px;top:663px;width:194px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
-<p id="pin-tag" style="position:absolute;left:1492px;top:683px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:670px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<div id="pin" style="position:absolute;left:1285px;top:663px;width:271px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
+<p id="pin-tag" style="position:absolute;left:1569px;top:683px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div id="n-notes" style="position:absolute;left:1352px;top:750px;width:199px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">notes/</p></div>
 <div id="n-memo" style="position:absolute;left:1412px;top:830px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">memo.md</p></div>
 <div id="n-plan" style="position:absolute;left:1352px;top:910px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330"><span data-build-in="mark order 1" style="background:#FFE9A8;border-radius:6px;padding:0 4px">todo.md</span></p></div>
@@ -929,8 +935,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">rm todo.md</h2>
 <div id="term" style="position:absolute;left:96px;top:335px;width:920px;height:243px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>rm todo.md</span></p>
-<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls</span></p>
+<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>rm todo.md</span></p>
+<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls</span></p>
 <p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">notes</p>
 </div>
 <div id="explain" data-build-in="rise order 2" style="position:absolute;left:96px;top:634px;width:920px;display:flex;flex-direction:column;gap:14px">
@@ -946,8 +952,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:540px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:492px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:620px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:492px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:700px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:492px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:700px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-notes" style="position:absolute;left:1319px;top:732px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-notes" style="position:absolute;left:1319px;top:780px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-memo" style="position:absolute;left:1379px;top:812px;width:2px;height:50px;background:#CFCABF"></div>
@@ -961,9 +967,9 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:444px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:510px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:590px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:670px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<div id="pin" style="position:absolute;left:1285px;top:663px;width:194px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
-<p id="pin-tag" style="position:absolute;left:1492px;top:683px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:670px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<div id="pin" style="position:absolute;left:1285px;top:663px;width:271px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
+<p id="pin-tag" style="position:absolute;left:1569px;top:683px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div id="n-notes" style="position:absolute;left:1352px;top:750px;width:199px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">notes/</p></div>
 <div id="n-memo" style="position:absolute;left:1412px;top:830px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">memo.md</p></div>
 <div style="position:absolute;left:1352px;top:910px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">todo.md</p></div>
@@ -978,10 +984,10 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">rm -r notes</h2>
 <div id="term" style="position:absolute;left:96px;top:299px;width:920px;height:349px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>rm notes</span></p>
+<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>rm notes</span></p>
 <p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F28B82">rm: cannot remove 'notes': Is a directory</p>
-<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>rm -r notes</span></p>
-<p id="tl3" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls</span></p>
+<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>rm -r notes</span></p>
+<p id="tl3" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls</span></p>
 <p id="tl4" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#9AA3B5"># 아무것도 없어요</p>
 </div>
 <svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:103px;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#E5534B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M124,354 L184,357 243,352 303,357 363,352 423,357 482,352 542,357 602,352 661,357 721,352 781,357 841,352 900,357 960,352"></path></g></svg>
@@ -998,8 +1004,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:567px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:519px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:647px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-notes" style="position:absolute;left:1319px;top:759px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-notes" style="position:absolute;left:1319px;top:807px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-memo" style="position:absolute;left:1379px;top:839px;width:2px;height:50px;background:#CFCABF"></div>
@@ -1011,9 +1017,9 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:471px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:537px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:617px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:697px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<div id="pin" style="position:absolute;left:1285px;top:690px;width:194px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
-<p id="pin-tag" style="position:absolute;left:1492px;top:710px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:697px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<div id="pin" style="position:absolute;left:1285px;top:690px;width:271px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
+<p id="pin-tag" style="position:absolute;left:1569px;top:710px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div style="position:absolute;left:1352px;top:777px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">notes</p></div>
 <div id="n-notes" data-build-in="fade order 2" style="position:absolute;left:1352px;top:777px;width:180px;height:62px;background:#FBF1F0;border:2px dashed #E07A7A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#F0B4B4;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#C26A6A">notes</p></div>
 <p data-build-in="fade order 2" style="position:absolute;left:1552px;top:789px;font-size:26px;font-weight:700;line-height:38px;white-space:nowrap;color:#A33131">← 사라짐</p>
@@ -1029,16 +1035,16 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">rm -rf old</h2>
 <div id="term" style="position:absolute;left:96px;top:230px;width:920px;height:513px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>mkdir old</span></p>
-<p id="tl1" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>touch old/a.md old/b.md</span></p>
-<p id="tl2" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls old</span></p>
+<p id="tl0" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>mkdir old</span></p>
+<p id="tl1" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>touch old/a.md old/b.md</span></p>
+<p id="tl2" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls old</span></p>
 <p id="tl3" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#D8DEE9">a.md&nbsp;&nbsp;b.md</p>
-<p id="tl4" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>rm -rf old</span></p>
-<p id="tl5" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls</span></p>
+<p id="tl4" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>rm -rf old</span></p>
+<p id="tl5" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls</span></p>
 <p id="tl6" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#9AA3B5"># 아무것도 없어요</p>
-<p id="tl7" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>rm -r old</span></p>
+<p id="tl7" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>rm -r old</span></p>
 <p id="tl8" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F28B82">rm: cannot remove 'old': No such file or directory</p>
-<p id="tl9" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>rm -rf old</span></p>
+<p id="tl9" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>rm -rf old</span></p>
 <p id="tl10" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#9AA3B5"># 없어도 아무 말 없어요</p>
 </div>
 <svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:34px;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#E5534B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M124,599 L184,602 244,597 304,602 364,597 424,602 484,597 544,602 604,597 664,602 724,597 784,602 844,597"></path></g></svg>
@@ -1055,8 +1061,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:540px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:492px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:620px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:492px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:700px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:492px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:700px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-old" style="position:absolute;left:1319px;top:732px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-old" style="position:absolute;left:1319px;top:780px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-a" style="position:absolute;left:1379px;top:812px;width:2px;height:50px;background:#CFCABF"></div>
@@ -1070,9 +1076,9 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:444px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:510px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:590px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:670px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<div id="pin" style="position:absolute;left:1285px;top:663px;width:194px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
-<p id="pin-tag" style="position:absolute;left:1492px;top:683px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:670px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<div id="pin" style="position:absolute;left:1285px;top:663px;width:271px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
+<p id="pin-tag" style="position:absolute;left:1569px;top:683px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div style="position:absolute;left:1352px;top:750px;width:142px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">old</p></div>
 <div id="n-old" data-build-in="fade order 2" style="position:absolute;left:1352px;top:750px;width:142px;height:62px;background:#FBF1F0;border:2px dashed #E07A7A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#F0B4B4;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#C26A6A">old</p></div>
 <p data-build-in="fade order 2" style="position:absolute;left:1514px;top:762px;font-size:26px;font-weight:700;line-height:38px;white-space:nowrap;color:#A33131">← 사라짐</p>
@@ -1102,11 +1108,11 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">ls -a</h2>
 <div id="term" style="position:absolute;left:96px;top:310px;width:920px;height:318px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>git init</span></p>
-<p id="tl1" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#D8DEE9">Initialized empty Git repository in /home/kim/kant/.git/</p>
-<p id="tl2" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls</span></p>
+<p id="tl0" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>git init</span></p>
+<p id="tl1" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#D8DEE9">Initialized empty Git repository in /home/kim/practice/.git/</p>
+<p id="tl2" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls</span></p>
 <p id="tl3" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#9AA3B5"># 아무것도 안 보여요</p>
-<p id="tl4" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls -a</span></p>
+<p id="tl4" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls -a</span></p>
 <p id="tl5" style="font-size:24px;line-height:35px;height:35px;white-space:nowrap;color:#D8DEE9">.&nbsp;&nbsp;..&nbsp;&nbsp;.git</p>
 </div>
 <div id="explain" data-build-in="rise order 3" style="position:absolute;left:96px;top:684px;width:920px;display:flex;flex-direction:column;gap:14px">
@@ -1122,8 +1128,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:594px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:546px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:674px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:546px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:754px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:546px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:754px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-git" style="position:absolute;left:1319px;top:786px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-git" style="position:absolute;left:1319px;top:834px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="n-root" style="position:absolute;left:1112px;top:324px;width:103px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">/</p></div>
@@ -1133,9 +1139,9 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:498px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:564px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:644px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:724px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<div id="pin" style="position:absolute;left:1285px;top:717px;width:194px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
-<p id="pin-tag" style="position:absolute;left:1492px;top:737px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:724px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<div id="pin" style="position:absolute;left:1285px;top:717px;width:271px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
+<p id="pin-tag" style="position:absolute;left:1569px;top:737px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div id="n-git" style="position:absolute;left:1352px;top:804px;width:180px;height:62px;background:#F6F5F1;border:2px dashed #9AA0AB;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#C9CDD4;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#6A7180">.git/</p></div>
 <p data-build-in="fade order 2" style="position:absolute;left:1552px;top:816px;font-size:26px;font-weight:700;line-height:38px;white-space:nowrap;color:#3A4150">← 숨김 폴더</p>
 <div data-build-in="spot order 2" data-pad="0" data-r="16px" data-dim="0.55" style="position:absolute;left:1092px;top:790px;width:728px;height:90px"></div>
@@ -1148,10 +1154,10 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">ls -al</h2>
 <div id="term" style="position:absolute;left:96px;top:247px;width:920px;height:462px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:26px;line-height:38px;height:38px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>touch README.md</span></p>
-<p id="tl1" style="font-size:26px;line-height:38px;height:38px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls</span></p>
+<p id="tl0" style="font-size:26px;line-height:38px;height:38px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>touch README.md</span></p>
+<p id="tl1" style="font-size:26px;line-height:38px;height:38px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls</span></p>
 <p id="tl2" style="font-size:26px;line-height:38px;height:38px;white-space:nowrap;color:#D8DEE9">README.md</p>
-<p id="tl3" style="font-size:26px;line-height:38px;height:38px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls -al</span></p>
+<p id="tl3" style="font-size:26px;line-height:38px;height:38px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls -al</span></p>
 <p id="tl4" style="font-size:26px;line-height:38px;height:38px;white-space:nowrap;color:#D8DEE9">total 12</p>
 <p id="tl5" style="font-size:26px;line-height:38px;height:38px;white-space:nowrap;color:#D8DEE9"><span style="color:#7FD18B">d</span>rwxr-xr-x 3 kim kim 4096 Oct 28 04:28 .</p>
 <p id="tl6" style="font-size:26px;line-height:38px;height:38px;white-space:nowrap;color:#D8DEE9"><span style="color:#7FD18B">d</span>rwxr-xr-x 5 kim kim 4096 Oct 28 04:28 ..</p>
@@ -1171,8 +1177,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:567px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:519px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:647px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:519px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:727px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-git" style="position:absolute;left:1319px;top:759px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-git" style="position:absolute;left:1319px;top:807px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-readme" data-build-in="pop order 2" style="position:absolute;left:1319px;top:759px;width:2px;height:130px;background:#CFCABF"></div>
@@ -1184,9 +1190,9 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:471px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:537px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:617px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:697px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<div id="pin" style="position:absolute;left:1285px;top:690px;width:194px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
-<p id="pin-tag" style="position:absolute;left:1492px;top:710px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:697px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<div id="pin" style="position:absolute;left:1285px;top:690px;width:271px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
+<p id="pin-tag" style="position:absolute;left:1569px;top:710px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div id="n-git" style="position:absolute;left:1352px;top:777px;width:180px;height:62px;background:#F6F5F1;border:2px dashed #9AA0AB;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#C9CDD4;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#6A7180">.git/</p></div>
 <p data-build-in="fade order 2" style="position:absolute;left:1552px;top:789px;font-size:26px;font-weight:700;line-height:38px;white-space:nowrap;color:#3A4150">← d · 폴더</p>
 <div id="n-readme" data-build-in="pop order 2" style="position:absolute;left:1352px;top:857px;width:257px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">README.md</p></div>
@@ -1209,9 +1215,9 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">No such file or directory</h2>
 <div id="term" style="position:absolute;left:96px;top:317px;width:920px;height:296px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>cd notse</span></p>
+<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>cd notse</span></p>
 <p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F28B82">bash: cd: notse: No such file or directory</p>
-<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls</span></p>
+<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls</span></p>
 <p id="tl3" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">notes&nbsp;&nbsp;todo.md</p>
 </div>
 <svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:121px;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#E5534B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M124,354 L185,357 246,352 308,357 369,352 430,357 491,352 552,357 614,352 675,357 736,352 797,357 859,352 920,357 981,352"></path></g></svg>
@@ -1228,8 +1234,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:540px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:492px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:620px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:492px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:700px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:492px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:700px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-notes" style="position:absolute;left:1319px;top:732px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-notes" style="position:absolute;left:1319px;top:780px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-memo" style="position:absolute;left:1379px;top:812px;width:2px;height:50px;background:#CFCABF"></div>
@@ -1243,9 +1249,9 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:444px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:510px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:590px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:670px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<div id="pin" style="position:absolute;left:1285px;top:663px;width:194px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
-<p id="pin-tag" style="position:absolute;left:1492px;top:683px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:670px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<div id="pin" style="position:absolute;left:1285px;top:663px;width:271px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
+<p id="pin-tag" style="position:absolute;left:1569px;top:683px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div id="n-notes" style="position:absolute;left:1352px;top:750px;width:199px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">notes/</p></div>
 <p data-build-in="fade order 2" style="position:absolute;left:1571px;top:762px;font-size:26px;font-weight:700;line-height:38px;white-space:nowrap;color:#1E3F8F">← 진짜 이름</p>
 <div id="n-memo" style="position:absolute;left:1412px;top:830px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">memo.md</p></div>
@@ -1259,9 +1265,9 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">command not found</h2>
 <div id="term" style="position:absolute;left:96px;top:302px;width:920px;height:296px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>sl</span></p>
+<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>sl</span></p>
 <p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F28B82">bash: sl: command not found</p>
-<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls</span></p>
+<p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls</span></p>
 <p id="tl3" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">notes&nbsp;&nbsp;todo.md</p>
 </div>
 <svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:106px;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#E5534B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M124,354 L185,357 246,352 308,357 369,352 430,357 491,352 553,357 614,352 675,357"></path></g></svg>
@@ -1278,8 +1284,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:540px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:492px;width:2px;height:130px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:620px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:492px;width:2px;height:210px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:700px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:492px;width:2px;height:210px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:700px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-notes" style="position:absolute;left:1319px;top:732px;width:2px;height:50px;background:#CFCABF"></div>
 <div id="lh-notes" style="position:absolute;left:1319px;top:780px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-memo" style="position:absolute;left:1379px;top:812px;width:2px;height:50px;background:#CFCABF"></div>
@@ -1293,9 +1299,9 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:444px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:510px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:590px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:670px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<div id="pin" style="position:absolute;left:1285px;top:663px;width:194px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
-<p id="pin-tag" style="position:absolute;left:1492px;top:683px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:670px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<div id="pin" style="position:absolute;left:1285px;top:663px;width:271px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
+<p id="pin-tag" style="position:absolute;left:1569px;top:683px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div id="n-notes" style="position:absolute;left:1352px;top:750px;width:199px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">notes/</p></div>
 <div id="n-memo" style="position:absolute;left:1412px;top:830px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">memo.md</p></div>
 <div id="n-plan" style="position:absolute;left:1352px;top:910px;width:218px;height:62px;background:#FFFFFF;border:2px solid #B4B9C3;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:22px;height:26px;background:#B4B9C3;border-radius:3px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#1D2330">todo.md</p></div>
@@ -1307,13 +1313,13 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <h2 id="cmd" style="position:absolute;left:96px;top:86px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:1.15;color:#1D2330">mkdir my folder</h2>
 <div id="term" style="position:absolute;left:96px;top:231px;width:920px;height:508px;background:#1B2029;border-radius:20px;padding:24px 28px 30px;display:flex;flex-direction:column;gap:4px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace">
 <div style="display:flex;flex-direction:row;gap:10px;height:16px;margin-bottom:14px"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div>
-<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>mkdir my folder</span></p>
-<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls</span></p>
+<p id="tl0" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>mkdir my folder</span></p>
+<p id="tl1" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls</span></p>
 <p id="tl2" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">folder&nbsp;&nbsp;my&nbsp;&nbsp;notes&nbsp;&nbsp;todo.md</p>
 <p id="tl3" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#9AA3B5">&nbsp;</p>
 <p id="tl4" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#9AA3B5"># 이렇게 고쳐요</p>
-<p id="tl5" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>mkdir "my folder"</span></p>
-<p id="tl6" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/kant $</span> <span>ls</span></p>
+<p id="tl5" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>mkdir "my folder"</span></p>
+<p id="tl6" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#F2C46D"><span style="color:#8FB3FF">~/practice $</span> <span>ls</span></p>
 <p id="tl7" style="font-size:34px;line-height:49px;height:49px;white-space:nowrap;color:#D8DEE9">'my folder'</p>
 </div>
 <div id="explain" data-build-in="rise order 3" style="position:absolute;left:96px;top:795px;width:920px;display:flex;flex-direction:column;gap:14px">
@@ -1329,8 +1335,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="lh-desk" style="position:absolute;left:1259px;top:490px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-docs" style="position:absolute;left:1259px;top:450px;width:2px;height:114px;background:#CFCABF"></div>
 <div id="lh-docs" style="position:absolute;left:1259px;top:562px;width:33px;height:2px;background:#CFCABF"></div>
-<div id="lv-kant" style="position:absolute;left:1259px;top:450px;width:2px;height:186px;background:#CFCABF"></div>
-<div id="lh-kant" style="position:absolute;left:1259px;top:634px;width:33px;height:2px;background:#CFCABF"></div>
+<div id="lv-practice" style="position:absolute;left:1259px;top:450px;width:2px;height:186px;background:#CFCABF"></div>
+<div id="lh-practice" style="position:absolute;left:1259px;top:634px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-folder" style="position:absolute;left:1319px;top:666px;width:2px;height:42px;background:#CFCABF"></div>
 <div id="lh-folder" style="position:absolute;left:1319px;top:706px;width:33px;height:2px;background:#CFCABF"></div>
 <div id="lv-my" style="position:absolute;left:1319px;top:666px;width:2px;height:114px;background:#CFCABF"></div>
@@ -1348,9 +1354,9 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="note-kim" style="position:absolute;left:1413px;top:402px;font-size:24px;font-weight:700;line-height:34px;white-space:nowrap;color:#8A909C">~ 내 홈 폴더</p>
 <div id="n-desk" style="position:absolute;left:1292px;top:460px;width:238px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Desktop/</p></div>
 <div id="n-docs" style="position:absolute;left:1292px;top:532px;width:276px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">Documents/</p></div>
-<div id="n-kant" style="position:absolute;left:1292px;top:604px;width:180px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">kant/</p></div>
-<div id="pin" style="position:absolute;left:1285px;top:597px;width:194px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
-<p id="pin-tag" style="position:absolute;left:1492px;top:617px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
+<div id="n-practice" style="position:absolute;left:1292px;top:604px;width:257px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">practice/</p></div>
+<div id="pin" style="position:absolute;left:1285px;top:597px;width:271px;height:76px;border:3px solid #2459C9;border-radius:17px"></div>
+<p id="pin-tag" style="position:absolute;left:1569px;top:617px;width:128px;height:36px;font-size:22px;font-weight:700;line-height:36px;text-align:center;color:#FFFFFF;background:#2459C9;border-radius:8px">현재 위치</p>
 <div id="n-folder" style="position:absolute;left:1352px;top:676px;width:218px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">folder/</p></div>
 <p data-build-in="fade order 2" style="position:absolute;left:1590px;top:688px;font-size:26px;font-weight:700;line-height:38px;white-space:nowrap;color:#A33131">← 따로 생김</p>
 <div id="n-my" style="position:absolute;left:1352px;top:748px;width:142px;height:62px;background:#FDF1DC;border:2px solid #E0A84A;border-radius:12px;padding:0 16px;display:flex;flex-direction:row;gap:14px;align-items:center"><div style="width:28px;height:22px;background:#E0A84A;border-radius:4px"></div><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;white-space:nowrap;color:#5C3A00">my/</p></div>
@@ -1373,6 +1379,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div data-build-in="rise order 1" data-delay="450" style="position:absolute;left:1264px;top:636px;width:528px;border-top:6px solid #1D6B70;padding-top:22px;display:flex;flex-direction:column;gap:16px"><p style="font-size:34px;font-weight:700;color:#1D6B70;margin-bottom:6px">막히면</p><div style="display:flex;flex-direction:row;align-items:baseline"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;width:300px;white-space:nowrap;color:#1D2330">pwd</p><p style="font-size:28px;color:#4A5262;white-space:nowrap">어디 있는지</p></div><div style="display:flex;flex-direction:row;align-items:baseline"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;width:300px;white-space:nowrap;color:#1D2330">ls</p><p style="font-size:28px;color:#4A5262;white-space:nowrap">이름이 맞는지</p></div><div style="display:flex;flex-direction:row;align-items:baseline"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;width:300px;white-space:nowrap;color:#1D2330">Tab</p><p style="font-size:28px;color:#4A5262;white-space:nowrap">이름 자동 완성</p></div></div>
 <aside>수업 끝에 이 장을 띄워 두고, 명령을 하나씩 가리키며 폴더 지도에서 무엇이 바뀌는지 학생이 직접 말해 보게 해요. 막히면 pwd와 ls 두 가지부터 쳐요.</aside>
 </section>
+<p id="pl-cp">© 2026 메모리즈(강태욱) · 개인 학습용 · 무단 복제·배포 금지</p>
 </div>
 <button id="pl-hl" class="hint" aria-label="이전 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-hr" class="hint" aria-label="다음 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,5 16,12 9,19"/></svg></button>
 <button id="pl-copy" data-tip="복사" aria-label="복사"><svg class="cp" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><svg class="ok" viewBox="0 0 24 24"><polyline points="5,12.5 10,17.5 19,7"/></svg></button>
@@ -1384,7 +1391,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <script>const PDF_NAME="linux-terminal-slides.pdf";
 
 const stage=document.getElementById('pl-stage');
-const slides=[...stage.children];
+const slides=[...stage.children].filter(el=>el.tagName==="SECTION");
 const $=id=>document.getElementById(id);
 let cur=0, step=0;
 const HL_KINDS=['draw','type','spot','spot-off','cursor','click','cursor-off','wipe','slam','slide','stagger','count','mark','path','morph','lspot','lspot-off','run','run-off','zoom','zoom-off','blur','blur-off','text','pan','kenburns','pulse','grow','shine','shake'];
@@ -1784,7 +1791,7 @@ function textRects(){
 }
 function placeCopy(r,w){
   // the side arrows and the bottom bar show while the mouse moves, so the button keeps off them too
-  const h=w,g=Math.round(w*.24),txt=textRects().concat(['pl-hl','pl-hr','pl-bar'].map(id=>$(id).getBoundingClientRect()));
+  const h=w,g=Math.round(w*.24),txt=textRects().concat(['pl-hl','pl-hr','pl-bar','pl-cp'].map(id=>$(id).getBoundingClientRect()));
   const spots=[[r.right-g-w,r.top+g],[r.right-g-w,r.bottom-g-h],[r.right+g,r.top],[r.right-w/2,r.top-h/2],[r.right-w,r.top-g-h],[r.right-w,r.bottom+g],[r.right-w/2,r.bottom-h/2],[r.left-g-w,r.top],[r.left-w/2,r.top-h/2]];
   const inView=([x,y])=>x>=4&&y>=4&&x+w<=innerWidth-4&&y+h<=innerHeight-4;
   const hits=([x,y])=>txt.filter(c=>c.right>x-3&&c.left<x+w+3&&c.bottom>y-3&&c.top<y+h+3).length;
@@ -1875,6 +1882,21 @@ function bandColor(){
   const c=(getComputedStyle(slides[cur]).backgroundColor.match(/[\d.]+/g)||[]).map(Number);
   const [r,g,b]=c.length>=3&&c[3]!==0?c:[246,245,241],f=(.3*r+.59*g+.11*b)>128?.95:.7;
   document.body.style.background='rgb('+[r,g,b].map(v=>Math.round(v*f)).join(',')+')';
+  // the copyright line in the bottom-right corner follows the slide's shade; the cover has its own line
+  // where a box of the slide (a window drawn to the slide's edge) runs under it, it sits on a chip of the slide's colour
+  const cp=$('pl-cp');cp.classList.toggle('dark',f<.9);cp.classList.toggle('off',cur===0);
+  cp.style.setProperty('--cpbg','rgb('+[r,g,b].join(',')+')');cp.classList.toggle('chip',cur>0&&cpUnder(slides[cur]));
+}
+function cpUnder(sec){
+  if(sec._cpu!==undefined)return sec._cpu;
+  const k=stage._s,S=sec.getBoundingClientRect(),cp=$('pl-cp'),w=cp.offsetWidth+16,h=cp.offsetHeight+8;
+  const z={l:1920-28-w+8,t:1080-16-h+4,r:1920-20,b:1080-12};
+  return sec._cpu=[...sec.querySelectorAll('*')].some(el=>{
+    if(el.closest('aside'))return false;const cs=getComputedStyle(el);
+    if(cs.backgroundColor==='rgba(0, 0, 0, 0)'&&cs.borderTopWidth==='0px'&&!/^(IMG|svg)$/i.test(el.tagName))return false;
+    const q=el.getBoundingClientRect(),x=(q.left-S.left)/k,y=(q.top-S.top)/k,qw=q.width/k,qh=q.height/k;
+    if(!qw||!qh||(qw>=1900&&qh>=1000))return false;
+    return x<z.r&&x+qw>z.l&&y<z.b&&y+qh>z.t;});
 }
 bandColor();
 // The arrows and the bottom bar show while the mouse moves and hide 2 seconds after it stops,

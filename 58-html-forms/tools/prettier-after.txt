@@ -1,0 +1,13 @@
+    <form action="thanks.html">
+      <p>
+        <label for="email">이메일</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="haneul@example.com"
+          required
+        />
+      </p>
+      <button>보내기</button>
+    </form>

@@ -355,7 +355,7 @@ LAB = {"img": OR, "ct": GR}
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#8FB3FF", "KANT AX/AI 엔지니어 트랙 · 29"),
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#8FB3FF", "풀스택 AI/AX 엔지니어 · 29"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.22;padding-bottom:16px;color:#F6F5F1">Docker 1<br>컨테이너 실행하기</h1>',
        p("position:absolute;left:128px;top:630px;font-size:40px;line-height:1.4;color:#BFC6D4", "설치하고, Hub에서 받고,<br>켜고 끄기")]
 _ps = OUTP("port", "docker ps")

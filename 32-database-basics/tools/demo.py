@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import ptyrun  # noqa: E402
 
-PW = "kant1234"
+PW = "cafe1234"
 OUT = {}
 PROMPT = rb"(mysql>|    ->|    '>|=#|-#|\(#|'#) $"
 

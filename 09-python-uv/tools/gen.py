@@ -283,7 +283,7 @@ C1, C2, C3, C4, C5, C6, C7, C8, C9, C10 = RED, BL, TEAL, BL, NAVY, PUR, JP, OR, 
 # 1. cover: one terminal, bled off the right and bottom edge (corner bleed)
 # =====================================================================================
 o = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center">',
-     p("position:absolute;left:128px;top:300px;width:820px;font-size:28px;font-weight:700;color:#7FD6DC", "KANT AX/AI 엔지니어 트랙 · 보충 학습 자료"),
+     p("position:absolute;left:128px;top:300px;width:820px;font-size:28px;font-weight:700;color:#7FD6DC", "풀스택 AI/AX 엔지니어 · 보충 학습 자료"),
      f'<h1{SLAM(1)} style="position:absolute;left:128px;top:356px;width:820px;font-size:104px;font-weight:900;line-height:1.12;color:#F6F5F1">uv로<br>파이썬 시작하기</h1>',
      p("position:absolute;left:128px;top:620px;width:820px;font-size:38px;line-height:1.45;color:#BFC6D4", "프로젝트를 만들고, 패키지를 넣고,<br>다른 컴퓨터에서 그대로 받기")]
 o.append(f'<div id="cov-code" style="position:absolute;left:1010px;top:240px;width:1000px;height:900px;background:#11151C;border-radius:24px;padding:44px 48px;display:flex;flex-direction:column;font-family:{MONO}">')

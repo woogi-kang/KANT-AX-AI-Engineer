@@ -258,7 +258,7 @@ nohash = lambda nodes: {k: v[:5] + ("",) for k, v in nodes.items()}
 
 # ---------- cover ----------
 cov = [sec("cover", "fade", INK).replace(f"color:{INK}", "color:#F6F5F1"),
-       p("position:absolute;left:128px;top:300px;width:900px;font-size:28px;font-weight:700;color:#8FB3FF", "KANT AX/AI 엔지니어 트랙 · 08"),
+       p("position:absolute;left:128px;top:300px;width:900px;font-size:28px;font-weight:700;color:#8FB3FF", "풀스택 AI/AX 엔지니어 · 08"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;width:900px;font-size:104px;font-weight:900;line-height:1.12;color:#F6F5F1">합치는 방법,<br>눈으로 비교하기</h1>',
        p("position:absolute;left:128px;top:620px;width:900px;font-size:40px;line-height:1.4;color:#BFC6D4", "fast-forward, merge, rebase, squash")]
 CG = dict(x0=1060, step=170, up=420, main=600, r=40, lf=34, hf=0, tf=26, th=42)

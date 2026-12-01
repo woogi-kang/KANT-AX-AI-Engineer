@@ -116,19 +116,19 @@ downloading Olivetti faces from https://ndownloader.figshare.com/files/5976027 t
 --- [2] 'import platform\n\nos_name = platform.system()\nif os_name == "Windows":\n    plt.rcParams["font.family"] = "Malgun Gothic"\nelif os_name == "Darwin":\n    plt.rcParams["font.family"] = "AppleGothic"\nplt.rcParams["axes.unicode_minus"] = False'
 --- [3] 'faces = fetch_olivetti_faces(data_home="./datasets")'
 --- [4] 'plt.figure(figsize=(3, 3))\nplt.imshow(faces.images[0], cmap="gray", vmin=0, vmax=1)\nplt.title(f"Person {faces.target[0]}")\nplt.axis("off")\nplt.show()'
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/52-face-knn/tools/img/pic-1.png>
+<image saved ~/ml-basics-demo/52-face-knn/tools/img/pic-1.png>
 <Figure size 600x600 with 1 Axes>
 --- [5] 'fig, axes = plt.subplots(1, 2, figsize=(6, 3))\naxes[0].imshow(faces.images[0], cmap="gray", vmin=0, vmax=1)\naxes[0].set_title("vmin=0, vmax=1")\naxes[1].imshow(faces.images[0])\naxes[1].set_title("아무것도 안 적으면")\naxes[0].axis("off")\naxes[1].axis("off")\nplt.show()'
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/52-face-knn/tools/img/pic-2.png>
+<image saved ~/ml-basics-demo/52-face-knn/tools/img/pic-2.png>
 <Figure size 1200x600 with 2 Axes>
 --- [6] 'corner = faces.images[0][20:28, 20:28]\n\nfig, ax = plt.subplots(figsize=(5, 5))\nax.imshow(corner, cmap="gray", vmin=0, vmax=1)\n\nfor r in range(8):\n    for c in range(8):\n        v = corner[r, c]\n        ax.text(c, r, f"{v:.1f}", ha="center", va="center", color="red")\n\nplt.show()'
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/52-face-knn/tools/img/pic-3.png>
+<image saved ~/ml-basics-demo/52-face-knn/tools/img/pic-3.png>
 <Figure size 1000x1000 with 1 Axes>
 --- [7] 'def show_person(person):\n    pics = faces.images[faces.target == person]\n    fig, axes = plt.subplots(1, 10, figsize=(15, 2))\n    for i in range(10):\n        axes[i].imshow(pics[i], cmap="gray", vmin=0, vmax=1)\n        axes[i].axis("off")\n    plt.show()\n\nshow_person(39)'
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/52-face-knn/tools/img/pic-4.png>
+<image saved ~/ml-basics-demo/52-face-knn/tools/img/pic-4.png>
 <Figure size 3000x400 with 10 Axes>
 --- [8] 'fig, axes = plt.subplots(4, 10, figsize=(15, 8))\n\nfor person, ax in enumerate(axes.flat):\n    first = faces.images[faces.target == person][0]\n    ax.imshow(first, cmap="gray", vmin=0, vmax=1)\n    ax.set_title(person, fontsize=10)\n    ax.axis("off")\n\nplt.show()'
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/52-face-knn/tools/img/pic-5.png>
+<image saved ~/ml-basics-demo/52-face-knn/tools/img/pic-5.png>
 <Figure size 3000x1600 with 40 Axes>
 === distance
 --- [1] 'import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import fetch_olivetti_faces'
@@ -157,7 +157,7 @@ y: (400,)
 0번과 10번 거리 (다른 사람): 10.36
 
 --- [8] 'fig, axes = plt.subplots(1, 3, figsize=(6, 2.4))\nfor k, n in enumerate([0, 1, 10]):\n    axes[k].imshow(faces.images[n], cmap="gray", vmin=0, vmax=1)\n    axes[k].set_title(f"{n}번: Person {y[n]}")\n    axes[k].axis("off")\nplt.show()'
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/52-face-knn/tools/img/dist-1.png>
+<image saved ~/ml-basics-demo/52-face-knn/tools/img/dist-1.png>
 <Figure size 1200x480 with 3 Axes>
 === knn one photo
 --- [1] 'import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import fetch_olivetti_faces'
@@ -186,10 +186,10 @@ pred: [22]
 실제 정답: 22
 
 --- [10] 'fig, axes = plt.subplots(1, K + 1, figsize=(8, 2.4))\naxes[0].imshow(new_photo.reshape(64, 64), cmap="gray", vmin=0, vmax=1)\naxes[0].set_title(f"새 사진: {y[new_index]}")\naxes[0].axis("off")\n\nfor i in range(K):\n    j = idx[0][i]\n    axes[i + 1].imshow(X_known[j].reshape(64, 64), cmap="gray", vmin=0, vmax=1)\n    axes[i + 1].set_title(f"Person {y_known[j]}")\n    axes[i + 1].axis("off")\n\nplt.show()'
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/52-face-knn/tools/img/one-1.png>
+<image saved ~/ml-basics-demo/52-face-knn/tools/img/one-1.png>
 <Figure size 1600x480 with 4 Axes>
 --- [11] 'fig, axes = plt.subplots(1, K + 1, figsize=(8, 2.4))\naxes[0].imshow(new_photo.reshape(64, 64), cmap="gray", vmin=0, vmax=1)\naxes[0].set_title(f"새 사진: {y[new_index]}")\naxes[0].axis("off")\n\nfor i in range(K):\n    j = idx[0][i]\n    axes[i + 1].imshow(X_known[j].reshape(64, 64), cmap="gray", vmin=0, vmax=1)\n    axes[i + 1].set_title(f"Person {y[new_index]}")\n    axes[i + 1].axis("off")\n\nplt.show()'
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/52-face-knn/tools/img/one-2.png>
+<image saved ~/ml-basics-demo/52-face-knn/tools/img/one-2.png>
 <Figure size 1600x480 with 4 Axes>
 --- [12] 'for k in [1, 3, 5, 7]:\n    m = KNeighborsClassifier(n_neighbors=k)\n    m.fit(X_known, y_known)\n    d, i = m.kneighbors([new_photo], n_neighbors=k)\n    print(f"K={k} 이웃 {y_known[i[0]]} 예측 {m.predict([new_photo])[0]}")'
 K=1 이웃 [17] 예측 17
@@ -251,12 +251,12 @@ K=9: 76.00%
 예측: [ 0  0 39 17 38 39 20  4 15 24 20 24  7]
 
 --- [15] 'def show_person(person):\n    pics = faces.images[faces.target == person]\n    fig, axes = plt.subplots(1, 10, figsize=(15, 2))\n    for i in range(10):\n        axes[i].imshow(pics[i], cmap="gray", vmin=0, vmax=1)\n        axes[i].axis("off")\n    plt.show()\n\nshow_person(39)'
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/52-face-knn/tools/img/score-1.png>
+<image saved ~/ml-basics-demo/52-face-knn/tools/img/score-1.png>
 <Figure size 3000x400 with 10 Axes>
 --- [16] 'show_person(0)\nshow_person(15)'
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/52-face-knn/tools/img/score-2.png>
+<image saved ~/ml-basics-demo/52-face-knn/tools/img/score-2.png>
 <Figure size 3000x400 with 10 Axes>
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/52-face-knn/tools/img/score-3.png>
+<image saved ~/ml-basics-demo/52-face-knn/tools/img/score-3.png>
 <Figure size 3000x400 with 10 Axes>
 
 $ ls datasets

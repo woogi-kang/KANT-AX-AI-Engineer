@@ -4,20 +4,20 @@
    "cmd": "",
    "cwd": "~",
    "out": [
-    "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+    "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
    ]
   }
  ],
  "why": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT enrollment_id, pay_amount FROM enrollments",
-    "kant_shop-# WHERE enroll_month = '2026-11';",
+    "shop_demo=# SELECT enrollment_id, pay_amount FROM enrollments",
+    "shop_demo-# WHERE enroll_month = '2026-11';",
     " enrollment_id | pay_amount",
     "---------------+------------",
     "           125 |      70000",
@@ -85,56 +85,56 @@
     "           187 |     160000",
     "(63 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "why-sum": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT SUM(pay_amount) FROM enrollments",
-    "kant_shop-# WHERE enroll_month = '2026-11';",
+    "shop_demo=# SELECT SUM(pay_amount) FROM enrollments",
+    "shop_demo-# WHERE enroll_month = '2026-11';",
     "   sum",
     "---------",
     " 4950000",
     "(1 row)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "min": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT COUNT(*) FROM courses;",
+    "shop_demo=# SELECT COUNT(*) FROM courses;",
     " count",
     "-------",
     "    14",
     "(1 row)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "courses": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT course_id, course_name, fee, capacity FROM courses;",
+    "shop_demo=# SELECT course_id, course_name, fee, capacity FROM courses;",
     " course_id |    course_name     |  fee   | capacity",
     "-----------+--------------------+--------+----------",
     "         1 | 수영 초급 아침반   |  70000 |       20",
@@ -153,139 +153,157 @@
     "        14 | 필라테스 중급      | 160000 |        8",
     "(14 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "minmax": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT MIN(fee), MAX(fee) FROM courses;",
+    "shop_demo=# SELECT MIN(fee), MAX(fee) FROM courses;",
     "  min  |  max",
     "-------+--------",
     " 60000 | 160000",
     "(1 row)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "sum": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT SUM(capacity) FROM courses;",
+    "shop_demo=# SELECT SUM(capacity) FROM courses;",
     " sum",
     "-----",
     " 191",
     "(1 row)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "avg": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT AVG(fee) FROM courses;",
+    "shop_demo=# SELECT AVG(fee) FROM courses;",
     "        avg",
     "--------------------",
     " 97857.142857142857",
     "(1 row)",
     "",
-    "kant_shop=# SELECT ROUND(AVG(fee), 2) FROM courses;",
+    "shop_demo=# SELECT ROUND(AVG(fee), 2) FROM courses;",
     "  round",
     "----------",
     " 97857.14",
     "(1 row)",
     "",
-    "kant_shop=# SELECT ROUND(AVG(fee)) FROM courses;",
+    "shop_demo=# SELECT ROUND(AVG(fee)) FROM courses;",
     " round",
     "-------",
     " 97857",
     "(1 row)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
+   ]
+  }
+ ],
+ "avg-why": [
+  {
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
+   "cwd": "~",
+   "out": [
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
+    "Type \"help\" for help.",
+    "",
+    "shop_demo=# SELECT SUM(fee), COUNT(fee), AVG(fee) FROM courses;",
+    "   sum   | count |        avg",
+    "---------+-------+--------------------",
+    " 1370000 |    14 | 97857.142857142857",
+    "(1 row)",
+    "",
+    "shop_demo=# \\q"
    ]
   }
  ],
  "five": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT",
-    "kant_shop-#     COUNT(*)            AS 강좌수,",
-    "kant_shop-#     MIN(fee)            AS 최저수강료,",
-    "kant_shop-#     MAX(fee)            AS 최고수강료,",
-    "kant_shop-#     SUM(capacity)       AS 전체정원,",
-    "kant_shop-#     ROUND(AVG(fee), 2)  AS 평균수강료",
-    "kant_shop-# FROM courses;",
+    "shop_demo=# SELECT",
+    "shop_demo-#     COUNT(*)            AS 강좌수,",
+    "shop_demo-#     MIN(fee)            AS 최저수강료,",
+    "shop_demo-#     MAX(fee)            AS 최고수강료,",
+    "shop_demo-#     SUM(capacity)       AS 전체정원,",
+    "shop_demo-#     ROUND(AVG(fee), 2)  AS 평균수강료",
+    "shop_demo-# FROM courses;",
     " 강좌수 | 최저수강료 | 최고수강료 | 전체정원 | 평균수강료",
     "--------+------------+------------+----------+------------",
     "     14 |      60000 |     160000 |      191 |   97857.14",
     "(1 row)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "nov": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT COUNT(*) FROM enrollments;",
+    "shop_demo=# SELECT COUNT(*) FROM enrollments;",
     " count",
     "-------",
     "   187",
     "(1 row)",
     "",
-    "kant_shop=# SELECT",
-    "kant_shop-#     COUNT(*)        AS 신청건수,",
-    "kant_shop-#     SUM(pay_amount) AS 매출,",
-    "kant_shop-#     MAX(pay_amount) AS 최고결제",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE enroll_month = '2026-11';",
+    "shop_demo=# SELECT",
+    "shop_demo-#     COUNT(*)        AS 신청건수,",
+    "shop_demo-#     SUM(pay_amount) AS 매출,",
+    "shop_demo-#     MAX(pay_amount) AS 최고결제",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE enroll_month = '2026-11';",
     " 신청건수 |  매출   | 최고결제",
     "----------+---------+----------",
     "       63 | 4950000 |   160000",
     "(1 row)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "nulls": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT member_id, name, email, phone FROM members",
-    "kant_shop-# WHERE member_id <= 10;",
+    "shop_demo=# SELECT member_id, name, email, phone FROM members",
+    "shop_demo-# WHERE member_id <= 10;",
     " member_id |  name  |      email       |     phone",
     "-----------+--------+------------------+---------------",
     "         1 | 김민준 | user01@gmail.com | 010-3037-5053",
@@ -300,42 +318,61 @@
     "        10 | 임준서 |                  |",
     "(10 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
+   ]
+  }
+ ],
+ "count3-10": [
+  {
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
+   "cwd": "~",
+   "out": [
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
+    "Type \"help\" for help.",
+    "",
+    "shop_demo=# SELECT COUNT(*), COUNT(email), COUNT(phone) FROM members",
+    "shop_demo-# WHERE member_id <= 10;",
+    " count | count | count",
+    "-------+-------+-------",
+    "    10 |     7 |     8",
+    "(1 row)",
+    "",
+    "shop_demo=# \\q"
    ]
   }
  ],
  "count3": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT",
-    "kant_shop-#     COUNT(*)               AS 회원수,",
-    "kant_shop-#     COUNT(email)           AS 이메일있음,",
-    "kant_shop-#     COUNT(phone)           AS 전화번호있음,",
-    "kant_shop-#     COUNT(DISTINCT region) AS 사는구",
-    "kant_shop-# FROM members;",
+    "shop_demo=# SELECT",
+    "shop_demo-#     COUNT(*)               AS 회원수,",
+    "shop_demo-#     COUNT(email)           AS 이메일있음,",
+    "shop_demo-#     COUNT(phone)           AS 전화번호있음,",
+    "shop_demo-#     COUNT(DISTINCT region) AS 사는구",
+    "shop_demo-# FROM members;",
     " 회원수 | 이메일있음 | 전화번호있음 | 사는구",
     "--------+------------+--------------+--------",
     "     40 |         31 |           33 |      4",
     "(1 row)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "distinct": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT DISTINCT region FROM members;",
+    "shop_demo=# SELECT DISTINCT region FROM members;",
     "  region",
     "----------",
     " 구로구",
@@ -344,104 +381,104 @@
     " 마포구",
     "(4 rows)",
     "",
-    "kant_shop=# SELECT COUNT(region), COUNT(DISTINCT region) FROM members;",
+    "shop_demo=# SELECT COUNT(region), COUNT(DISTINCT region) FROM members;",
     " count | count",
     "-------+-------",
     "    40 |     4",
     "(1 row)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "zero": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT COUNT(*), ROUND(AVG(pay_amount)) AS 평균결제",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE enroll_month = '2026-11';",
+    "shop_demo=# SELECT COUNT(*), ROUND(AVG(pay_amount)) AS 평균결제",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE enroll_month = '2026-11';",
     " count | 평균결제",
     "-------+----------",
     "    63 |    78571",
     "(1 row)",
     "",
-    "kant_shop=# SELECT COUNT(*), ROUND(AVG(pay_amount)) AS 평균결제",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE enroll_month = '2026-11' AND status <> '취소';",
+    "shop_demo=# SELECT COUNT(*), ROUND(AVG(pay_amount)) AS 평균결제",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE enroll_month = '2026-11' AND status <> '취소';",
     " count | 평균결제",
     "-------+----------",
     "    57 |    86842",
     "(1 row)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "empty": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT COUNT(*), SUM(pay_amount), MAX(pay_amount)",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE enroll_month = '2026-12';",
+    "shop_demo=# SELECT COUNT(*), SUM(pay_amount), MAX(pay_amount)",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE enroll_month = '2026-12';",
     " count | sum | max",
     "-------+-----+-----",
     "     0 |     |",
     "(1 row)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "g-why": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT COUNT(*), SUM(pay_amount) FROM enrollments WHERE enroll_month = '2026-09';",
+    "shop_demo=# SELECT COUNT(*), SUM(pay_amount) FROM enrollments WHERE enroll_month = '2026-09';",
     " count |   sum",
     "-------+---------",
     "    64 | 5265000",
     "(1 row)",
     "",
-    "kant_shop=# SELECT COUNT(*), SUM(pay_amount) FROM enrollments WHERE enroll_month = '2026-10';",
+    "shop_demo=# SELECT COUNT(*), SUM(pay_amount) FROM enrollments WHERE enroll_month = '2026-10';",
     " count |   sum",
     "-------+---------",
     "    60 | 4565000",
     "(1 row)",
     "",
-    "kant_shop=# SELECT COUNT(*), SUM(pay_amount) FROM enrollments WHERE enroll_month = '2026-11';",
+    "shop_demo=# SELECT COUNT(*), SUM(pay_amount) FROM enrollments WHERE enroll_month = '2026-11';",
     " count |   sum",
     "-------+---------",
     "    63 | 4950000",
     "(1 row)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "g-small": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT enrollment_id, enroll_month, status, pay_amount",
-    "kant_shop-# FROM enrollments WHERE course_id = 11;",
+    "shop_demo=# SELECT enrollment_id, enroll_month, status, pay_amount",
+    "shop_demo-# FROM enrollments WHERE course_id = 11;",
     " enrollment_id | enroll_month | status | pay_amount",
     "---------------+--------------+--------+------------",
     "            54 | 2026-09      | 취소   |          0",
@@ -452,21 +489,40 @@
     "           180 | 2026-11      | 신청   |     110000",
     "(6 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
+   ]
+  }
+ ],
+ "g-small-all": [
+  {
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
+   "cwd": "~",
+   "out": [
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
+    "Type \"help\" for help.",
+    "",
+    "shop_demo=# SELECT COUNT(*), SUM(pay_amount)",
+    "shop_demo-# FROM enrollments WHERE course_id = 11;",
+    " count |  sum",
+    "-------+--------",
+    "     6 | 440000",
+    "(1 row)",
+    "",
+    "shop_demo=# \\q"
    ]
   }
  ],
  "g-small-by": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT enroll_month, COUNT(*), SUM(pay_amount)",
-    "kant_shop-# FROM enrollments WHERE course_id = 11",
-    "kant_shop-# GROUP BY enroll_month;",
+    "shop_demo=# SELECT enroll_month, COUNT(*), SUM(pay_amount)",
+    "shop_demo-# FROM enrollments WHERE course_id = 11",
+    "shop_demo-# GROUP BY enroll_month;",
     " enroll_month | count |  sum",
     "--------------+-------+--------",
     " 2026-11      |     2 | 220000",
@@ -474,25 +530,25 @@
     " 2026-09      |     2 | 110000",
     "(3 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "g-month": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT",
-    "kant_shop-#     enroll_month    AS 신청월,",
-    "kant_shop-#     COUNT(*)        AS 신청건수,",
-    "kant_shop-#     SUM(pay_amount) AS 매출",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# GROUP BY enroll_month",
-    "kant_shop-# ORDER BY enroll_month;",
+    "shop_demo=# SELECT",
+    "shop_demo-#     enroll_month    AS 신청월,",
+    "shop_demo-#     COUNT(*)        AS 신청건수,",
+    "shop_demo-#     SUM(pay_amount) AS 매출",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# GROUP BY enroll_month",
+    "shop_demo-# ORDER BY enroll_month;",
     " 신청월  | 신청건수 |  매출",
     "---------+----------+---------",
     " 2026-09 |       64 | 5265000",
@@ -500,21 +556,21 @@
     " 2026-11 |       63 | 4950000",
     "(3 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "g-level": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT level, COUNT(*) AS 강좌수, ROUND(AVG(fee)) AS 평균수강료",
-    "kant_shop-# FROM courses",
-    "kant_shop-# GROUP BY level;",
+    "shop_demo=# SELECT level, COUNT(*) AS 강좌수, ROUND(AVG(fee)) AS 평균수강료",
+    "shop_demo-# FROM courses",
+    "shop_demo-# GROUP BY level;",
     " level | 강좌수 | 평균수강료",
     "-------+--------+------------",
     " 초급  |      7 |      89286",
@@ -522,10 +578,10 @@
     " 중급  |      5 |     105000",
     "(3 rows)",
     "",
-    "kant_shop=# SELECT level, COUNT(*) AS 강좌수, ROUND(AVG(fee)) AS 평균수강료",
-    "kant_shop-# FROM courses",
-    "kant_shop-# GROUP BY level",
-    "kant_shop-# ORDER BY 평균수강료;",
+    "shop_demo=# SELECT level, COUNT(*) AS 강좌수, ROUND(AVG(fee)) AS 평균수강료",
+    "shop_demo-# FROM courses",
+    "shop_demo-# GROUP BY level",
+    "shop_demo-# ORDER BY 평균수강료;",
     " level | 강좌수 | 평균수강료",
     "-------+--------+------------",
     " 초급  |      7 |      89286",
@@ -533,22 +589,22 @@
     " 고급  |      2 |     110000",
     "(3 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "g-two-small": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT enroll_month, status, COUNT(*)",
-    "kant_shop-# FROM enrollments WHERE course_id = 11",
-    "kant_shop-# GROUP BY enroll_month, status",
-    "kant_shop-# ORDER BY enroll_month, status;",
+    "shop_demo=# SELECT enroll_month, status, COUNT(*)",
+    "shop_demo-# FROM enrollments WHERE course_id = 11",
+    "shop_demo-# GROUP BY enroll_month, status",
+    "shop_demo-# ORDER BY enroll_month, status;",
     " enroll_month | status | count",
     "--------------+--------+-------",
     " 2026-09      | 완료   |     1",
@@ -558,23 +614,23 @@
     " 2026-11      | 신청   |     2",
     "(5 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "g-two": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT",
-    "kant_shop-#     enroll_month, status, COUNT(*) AS 건수",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# GROUP BY enroll_month, status",
-    "kant_shop-# ORDER BY enroll_month, status;",
+    "shop_demo=# SELECT",
+    "shop_demo-#     enroll_month, status, COUNT(*) AS 건수",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# GROUP BY enroll_month, status",
+    "shop_demo-# ORDER BY enroll_month, status;",
     " enroll_month | status | 건수",
     "--------------+--------+------",
     " 2026-09      | 완료   |   58",
@@ -585,57 +641,80 @@
     " 2026-11      | 취소   |    6",
     "(6 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "g-err": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT enroll_month, member_id, COUNT(*)",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# GROUP BY enroll_month;",
+    "shop_demo=# SELECT enroll_month, member_id, COUNT(*)",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# GROUP BY enroll_month;",
     "ERROR:  column \"enrollments.member_id\" must appear in the GROUP BY clause or be used in an aggregate function",
     "LINE 1: SELECT enroll_month, member_id, COUNT(*)",
     "                             ^",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
+   ]
+  }
+ ],
+ "g-fix": [
+  {
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
+   "cwd": "~",
+   "out": [
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
+    "Type \"help\" for help.",
+    "",
+    "shop_demo=# SELECT enroll_month, COUNT(DISTINCT member_id) AS 회원수",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# GROUP BY enroll_month",
+    "shop_demo-# ORDER BY enroll_month;",
+    " enroll_month | 회원수",
+    "--------------+--------",
+    " 2026-09      |     34",
+    " 2026-10      |     29",
+    " 2026-11      |     32",
+    "(3 rows)",
+    "",
+    "shop_demo=# \\q"
    ]
   }
  ],
  "g-err2": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT enroll_month, COUNT(*) FROM enrollments;",
+    "shop_demo=# SELECT enroll_month, COUNT(*) FROM enrollments;",
     "ERROR:  column \"enrollments.enroll_month\" must appear in the GROUP BY clause or be used in an aggregate function",
     "LINE 1: SELECT enroll_month, COUNT(*) FROM enrollments;",
     "               ^",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "h-course-all": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT course_id, COUNT(*) AS 누적신청",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE status <> '취소'",
-    "kant_shop-# GROUP BY course_id",
-    "kant_shop-# ORDER BY 누적신청 DESC, course_id;",
+    "shop_demo=# SELECT course_id, COUNT(*) AS 누적신청",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE status <> '취소'",
+    "shop_demo-# GROUP BY course_id",
+    "shop_demo-# ORDER BY 누적신청 DESC, course_id;",
     " course_id | 누적신청",
     "-----------+----------",
     "         2 |       25",
@@ -654,68 +733,68 @@
     "        11 |        4",
     "(14 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "h-where": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT course_id, COUNT(*) AS 누적신청",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE status <> '취소' AND COUNT(*) >= 18",
-    "kant_shop-# GROUP BY course_id;",
+    "shop_demo=# SELECT course_id, COUNT(*) AS 누적신청",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE status <> '취소' AND COUNT(*) >= 18",
+    "shop_demo-# GROUP BY course_id;",
     "ERROR:  aggregate functions are not allowed in WHERE",
     "LINE 3: WHERE status <> '취소' AND COUNT(*) >= 18",
     "                                   ^",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "h-course": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT",
-    "kant_shop-#     course_id, COUNT(*) AS 누적신청",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE status <> '취소'",
-    "kant_shop-# GROUP BY course_id",
-    "kant_shop-# HAVING COUNT(*) >= 18",
-    "kant_shop-# ORDER BY 누적신청 DESC, course_id;",
+    "shop_demo=# SELECT",
+    "shop_demo-#     course_id, COUNT(*) AS 누적신청",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE status <> '취소'",
+    "shop_demo-# GROUP BY course_id",
+    "shop_demo-# HAVING COUNT(*) >= 18",
+    "shop_demo-# ORDER BY 누적신청 DESC, course_id;",
     " course_id | 누적신청",
     "-----------+----------",
     "         2 |       25",
     "         5 |       20",
     "(2 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "h-nowhere": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT",
-    "kant_shop-#     course_id, COUNT(*) AS 누적신청",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# GROUP BY course_id",
-    "kant_shop-# HAVING COUNT(*) >= 18",
-    "kant_shop-# ORDER BY 누적신청 DESC, course_id;",
+    "shop_demo=# SELECT",
+    "shop_demo-#     course_id, COUNT(*) AS 누적신청",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# GROUP BY course_id",
+    "shop_demo-# HAVING COUNT(*) >= 18",
+    "shop_demo-# ORDER BY 누적신청 DESC, course_id;",
     " course_id | 누적신청",
     "-----------+----------",
     "         2 |       26",
@@ -724,24 +803,24 @@
     "         8 |       19",
     "(4 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "h-region": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT",
-    "kant_shop-#     region, COUNT(*) AS 회원수",
-    "kant_shop-# FROM members",
-    "kant_shop-# GROUP BY region",
-    "kant_shop-# HAVING COUNT(*) >= 10",
-    "kant_shop-# ORDER BY 회원수 DESC, region;",
+    "shop_demo=# SELECT",
+    "shop_demo-#     region, COUNT(*) AS 회원수",
+    "shop_demo-# FROM members",
+    "shop_demo-# GROUP BY region",
+    "shop_demo-# HAVING COUNT(*) >= 10",
+    "shop_demo-# ORDER BY 회원수 DESC, region;",
     "  region  | 회원수",
     "----------+--------",
     " 영등포구 |     12",
@@ -749,59 +828,59 @@
     " 강서구   |     10",
     "(3 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "h-alias": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT course_id, COUNT(*) AS 누적신청",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# GROUP BY course_id",
-    "kant_shop-# HAVING 누적신청 >= 18;",
+    "shop_demo=# SELECT course_id, COUNT(*) AS 누적신청",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# GROUP BY course_id",
+    "shop_demo-# HAVING 누적신청 >= 18;",
     "ERROR:  column \"누적신청\" does not exist",
     "LINE 4: HAVING 누적신청 >= 18;",
     "               ^",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "h-small": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT enroll_month, COUNT(*)",
-    "kant_shop-# FROM enrollments WHERE course_id = 11 AND status <> '취소'",
-    "kant_shop-# GROUP BY enroll_month",
-    "kant_shop-# HAVING COUNT(*) >= 2;",
+    "shop_demo=# SELECT enroll_month, COUNT(*)",
+    "shop_demo-# FROM enrollments WHERE course_id = 11 AND status <> '취소'",
+    "shop_demo-# GROUP BY enroll_month",
+    "shop_demo-# HAVING COUNT(*) >= 2;",
     " enroll_month | count",
     "--------------+-------",
     " 2026-11      |     2",
     "(1 row)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "c-distinct": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT DISTINCT region FROM members ORDER BY region;",
+    "shop_demo=# SELECT DISTINCT region FROM members ORDER BY region;",
     "  region",
     "----------",
     " 강서구",
@@ -810,7 +889,7 @@
     " 영등포구",
     "(4 rows)",
     "",
-    "kant_shop=# SELECT region FROM members GROUP BY region ORDER BY region;",
+    "shop_demo=# SELECT region FROM members GROUP BY region ORDER BY region;",
     "  region",
     "----------",
     " 강서구",
@@ -819,7 +898,7 @@
     " 영등포구",
     "(4 rows)",
     "",
-    "kant_shop=# SELECT region, COUNT(*) FROM members GROUP BY region ORDER BY region;",
+    "shop_demo=# SELECT region, COUNT(*) FROM members GROUP BY region ORDER BY region;",
     "  region  | count",
     "----------+-------",
     " 강서구   |    10",
@@ -828,50 +907,73 @@
     " 영등포구 |    12",
     "(4 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
+   ]
+  }
+ ],
+ "c-py-sql": [
+  {
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
+   "cwd": "~",
+   "out": [
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
+    "Type \"help\" for help.",
+    "",
+    "shop_demo=# SELECT region, COUNT(*)",
+    "shop_demo-# FROM members",
+    "shop_demo-# GROUP BY region;",
+    "  region  | count",
+    "----------+-------",
+    " 구로구   |     7",
+    " 강서구   |    10",
+    " 영등포구 |    12",
+    " 마포구   |    11",
+    "(4 rows)",
+    "",
+    "shop_demo=# \\q"
    ]
   }
  ],
  "x-sum-text": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT COUNT(name), MIN(name), MAX(name) FROM members;",
+    "shop_demo=# SELECT COUNT(name), MIN(name), MAX(name) FROM members;",
     " count |  min   |  max",
     "-------+--------+--------",
     "    40 | 강시우 | 황민서",
     "(1 row)",
     "",
-    "kant_shop=# SELECT SUM(name) FROM members;",
+    "shop_demo=# SELECT SUM(name) FROM members;",
     "ERROR:  function sum(character varying) does not exist",
     "LINE 1: SELECT SUM(name) FROM members;",
     "               ^",
     "HINT:  No function matches the given name and argument types. You might need to add explicit type casts.",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "ex-report": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT",
-    "kant_shop-#     enroll_month           AS 신청월,",
-    "kant_shop-#     COUNT(*)               AS 건수,",
-    "kant_shop-#     SUM(pay_amount)        AS 매출,",
-    "kant_shop-#     ROUND(AVG(pay_amount)) AS 평균결제",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE status <> '취소'",
-    "kant_shop-# GROUP BY enroll_month",
-    "kant_shop-# ORDER BY enroll_month;",
+    "shop_demo=# SELECT",
+    "shop_demo-#     enroll_month           AS 신청월,",
+    "shop_demo-#     COUNT(*)               AS 건수,",
+    "shop_demo-#     SUM(pay_amount)        AS 매출,",
+    "shop_demo-#     ROUND(AVG(pay_amount)) AS 평균결제",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE status <> '취소'",
+    "shop_demo-# GROUP BY enroll_month",
+    "shop_demo-# ORDER BY enroll_month;",
     " 신청월  | 건수 |  매출   | 평균결제",
     "---------+------+---------+----------",
     " 2026-09 |   58 | 5265000 |    90776",
@@ -879,24 +981,24 @@
     " 2026-11 |   57 | 4950000 |    86842",
     "(3 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "ex-top": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT course_id, COUNT(*) AS 신청수",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE status <> '취소'",
-    "kant_shop-# GROUP BY course_id",
-    "kant_shop-# ORDER BY 신청수 DESC",
-    "kant_shop-# LIMIT 3;",
+    "shop_demo=# SELECT course_id, COUNT(*) AS 신청수",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE status <> '취소'",
+    "shop_demo-# GROUP BY course_id",
+    "shop_demo-# ORDER BY 신청수 DESC",
+    "shop_demo-# LIMIT 3;",
     " course_id | 신청수",
     "-----------+--------",
     "         2 |     25",
@@ -904,8 +1006,8 @@
     "         8 |     17",
     "(3 rows)",
     "",
-    "kant_shop=# SELECT course_id, course_name, fee FROM courses",
-    "kant_shop-# WHERE course_id IN (2, 5, 8);",
+    "shop_demo=# SELECT course_id, course_name, fee FROM courses",
+    "shop_demo-# WHERE course_id IN (2, 5, 8);",
     " course_id |   course_name    |  fee",
     "-----------+------------------+-------",
     "         2 | 수영 초급 저녁반 | 70000",
@@ -913,27 +1015,27 @@
     "         8 | 아침 요가        | 65000",
     "(3 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "ex-vip": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT",
-    "kant_shop-#     member_id,",
-    "kant_shop-#     COUNT(*)        AS 신청수,",
-    "kant_shop-#     SUM(pay_amount) AS 누적결제",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# WHERE status <> '취소'",
-    "kant_shop-# GROUP BY member_id",
-    "kant_shop-# HAVING SUM(pay_amount) >= 600000",
-    "kant_shop-# ORDER BY 누적결제 DESC, member_id;",
+    "shop_demo=# SELECT",
+    "shop_demo-#     member_id,",
+    "shop_demo-#     COUNT(*)        AS 신청수,",
+    "shop_demo-#     SUM(pay_amount) AS 누적결제",
+    "shop_demo-# FROM enrollments",
+    "shop_demo-# WHERE status <> '취소'",
+    "shop_demo-# GROUP BY member_id",
+    "shop_demo-# HAVING SUM(pay_amount) >= 600000",
+    "shop_demo-# ORDER BY 누적결제 DESC, member_id;",
     " member_id | 신청수 | 누적결제",
     "-----------+--------+----------",
     "        16 |      8 |   745000",
@@ -944,27 +1046,27 @@
     "        11 |      7 |   610000",
     "(6 rows)",
     "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ],
  "ex-sport": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
+    "psql (18.7 (Debian 18.7-1.pgdg13+5))",
     "Type \"help\" for help.",
     "",
-    "kant_shop=# SELECT",
-    "kant_shop-#     sport_id,",
-    "kant_shop-#     COUNT(*)      AS 강좌수,",
-    "kant_shop-#     MIN(fee)      AS 최저,",
-    "kant_shop-#     MAX(fee)      AS 최고,",
-    "kant_shop-#     SUM(capacity) AS 정원",
-    "kant_shop-# FROM courses",
-    "kant_shop-# GROUP BY sport_id",
-    "kant_shop-# ORDER BY sport_id;",
+    "shop_demo=# SELECT",
+    "shop_demo-#     sport_id,",
+    "shop_demo-#     COUNT(*)      AS 강좌수,",
+    "shop_demo-#     MIN(fee)      AS 최저,",
+    "shop_demo-#     MAX(fee)      AS 최고,",
+    "shop_demo-#     SUM(capacity) AS 정원",
+    "shop_demo-# FROM courses",
+    "shop_demo-# GROUP BY sport_id",
+    "shop_demo-# ORDER BY sport_id;",
     " sport_id | 강좌수 |  최저  |  최고  | 정원",
     "----------+--------+--------+--------+------",
     "        1 |      5 |  60000 |  90000 |   92",
@@ -974,7 +1076,7 @@
     "        5 |      2 | 150000 | 160000 |   16",
     "(5 rows)",
     "",
-    "kant_shop=# SELECT * FROM sports;",
+    "shop_demo=# SELECT * FROM sports;",
     " sport_id | sport_name",
     "----------+------------",
     "        1 | 수영",
@@ -984,109 +1086,7 @@
     "        5 | 필라테스",
     "(5 rows)",
     "",
-    "kant_shop=# \\q"
-   ]
-  }
- ],
- "avg-why": [
-  {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
-   "cwd": "~",
-   "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
-    "Type \"help\" for help.",
-    "",
-    "kant_shop=# SELECT SUM(fee), COUNT(fee), AVG(fee) FROM courses;",
-    "   sum   | count |        avg",
-    "---------+-------+--------------------",
-    " 1370000 |    14 | 97857.142857142857",
-    "(1 row)",
-    "",
-    "kant_shop=# \\q"
-   ]
-  }
- ],
- "count3-10": [
-  {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
-   "cwd": "~",
-   "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
-    "Type \"help\" for help.",
-    "",
-    "kant_shop=# SELECT COUNT(*), COUNT(email), COUNT(phone) FROM members",
-    "kant_shop-# WHERE member_id <= 10;",
-    " count | count | count",
-    "-------+-------+-------",
-    "    10 |     7 |     8",
-    "(1 row)",
-    "",
-    "kant_shop=# \\q"
-   ]
-  }
- ],
- "g-small-all": [
-  {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
-   "cwd": "~",
-   "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
-    "Type \"help\" for help.",
-    "",
-    "kant_shop=# SELECT COUNT(*), SUM(pay_amount)",
-    "kant_shop-# FROM enrollments WHERE course_id = 11;",
-    " count |  sum",
-    "-------+--------",
-    "     6 | 440000",
-    "(1 row)",
-    "",
-    "kant_shop=# \\q"
-   ]
-  }
- ],
- "g-fix": [
-  {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
-   "cwd": "~",
-   "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
-    "Type \"help\" for help.",
-    "",
-    "kant_shop=# SELECT enroll_month, COUNT(DISTINCT member_id) AS 회원수",
-    "kant_shop-# FROM enrollments",
-    "kant_shop-# GROUP BY enroll_month",
-    "kant_shop-# ORDER BY enroll_month;",
-    " enroll_month | 회원수",
-    "--------------+--------",
-    " 2026-09      |     34",
-    " 2026-10      |     29",
-    " 2026-11      |     32",
-    "(3 rows)",
-    "",
-    "kant_shop=# \\q"
-   ]
-  }
- ],
- "c-py-sql": [
-  {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
-   "cwd": "~",
-   "out": [
-    "psql (18.7 (Debian 18.7-1.pgdg13+2))",
-    "Type \"help\" for help.",
-    "",
-    "kant_shop=# SELECT region, COUNT(*)",
-    "kant_shop-# FROM members",
-    "kant_shop-# GROUP BY region;",
-    "  region  | count",
-    "----------+-------",
-    " 구로구   |     7",
-    " 강서구   |    10",
-    " 영등포구 |    12",
-    " 마포구   |    11",
-    "(4 rows)",
-    "",
-    "kant_shop=# \\q"
+    "shop_demo=# \\q"
    ]
   }
  ]

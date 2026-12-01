@@ -24,15 +24,15 @@
 | 할 일 | 챕터 |
 | --- | :---: |
 | `postgres:18` 컨테이너 켜기, `psql`로 들어가기, `\dt` `\q` | 34 |
-| 컨테이너 `my-pg`, 데이터베이스 `kant_shop`, `docker cp`, `psql -f` | 35 |
+| 컨테이너 `my-pg`, 데이터베이스 `shop_demo`, `docker cp`, `psql -f` | 35 |
 | `WHERE`(`AND` `OR` `IN` `LIKE` `IS NULL`), `AS`, `ORDER BY`, `TIME` 자료형 | 36 |
 | 파이썬 `if`, `elif`, `else`와 한 줄 `if else` | 17 |
 
 35에서 켠 `my-pg` 컨테이너를 그대로 써요. 컨테이너가 없으면 먼저 켜요.
 
 ```bash
-docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18
-docker exec -it my-pg psql -U postgres -c "CREATE DATABASE kant_shop;"
+docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18
+docker exec -it my-pg psql -U postgres -c "CREATE DATABASE shop_demo;"
 ```
 
 ## 구성
@@ -105,8 +105,8 @@ END AS 요금
 
 ```bash
 docker cp sports.sql my-pg:/tmp/
-docker exec -it my-pg psql -U postgres -d kant_shop -f /tmp/sports.sql
-docker exec -it my-pg psql -U postgres -d kant_shop
+docker exec -it my-pg psql -U postgres -d shop_demo -f /tmp/sports.sql
+docker exec -it my-pg psql -U postgres -d shop_demo
 ```
 
 처음에는 지울 표가 없다는 `NOTICE`가 다섯 줄 나오고, `CREATE TABLE` 다섯 줄과 `INSERT 0 5`부터 `INSERT 0 187`까지 나와요. 몇 번 다시 넣어도 처음 상태로 돌아가요.
@@ -210,7 +210,7 @@ SELECT name, email FROM members WHERE region = '구로구' ORDER BY email DESC N
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `docker exec -it my-pg psql -U postgres -d kant_shop -f /tmp/sports.sql` | 예제 표 다섯 개를 한 번에 넣기 |
+| `docker exec -it my-pg psql -U postgres -d shop_demo -f /tmp/sports.sql` | 예제 표 다섯 개를 한 번에 넣기 |
 | `WHERE a AND (b OR c)` | `OR`를 먼저 묶기 |
 | `NOT IN (...)`, `NOT LIKE '...'`, `NOT (조건)` | 조건 뒤집기 |
 | `CASE WHEN 조건 THEN 값 ... ELSE 값 END AS 이름` | 줄마다 조건에 맞는 값을 붙인 새 열 |
@@ -263,7 +263,7 @@ node ../tools/build_player.js slides sql-case-slides.html
 node ../tools/export.js slides sql-case-slides.pdf
 ```
 
-`kant_shop`의 기본 정렬 규칙이 `en_US.utf8`이라 `ORDER BY fee DESC, course_name`에서 테니스 입문이 수영 고급반보다 먼저 나와요. 학생 화면도 같게 나오니 4파트의 함정 장으로 넣었어요.
+`shop_demo`의 기본 정렬 규칙이 `en_US.utf8`이라 `ORDER BY fee DESC, course_name`에서 테니스 입문이 수영 고급반보다 먼저 나와요. 학생 화면도 같게 나오니 4파트의 함정 장으로 넣었어요.
 
 </details>
 

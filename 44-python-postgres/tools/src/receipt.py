@@ -1,7 +1,7 @@
 import psycopg
 from psycopg.rows import dict_row
 
-DSN = "host=localhost port=5432 dbname=kant_shop user=postgres password=admin1234"
+DSN = "host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234"
 MONTH = "2026-11"
 
 RECEIPT_SQL = """

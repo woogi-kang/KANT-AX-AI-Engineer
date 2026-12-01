@@ -503,7 +503,7 @@ NL, NLBG = "#A23B72", "#F7E6EF"      # NULL (모름)
 PROMPT_RE = re.compile(r"^([a-z0-9_]+)(=#|-#|\(#|'#|=>) ?(.*)$")
 ERR_RE = re.compile(r"^(ERROR|DETAIL|HINT|LINE \d+:|FATAL|psql: error)")
 P_HOME = "~"
-PS = "kant_shop=#"
+PS = "shop_demo=#"
 
 
 def psql_rows(lines, marks=None):
@@ -1067,7 +1067,7 @@ def chipbox(x, y, text, color, bg, size=26, attrs="", mono_=True, order=None, an
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:290px;font-size:28px;font-weight:700;color:#9DC1E6", "KANT AX/AI 엔지니어 트랙 · 44"),
+       p("position:absolute;left:128px;top:290px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 44"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:340px;padding-bottom:10px;font-size:84px;font-weight:900;line-height:1.25;color:#F6F5F1">파이썬에서<br>PostgreSQL 쓰기</h1>',
        p("position:absolute;left:128px;top:578px;font-family:" + MONO + ";font-size:40px;font-weight:700;color:#F2C46D", "psycopg"),
        p("position:absolute;left:128px;top:670px;width:700px;font-size:30px;line-height:1.5;color:#BFC6D4", "파이썬이 SQL을 보내고,<br>결과 줄을 값으로 받아요")]
@@ -1114,7 +1114,7 @@ DCX = DX + DW // 2
 o.append(label(96, 214, "지금까지", GRAY, 24))
 o.append(node(96, 258, 330, 96, "사람", "psql 창에 직접 입력", GRAY, "#F1F0EC", tsize=26, ssize=20))
 o.append(svg(f'<path d="M430,306 L{DCX},306 L{DCX},{NY - 40}" fill="none" stroke="#C9CED8" stroke-width="4" stroke-dasharray="10 10"/>' + head_at(DCX, NY - 38, 90, "#C9CED8")))
-o.append(p(f"position:absolute;left:470px;top:262px;font-family:{MONO};font-size:22px;font-weight:700;color:{GRAY};white-space:nowrap", "docker exec -it my-pg psql -U postgres -d kant_shop"))
+o.append(p(f"position:absolute;left:470px;top:262px;font-family:{MONO};font-size:22px;font-weight:700;color:{GRAY};white-space:nowrap", "docker exec -it my-pg psql -U postgres -d shop_demo"))
 # new way: straight request and answer lines, drawn first so the boxes sit on top
 o.append(label(96, 450, "오늘", PYB, 24))
 o.append(svg(f'<path id="req" d="M426,{NY + 48} L{DX},{NY + 48}" fill="none" stroke="{OR}" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>', 2, "draw"))
@@ -1122,7 +1122,7 @@ o.append(svg(f'<path id="ans" d="M{DX},{NY + 104} L426,{NY + 104}" fill="none" s
 o.append(node(96, NY, 330, NH, "main.py", "파이썬 프로그램", PYB, "#E9F0F8", nid="n-py", attrs=bi("rise", 1), tsize=32))
 o.append(node(620, NY, 330, NH, "psycopg", "가운데서 이어 줘요", OR, "#FBF0DF", nid="n-pg3", attrs=bi("rise", 1) + DELAY(100), tsize=32))
 o.append(cyl(DX, NY - 36, DW, 222, "PostgreSQL", "my-pg 컨테이너", PG, PGBG, cid="n-db", attrs=bi("rise", 1) + DELAY(200)))
-o.append(p(f"position:absolute;left:{DX + DW + 24}px;top:{NY + 20}px;font-family:{MONO};font-size:22px;font-weight:700;line-height:1.5;color:{PG};white-space:nowrap", "kant_shop<br>courses<br>members …", bi("rise", 1) + DELAY(250)))
+o.append(p(f"position:absolute;left:{DX + DW + 24}px;top:{NY + 20}px;font-family:{MONO};font-size:22px;font-weight:700;line-height:1.5;color:{PG};white-space:nowrap", "shop_demo<br>courses<br>members …", bi("rise", 1) + DELAY(250)))
 o.append(addr(DX + 10, NY + 210, "localhost:5432", INK, order=1, size=24))
 o.append(dot(DX, NY + 48, OR, 2, "req"))
 o.append(p(f"position:absolute;left:470px;top:{NY - 54}px;font-family:{MONO};font-size:24px;font-weight:700;color:{OR};white-space:nowrap", "① \"SELECT course_name, fee FROM courses\"", bi("rise", 2) + DELAY(300)))
@@ -1154,16 +1154,16 @@ o.append(set_text(5, "min-note", "실행은 uv run main.py예요. 튜플 하나�
 t = TT(run_rows("hello"), 96, ny + 70, size=30, w=1728, tid="t-min", maxb=990)
 o.append(f'<div{bi("rise", 5)}>' + t.html() + '</div>')
 o += tag(t, 1, "('데이터베이스 이름', '접속한 계정')", GR, 5, gap=40)
-W("min", o, "가장 작은 예제예요. 일곱 줄이에요. 첫 줄 import psycopg로 라이브러리를 불러와요. 셋째 줄 DSN은 접속할 주소예요. 다음 장에서 한 칸씩 봐요. 다섯째 줄 with psycopg.connect(DSN) as conn은 그 주소로 접속하고, 연결에 conn이라는 이름을 붙여요. 여섯째 줄에서 conn.execute로 SQL을 보내요. current_database()는 지금 데이터베이스 이름, current_user는 접속한 계정이에요. 뒤에 붙은 fetchone()이 결과 첫 줄을 꺼내요. 실행은 9에서 배운 uv run main.py예요. kant_shop과 postgres가 든 튜플 하나가 찍혔어요. 수업 코드에서 주석으로 막아 둔 연결 확인 코드와 같아요." + REAL)
+W("min", o, "가장 작은 예제예요. 일곱 줄이에요. 첫 줄 import psycopg로 라이브러리를 불러와요. 셋째 줄 DSN은 접속할 주소예요. 다음 장에서 한 칸씩 봐요. 다섯째 줄 with psycopg.connect(DSN) as conn은 그 주소로 접속하고, 연결에 conn이라는 이름을 붙여요. 여섯째 줄에서 conn.execute로 SQL을 보내요. current_database()는 지금 데이터베이스 이름, current_user는 접속한 계정이에요. 뒤에 붙은 fetchone()이 결과 첫 줄을 꺼내요. 실행은 9에서 배운 uv run main.py예요. shop_demo와 postgres가 든 튜플 하나가 찍혔어요. 수업 코드에서 주석으로 막아 둔 연결 확인 코드와 같아요." + REAL)
 
 
 # =====================================================================
 # part 1: setup and connecting
 # =====================================================================
 o = frame("setup", EB[0], "프로젝트를 만들고 psycopg를 넣어요", CP[0])
-o.append(label(96, 212, "준비: my-pg 컨테이너가 켜져 있고(35), kant_shop에 sports.sql을 넣어 뒀어요(38)", SUB, 26))
+o.append(label(96, 212, "준비: my-pg 컨테이너가 켜져 있고(35), shop_demo에 sports.sql을 넣어 뒀어요(38)", SUB, 26))
 o.append(chipbox(96, 262, "docker start my-pg", INK, "#FFFFFF", size=24))
-o.append(chipbox(470, 262, "docker exec -i my-pg psql -U postgres -d kant_shop &lt; sports.sql", INK, "#FFFFFF", size=24))
+o.append(chipbox(470, 262, "docker exec -i my-pg psql -U postgres -d shop_demo &lt; sports.sql", INK, "#FFFFFF", size=24))
 rows = []
 for k_ in range(3):
     rows += run_rows("setup", k_)
@@ -1178,24 +1178,24 @@ pl = [l if "psycopg" not in l else f'<span style="color:{GR};font-weight:700">{e
 html_, gp = editor("e-pyproject", "pyproject.toml", pl, 1230, 360, 594, fs=17, color=GRAY, attrs=bi("rise", 3))
 o.append(html_)
 o += side(1230, 360 + gp["h"] + 30, 594, "[binary]를 꼭 붙여요", "PostgreSQL에 접속하는 부품까지 같이 받아요. 빼면 컴퓨터에 따라 import 줄에서 오류가 나요.", OR, 3, 28, 24)
-W("setup", o, "준비부터 해요. 35에서 만든 my-pg 컨테이너를 켜 두고, 38에서처럼 kant_shop 데이터베이스에 sports.sql을 넣어 둬요. 그다음 9에서 배운 uv로 프로젝트 폴더를 만들어요. uv init sports-app, cd sports-app, 그리고 uv add로 psycopg를 넣어요. 이름 뒤에 대괄호로 binary를 붙이고, 대괄호가 셸에서 다르게 읽히지 않게 전체를 큰따옴표로 감싸요. binary는 PostgreSQL에 접속하는 부품까지 미리 만들어 둔 묶음이에요. 출력에 psycopg와 psycopg-binary 두 개가 설치됐다고 나와요. pyproject.toml의 dependencies에도 한 줄이 생겼어요. binary를 빼면 컴퓨터에 따라 import 줄에서 오류가 나요. 오류 장에서 봐요." + REAL, ("p1", EB[0][3:]))
+W("setup", o, "준비부터 해요. 35에서 만든 my-pg 컨테이너를 켜 두고, 38에서처럼 shop_demo 데이터베이스에 sports.sql을 넣어 둬요. 그다음 9에서 배운 uv로 프로젝트 폴더를 만들어요. uv init sports-app, cd sports-app, 그리고 uv add로 psycopg를 넣어요. 이름 뒤에 대괄호로 binary를 붙이고, 대괄호가 셸에서 다르게 읽히지 않게 전체를 큰따옴표로 감싸요. binary는 PostgreSQL에 접속하는 부품까지 미리 만들어 둔 묶음이에요. 출력에 psycopg와 psycopg-binary 두 개가 설치됐다고 나와요. pyproject.toml의 dependencies에도 한 줄이 생겼어요. binary를 빼면 컴퓨터에 따라 import 줄에서 오류가 나요. 오류 장에서 봐요." + REAL, ("p1", EB[0][3:]))
 
 # ---------- DSN ----------
 o = frame("dsn", EB[0], "DSN은 어디에, 누구로 접속할지 적은 주소예요", CP[0])
 segs = [("host=localhost", BL, "어느 컴퓨터<br>(내 컴퓨터)", "d-host"), ("port=5432", OR, "몇 번 포트", "d-port"),
-        ("dbname=kant_shop", TEAL, "어느 데이터베이스", "d-db"), ("user=postgres", MAG, "어느 계정", "d-user"),
-        ("password=admin1234", GR, "비밀번호", "d-pw")]
+        ("dbname=shop_demo", TEAL, "어느 데이터베이스", "d-db"), ("user=postgres", MAG, "어느 계정", "d-user"),
+        ("password=cafe1234", GR, "비밀번호", "d-pw")]
 o += parts(96, 250, segs, size=36, order=1, lab=26, drop=40, stagger=True, lw=330)
 o.append(f'<div style="position:absolute;left:96px;top:520px;width:1728px;height:2px;background:{LINE}"></div>')
 o.append(label(96, 556, "35에서 컨테이너를 켠 명령과 맞춰 봐요", GRAY, 26, order=6))
-run35 = f'docker run -d --name my-pg -e POSTGRES_PASSWORD=<span style="color:{GR}"{MARK(6)}>admin1234</span> -p <span style="color:{OR}"{MARK(6)}>5432</span>:5432 postgres:18'
+run35 = f'docker run -d --name my-pg -e POSTGRES_PASSWORD=<span style="color:{GR}"{MARK(6)}>cafe1234</span> -p <span style="color:{OR}"{MARK(6)}>5432</span>:5432 postgres:18'
 o.append(p(f"position:absolute;left:96px;top:610px;font-family:{MONO};font-size:30px;font-weight:700;color:{INK};white-space:nowrap", run35, bi("rise", 6)))
 o.append(p(f"position:absolute;left:96px;top:680px;font-family:{MONO};font-size:30px;font-weight:700;color:{INK};white-space:nowrap",
-           f'CREATE DATABASE <span style="color:{TEAL}">kant_shop</span>;', bi("rise", 6)))
+           f'CREATE DATABASE <span style="color:{TEAL}">shop_demo</span>;', bi("rise", 6)))
 o.append(p(f"position:absolute;left:96px;top:760px;width:1728px;font-size:27px;line-height:1.55;color:{SUB}",
            f"관리자 계정 이름은 따로 정하지 않으면 {kw('postgres')}예요(34). 포트는 {kw('-p 5432:5432')}의 왼쪽 숫자, 내 컴퓨터 쪽 번호를 적어요.", bi("rise", 7)))
 o.append(caption(f"수업 코드는 {kw('port=5433')}이었어요. 컨테이너를 {kw('-p 5433:5432')}로 켰을 때 맞는 값이에요.", 900, 8, size=29))
-W("dsn", o, "DSN은 접속 정보를 한 줄로 적은 글자예요. 칸마다 이름=값이고, 칸 사이는 띄어쓰기예요. host=localhost는 서버가 내 컴퓨터에 있다는 뜻이에요. port=5432는 문 번호예요. dbname=kant_shop은 들어갈 데이터베이스, user=postgres는 계정, password=admin1234는 비밀번호예요. 이 값들은 35에서 컨테이너를 켠 명령과 짝이 맞아요. POSTGRES_PASSWORD에 적은 admin1234가 비밀번호이고, -p 5432:5432의 왼쪽 숫자가 내 컴퓨터 쪽 포트예요. 관리자 이름은 따로 정하지 않아서 postgres예요. 수업 코드에는 port=5433이 적혀 있었어요. 컨테이너를 -p 5433:5432로 켰다면 5433이 맞고, 35처럼 켰다면 5432로 고쳐요. 포트가 틀리면 어떤 오류가 나는지는 오류 장에서 봐요.")
+W("dsn", o, "DSN은 접속 정보를 한 줄로 적은 글자예요. 칸마다 이름=값이고, 칸 사이는 띄어쓰기예요. host=localhost는 서버가 내 컴퓨터에 있다는 뜻이에요. port=5432는 문 번호예요. dbname=shop_demo는 들어갈 데이터베이스, user=postgres는 계정, password=cafe1234는 비밀번호예요. 이 값들은 35에서 컨테이너를 켠 명령과 짝이 맞아요. POSTGRES_PASSWORD에 적은 cafe1234가 비밀번호이고, -p 5432:5432의 왼쪽 숫자가 내 컴퓨터 쪽 포트예요. 관리자 이름은 따로 정하지 않아서 postgres예요. 수업 코드에는 port=5433이 적혀 있었어요. 컨테이너를 -p 5433:5432로 켰다면 5433이 맞고, 35처럼 켰다면 5432로 고쳐요. 포트가 틀리면 어떤 오류가 나는지는 오류 장에서 봐요.")
 
 # ---------- with ----------
 o = frame("with", EB[0], "with 블록 안에서만 연결이 열려 있어요", CP[0])
@@ -1521,7 +1521,7 @@ W("nocommit", o, "with 없이 연결해도 돼요. psycopg.connect(DSN)의 결�
 # part 5: compare and errors
 # =====================================================================
 o = frame("cmp", EB[4], "psql과 파이썬은 같은 SQL을 다른 손으로 보내요", CP[4])
-rows_ = [["접속", kw("docker exec -it my-pg psql -U postgres -d kant_shop"), kw("psycopg.connect(DSN)")],
+rows_ = [["접속", kw("docker exec -it my-pg psql -U postgres -d shop_demo"), kw("psycopg.connect(DSN)")],
          ["SQL 보내기", "치고 " + kw("Enter"), kw("conn.execute(SQL)")],
          ["결과", "화면에 표", kw("fetchall()") + " 리스트, " + kw("fetchone()") + " 튜플"],
          ["바뀌는 값", "SQL에 직접 적기", kw("%s") + "와 튜플 " + kw("(값,)")],
@@ -1587,9 +1587,9 @@ err_slide("e-install", "설치 오류 두 가지: uv add를 안 했거나 [binar
 
 err_slide("e-conn", "접속 오류 두 가지: 포트가 다르거나 비밀번호가 틀렸어요",
           [("port=5433 (컨테이너는 5432)", "e-port", None, []),
-           ("password=admin123", "e-pw", None, [])],
+           ("password=cafe123", "e-pw", None, [])],
           "접속에서 나는 오류 두 가지예요. 첫째는 Connection refused예요. 5433번 문을 두드렸는데 받는 서버가 없다는 뜻이에요. 수업 코드처럼 port=5433을 적고 컨테이너는 5432로 켰을 때 나요. 컨테이너가 꺼져 있어도 같은 메시지가 나요. docker ps로 my-pg가 켜져 있는지, -p 왼쪽 숫자가 DSN의 port와 같은지 봐요. 둘째는 password authentication failed예요. 서버는 찾았는데 비밀번호가 틀렸어요. 35에서 POSTGRES_PASSWORD에 적은 값과 맞춰요. 컨테이너를 켤 때 쓴 비밀번호는 볼륨이 남아 있는 동안 바뀌지 않는다는 것도 34에서 봤어요." + REAL,
-          [("port=5433", "port=5432", "docker ps로 켜졌는지도 봐요"), ("password=admin123", "password=admin1234", None)])
+          [("port=5433", "port=5432", "docker ps로 켜졌는지도 봐요"), ("password=cafe123", "password=cafe1234", None)])
 
 o = frame("e-fetch", EB[4], "fetchone에 괄호를 빼면 값 대신 메서드가 찍혀요", CP[4])
 L = src("e_fetch")
@@ -1684,7 +1684,7 @@ W("sum", o, "오늘 쓴 것을 다섯 줄로 모았어요. 접속은 with 블록
 
 o = frame("cheat", "정리", "한 장 요약", INK)
 CL = ["import psycopg", "from psycopg.rows import dict_row", "",
-      'DSN = "host=localhost port=5432 dbname=kant_shop user=postgres password=admin1234"', "",
+      'DSN = "host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234"', "",
       "with psycopg.connect(DSN, row_factory=dict_row) as conn:",
       '    rows = conn.execute("SELECT course_name, fee FROM courses").fetchall()',
       '    row = conn.execute("SELECT fee FROM courses WHERE course_id = %s", (5,)).fetchone()',

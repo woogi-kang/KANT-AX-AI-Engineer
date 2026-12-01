@@ -260,7 +260,7 @@ EB1, EB2, EB3 = "혼자 기록하기", "GitHub과 연결하기", "함께 작업�
 o = frame("s1-init", f"실습 1 · {EB1}", "폴더를 Git 저장소로 만들어요", rm_dim=True, zh=300)
 o += [placeholder("wd", "빈 폴더"), placeholder("st", "비어 있음"), placeholder("lr", "커밋 없음")]
 l, w = span("st", "lr")
-o.append(pop("st", 364, "숨김 폴더 .git이 생겼어요.<br>②와 ③은 이 폴더 안에 있어요.", left=l, width=w))
+o.append(pop("st", 364, "숨김 폴더 .git이 생겼어요.<br>②와 ③은 이 폴더 안에 있어요.", left=l, width=300))
 o += terminal(T := [("$", "mkdir hello-git && cd hello-git"), ("$", "git init"),
                ("o", "Initialized empty Git repository in /Users/kim/hello-git/.git/"),
                ("$", "git status"), ("o", "On branch main"), ("o", ""), ("o", "No commits yet"), ("o", ""),
@@ -428,7 +428,6 @@ write("s13-clone", o, "팀원이 이 저장소에 합류하는 장면이에요. 
 
 o = frame("s14-fetch", "실습 14 · 다시 내 컴퓨터 (팀원이 README를 push했어요)", "GitHub 소식을 받아만 와요", transition="magic", zh=360)
 o.append(file_card("wd-hello", "wd", 0, "hello.md", "Committed · 변경 없음", "gray"))
-o.append(file_card("wd-readme", "wd", 1, "README.md", "pull로 생김", "new", hidden=True, at="lr"))
 o += commits("lr", [(H4, True), (H3, False), (H2, False), (H1, False)], "lc")
 o += commits("rm", [(H4, False), (H3, False), (H2, False), (H1, False)], "rc")
 o.append(tag("lt-origin", "lr", 0, 1, "origin/main", "origin"))
@@ -637,7 +636,7 @@ def W(name, parts, notes):
 
 # ---------- 1. cover ----------
 c = [sec("cover", bg="#1D2330")]
-c.append(p("position:absolute;left:120px;top:176px;width:1680px;font-size:30px;font-weight:700;color:#8FB4FF", "KANT AX/AI 엔지니어 트랙 · 보충 학습 자료"))
+c.append(p("position:absolute;left:120px;top:176px;width:1680px;font-size:30px;font-weight:700;color:#8FB4FF", "풀스택 AI/AX 엔지니어 · 보충 학습 자료"))
 c.append(f'<h1 style="position:absolute;left:120px;top:236px;width:1680px;font-size:128px;font-weight:900;line-height:1.12;color:#FFFFFF">Git 기본 흐름,<br><span{SLAM(1)} style="display:inline-block">눈으로 보기</span></h1>')
 c.append(p("position:absolute;left:120px;top:548px;width:1680px;font-size:42px;line-height:1.5;color:#C9D1DE", "add, commit, push, pull 할 때<br>내 파일은 어디로 갈까요?"))
 c.append('<div style="position:absolute;left:120px;top:800px;width:1680px;display:flex;flex-direction:row;align-items:center;gap:22px">')

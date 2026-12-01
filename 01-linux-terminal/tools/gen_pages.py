@@ -56,7 +56,7 @@ for i, (n, t, sub, pg, c) in enumerate(PARTS):
              + p(f"font-size:40px;font-weight:700;line-height:1.25;color:{INK}", e(t))
              + p(f"font-family:{MONO};font-size:26px;line-height:1.4;color:{GRAY}", e(sub)) + '</div>'
              + p(f"font-size:26px;font-weight:700;color:{GRAY};white-space:nowrap", pg) + '</div>')
-write("toc", o, "6~33쪽은 kant 폴더 하나로 이어지는 실습이에요. 오른쪽 폴더 지도와 파란 현재 위치 표시를 계속 따라가요.")
+write("toc", o, "6~33쪽은 practice 폴더 하나로 이어지는 실습이에요. 오른쪽 폴더 지도와 파란 현재 위치 표시를 계속 따라가요.")
 
 # ---------- why: the folder window and the terminal show the same two folders ----------
 o = light("why", "터미널은 글자로 다루는 폴더 창이에요")
@@ -87,9 +87,9 @@ o = light("prompt", "프롬프트에 현재 위치가 보여요")
 CW, X0 = 43.2, 192                       # JetBrains Mono 72px advance, text left
 o.append('<div style="position:absolute;left:128px;top:236px;width:1664px;height:200px;background:#1B2029;border-radius:20px"></div>')
 o.append(p(f"position:absolute;left:{X0}px;top:288px;width:1200px;font-family:{MONO};font-size:72px;font-weight:700;line-height:1.3;white-space:nowrap;color:#D8DEE9",
-           '<span style="color:#7FD18B">kim</span>@<span style="color:#F2C46D">laptop</span>:<span style="color:#8FB3FF">~/kant</span><span style="color:#F2C46D">$</span>'))
-o.append(f'<div style="position:absolute;left:{X0 + 19 * CW:.0f}px;top:298px;width:36px;height:76px;background:#D8DEE9"></div>')
-STEMS = [(0, 3, "사용자 이름", "#1A7340", 1), (4, 10, "컴퓨터 이름", "#8A5200", 2), (11, 17, "현재 위치", BLUE, 3), (19, 20, "입력 자리", "#8A5200", 4)]
+           '<span style="color:#7FD18B">kim</span>@<span style="color:#F2C46D">laptop</span>:<span style="color:#8FB3FF">~/practice</span><span style="color:#F2C46D">$</span>'))
+o.append(f'<div style="position:absolute;left:{X0 + 23 * CW:.0f}px;top:298px;width:36px;height:76px;background:#D8DEE9"></div>')
+STEMS = [(0, 3, "사용자 이름", "#1A7340", 1), (4, 10, "컴퓨터 이름", "#8A5200", 2), (11, 21, "현재 위치", BLUE, 3), (23, 24, "입력 자리", "#8A5200", 4)]
 for a, b, t, c, k in STEMS:
     cx = round(X0 + (a + b) / 2 * CW)
     big = t == "현재 위치"
@@ -97,15 +97,15 @@ for a, b, t, c, k in STEMS:
     o.append(f'<div{at} style="position:absolute;left:{cx-5}px;top:452px;width:10px;height:10px;border-radius:5px;background:{c}"></div>')
     o.append(f'<div{at} style="position:absolute;left:{cx-1}px;top:458px;width:2px;height:40px;background:{c}"></div>')
     o.append(p(f"position:absolute;left:{cx-150}px;top:506px;width:300px;font-size:{34 if big else 28}px;font-weight:700;line-height:1.3;text-align:center;color:{c}", e(t), at))
-o.append(underline(2, round(X0 + 11 * CW), round(X0 + 16.6 * CW), 394, color="#5B8DEF", width=7))
-COLS = [("Mac 터미널 앱", f'kim@MacBook <span style="color:{BLUE}">kant</span> %', GRAY),
-        ("Windows Git Bash", f'kim@DESKTOP MINGW64 <span style="color:{BLUE}">~/kant</span><br>$', GRAY),
-        ("이 자료에서는", f'<span style="color:{BLUE}">~/kant</span> $', BLUE)]
+o.append(underline(2, round(X0 + 11 * CW), round(X0 + 20.6 * CW), 394, color="#5B8DEF", width=7))
+COLS = [("Mac 터미널 앱", f'kim@MacBook <span style="color:{BLUE}">practice</span> %', GRAY),
+        ("Windows Git Bash", f'kim@DESKTOP MINGW64 <span style="color:{BLUE}">~/practice</span><br>$', GRAY),
+        ("이 자료에서는", f'<span style="color:{BLUE}">~/practice</span> $', BLUE)]
 o.append(f'<div data-build-in="rise order 3" style="position:absolute;left:128px;top:668px;width:1664px;height:2px;background:{RULE}"></div>')
 for (lab, pr, c), x, w in zip(COLS, (128, 640, 1312), (480, 640, 480)):
     o.append(f'<div data-build-in="rise order 3"{DELAY((x > 128) * (1 + (x > 640)) * 120)} style="position:absolute;left:{x}px;top:716px;width:{w}px;display:flex;flex-direction:column;gap:20px">'
              + p(f"font-size:30px;font-weight:700;color:{c}", e(lab))
-             + p(f"font-family:{MONO};font-size:40px;font-weight:700;line-height:1.5;color:{INK}", pr) + '</div>')
+             + p(f"font-family:{MONO};font-size:34px;font-weight:700;line-height:1.5;color:{INK}", pr) + '</div>')
 write("prompt", o, "프롬프트는 명령을 기다리는 줄이에요. 컴퓨터마다 모양은 달라도 현재 위치가 꼭 들어 있어요. $ 뒤에 명령을 쳐요. 이 자료에서는 화면을 아끼려고 현재 위치와 $ 만 남긴 짧은 모양으로 보여 줘요. Mac은 맨 끝이 $ 대신 % 예요. 자료의 명령을 따라 칠 때 $ 는 치지 않아요.")
 
 

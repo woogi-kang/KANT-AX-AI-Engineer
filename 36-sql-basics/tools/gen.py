@@ -2,7 +2,7 @@ r"""Generates every slide of the SQL 1 deck (36) and slides/deck.json.
 
 Story: 34 ran PostgreSQL in a container and typed CREATE TABLE, INSERT and SELECT * once. Real work asks more of a
 table: only the products low in stock, the three most expensive, change a price, take a product off. Part 1 enters
-kant_shop (35's class names). Part 2 is data types (CHAR/VARCHAR/TEXT, SMALLINT/INTEGER/BIGINT, NUMERIC vs
+shop_demo (35's class names). Part 2 is data types (CHAR/VARCHAR/TEXT, SMALLINT/INTEGER/BIGINT, NUMERIC vs
 REAL/DOUBLE, BOOLEAN, DATE/TIME/TIMESTAMP/TIMESTAMPTZ). Part 3 builds product and reads it with WHERE, IN, BETWEEN,
 LIKE, ILIKE, IS NULL, AS, computed columns, COUNT(*) (row count only), ORDER BY, LIMIT, OFFSET. Part 4 changes it with UPDATE, DELETE, RETURNING and DROP ... IF EXISTS,
 then SQL is set beside the Python of 15, 22 and 23. Part 5 errors, part 6 a member list, then what 37 adds.
@@ -503,7 +503,7 @@ NL, NLBG = "#A23B72", "#F7E6EF"      # NULL (모름)
 PROMPT_RE = re.compile(r"^([a-z0-9_]+)(=#|-#|\(#|'#|=>) ?(.*)$")
 ERR_RE = re.compile(r"^(ERROR|DETAIL|HINT|LINE \d+:|FATAL|psql: error)")
 P_HOME = "~"
-PS = "kant_shop=#"
+PS = "shop_demo=#"
 
 
 def psql_rows(lines, marks=None):
@@ -592,7 +592,7 @@ def ins_short(lines, keep=2):
     return lines[:i + 1 + keep] + ["…"] + lines[j:]
 
 
-EB1, EB2, EB3, EB4, EB5, EB6 = "1. kant_shop에 들어가기", "2. 자료형 고르기", "3. 넣고 골라 보기", "4. 고치고 지우기", "5. 자주 나는 오류", "6. 실제 상황 예제"
+EB1, EB2, EB3, EB4, EB5, EB6 = "1. shop_demo에 들어가기", "2. 자료형 고르기", "3. 넣고 골라 보기", "4. 고치고 지우기", "5. 자주 나는 오류", "6. 실제 상황 예제"
 C1, C2, C3, C4, C5, C6 = PG, TEAL, GR, OR, RED, MAG
 KS = C("enter2")
 ALL = Q("p-insert", 2)          # SELECT * FROM product, all nine rows
@@ -636,7 +636,7 @@ def hbox(t, i, sub, color=OR, order=1, pad=6, which="ul"):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "KANT AX/AI 엔지니어 트랙 · 36"),
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 36"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">SQL 1</h1>',
        p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "표에서 골라 보고<br>고치고 지우기"),
        p("position:absolute;left:128px;top:680px;font-size:30px;line-height:1.5;color:#BFC6D4", "PostgreSQL · 자료형, WHERE, ORDER BY,<br>UPDATE, DELETE")]
@@ -644,7 +644,7 @@ cl = Q("u-one", 1, 2)
 t = term_q(cl, 1000, 330, size=20, w=824, tid="cov-term", lh=1.5)
 cov.append(t.html())
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "36 챕터는 SQL 1이에요. 34에서 PostgreSQL을 켜고 표 하나를 만들어 넣고 전부 꺼내 봤어요. 오늘은 표에서 필요한 줄만 골라 보고, 값을 고치고, 지우는 SQL을 배워요. 그 전에 열마다 어떤 자료형을 골라야 하는지부터 봐요. 오른쪽은 가격이 비어 있던 무선 충전기에 가격을 넣고 확인한 화면이에요. 예제는 35 수업에서 쓴 kant_shop 데이터베이스와 product 표예요." + REAL, ("intro", "들어가기"))
+W("cover", cov, "36 챕터는 SQL 1이에요. 34에서 PostgreSQL을 켜고 표 하나를 만들어 넣고 전부 꺼내 봤어요. 오늘은 표에서 필요한 줄만 골라 보고, 값을 고치고, 지우는 SQL을 배워요. 그 전에 열마다 어떤 자료형을 골라야 하는지부터 봐요. 오른쪽은 가격이 비어 있던 무선 충전기에 가격을 넣고 확인한 화면이에요. 예제는 35 수업에서 쓴 shop_demo 데이터베이스와 product 표예요." + REAL, ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -674,7 +674,7 @@ W("why", o, "가게 일은 표에서 몇 줄만 골라 보고 고치는 일이�
 # big picture
 # =====================================================================
 o = frame("big", "들어가기", "SQL 네 문장으로 표에 넣고, 골라 보고, 고치고, 지워요", INK)
-crumbs = [("컨테이너 my-pg", DK), ("데이터베이스 kant_shop", PG), ("표 product", GR)]
+crumbs = [("컨테이너 my-pg", DK), ("데이터베이스 shop_demo", PG), ("표 product", GR)]
 cx_ = 96
 for k, (c_, col) in enumerate(crumbs):
     w_ = tw(c_, 24, mono=False) + 40
@@ -703,27 +703,27 @@ o.append(line_arrow(TX1 + 10, 517, 1396, 440, C3, 2))
 o.append(line_arrow(522, 770, 648, 649, C4, 3))
 o.append(line_arrow(1398, 770, TX1 + 12, 715, C4, 4))
 o.append(caption("3파트에서 SELECT로 골라 보고, 4파트에서 UPDATE와 DELETE로 바꿔요. 그 전에 2파트에서 열마다 담을 값의 종류(자료형)를 정해요.", 900, 5, size=28))
-W("big", o, "오늘 쓰는 SQL 네 문장을 한 장에 그렸어요. 위쪽 줄은 지금 있는 곳이에요. 35 수업에서 켠 컨테이너 my-pg 안에, 데이터베이스 kant_shop이 있고, 그 안에 상품 표 product가 있어요. INSERT는 표에 줄을 넣는 문장이에요. 34에서 이미 해 봤어요. SELECT는 표에서 줄을 꺼내 보는 문장인데, 오늘은 WHERE로 고르고, ORDER BY로 줄 세우고, LIMIT로 잘라요. UPDATE는 이미 있는 줄의 값을 고치고, DELETE는 줄을 통째로 지워요. 이 네 가지를 묶어서 넣기, 읽기, 고치기, 지우기라고 해요. 표를 만들 때 열마다 자료형을 정해야 하니 그것부터 봐요.")
+W("big", o, "오늘 쓰는 SQL 네 문장을 한 장에 그렸어요. 위쪽 줄은 지금 있는 곳이에요. 35 수업에서 켠 컨테이너 my-pg 안에, 데이터베이스 shop_demo이 있고, 그 안에 상품 표 product가 있어요. INSERT는 표에 줄을 넣는 문장이에요. 34에서 이미 해 봤어요. SELECT는 표에서 줄을 꺼내 보는 문장인데, 오늘은 WHERE로 고르고, ORDER BY로 줄 세우고, LIMIT로 잘라요. UPDATE는 이미 있는 줄의 값을 고치고, DELETE는 줄을 통째로 지워요. 이 네 가지를 묶어서 넣기, 읽기, 고치기, 지우기라고 해요. 표를 만들 때 열마다 자료형을 정해야 하니 그것부터 봐요.")
 
 # =====================================================================
-# part 1: enter kant_shop
+# part 1: enter shop_demo
 # =====================================================================
-o = frame("s-enter", EB1, "35의 my-pg에 들어가서 kant_shop을 새로 만들어요", C1)
+o = frame("s-enter", EB1, "35의 my-pg에 들어가서 shop_demo을 새로 만들어요", C1)
 run_id = D["run"][0]["out"][0]
 lines = ["$ " + C("run"), run_id[:12] + "…", "$ " + C("enter")] + Q("enter")
-lines.append("kant_shop=# ")
+lines.append("shop_demo=# ")
 t = term_q(lines, 96, 214, size=23, w=1728, tid="t-enter", lh=1.65)
 o.append(t.html())
 i_dr = at(lines, "DROP DATABASE IF EXISTS")
-i_c = at(lines, "\\c kant_shop")
+i_c = at(lines, "\\c shop_demo")
 o += tag(t, i_dr, "35 수업 파일 첫 줄과 같아요", GRAY, 1)
 o += tag(t, i_c + 1, "다른 데이터베이스로 옮겨요", PG, 2)
-o.append(pen_box(2, round(t.tx - 10), round(t.top(len(lines) - 1) + 1), round(t.sw("kant_shop=#") + 20), round(t.lp - 2), PG))
+o.append(pen_box(2, round(t.tx - 10), round(t.top(len(lines) - 1) + 1), round(t.sw("shop_demo=#") + 20), round(t.lp - 2), PG))
 y2 = t.y + t.h + 40
 o.append(p(f"position:absolute;left:96px;top:{y2}px;font-size:28px;font-weight:700;color:{INK}", "다음부터는 -d로 바로 들어가요", bi("rise", 3)))
 o.append(mono(96, y2 + 52, "$ " + KS, PG, 30, 3))
 o.append(note(96, y2 + 110, 1728, "my-pg가 꺼져 있으면 docker start my-pg로 켜요. 컨테이너가 아예 없으면 위의 docker run부터 쳐요.", SUB, 26, 3))
-W("s-enter", o, "35의 my-pg에 들어가서 kant_shop을 새로 만들어요. 35 수업에서 켠 my-pg 컨테이너를 그대로 써요. 컨테이너가 없으면 첫 줄 docker run으로 켜요. 비밀번호는 admin1234이고, pgdata 볼륨을 붙여서 지워도 데이터가 남아요. docker exec로 psql을 열고, 수업 파일 첫 줄처럼 DROP DATABASE IF EXISTS로 예전 kant_shop을 지운 뒤 새로 만들어요. 처음이라 없으면 does not exist, skipping이라는 알림만 나와요. IF EXISTS는 4파트에서 자세히 봐요. 백슬래시 c로 kant_shop에 옮겨 가면 프롬프트 앞 이름이 kant_shop으로 바뀌어요. 다음부터는 -d kant_shop을 붙여서 바로 들어가요." + REAL, ("p1", "kant_shop에 들어가기"))
+W("s-enter", o, "35의 my-pg에 들어가서 shop_demo을 새로 만들어요. 35 수업에서 켠 my-pg 컨테이너를 그대로 써요. 컨테이너가 없으면 첫 줄 docker run으로 켜요. 비밀번호는 cafe1234이고, pgdata 볼륨을 붙여서 지워도 데이터가 남아요. docker exec로 psql을 열고, 수업 파일 첫 줄처럼 DROP DATABASE IF EXISTS로 예전 shop_demo을 지운 뒤 새로 만들어요. 처음이라 없으면 does not exist, skipping이라는 알림만 나와요. IF EXISTS는 4파트에서 자세히 봐요. 백슬래시 c로 shop_demo에 옮겨 가면 프롬프트 앞 이름이 shop_demo으로 바뀌어요. 다음부터는 -d shop_demo을 붙여서 바로 들어가요." + REAL, ("p1", "shop_demo에 들어가기"))
 
 # =====================================================================
 # part 2: data types
@@ -938,7 +938,7 @@ o.append(hbox(t, i_v, "character varying(100)", OR, 6))
 o.append(p(f"position:absolute;left:{NX}px;top:{t.cy(i_v) - 14:.0f}px;font-size:23px;line-height:1.2;font-weight:700;color:{OR};white-space:nowrap", "VARCHAR의 원래 이름", bi("rise", 6)))
 i_nn = at(cl_, "| not null")
 o.append(p(f"position:absolute;left:{NX}px;top:{t.cy(i_nn) - 14:.0f}px;font-size:23px;line-height:1.2;color:{SUB};white-space:nowrap", "기본 키는 비울 수 없어요(not null)", bi("rise", 6)))
-W("p-create", o, "product 표를 만들 때 열 이름 옆에 자료형을 적어요. 35 수업 파일과 같은 이름이에요. id는 정수이고 기본 키예요. 32에서 배운 대로 겹치지 않는 번호예요. name은 상품 이름이라 100자까지, category는 audio, input 같은 짧은 분류라 20자까지로 막았어요. price는 원 단위 가격이라 소수가 필요 없어서 INTEGER, stock도 개수라 INTEGER예요. 줄이 길면 이렇게 여러 줄로 나눠 쳐도 되고, 프롬프트가 kant_shop 괄호 표시로 바뀌다가 세미콜론을 만나면 실행돼요. 백슬래시 d로 보면 VARCHAR가 원래 이름인 character varying으로 나와요. 기본 키인 id에는 not null이 붙어서 비울 수 없어요. 수업 파일의 NOT NULL과 SERIAL은 37에서 배워요." + REAL, ("p3", "넣고 골라 보기"))
+W("p-create", o, "product 표를 만들 때 열 이름 옆에 자료형을 적어요. 35 수업 파일과 같은 이름이에요. id는 정수이고 기본 키예요. 32에서 배운 대로 겹치지 않는 번호예요. name은 상품 이름이라 100자까지, category는 audio, input 같은 짧은 분류라 20자까지로 막았어요. price는 원 단위 가격이라 소수가 필요 없어서 INTEGER, stock도 개수라 INTEGER예요. 줄이 길면 이렇게 여러 줄로 나눠 쳐도 되고, 프롬프트가 shop_demo 괄호 표시로 바뀌다가 세미콜론을 만나면 실행돼요. 백슬래시 d로 보면 VARCHAR가 원래 이름인 character varying으로 나와요. 기본 키인 id에는 not null이 붙어서 비울 수 없어요. 수업 파일의 NOT NULL과 SERIAL은 37에서 배워요." + REAL, ("p3", "넣고 골라 보기"))
 
 o = frame("p-insert", EB3, "여러 줄을 한 번에 넣고, 안 적은 열은 NULL(모름)로 비워 둬요", C3)
 il_ = Q("p-insert")
@@ -1301,8 +1301,8 @@ ty_ = t.y + t.h + 30
 t2 = term_q(dbl, 96, ty_ - 6, size=18, tid="t-dropdb", lh=1.4)
 o.append(t2.html())
 RX = max(t.x + t.w, t2.x + t2.w) + 60
-o.append(note(RX, 240, 1824 - RX, "35 수업 파일의 첫 줄 DROP DATABASE IF EXISTS kant_shop;도 같은 뜻이에요. 처음 실행해도 오류 없이 지나가요.", INK, 25, 4))
-W("d-drop", o, "DROP TABLE IF EXISTS는 표가 없어도 오류 없이 넘어가요. 자료형 연습 표 type_text를 지웠어요. 한 번 더 지우려고 하면 표가 없다는 ERROR가 나요. IF EXISTS를 붙이면 없으면 넘어간다는 NOTICE 알림만 나오고 오류가 아니에요. SQL 파일을 처음부터 다시 실행할 때 첫 줄에서 멈추지 않게 이렇게 써요. 표 여러 개는 쉼표로 이어 한 번에 지워요. 데이터베이스도 같아요. 35 수업 파일 첫 줄 DROP DATABASE IF EXISTS kant_shop이 이 뜻이었어요. DROP도 되돌릴 수 없으니 이름을 잘 보고 쳐요." + REAL)
+o.append(note(RX, 240, 1824 - RX, "35 수업 파일의 첫 줄 DROP DATABASE IF EXISTS shop_demo;도 같은 뜻이에요. 처음 실행해도 오류 없이 지나가요.", INK, 25, 4))
+W("d-drop", o, "DROP TABLE IF EXISTS는 표가 없어도 오류 없이 넘어가요. 자료형 연습 표 type_text를 지웠어요. 한 번 더 지우려고 하면 표가 없다는 ERROR가 나요. IF EXISTS를 붙이면 없으면 넘어간다는 NOTICE 알림만 나오고 오류가 아니에요. SQL 파일을 처음부터 다시 실행할 때 첫 줄에서 멈추지 않게 이렇게 써요. 표 여러 개는 쉼표로 이어 한 번에 지워요. 데이터베이스도 같아요. 35 수업 파일 첫 줄 DROP DATABASE IF EXISTS shop_demo이 이 뜻이었어요. DROP도 되돌릴 수 없으니 이름을 잘 보고 쳐요." + REAL)
 
 # ---- compare with python
 o = frame("c-python", "4. 고치고 지우기 · 비교", "15, 22, 23에서 파이썬으로 하던 일을 SQL 한 문장으로 해요", C4)
@@ -1335,7 +1335,7 @@ xq = Q("x-quote", 0)
 xc = Q("x-ctrlc")
 xq_all = xq + [""] + xc
 t = term_q(xq_all, 96, 214, size=21, tid="t-quote", lh=1.5)
-i_open = at(xq_all, "kant_shop'#")
+i_open = at(xq_all, "shop_demo'#")
 t.band(i_open, order=2, color="rgba(255,156,148,.16)")
 i_ok = at(xq_all, "  8 | 웹캠")
 t.band(i_ok, order=3, color="rgba(127,209,139,.20)")
@@ -1529,7 +1529,7 @@ if "n-next" in page:
     o.append(p(f"position:absolute;left:96px;top:{214 + len(plist) * 112 + 34}px;font-size:26px;color:{SUB}", f"{page['why']}–{page['big']}쪽은 들어가기, {page['n-next']}–{page['cheatsheet']}쪽은 다음에 배울 것, 막힐 때, 한 장 요약이에요."))
 o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 1파트에서 kant_shop 데이터베이스에 들어가요. 2파트에서 자료형을 하나씩 넣어 보며 골라요. 3파트에서 product 표를 만들고 WHERE, ORDER BY, LIMIT로 골라 봐요. 4파트에서 UPDATE와 DELETE로 고치고 지우고, 파이썬으로 하던 일과 비교해요. 5파트는 자주 나는 오류, 6파트는 회원 표로 하는 실제 상황 예제예요.')}</aside>\n</section>\n")
+    f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 1파트에서 shop_demo 데이터베이스에 들어가요. 2파트에서 자료형을 하나씩 넣어 보며 골라요. 3파트에서 product 표를 만들고 WHERE, ORDER BY, LIMIT로 골라 봐요. 4파트에서 UPDATE와 DELETE로 고치고 지우고, 파이썬으로 하던 일과 비교해요. 5파트는 자주 나는 오류, 6파트는 회원 표로 하는 실제 상황 예제예요.')}</aside>\n</section>\n")
 
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-17T00:00:00Z"}, "lists": "css", "title": "SQL 1 (PostgreSQL에서 골라 보고 고치기)", "order": ORDER,
         "sections": SECTIONS,

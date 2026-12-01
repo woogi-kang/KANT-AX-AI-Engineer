@@ -1,7 +1,7 @@
 """The files the deck shows and tools/demo.py writes into the student's ~/cafe folder."""
 
 SITE = '''<meta charset="utf-8">
-<h1>KANT 카페</h1>
+<h1>우리 카페</h1>
 <p><a href="/menu/">메뉴 보기</a></p>
 <p><a href="/order/">주문하기</a></p>
 '''

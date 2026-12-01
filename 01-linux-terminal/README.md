@@ -1,6 +1,6 @@
 # 01 · 터미널 기초
 
-> 명령을 칠 때마다 폴더 지도가 어떻게 바뀌는지 보며 터미널을 익혀요. 홈 폴더에 `kant` 폴더를 만들고, 그 안에서 파일을 만들고 옮기고 지우는 데까지 이어서 해요.
+> 명령을 칠 때마다 폴더 지도가 어떻게 바뀌는지 보며 터미널을 익혀요. 홈 폴더에 `practice` 폴더를 만들고, 그 안에서 파일을 만들고 옮기고 지우는 데까지 이어서 해요.
 
 <!-- curriculum:top -->
 
@@ -76,7 +76,7 @@
 
 ````markdown
 ```bash
-cd ~/kant
+cd ~/practice
 ls -al
 ```
 ````
@@ -92,8 +92,8 @@ ls -al
 ```bash
 pwd                       # 지금 위치
 ls                        # 안에 든 것
-mkdir kant                # 폴더 만들기
-cd kant                   # 들어가기
+mkdir practice                # 폴더 만들기
+cd practice                   # 들어가기
 ```
 
 ### 2. 파일 만들기
@@ -111,9 +111,9 @@ ls
 ```bash
 cd notes                  # 상대 경로
 cd ..                     # 한 칸 위로
-cd ~/kant/notes           # 홈 폴더에서 출발하는 경로
+cd ~/practice/notes           # 홈 폴더에서 출발하는 경로
 cd ~                      # 홈 폴더로
-cd kant
+cd practice
 ```
 
 ### 4. 옮기고 지우기
@@ -191,7 +191,7 @@ node ../tools/build_player.js slides linux-terminal-slides.html
 node ../tools/export.js slides linux-terminal-slides.pdf
 ```
 
-터미널 출력은 bash 5.2, GNU coreutils 9.4에서 실제로 실행해 확인했어요. 프롬프트는 화면을 아끼려고 `~/kant $`처럼 위치만 남겼어요.
+터미널 출력은 bash 5.2, GNU coreutils 9.4에서 실제로 실행해 확인했어요. 프롬프트는 화면을 아끼려고 `~/practice $`처럼 위치만 남겼어요.
 
 </details>
 

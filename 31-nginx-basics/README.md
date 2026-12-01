@@ -113,7 +113,7 @@ VS Code로 `site/index.html`을 오늘의 홈페이지로 바꿔요.
 
 ```html
 <meta charset="utf-8">
-<h1>KANT 카페</h1>
+<h1>우리 카페</h1>
 <p><a href="/menu/">메뉴 보기</a></p>
 <p><a href="/order/">주문하기</a></p>
 ```
@@ -385,7 +385,7 @@ node ../tools/build_player.js slides nginx-basics-slides.html
 node ../tools/export.js slides nginx-basics-slides.pdf
 ```
 
-출력은 Docker 29.9.2, Compose v5.6.1, nginx 1.31.8, curl 8.5.0에서 `/home/kim/cafe`를 두고 실행한 결과예요. 504는 nginx가 60초를 기다린 뒤에 나와서 demo.py가 1분쯤 걸려요.
+출력은 Docker 29.9.3, Compose v5.7.1, nginx 1.31.10, curl 8.5.0에서 `/home/kim/cafe`를 두고 실행한 결과예요. 504는 nginx가 60초를 기다린 뒤에 나와서 demo.py가 1분쯤 걸려요.
 
 범위: `curl`, `location`과 `root`, `index`, `proxy_pass`와 끝의 `/`, 가장 길게 맞는 `location`, 서비스 여러 개인 `compose.yaml`과 `command`, `depends_on`, `docker exec 이름 명령`, `nginx -t`와 `nginx -s reload`, `docker compose logs`, `stop`, `start`, 포트를 안 적으면 80번을 다뤄요. HTTPS와 인증서, 도메인과 DNS, 로드 밸런싱, 캐시와 gzip, 보안 헤더, `proxy_set_header`, FastAPI 서버 켜기, Kubernetes는 다루지 않아요.
 

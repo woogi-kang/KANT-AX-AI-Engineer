@@ -1,0 +1,361 @@
+
+$ npx --prefix /tmp/claude-0/htmltools prettier --version
+3.10.1
+
+$ npx --prefix /tmp/claude-0/htmltools prettier --check examples/cafe-site/index.html examples/profile-div/index.html examples/profile-start/index.html examples/profile/index.html
+Checking formatting...
+All matched files use Prettier code style!
+
+$ npx --prefix /tmp/claude-0/htmltools prettier --check tools/samples/e-div-in-p.html
+Checking formatting...
+[error] tools/samples/e-div-in-p.html: SyntaxError: Unexpected closing tag "p". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags (11:5)
+[error]    9 |       좋아하는 것
+[error]   10 |       <div>피아노 연주곡</div>
+[error] > 11 |     </p>
+[error]      |     ^^^^
+[error]   12 |   </body>
+[error]   13 | </html>
+[error]   14 |
+Error occurred when checking code style in the above file.
+
+$ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text examples/profile-start/index.html
+Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+From line 4, column 5; to line 4, column 28 in resource file:examples/profile-start/index.html
+Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+From line 16, column 5; to line 16, column 59 in resource file:examples/profile-start/index.html
+Document checking completed. No errors found.
+
+$ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text examples/profile-div/index.html
+Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+From line 4, column 5; to line 4, column 28 in resource file:examples/profile-div/index.html
+Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+From line 22, column 9; to line 22, column 63 in resource file:examples/profile-div/index.html
+Document checking completed. No errors found.
+
+$ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text examples/profile/index.html
+Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+From line 4, column 5; to line 4, column 28 in resource file:examples/profile/index.html
+Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+From line 22, column 9; to line 22, column 63 in resource file:examples/profile/index.html
+Document checking completed. No errors found.
+
+$ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text examples/cafe-site/index.html
+Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+From line 4, column 5; to line 4, column 28 in resource file:examples/cafe-site/index.html
+Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+From line 20, column 11; to line 20, column 67 in resource file:examples/cafe-site/index.html
+Document checking completed. No errors found.
+
+$ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text tools/samples/blockinline.html
+Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+From line 4, column 5; to line 4, column 28 in resource file:tools/samples/blockinline.html
+Warning: This document has heading elements but none of them has a computed heading level of 1.
+From line 8, column 5; to line 8, column 8 in resource file:tools/samples/blockinline.html
+Document checking completed. No errors found.
+
+$ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text tools/samples/e-div-in-p.html
+Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+From line 4, column 5; to line 4, column 28 in resource file:tools/samples/e-div-in-p.html
+Error: No “p” element in scope but a “p” end tag seen.
+From line 11, column 5; to line 11, column 8 in resource file:tools/samples/e-div-in-p.html
+Document checking completed.
+
+$ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text tools/samples/e-dup-id.html
+Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+From line 4, column 5; to line 4, column 28 in resource file:tools/samples/e-dup-id.html
+Error: Duplicate ID “contact”.
+From line 13, column 5; to line 13, column 26 in resource file:tools/samples/e-dup-id.html
+Warning: The first occurrence of ID “contact” was here.
+From line 9, column 5; to line 9, column 26 in resource file:tools/samples/e-dup-id.html
+Warning: This document has heading elements but none of them has a computed heading level of 1.
+From line 10, column 7; to line 10, column 10 in resource file:tools/samples/e-dup-id.html
+Document checking completed.
+
+$ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text tools/samples/e-id-space.html
+Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+From line 4, column 5; to line 4, column 28 in resource file:tools/samples/e-id-space.html
+Error: Bad value “my skills” for attribute “id” on element “section”: An ID must not contain whitespace.
+From line 8, column 5; to line 8, column 28 in resource file:tools/samples/e-id-space.html
+Warning: This document has heading elements but none of them has a computed heading level of 1.
+From line 9, column 7; to line 9, column 10 in resource file:tools/samples/e-id-space.html
+Document checking completed.
+
+$ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text tools/samples/e-no-heading.html
+Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+From line 4, column 5; to line 4, column 28 in resource file:tools/samples/e-no-heading.html
+Warning: Section lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all sections, or else use a “div” element instead for any cases where no heading is needed.
+From line 9, column 7; to line 9, column 15 in resource file:tools/samples/e-no-heading.html
+Document checking completed. No errors found.
+
+$ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text tools/samples/e-two-main.html
+Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+From line 4, column 5; to line 4, column 28 in resource file:tools/samples/e-two-main.html
+Error: A document must not include more than one visible “main” element.
+From line 12, column 5; to line 12, column 10 in resource file:tools/samples/e-two-main.html
+Warning: This document has heading elements but none of them has a computed heading level of 1.
+From line 9, column 7; to line 9, column 10 in resource file:tools/samples/e-two-main.html
+Document checking completed.
+
+$ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text tools/samples/mini.html
+Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+From line 4, column 5; to line 4, column 28 in resource file:tools/samples/mini.html
+Document checking completed. No errors found.
+
+$ java -jar /tmp/claude-0/htmltools/node_modules/vnu-jar/build/dist/vnu.jar --format text tools/samples/no-lang.html
+Info: Trailing slash on void elements has no effect and interacts badly with unquoted attribute values.
+From line 4, column 5; to line 4, column 28 in resource file:tools/samples/no-lang.html
+Warning: Consider adding a “lang” attribute to the “html” start tag to declare the language of this document.
+From line 1, column 16; to line 2, column 6 in resource file:tools/samples/no-lang.html
+Document checking completed. No errors found.
+
+$ node tools/shots.js tools/out
+saved to tools/out
+
+### dom e-div-in-p (document.body.innerHTML after parsing)
+
+    <p>
+      좋아하는 것
+      </p><div>피아노 연주곡</div>
+    <p></p>
+  
+
+
+
+### aria profile-start (examples/profile-start/index.html)
+- list:
+  - listitem:
+    - link "홈":
+      - /url: index.html
+  - listitem:
+    - link "소개":
+      - /url: about.html
+  - listitem:
+    - link "연락처":
+      - /url: index.html#contact
+- heading "김하늘" [level=1]
+- paragraph: 안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.
+- heading "소개" [level=2]
+- img "김하늘 얼굴 그림"
+- paragraph: 터미널부터 시작해서 파이썬과 SQL을 배우고 있어요.
+- heading "할 줄 아는 것" [level=2]
+- list:
+  - listitem:
+    - text: 파이썬
+    - list:
+      - listitem: pandas
+      - listitem: scikit-learn
+  - listitem: SQL
+  - listitem: Docker
+- heading "이번 주 시간표" [level=2]
+- table "11월 마지막 주":
+  - caption: 11월 마지막 주
+  - rowgroup:
+    - row "교시 월요일 화요일 수요일":
+      - columnheader "교시"
+      - columnheader "월요일"
+      - columnheader "화요일"
+      - columnheader "수요일"
+  - rowgroup:
+    - row "1교시 HTML SQL 팀 프로젝트":
+      - rowheader "1교시"
+      - cell "HTML"
+      - cell "SQL"
+      - cell "팀 프로젝트"
+    - row "2교시 파이썬":
+      - rowheader "2교시"
+      - cell "파이썬"
+    - row "점심 12:00 ~ 13:00":
+      - rowheader "점심"
+      - cell "12:00 ~ 13:00"
+- heading "공부 일기" [level=2]
+- heading "처음 만든 웹 페이지" [level=3]
+- paragraph: 오늘 HTML로 내 프로필 페이지를 만들었어요.
+- heading "연락처" [level=2]
+- paragraph:
+  - link "haneul@example.com":
+    - /url: mailto:haneul@example.com
+- paragraph:
+  - link "GitHub":
+    - /url: https://github.com/
+- heading "요즘 듣는 노래" [level=2]
+- paragraph: 공부할 때는 피아노 연주곡을 들어요.
+- paragraph: © 2026 김하늘
+
+### aria profile-div (examples/profile-div/index.html)
+- list:
+  - listitem:
+    - link "홈":
+      - /url: index.html
+  - listitem:
+    - link "소개":
+      - /url: about.html
+  - listitem:
+    - link "연락처":
+      - /url: index.html#contact
+- heading "김하늘" [level=1]
+- paragraph: 안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.
+- heading "소개" [level=2]
+- img "김하늘 얼굴 그림"
+- paragraph: 터미널부터 시작해서 파이썬과 SQL을 배우고 있어요.
+- heading "할 줄 아는 것" [level=2]
+- list:
+  - listitem:
+    - text: 파이썬
+    - list:
+      - listitem: pandas
+      - listitem: scikit-learn
+  - listitem: SQL
+  - listitem: Docker
+- heading "이번 주 시간표" [level=2]
+- table "11월 마지막 주":
+  - caption: 11월 마지막 주
+  - rowgroup:
+    - row "교시 월요일 화요일 수요일":
+      - columnheader "교시"
+      - columnheader "월요일"
+      - columnheader "화요일"
+      - columnheader "수요일"
+  - rowgroup:
+    - row "1교시 HTML SQL 팀 프로젝트":
+      - rowheader "1교시"
+      - cell "HTML"
+      - cell "SQL"
+      - cell "팀 프로젝트"
+    - row "2교시 파이썬":
+      - rowheader "2교시"
+      - cell "파이썬"
+    - row "점심 12:00 ~ 13:00":
+      - rowheader "점심"
+      - cell "12:00 ~ 13:00"
+- heading "공부 일기" [level=2]
+- heading "처음 만든 웹 페이지" [level=3]
+- paragraph: 오늘 HTML로 내 프로필 페이지를 만들었어요.
+- heading "연락처" [level=2]
+- paragraph:
+  - link "haneul@example.com":
+    - /url: mailto:haneul@example.com
+- paragraph:
+  - link "GitHub":
+    - /url: https://github.com/
+- heading "요즘 듣는 노래" [level=2]
+- paragraph: 공부할 때는 피아노 연주곡을 들어요.
+- paragraph: © 2026 김하늘
+
+### aria profile (examples/profile/index.html)
+- banner:
+  - navigation:
+    - list:
+      - listitem:
+        - link "홈":
+          - /url: index.html
+      - listitem:
+        - link "소개":
+          - /url: about.html
+      - listitem:
+        - link "연락처":
+          - /url: index.html#contact
+  - heading "김하늘" [level=1]
+  - paragraph: 안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.
+- main:
+  - heading "소개" [level=2]
+  - img "김하늘 얼굴 그림"
+  - paragraph: 터미널부터 시작해서 파이썬과 SQL을 배우고 있어요.
+  - heading "할 줄 아는 것" [level=2]
+  - list:
+    - listitem:
+      - text: 파이썬
+      - list:
+        - listitem: pandas
+        - listitem: scikit-learn
+    - listitem: SQL
+    - listitem: Docker
+  - heading "이번 주 시간표" [level=2]
+  - table "11월 마지막 주":
+    - caption: 11월 마지막 주
+    - rowgroup:
+      - row "교시 월요일 화요일 수요일":
+        - columnheader "교시"
+        - columnheader "월요일"
+        - columnheader "화요일"
+        - columnheader "수요일"
+    - rowgroup:
+      - row "1교시 HTML SQL 팀 프로젝트":
+        - rowheader "1교시"
+        - cell "HTML"
+        - cell "SQL"
+        - cell "팀 프로젝트"
+      - row "2교시 파이썬":
+        - rowheader "2교시"
+        - cell "파이썬"
+      - row "점심 12:00 ~ 13:00":
+        - rowheader "점심"
+        - cell "12:00 ~ 13:00"
+  - heading "공부 일기" [level=2]
+  - article:
+    - heading "처음 만든 웹 페이지" [level=3]
+    - paragraph: 오늘 HTML로 내 프로필 페이지를 만들었어요.
+  - heading "연락처" [level=2]
+  - paragraph:
+    - link "haneul@example.com":
+      - /url: mailto:haneul@example.com
+  - paragraph:
+    - link "GitHub":
+      - /url: https://github.com/
+  - complementary:
+    - heading "요즘 듣는 노래" [level=2]
+    - paragraph: 공부할 때는 피아노 연주곡을 들어요.
+- contentinfo:
+  - paragraph: © 2026 김하늘
+
+### aria cafe (examples/cafe-site/index.html)
+- banner:
+  - heading "카페 하루" [level=1]
+  - navigation:
+    - link "홈":
+      - /url: index.html
+    - text: "|"
+    - link "메뉴":
+      - /url: menu.html
+    - text: "|"
+    - link "오시는 길":
+      - /url: location.html
+- main:
+  - heading "오늘의 메뉴" [level=2]
+  - article:
+    - heading "카페라테" [level=3]
+    - img "카페라테 한 잔"
+    - paragraph: 4500원. 우유를 듬뿍 넣었어요.
+  - article:
+    - heading "아메리카노" [level=3]
+    - paragraph: 4000원. 가장 많이 찾는 커피예요.
+  - heading "여는 시간" [level=2]
+  - paragraph: 매일 오전 9시부터 오후 6시까지 열어요.
+  - complementary:
+    - heading "이번 주 행사" [level=2]
+    - paragraph: 도장 10개를 모으면 음료 한 잔을 드려요.
+- contentinfo:
+  - paragraph: 서울시 마포구 하루길 12
+  - paragraph:
+    - text: 전화
+    - link "02-123-4567":
+      - /url: tel:02-123-4567
+
+### aria mini (tools/samples/mini.html)
+- banner:
+  - heading "김하늘" [level=1]
+- main:
+  - paragraph: 안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.
+- contentinfo:
+  - paragraph: © 2026 김하늘
+
+### aria e-div-in-p (tools/samples/e-div-in-p.html)
+- paragraph: 좋아하는 것
+- text: 피아노 연주곡
+- paragraph
+
+### title
+김하늘의 프로필
+
+### after clicking 연락처
+url http://127.0.0.1:3000/examples/profile/index.html#contact
+scrollY 507

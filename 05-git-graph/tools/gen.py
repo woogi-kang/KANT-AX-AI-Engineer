@@ -305,7 +305,7 @@ def fade_all(parts, order, kind="fade"):
 # 1. cover
 # =====================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:#1D2330;color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:36px;word-break:keep-all">',
-       '<p style="font-size:28px;font-weight:700;color:#8FB3FF">KANT AX/AI 엔지니어 트랙 · 05</p>',
+       '<p style="font-size:28px;font-weight:700;color:#8FB3FF">풀스택 AI/AX 엔지니어 · 05</p>',
        f'<h1{SLAM(1)} style="font-size:104px;font-weight:900;line-height:1.1;color:#F6F5F1">Git Graph로<br>기록 보기</h1>',
        '<p style="font-size:40px;line-height:1.45;color:#BFC6D4">터미널에서 친 결과를<br>VS Code에서 그림으로 확인해요</p>']
 g, _ = gg(ST["sc10"], L=930, T=250, W=1200, s=1.3, cols=(), pre="cv-", pad_top=10, win_h=900)

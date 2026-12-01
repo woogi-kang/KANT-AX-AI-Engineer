@@ -505,7 +505,7 @@ PG, PGBG = "#336791", "#E6EDF5"      # PostgreSQL's own blue
 MY, MYBG = "#00758F", "#E2F1F5"      # MySQL (33), only on the comparison slides
 VO, VOBG = "#B26A00", "#FBF0DF"      # volume (보관함) and the primary key
 US, USBG = "#A23B72", "#F7E6EF"      # accounts
-P_KS = "~/kant-shop"
+P_KS = "~/shop-demo"
 ORD = [("1", "latte", "2"), ("2", "americano", "1")]
 COLS = ["id", "menu", "qty"]
 TYPES = ["INT", "VARCHAR(20)", "INT"]
@@ -849,7 +849,7 @@ SMR = [[c.strip() for c in l.split("|")] for l in SM if re.match(r"^\s+\d+ \|", 
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "KANT AX/AI 엔지니어 트랙 · 39"),
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 39"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">SQL 4</h1>',
        p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "집계 함수와 GROUP BY"),
        p("position:absolute;left:128px;top:600px;width:640px;font-size:32px;line-height:1.5;color:#BFC6D4", "여러 줄을 묶고 접어서<br>개수, 합계, 평균을 구해요")]

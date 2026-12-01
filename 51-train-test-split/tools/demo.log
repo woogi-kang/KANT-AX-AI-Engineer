@@ -72,7 +72,7 @@ Installed 6 packages in 26ms
 
 $ mkdir datasets
 
-$ cp /home/user/TeamSparta-KANT-AX-AI-Engineer/51-train-test-split/tools/../datasets/office.csv datasets/
+$ cp ~/ml-basics-demo/51-train-test-split/tools/../datasets/office.csv datasets/
 
 $ cat pyproject.toml
 [project]
@@ -227,13 +227,13 @@ R2: 0.9456
 1      2  1.52  0.64  1.53   8.98  3527.52
 2      3  2.14  0.90  2.15  13.01  3048.06
 --- [26] 'plt.figure(figsize=(6, 4))\nplt.plot(history_df["epoch"], history_df["mse"])\nplt.title("학습 곡선")\nplt.xlabel("epoch")\nplt.ylabel("MSE")\nplt.show()'
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/51-train-test-split/tools/img/main-1.png>
+<image saved ~/ml-basics-demo/51-train-test-split/tools/img/main-1.png>
 <Figure size 1200x800 with 1 Axes>
 --- [27] 'fig, ax = plt.subplots(figsize=(10, 5))\n\nax.plot(history_df["epoch"], history_df["w1"], label="study")\nax.plot(history_df["epoch"], history_df["w2"], label="sleep")\nax.plot(history_df["epoch"], history_df["w3"], label="count")\n\nax.set_title("기울기 w1, w2, w3의 변화")\nax.set_xlabel("epoch")\nax.legend()\nax.grid(alpha=0.3)\nplt.show()'
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/51-train-test-split/tools/img/main-2.png>
+<image saved ~/ml-basics-demo/51-train-test-split/tools/img/main-2.png>
 <Figure size 2000x1000 with 1 Axes>
 --- [28] 'coef_df = pd.DataFrame({\n    "feature": features,\n    "weight": sgd.coef_,\n})\n\nplt.figure(figsize=(6, 4))\nplt.barh(coef_df["feature"], coef_df["weight"], color="blue")\nplt.title("스케일링한 열의 기울기")\nplt.show()'
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/51-train-test-split/tools/img/main-3.png>
+<image saved ~/ml-basics-demo/51-train-test-split/tools/img/main-3.png>
 <Figure size 1200x800 with 1 Axes>
 --- [29] 'test_model = LinearRegression()\ntest_model.fit(X_train, y_train)\n\ntest_pred = test_model.predict(X_test)\n\nprint(f"MAE: {mean_absolute_error(y_test, test_pred):.4f}")\nprint(f"MSE: {mean_squared_error(y_test, test_pred):.4f}")\nprint(f"R2: {r2_score(y_test, test_pred):.4f}")'
 MAE: 3.0870
@@ -241,7 +241,7 @@ MSE: 10.6380
 R2: 0.9327
 
 --- [30] 'raw_coef = pd.DataFrame({\n    "feature": features,\n    "weight": test_model.coef_,\n})\n\nplt.figure(figsize=(6, 4))\nplt.barh(raw_coef["feature"], raw_coef["weight"], color="gray")\nplt.title("스케일링 안 한 열의 기울기")\nplt.show()'
-<image saved /home/user/TeamSparta-KANT-AX-AI-Engineer/51-train-test-split/tools/img/main-4.png>
+<image saved ~/ml-basics-demo/51-train-test-split/tools/img/main-4.png>
 <Figure size 1200x800 with 1 Axes>
 === seed: random_state 없이 두 번
 --- [1] 'import pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.linear_model import LinearRegression, SGDRegressor\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score'

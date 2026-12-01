@@ -53,7 +53,7 @@ PARTS = {
     ],
     "examples": [
         ("ex-line", ORDERS + '\nmenu, price, qty = orders[0]\nprint(f"{\'menu\':<10}{\'price\':>8}{\'qty\':>5}{\'amount\':>10}")\nprint(f"{\'메뉴명\':<10}{\'단가\':>8}{\'수량\':>5}{\'금액\':>10}")\nprint(f"{\'메뉴명\':<7}{\'단가\':>6}{\'수량\':>3}{\'금액\':>8}")\nprint(f"{menu:<10}{price:>8,}{qty:>5}{price * qty:>10,}")'),
-        ("ex-receipt", 'print("=" * 33)\nprint(f"{\'KANT 카페\':^31}")\nprint("=" * 33)\nprint(f"{\'메뉴명\':<7}{\'단가\':>6}{\'수량\':>3}{\'금액\':>8}")\nprint("-" * 33)\ntotal = 0\nfor menu, price, qty in orders:\n    print(f"{menu:<10}{price:>8,}{qty:>5}{price * qty:>10,}")\n    total += price * qty\nprint("-" * 33)\nprint(f"{\'합계\':<6}{total:>25,}")\nprint("=" * 33)'),
+        ("ex-receipt", 'print("=" * 33)\nprint(f"{\'우리 카페\':^31}")\nprint("=" * 33)\nprint(f"{\'메뉴명\':<7}{\'단가\':>6}{\'수량\':>3}{\'금액\':>8}")\nprint("-" * 33)\ntotal = 0\nfor menu, price, qty in orders:\n    print(f"{menu:<10}{price:>8,}{qty:>5}{price * qty:>10,}")\n    total += price * qty\nprint("-" * 33)\nprint(f"{\'합계\':<6}{total:>25,}")\nprint("=" * 33)'),
         ("ex-memo", 'memo = "latte,cake,latte,coffee,latte"\nitems = memo.split(",")\nitems.remove("coffee")\nitems.append("tea")\nprint(f"주문 {len(items)}건, latte {items.count(\'latte\')}잔")\nitems.sort()\nprint(" / ".join(items))'),
     ],
 }

@@ -4,7 +4,21 @@
    "cmd": "",
    "cwd": "~",
    "out": [
-    "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+    "PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+   ]
+  }
+ ],
+ "e-nomod": [
+  {
+   "cmd": "uv run main.py",
+   "cwd": "~/sports-app",
+   "out": [
+    "Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13",
+    "Creating virtual environment at: .venv",
+    "Traceback (most recent call last):",
+    "  File \"/home/kim/sports-app/main.py\", line 1, in <module>",
+    "    import psycopg",
+    "ModuleNotFoundError: No module named 'psycopg'"
    ]
   }
  ],
@@ -27,27 +41,13 @@
    "out": [
     "Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13",
     "Creating virtual environment at: .venv",
-    "Resolved 4 packages in 374ms",
+    "Resolved 4 packages in 168ms",
     "Downloading psycopg-binary (3.7MiB)",
     " Downloaded psycopg-binary",
-    "Prepared 2 packages in 131ms",
+    "Prepared 2 packages in 92ms",
     "Installed 2 packages in 2ms",
     " + psycopg==3.3.9",
     " + psycopg-binary==3.3.9"
-   ]
-  }
- ],
- "e-nomod": [
-  {
-   "cmd": "uv run main.py",
-   "cwd": "~/sports-app",
-   "out": [
-    "Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13",
-    "Creating virtual environment at: .venv",
-    "Traceback (most recent call last):",
-    "  File \"/home/kim/sports-app/main.py\", line 1, in <module>",
-    "    import psycopg",
-    "ModuleNotFoundError: No module named 'psycopg'"
    ]
   }
  ],
@@ -83,7 +83,7 @@
    "cmd": "uv run main.py",
    "cwd": "~/sports-app",
    "out": [
-    "연결 성공: ('kant_shop', 'postgres')"
+    "연결 성공: ('shop_demo', 'postgres')"
    ]
   }
  ],
@@ -252,7 +252,7 @@
    "cmd": "uv run main.py",
    "cwd": "~/sports-app",
    "out": [
-    "연결 성공: <bound method Cursor.fetchone of <psycopg.Cursor [TUPLES_OK] [INTRANS] (host=localhost user=postgres database=kant_shop) at 0x7f4ae99e2390>>"
+    "연결 성공: <bound method Cursor.fetchone of <psycopg.Cursor [TUPLES_OK] [INTRANS] (host=localhost user=postgres database=shop_demo) at 0x7f55951de390>>"
    ]
   }
  ],
@@ -349,12 +349,42 @@
    ]
   }
  ],
+ "e-closed": [
+  {
+   "cmd": "uv run main.py",
+   "cwd": "~/sports-app",
+   "out": [
+    "연결 성공: ('shop_demo', 'postgres')",
+    "Traceback (most recent call last):",
+    "  File \"/home/kim/sports-app/main.py\", line 9, in <module>",
+    "    row = conn.execute(\"SELECT COUNT(*) FROM members\").fetchone()",
+    "          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/home/kim/sports-app/.venv/lib/python3.13/site-packages/psycopg/connection.py\", line 304, in execute",
+    "    raise ex.with_traceback(None)",
+    "psycopg.OperationalError: the connection is closed"
+   ]
+  }
+ ],
+ "receipt": [
+  {
+   "cmd": "uv run main.py",
+   "cwd": "~/sports-app",
+   "out": [
+    "배서진 회원님의 2026-11 신청 내역",
+    "   70,000원  수영 초급 저녁반",
+    "  100,000원  헬스 근력 중급",
+    "   75,000원  요가 중급",
+    "  160,000원  필라테스 중급",
+    "  405,000원  합계 (4개)"
+   ]
+  }
+ ],
  "enroll": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "kant_shop=# SELECT COUNT(*) FROM enrollments;",
+    "shop_demo=# SELECT COUNT(*) FROM enrollments;",
     " count",
     "-------",
     "   187",
@@ -369,10 +399,10 @@
    ]
   },
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "kant_shop=# SELECT * FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;",
+    "shop_demo=# SELECT * FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;",
     " enrollment_id | member_id | course_id | enroll_month | status | pay_amount",
     "---------------+-----------+-----------+--------------+--------+------------",
     "           188 |        10 |         5 | 2026-11      | 신청   |      60000",
@@ -398,10 +428,10 @@
    ]
   },
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "kant_shop=# SELECT COUNT(*) FROM enrollments;",
+    "shop_demo=# SELECT COUNT(*) FROM enrollments;",
     " count",
     "-------",
     "   187",
@@ -420,10 +450,10 @@
    ]
   },
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "kant_shop=# SELECT enrollment_id, member_id, course_id FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;",
+    "shop_demo=# SELECT enrollment_id, member_id, course_id FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;",
     " enrollment_id | member_id | course_id",
     "---------------+-----------+-----------",
     "           188 |        10 |         5",
@@ -441,10 +471,10 @@
    ]
   },
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "kant_shop=# SELECT member_id, name, phone FROM members WHERE member_id = 10;",
+    "shop_demo=# SELECT member_id, name, phone FROM members WHERE member_id = 10;",
     " member_id |  name  | phone",
     "-----------+--------+-------",
     "        10 | 임준서 |",
@@ -459,10 +489,10 @@
    ]
   },
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "kant_shop=# SELECT member_id, name, phone FROM members WHERE member_id = 10;",
+    "shop_demo=# SELECT member_id, name, phone FROM members WHERE member_id = 10;",
     " member_id |  name  |     phone",
     "-----------+--------+---------------",
     "        10 | 임준서 | 010-1111-2222",
@@ -486,20 +516,35 @@
    ]
   }
  ],
- "psql-auto": [
+ "why": [
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "kant_shop=# UPDATE members SET phone = '010-1111-2222' WHERE member_id = 10;",
+    "shop_demo=# SELECT course_id, course_name, fee FROM courses LIMIT 3;",
+    " course_id |   course_name    |  fee",
+    "-----------+------------------+-------",
+    "         1 | 수영 초급 아침반 | 70000",
+    "         2 | 수영 초급 저녁반 | 70000",
+    "         3 | 수영 중급 새벽반 | 80000",
+    "(3 rows)"
+   ]
+  }
+ ],
+ "psql-auto": [
+  {
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
+   "cwd": "~",
+   "out": [
+    "shop_demo=# UPDATE members SET phone = '010-1111-2222' WHERE member_id = 10;",
     "UPDATE 1"
    ]
   },
   {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+   "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
    "cwd": "~",
    "out": [
-    "kant_shop=# SELECT member_id, name, phone FROM members WHERE member_id = 10;",
+    "shop_demo=# SELECT member_id, name, phone FROM members WHERE member_id = 10;",
     " member_id |  name  |     phone",
     "-----------+--------+---------------",
     "        10 | 임준서 | 010-1111-2222",
@@ -530,51 +575,6 @@
     "- couldn't import psycopg 'c' implementation: No module named 'psycopg_c'",
     "- couldn't import psycopg 'binary' implementation: No module named 'psycopg_binary'",
     "- couldn't import psycopg 'python' implementation: libpq library not found"
-   ]
-  }
- ],
- "e-closed": [
-  {
-   "cmd": "uv run main.py",
-   "cwd": "~/sports-app",
-   "out": [
-    "연결 성공: ('kant_shop', 'postgres')",
-    "Traceback (most recent call last):",
-    "  File \"/home/kim/sports-app/main.py\", line 9, in <module>",
-    "    row = conn.execute(\"SELECT COUNT(*) FROM members\").fetchone()",
-    "          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-    "  File \"/home/kim/sports-app/.venv/lib/python3.13/site-packages/psycopg/connection.py\", line 304, in execute",
-    "    raise ex.with_traceback(None)",
-    "psycopg.OperationalError: the connection is closed"
-   ]
-  }
- ],
- "receipt": [
-  {
-   "cmd": "uv run main.py",
-   "cwd": "~/sports-app",
-   "out": [
-    "배서진 회원님의 2026-11 신청 내역",
-    "   70,000원  수영 초급 저녁반",
-    "  100,000원  헬스 근력 중급",
-    "   75,000원  요가 중급",
-    "  160,000원  필라테스 중급",
-    "  405,000원  합계 (4개)"
-   ]
-  }
- ],
- "why": [
-  {
-   "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
-   "cwd": "~",
-   "out": [
-    "kant_shop=# SELECT course_id, course_name, fee FROM courses LIMIT 3;",
-    " course_id |   course_name    |  fee",
-    "-----------+------------------+-------",
-    "         1 | 수영 초급 아침반 | 70000",
-    "         2 | 수영 초급 저녁반 | 70000",
-    "         3 | 수영 중급 새벽반 | 80000",
-    "(3 rows)"
    ]
   }
  ]

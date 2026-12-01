@@ -1,0 +1,24 @@
+before | 김하늘의 프로필 | http://127.0.0.1:3000/index.html | 
+min-index | 김하늘의 프로필 | http://127.0.0.1:3000/index.html | 
+min-about | 김하늘 소개 | http://127.0.0.1:3000/about.html | 
+final-index | 김하늘의 프로필 | http://127.0.0.1:3000/index.html | 
+final-contact | 김하늘의 프로필 | http://127.0.0.1:3000/index.html#contact | 
+final-about | 김하늘 소개 | http://127.0.0.1:3000/about.html | 
+final-about-click | 김하늘의 프로필 | http://127.0.0.1:3000/index.html#contact | 
+final-first | 첫 글 | http://127.0.0.1:3000/blog/first.html | 
+final-first-home | 김하늘의 프로필 | http://127.0.0.1:3000/index.html | 
+img-nat | 김하늘의 프로필 | http://127.0.0.1:3000/nat.html | 
+img-w | 김하늘의 프로필 | http://127.0.0.1:3000/w.html | 
+img-wh | 김하늘의 프로필 | http://127.0.0.1:3000/wh.html | 
+img-fig | 김하늘의 프로필 | http://127.0.0.1:3000/fig.html | 
+err-broken | 김하늘의 프로필 | http://127.0.0.1:3000/broken.html | status 404: http://127.0.0.1:3000/img/me.png / error: Failed to load resource: the server responded with a status of 404 (Not Found)  (http://127.0.0.1:3000/img/me.png)
+err-noalt | 김하늘의 프로필 | http://127.0.0.1:3000/noalt.html | status 404: http://127.0.0.1:3000/img/me.png / error: Failed to load resource: the server responded with a status of 404 (Not Found)  (http://127.0.0.1:3000/img/me.png)
+err-case | 김하늘의 프로필 | http://127.0.0.1:3000/case.html | status 404: http://127.0.0.1:3000/images/Me.png / error: Failed to load resource: the server responded with a status of 404 (Not Found)  (http://127.0.0.1:3000/images/Me.png)
+err-cpath | 김하늘의 프로필 | http://127.0.0.1:3000/cpath.html | error: Failed to load resource: net::ERR_UNKNOWN_URL_SCHEME  (c:/Users/haneul/Pictures/me.png)
+err-space | 김하늘의 프로필 | http://127.0.0.1:3000/space.html | 
+err-space-open | my photo.png (400×400) | http://127.0.0.1:3000/images/my%20photo.png | 
+err-404 | File not found | http://127.0.0.1:3000/abuot.html | status 404: http://127.0.0.1:3000/abuot.html / error: Failed to load resource: the server responded with a status of 404 (Not Found)  (http://127.0.0.1:3000/abuot.html)
+err-noclose | 김하늘의 프로필 | http://127.0.0.1:3000/noclose.html | 
+cafe-index | 카페 하루 | http://127.0.0.1:3000/index.html | 
+cafe-menu | 카페 하루 메뉴 | http://127.0.0.1:3000/menu.html | 
+cafe-location | 카페 하루 오시는 길 | http://127.0.0.1:3000/location.html | 

@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "현재 열린 HTML 파일 브라우저로 열기",
+      "url": "http://127.0.0.1:3000/${relativeFile}",
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}

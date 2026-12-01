@@ -1,8 +1,8 @@
 """Runs every SQL of the SQL 5 deck (40, UNION and JOIN) for real and saves what the student would see in tools/out.json.
     sudo -n dockerd &        (once, in the cloud container)
     uv run --with pyte python tools/demo.py
-Real Docker and the official postgres:18 image, with the class names of 35: container my-pg, password admin1234,
-database kant_shop. The tables are the class sports center (sports, instructors, courses, members, enrollments) from
+Real Docker and the official postgres:18 image, with the class names of 35: container my-pg, password cafe1234,
+database shop_demo. The tables are the class sports center (sports, instructors, courses, members, enrollments) from
 ../sports.sql, the same file 38 to 41 use. psql runs in a pseudo-terminal of 160 columns and every SQL line is typed
 after the prompt shows, so the screen is what a student sees. Nothing here changes a row, so the scenes share one load."""
 import json, os, shutil, subprocess, sys, time
@@ -15,9 +15,9 @@ HOME = "/home/kim"
 ENV = {"HOME": HOME, "NO_COLOR": "1"}
 OUT = {}
 PROMPT = rb"(=# |-# |'# |\(# |=> |: |\$ |# )$"
-RUN = "docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18"
+RUN = "docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18"
 PSQL = "docker exec -it my-pg psql -U postgres"
-KS = PSQL + " -d kant_shop"
+KS = PSQL + " -d shop_demo"
 
 
 def sh(cmd, cwd=HOME):
@@ -69,11 +69,11 @@ else:
     shutil.copy(os.path.join(HERE, "..", "sports.sql"), os.path.join(HOME, "sports.sql"))
     sh(RUN)
     ready()
-    sh(PSQL.replace("-it ", "") + ' -c "CREATE DATABASE kant_shop"')
+    sh(PSQL.replace("-it ", "") + ' -c "CREATE DATABASE shop_demo"')
 
 # ---------- setup: load the class tables ----------
 rec("cp", "docker cp sports.sql my-pg:/tmp/")
-rec("load", PSQL + " -d kant_shop -f /tmp/sports.sql", tty=True)
+rec("load", PSQL + " -d shop_demo -f /tmp/sports.sql", tty=True)
 rec("dt", KS, ["\\dt"])
 
 # ---------- intro ----------

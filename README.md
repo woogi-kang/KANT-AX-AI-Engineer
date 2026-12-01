@@ -1,6 +1,6 @@
-# KANT AX/AI 엔지니어 트랙 · 학습 자료
+# 풀스택 AI/AX 엔지니어 · 학습 자료
 
-KANT AX/AI 엔지니어 트랙의 공식 학습 자료 저장소예요. 터미널, Git, GitHub CLI(gh), 파이썬 프로젝트 도구 uv처럼 개발을 시작할 때 매일 쓰는 도구를 다뤄요. 명령을 칠 때마다 무엇이 바뀌는지 애니메이션 슬라이드로 보여 줘요.
+풀스택 AI/AX 엔지니어 학습 자료 저장소예요. 터미널, Git, GitHub CLI(gh), 파이썬 프로젝트 도구 uv처럼 개발을 시작할 때 매일 쓰는 도구를 다뤄요. 명령을 칠 때마다 무엇이 바뀌는지 애니메이션 슬라이드로 보여 줘요.
 
 ## 커리큘럼
 
@@ -51,7 +51,7 @@ KANT AX/AI 엔지니어 트랙의 공식 학습 자료 저장소예요. 터미�
 | [41 · SQL 6 (서브쿼리)](./41-sql-subquery) | 데&#8288;이&#8288;터&#8288;베&#8288;이&#8288;스 | 괄호 안 SELECT가 먼저 값, 목록, 표가 되게 해서 평균과 비교하고 목록으로 고르고 임시 표로 다시 묶어요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/41-sql-subquery/sql-subquery-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/41-sql-subquery/sql-subquery-slides.pdf) |
 | [42 · SQL 7 (다른 표를 보고 넣고, 고치고, 지우기)](./42-sql-insert-select) | 데&#8288;이&#8288;터&#8288;베&#8288;이&#8288;스 | SELECT로 고른 줄을 INSERT, UPDATE, DELETE에 붙이고 EXISTS로 다른 표에 있는지 물어서 넣고 고치고 지워요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/42-sql-insert-select/sql-insert-select-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/42-sql-insert-select/sql-insert-select-slides.pdf) |
 | [43 · SQL 8 (트랜잭션)](./43-sql-transaction) | 데&#8288;이&#8288;터&#8288;베&#8288;이&#8288;스 | 문장 여러 개를 BEGIN으로 묶고 COMMIT으로 확정하거나 ROLLBACK으로 한꺼번에 되돌려서, 실수한 UPDATE와 DELETE를 살려요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/43-sql-transaction/sql-transaction-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/43-sql-transaction/sql-transaction-slides.pdf) |
-| [44 · 파이썬에서 PostgreSQL 쓰기 (psycopg)](./44-python-postgres) | 데&#8288;이&#8288;터&#8288;베&#8288;이&#8288;스 | 파이썬 프로그램이 psycopg로 kant_shop에 접속해서 강좌 목록을 받아 찍고, %s로 값을 넘겨 수강 신청을 저장해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/44-python-postgres/python-postgres-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/44-python-postgres/python-postgres-slides.pdf) |
+| [44 · 파이썬에서 PostgreSQL 쓰기 (psycopg)](./44-python-postgres) | 데&#8288;이&#8288;터&#8288;베&#8288;이&#8288;스 | 파이썬 프로그램이 psycopg로 shop_demo에 접속해서 강좌 목록을 받아 찍고, %s로 값을 넘겨 수강 신청을 저장해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/44-python-postgres/python-postgres-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/44-python-postgres/python-postgres-slides.pdf) |
 | [45 · NumPy와 pandas 맛보기](./45-numpy-pandas) | 파&#8288;이&#8288;썬 | 한 달 지출 12건을 NumPy 배열과 pandas 표로 옮겨 합계, 고르기, 정렬, 분류별 합계를 한 줄로 구해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/45-numpy-pandas/numpy-pandas-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/45-numpy-pandas/numpy-pandas-slides.pdf) |
 | [46 · 데이터 정리하기 (타이타닉 전처리)](./46-data-cleaning) | 파&#8288;이&#8288;썬 | 타이타닉 승객 891명의 빈칸을 채우고 튀는 값과 겹친 행을 찾아 머신러닝에 넣을 표로 다듬어요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/46-data-cleaning/data-cleaning-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/46-data-cleaning/data-cleaning-slides.pdf) |
 | [47 · 그래프 그리기와 연습 데이터 만들기](./47-plot-data) | 파&#8288;이&#8288;썬 | matplotlib으로 선 그래프와 산점도를 그리고 NumPy 난수로 정답을 아는 연습 데이터를 만들어 저장해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/47-plot-data/plot-data-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/47-plot-data/plot-data-slides.pdf) |
@@ -60,6 +60,13 @@ KANT AX/AI 엔지니어 트랙의 공식 학습 자료 저장소예요. 터미�
 | [50 · 다중 선형 회귀와 ML 기초 정리](./50-multiple-regression) | 파&#8288;이&#8288;썬 | seaborn 산점도와 상관계수 히트맵으로 열을 살펴보고, 입력 열 셋으로 점수를 예측한 뒤 45~50의 머신러닝 기초를 한 장으로 정리해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/50-multiple-regression/multiple-regression-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/50-multiple-regression/multiple-regression-slides.pdf) |
 | [51 · 처음 보는 데이터로 채점하기 (나누기와 스케일링)](./51-train-test-split) | 파&#8288;이&#8288;썬 | train_test_split으로 학습용과 채점용을 나눠 처음 보는 데이터로 채점하고, StandardScaler로 열의 크기를 맞춰 SGD로 세 열을 학습해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/51-train-test-split/train-test-split-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/51-train-test-split/train-test-split-slides.pdf) |
 | [52 · 사진으로 사람 맞히기 (얼굴 데이터와 KNN)](./52-face-knn) | 파&#8288;이&#8288;썬 | 얼굴 사진이 숫자 표라는 것과 거리를 손으로 계산해 보고, 가장 가까운 사진들의 다수결로 사람을 맞히는 KNN을 학습하고 채점해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/52-face-knn/face-knn-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/52-face-knn/face-knn-slides.pdf) |
+| [53 · 합격할 확률 구하기 (로지스틱 회귀)](./53-logistic-regression) | 파&#8288;이&#8288;썬 | 합격과 불합격처럼 보기 중에 고르는 분류를 배우고, 로지스틱 회귀로 새 학생이 합격할 확률을 구해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/53-logistic-regression/logistic-regression-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/53-logistic-regression/logistic-regression-slides.pdf) |
+| [54 · 웹 페이지의 뼈대 (HTML 1)](./54-html-basics) | 웹 | 태그로 제목과 문단을 나누고 doctype, head, body로 뼈대를 세운 뒤, Live Preview와 수업 launch.json으로 Chrome에서 열어 봐요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/54-html-basics/html-basics-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/54-html-basics/html-basics-slides.pdf) |
+| [55 · HTML 2: 글자 태그](./55-html-text) | 웹 | 제목, 문단, 강조, 인용, 코드, 특수 문자 태그로 글마다 무엇인지 알려 주고, 수업 과제인 프로필 페이지를 HTML 태그만으로 채워요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/55-html-text/html-text-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/55-html-text/html-text-slides.pdf) |
+| [56 · HTML 3: 링크와 이미지](./56-html-links-images) | 웹 | a의 href로 다른 페이지와 같은 페이지의 자리로 가고, img로 사진을 넣고, 메뉴로 두 페이지를 이어 프로필 페이지를 완성해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/56-html-links-images/html-links-images-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/56-html-links-images/html-links-images-slides.pdf) |
+| [57 · HTML 4: 목록과 표](./57-html-lists-tables) | 웹 | 프로필 페이지에 할 줄 아는 것은 ul 목록으로, 이번 주 시간표는 table 표로 담고 칸을 합쳐요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/57-html-lists-tables/html-lists-tables-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/57-html-lists-tables/html-lists-tables-slides.pdf) |
+| [58 · HTML 5: 입력 폼](./58-html-forms) | 웹 | form과 input, label, select, textarea, button으로 방문자가 적어 보내는 페이지를 만들고, 보낸 값이 주소에 이름=값 짝으로 실리는 것을 읽어요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/58-html-forms/html-forms-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/58-html-forms/html-forms-slides.pdf) |
+| [59 · HTML 6: 의미 있는 태그로 페이지 완성하기](./59-html-semantic) | 웹 | header, nav, main, section, article, aside, footer로 프로필 페이지를 칸으로 나누고 W3C 검사기로 확인해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/59-html-semantic/html-semantic-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/59-html-semantic/html-semantic-slides.pdf) |
 
 <!-- /curriculum:chapters -->
 
@@ -74,6 +81,7 @@ KANT AX/AI 엔지니어 트랙의 공식 학습 자료 저장소예요. 터미�
 | 제&#8288;목 | 다루는 내용 | 슬&#8288;라&#8288;이&#8288;드 | P&#8288;D&#8288;F |
 | --- | --- | --- | --- |
 | [터미널 환경에 적응하기](./extras/terminal-path-help) | 탐색기와 터미널 맞춰 보기(`cd ..` `cd -` `cd ~`), 위치에 따라 달라지는 명령, `-h`와 `--help`, origin과 main 이름의 관례, git과 uv 도움말 읽기 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/extras/terminal-path-help/terminal-path-help-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/extras/terminal-path-help/terminal-path-help-slides.pdf) |
+| [AI 에이전트 하네스 만들기](./extras/agent-harness) | Claude Code로 보는 규칙 파일(CLAUDE.md, AGENTS.md), 도구와 MCP, 권한과 훅, 검사, 스킬, 서브에이전트. 프롬프트, 컨텍스트, 루프, 그래프로 넓어진 AI 엔지니어링의 흐름 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/extras/agent-harness/agent-harness-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/extras/agent-harness/agent-harness-slides.pdf) |
 
 <!-- /curriculum:extras -->
 
@@ -115,9 +123,9 @@ PDF는 애니메이션이 모두 끝난 화면을 한 장에 한 쪽씩 담았�
 
 | 날&#8288;짜 | 릴리스 노트 | 바뀐 점 |
 | --- | --- | --- |
+| 2026-11-28 | [슬라이드와 PDF에 저작권 안내가 추가되었어요](./updates/2026-11-28-copyright) | 표지 맨 아래 한 줄, 슬라이드 오른쪽 아래 작은 줄, PDF 쪽마다 아래 띠(쪽 번호 포함)가 생겼어요. 할 수 있는 것과 허락이 필요한 것은 NOTICE.md에 있어요 |
 | 2026-11-23 | [챕터마다 슬라이드 PDF를 받을 수 있어요](./updates/2026-11-23-pdf-download) | 커리큘럼 표의 PDF, 챕터 README의 PDF 받기, 슬라이드 아래 막대의 받기 버튼(⤓)으로 PDF를 받아요. 애니메이션이 끝난 화면이 한 장에 한 쪽씩 담겨요 |
 | 2026-11-18 | [어떤 화면에서도 슬라이드를 편하게 볼 수 있어요](./updates/2026-11-18-screen-size) | 화살표와 아래 막대가 마우스를 멈추면 사라져서 슬라이드를 가리지 않아요. 16:10 화면의 띠는 연한 색이 되고, 작은 창과 휴대폰에서는 크게 보는 방법을 알려 줘요 |
-| 2026-11-13 | [코드 복사 버튼이 아이콘으로 깔끔해졌어요](./updates/2026-11-13-copy-icon) | 코드 칸의 "복사" 글자 버튼이 작은 아이콘으로 바뀌었어요. 누르면 체크 표시가 나오고, 짧은 칸에서는 코드를 가리지 않는 자리로 옮겨 가요 |
 
 지난 릴리스 노트는 [전체 목록](./updates)에서 봐요.
 
@@ -179,6 +187,7 @@ PDF는 애니메이션이 모두 끝난 화면을 한 장에 한 쪽씩 담았�
 ├── tools/                        모든 챕터가 같이 쓰는 검사, HTML, PDF 도구와 README 표 만들기
 ├── templates/                    새 챕터 README 틀
 ├── curriculum.json               챕터, 번외, 릴리스 노트 목록 (README 표의 원본)
+├── NOTICE.md                     저작권과 이용 안내, 사용한 오픈 소스
 └── CLAUDE.md                     자료 작성 규칙
 ```
 
@@ -189,3 +198,9 @@ PDF는 애니메이션이 모두 끝난 화면을 한 장에 한 쪽씩 담았�
 - 새 챕터는 맨 뒤 번호로 만들고 `templates/chapter-README.md`를 복사해서 시작해요. 덱은 [CLAUDE.md](./CLAUDE.md)의 "덱 만들기 흐름" 다섯 단계(준비, 내용 틀, 덱 만들기, 배포 전 점검, 배포)를 차례대로 따라요. 장 순서는 그 안의 "챕터 설계 틀"(왜 필요한가부터 실제 상황 예제까지)이에요. 이미 올린 챕터의 번호와 폴더 이름은 바꾸지 않아요.
 - 번외는 `extras/주제` 폴더에 번호 없이 만들고 `curriculum.json`의 `extras`에 한 줄 더해요.
 - 글쓰기와 폴더 규칙은 [CLAUDE.md](./CLAUDE.md)를 따라요.
+
+## 저작권
+
+© 2026 메모리즈(강태욱). All rights reserved.
+
+이 자료는 개인 학습 목적에 한해 볼 수 있어요. 그 밖의 복제, 재배포, 상업적 이용, AI 학습용 수집은 저작권자의 허락이 필요해요. 할 수 있는 것과 사용한 오픈 소스는 [NOTICE.md](./NOTICE.md)에 있어요. 사용 허락은 woogi@memoriz.net으로 문의해 주세요.
