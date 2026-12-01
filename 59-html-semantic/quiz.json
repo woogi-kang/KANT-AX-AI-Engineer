@@ -1,0 +1,255 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "div로만 묶은 페이지에서 읽기 어려운 점은 무엇인가요?",
+          "choices": [
+            "화면이 깨져서 글자가 안 보여요",
+            "닫는 태그가 모두 `</div>`라서 어디가 어디의 끝인지 알기 어려워요",
+            "div는 한 페이지에 하나만 쓸 수 있어요",
+            "Prettier가 div를 지워 버려요"
+          ],
+          "answer": 1,
+          "explain": "div는 칸은 만들어 주지만 이름이 없어요. 끝이 전부 `</div>`라서 파일을 열면 칸의 역할을 알 수 없어요.",
+          "page": 5
+        },
+        {
+          "id": "w2",
+          "q": "화면 낭독기가 태그 이름으로 페이지를 나눠 읽는다는 말은 무슨 뜻인가요?",
+          "choices": [
+            "div로 묶은 페이지와 이름 있는 태그로 묶은 페이지는 읽는 구조가 같아요",
+            "header, nav, main처럼 이름 있는 태그는 banner, navigation, main 같은 칸으로 읽혀요",
+            "글자 크기를 보고 제목을 정해요",
+            "태그 이름은 낭독기에게 아무 정보도 주지 않아요"
+          ],
+          "answer": 1,
+          "explain": "div로만 묶으면 낭독기가 받는 구조에 칸 이름이 없어요. 이름 있는 태그는 banner, navigation, main 같은 칸으로 읽혀서 메뉴나 본문으로 바로 건너뛸 수 있어요.",
+          "page": 6
+        },
+        {
+          "id": "w3",
+          "q": "header, main 같은 태그로 감싸면 Live Preview 화면은 어떻게 되나요?",
+          "choices": [
+            "제목이 커져요",
+            "칸마다 테두리가 생겨요",
+            "화면은 그대로예요",
+            "본문이 오른쪽으로 밀려요"
+          ],
+          "answer": 2,
+          "explain": "칸 태그는 화면을 바꾸지 않아요. 파일 속 태그 이름만 달라지고, 그 이름을 낭독기, 검색 엔진, 다음 챕터의 CSS가 읽어요.",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "part": "블록과 인라인",
+      "questions": [
+        {
+          "id": "b1",
+          "q": "블록 태그의 특징은 무엇인가요?",
+          "choices": [
+            "글자만큼만 자리를 차지해서 앞뒤 글과 같은 줄에 이어져요",
+            "글이 짧아도 한 줄을 통째로 차지하고, 다음 태그는 다음 줄에서 시작해요",
+            "화면에 보이지 않아요",
+            "한 페이지에 하나만 쓸 수 있어요"
+          ],
+          "answer": 1,
+          "explain": "블록은 벽돌처럼 위에서 아래로 쌓여요. `h1`~`h6`, `p`, `ul`, `table`, `div`, `header`, `main`이 모두 블록이에요.",
+          "page": 8
+        },
+        {
+          "id": "b2",
+          "q": "다음 중 인라인 태그만 모은 것은 무엇인가요?",
+          "choices": [
+            "`p`, `div`, `ul`",
+            "`a`, `strong`, `span`",
+            "`h1`, `table`, `form`",
+            "`header`, `nav`, `footer`"
+          ],
+          "answer": 1,
+          "explain": "`a`, `strong`, `em`, `span`, `img`은 글 줄 안에 끼어 들어가는 인라인이에요.",
+          "page": 9
+        },
+        {
+          "id": "b3",
+          "q": "`span`과 `div`의 차이로 맞는 것은 무엇인가요?",
+          "choices": [
+            "`span`은 인라인 상자이고 `div`는 블록 상자예요. 둘 다 뜻은 없어요",
+            "`span`은 제목이고 `div`는 본문이에요",
+            "`span`은 뜻이 있고 `div`는 뜻이 없어요",
+            "`span`은 한 페이지에 하나만 써요"
+          ],
+          "answer": 0,
+          "explain": "둘 다 화면에 표시가 없고 뜻도 없어요. 크기만 달라요. 맞는 이름의 태그가 없을 때만 써요.",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "part": "뜻이 있는 상자",
+      "questions": [
+        {
+          "id": "t2",
+          "q": "`section` 안에 제목(h2 같은)을 붙일 수 없다면 어떤 태그로 바꾸나요?",
+          "choices": [
+            "`aside`",
+            "`div`",
+            "`span`",
+            "`main`"
+          ],
+          "answer": 1,
+          "explain": "section은 제목이 붙는 한 묶음이에요. 제목이 없으면 이름 없는 묶음이니 div가 맞아요.",
+          "page": 15
+        },
+        {
+          "id": "t3",
+          "q": "다른 페이지로 옮겨도 제목과 글이 그대로 말이 되는 일기 한 편은 어떤 태그로 감싸나요?",
+          "choices": [
+            "`aside`",
+            "`footer`",
+            "`section`",
+            "`article`"
+          ],
+          "answer": 3,
+          "explain": "따로 떼어 내도 말이 되면 article, 앞뒤를 봐야 말이 되면 section이에요.",
+          "page": 16
+        },
+        {
+          "id": "t4",
+          "q": "맨 아래 저작권 줄 `© 2026 김하늘`은 어떤 태그에 넣나요?",
+          "choices": [
+            "`footer`, 그리고 `main` 바깥에 둬요",
+            "`footer`, 그리고 `main` 안에 둬요",
+            "`aside`, 그리고 `main` 안에 둬요",
+            "`header`, 그리고 `main` 바깥에 둬요"
+          ],
+          "answer": 0,
+          "explain": "header와 footer는 페이지의 머리와 바닥이라서 main 바깥, body 맨 끝에 둬요.",
+          "page": 18
+        }
+      ]
+    },
+    {
+      "part": "속성",
+      "questions": [
+        {
+          "id": "a1",
+          "q": "`<a href=\"index.html#contact\">`을 누르면 어디로 가나요?",
+          "choices": [
+            "`index.html`의 맨 위로 가요",
+            "`id=\"contact\"`인 태그가 있는 자리로 가요",
+            "`class=\"contact\"`인 모든 태그로 가요",
+            "`contact.html` 파일로 가요"
+          ],
+          "answer": 1,
+          "explain": "주소 끝의 `#contact`가 `id=\"contact\"`인 태그를 찾아가요. id는 한 페이지에 하나뿐인 이름이에요.",
+          "page": 21
+        },
+        {
+          "id": "a2",
+          "q": "`id`와 `class`의 차이로 맞는 것은 무엇인가요?",
+          "choices": [
+            "`id`는 여러 태그가 같이 쓰고, `class`는 페이지에 하나만 써요",
+            "`id`는 페이지에 하나만 쓰고, `class`는 여러 태그가 같이 쓸 수 있어요",
+            "둘 다 페이지에 하나만 쓸 수 있어요",
+            "`class`를 붙이면 화면이 바로 바뀌어요"
+          ],
+          "answer": 1,
+          "explain": "class는 다음 챕터 CSS가 읽는 이름이에요. class만 붙이면 화면은 그대로예요.",
+          "page": 22
+        },
+        {
+          "id": "a3",
+          "q": "`<a title=\"...\">`의 title 속성과 head의 `<title>` 태그는 어떻게 다른가요?",
+          "choices": [
+            "둘은 같은 것이에요",
+            "속성은 탭 이름이 되고 태그는 말풍선이 돼요",
+            "속성은 마우스를 올리면 뜨는 말풍선이고, head의 태그는 브라우저 탭 이름이에요",
+            "속성은 검색 엔진만 읽어요"
+          ],
+          "answer": 2,
+          "explain": "이름만 같고 다른 거예요. 말풍선은 마우스가 있을 때만 떠서 휴대폰에서는 안 보이니 꼭 필요한 내용은 화면 글자로 적어요.",
+          "page": 24
+        }
+      ]
+    },
+    {
+      "part": "검사기와 오류",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`main`을 두 번 썼을 때 검사기가 알려 주는 것은 무엇인가요?",
+          "choices": [
+            "Info 한 줄이고 고치지 않아도 돼요",
+            "Warning이고 살펴보면 돼요",
+            "Error이고 `A document must not include more than one visible “main” element.`예요",
+            "아무것도 안 알려 줘요"
+          ],
+          "answer": 2,
+          "explain": "main은 한 페이지에 하나예요. 나누고 싶으면 main 하나 안에서 section으로 나눠요.",
+          "page": 26
+        },
+        {
+          "id": "e2",
+          "q": "`<section id=\"contact\">`를 두 번 쓰면 어떻게 고치나요?",
+          "choices": [
+            "두 번째 칸에는 `id=\"github\"`처럼 다른 이름을 붙여요",
+            "두 번째 칸의 id를 `contact`로 그대로 두고 class를 붙여요",
+            "첫 번째 section을 지워요",
+            "id를 모두 `Contact`로 바꿔요"
+          ],
+          "answer": 0,
+          "explain": "`Duplicate ID “contact”.` Error예요. id는 페이지에 하나뿐인 이름이니 칸마다 다른 이름을 줘요.",
+          "page": 27
+        },
+        {
+          "id": "e3",
+          "q": "`<p>` 안에 `<div>`를 넣으면 어떻게 되나요?",
+          "choices": [
+            "브라우저가 p를 둘로 쪼개서 읽고, 검사기는 `No “p” element in scope` Error를 내요",
+            "아무 문제 없이 잘 보여요",
+            "div가 자동으로 span으로 바뀌어요",
+            "화면에 아무것도 안 나와요"
+          ],
+          "answer": 0,
+          "explain": "글 블록 p 안에는 인라인(span, strong, a)만 넣어요. div 자리에 span을 쓰면 고쳐져요. Prettier도 `Unexpected closing tag \"p\"`로 정리를 멈춰요.",
+          "page": 29
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "프로필 페이지의 맨 위 `div`(메뉴, 제목, 인사말)를 이름 있는 태그로 바꿀 때, 메뉴 `ul`을 감싸는 태그와 그 바깥 태그는 무엇인가요?",
+          "choices": [
+            "`nav` 안에 `ul`, 바깥은 `header`",
+            "`aside` 안에 `ul`, 바깥은 `main`",
+            "`section` 안에 `ul`, 바깥은 `footer`",
+            "`header` 안에 `ul`, 바깥은 `nav`"
+          ],
+          "answer": 0,
+          "explain": "메뉴 묶음은 nav, 페이지 맨 위의 이름과 인사말까지 담는 칸은 header예요. nav는 header 안에 자주 넣어요.",
+          "page": 31
+        },
+        {
+          "id": "r2",
+          "q": "카페 하루 첫 페이지에서 메뉴 하나하나(라떼, 아메리카노)는 어떤 태그로 감싸나요?",
+          "choices": [
+            "`header`",
+            "`article`",
+            "`footer`",
+            "`main`"
+          ],
+          "answer": 1,
+          "explain": "메뉴 하나하나는 떼어 내도 말이 되니 article이에요. 주소와 전화번호는 footer에 둬요.",
+          "page": 34
+        }
+      ]
+    }
+  ]
+}
