@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/59-html-semantic/html-semantic-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/59-html-semantic/html-semantic-slides.pdf) | [58 · HTML 5: 입력 폼](../58-html-forms) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/59-html-semantic/html-semantic-slides.html) · [PDF 받기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/59-html-semantic/html-semantic-slides.pdf) | [58 · HTML 5: 입력 폼](../58-html-forms) | [60 · CSS 1: 글자와 색](../60-css-basics) |
 
 <!-- /curriculum:top -->
 
@@ -188,6 +188,6 @@ node ../tools/export.js slides html-semantic-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 58 · HTML 5: 입력 폼](../58-html-forms) · [커리큘럼](../README.md)
+[← 이전: 58 · HTML 5: 입력 폼](../58-html-forms) · [커리큘럼](../README.md) · [다음: 60 · CSS 1: 글자와 색 →](../60-css-basics)
 
 <!-- /curriculum:nav -->

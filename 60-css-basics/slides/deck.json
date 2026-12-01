@@ -1,0 +1,101 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-01T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "CSS로 글자와 색 입히기 (CSS 1)",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "big",
+    "smallest",
+    "anatomy",
+    "link",
+    "style-file",
+    "ways",
+    "sel-tag",
+    "why-class",
+    "sel-class",
+    "sel-id",
+    "sel-group",
+    "sel-table",
+    "size-color",
+    "weight",
+    "family",
+    "align-line",
+    "deco",
+    "colors3",
+    "hex",
+    "bg",
+    "picker",
+    "later",
+    "specificity",
+    "inherit",
+    "e-semicolon",
+    "e-dot",
+    "e-404",
+    "trouble",
+    "x-profile",
+    "x-profile-css",
+    "x-cafe",
+    "x-devtools",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "CSS 붙이기",
+      "start": "link"
+    },
+    "p3": {
+      "description": "선택자",
+      "start": "sel-tag"
+    },
+    "p4": {
+      "description": "글자 꾸미기",
+      "start": "size-color"
+    },
+    "p5": {
+      "description": "색",
+      "start": "colors3"
+    },
+    "p6": {
+      "description": "겹칠 때",
+      "start": "later"
+    },
+    "p7": {
+      "description": "오류와 함정",
+      "start": "e-semicolon"
+    },
+    "p8": {
+      "description": "실제 상황",
+      "start": "x-profile"
+    },
+    "recap": {
+      "description": "정리",
+      "start": "recap"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
