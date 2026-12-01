@@ -504,7 +504,7 @@ NL, NLBG = "#A23B72", "#F7E6EF"      # NULL (모름)
 PROMPT_RE = re.compile(r"^([a-z0-9_]+)(=#|-#|\(#|'#|=>) ?(.*)$")
 ERR_RE = re.compile(r"^(ERROR|DETAIL|HINT|LINE \d+:|FATAL|psql: error)")
 P_HOME = "~"
-PS = "kant_shop=#"
+PS = "shop_demo=#"
 
 
 def psql_rows(lines, marks=None):
@@ -819,7 +819,7 @@ def leader_h(x1, x2, y, color, order=None, attrs=""):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "KANT AX/AI 엔지니어 트랙 · 41"),
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 41"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">SQL 6</h1>',
        p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "쿼리 안에 쿼리 넣기<br>(서브쿼리)"),
        p("position:absolute;left:128px;top:680px;width:700px;font-size:30px;line-height:1.5;color:#BFC6D4", "괄호 안 SELECT가 먼저 값이 되고,<br>바깥 SELECT가 그 값을 써요")]
@@ -926,16 +926,16 @@ W("shapes", o, "서브쿼리 결과의 모양은 세 가지예요. 모양에 따
 o = frame("min", "들어가기", "평균보다 비싼 강좌를 쿼리 한 번에 골라요", INK)
 L = P("min")
 t = PT(L, 96, 214, size=32, w=1728, lh=1.5, tid="t-min", maxb=900)
-a1 = li(t, "kant_shop(# )")
+a1 = li(t, "shop_demo(# )")
 ai = li(t, "SELECT AVG")
 t.band(ai, None, 1, BAND_IN)
 o.append(t.html())
 o += tag(t, ai, "안쪽 쿼리: 평균 97857.14…를 먼저 구해요", OR, 1, gap=60)
-o.append(rbox(t, ai, "kant_shop(#", 2, "#9DC1E6", j=a1))
+o.append(rbox(t, ai, "shop_demo(#", 2, "#9DC1E6", j=a1))
 o += tag(t, a1, "괄호가 열려 있는 동안 (# 로 바뀌어요", GRAY, 2, gap=60)
 o += tag(t, li(t, "(6 rows)"), "옮겨 적은 숫자 없이 같은 6개", GR, 3, gap=40)
 o.append(caption("안쪽 SELECT는 끝에 ;를 붙이지 않아요. 문장 끝 ;는 바깥 쿼리 끝에 하나만 써요.", t.y + t.h + 36, 4, size=29))
-W("min", o, "가장 작은 서브쿼리예요. 오늘 수업에서 친 코드 그대로예요. WHERE fee 뒤에 괄호를 열고, 그 안에 SELECT AVG(fee) FROM courses를 적고, 괄호를 닫았어요. 색칠한 줄이 안쪽 쿼리예요. 괄호를 연 동안에는 psql 앞 표시가 kant_shop(#로 바뀌어요. 괄호가 아직 안 닫혔다는 뜻이에요. 결과는 앞 장에서 숫자를 옮겨 적었을 때와 같은 6개예요. 안쪽 SELECT 끝에는 세미콜론을 붙이지 않아요. 세미콜론은 문장 전체가 끝났다는 표시라서 바깥 쿼리 끝에 하나만 써요." + REAL)
+W("min", o, "가장 작은 서브쿼리예요. 오늘 수업에서 친 코드 그대로예요. WHERE fee 뒤에 괄호를 열고, 그 안에 SELECT AVG(fee) FROM courses를 적고, 괄호를 닫았어요. 색칠한 줄이 안쪽 쿼리예요. 괄호를 연 동안에는 psql 앞 표시가 shop_demo(#로 바뀌어요. 괄호가 아직 안 닫혔다는 뜻이에요. 결과는 앞 장에서 숫자를 옮겨 적었을 때와 같은 6개예요. 안쪽 SELECT 끝에는 세미콜론을 붙이지 않아요. 세미콜론은 문장 전체가 끝났다는 표시라서 바깥 쿼리 끝에 하나만 써요." + REAL)
 
 
 # =====================================================================
@@ -985,7 +985,7 @@ W("w-sport", o, "안쪽 쿼리에도 WHERE를 붙일 수 있어요. 수영 강�
 o = frame("w-auto", EB1, "강좌가 늘면 서브쿼리는 새 평균으로 다시 계산해요", C1)
 L = P("w-auto")
 o.append(p(f"position:absolute;left:96px;top:212px;font-size:26px;font-weight:700;color:{GRAY}", "새 강좌를 넣었어요"))
-ins_ = next(l for l in L if l.startswith("kant_shop=# INSERT"))[len("kant_shop=# "):]
+ins_ = next(l for l in L if l.startswith("shop_demo=# INSERT"))[len("shop_demo=# "):]
 o.append(p(f"position:absolute;left:96px;top:256px;font-family:{MONO};font-size:24px;font-weight:700;color:{INK};white-space:nowrap", e(ins_)))
 avg_new = L[next(i for i, l in enumerate(L) if "ROUND(AVG" in l) + 3].strip()
 o.append(p(f"position:absolute;left:96px;top:306px;font-size:26px;color:{SUB}", f"평균 수강료가 97857.14에서 {kw(avg_new, IN_C)}로 올라갔어요.", bi("rise", 1)))
@@ -1106,7 +1106,7 @@ W("i-notin", o, "NOT IN은 목록에 없는 사람을 골라요. 안쪽 쿼리�
 # ---------- i-join: the same with JOIN ----------
 o = frame("i-join", EB2, "JOIN으로 써도 같은 두 사람이 나와요", C2)
 LI = P("i-in")
-LI = LI[LI.index("kant_shop=# SELECT name, phone"):]
+LI = LI[LI.index("shop_demo=# SELECT name, phone"):]
 LJ = P("i-join")
 o.append(p(f"position:absolute;left:96px;top:212px;font-size:28px;font-weight:700;color:{C2}", "IN 서브쿼리 (2파트)"))
 o.append(p(f"position:absolute;left:972px;top:212px;font-size:28px;font-weight:700;color:{GRAY}", "JOIN (40)"))
@@ -1414,13 +1414,13 @@ o.append(t1.html())
 e1 = li(t1, "ERROR")
 o.append(under(t1, e1, 'syntax error at or near "SELECT"', 1, RED))
 wait = len(t1.rows) - 1
-o += tag(t1, wait, "괄호를 안 닫아서 아직 기다려요", OR, 2, at=t1.tx + t1.sw("kant_shop(# ") + 10, gap=50)
+o += tag(t1, wait, "괄호를 안 닫아서 아직 기다려요", OR, 2, at=t1.tx + t1.sw("shop_demo(# ") + 10, gap=50)
 t2 = PT(L2, 96, t1.y + t1.h + 40, size=24, w=1728, lh=1.5, tid="t-xp2", maxb=990)
 o.append(t2.html())
 e2 = li(t2, "ERROR")
 o.append(under(t2, e2, 'missing FROM-clause entry for table "paid"', 3, RED))
 o += tag(t2, len(t2.rows) - 1, "FROM 줄의 닫는 괄호 뒤에 AS paid가 없어요", RED, 3, gap=60)
-W("x-paren", o, "위 화면은 괄호 실수 두 가지예요. 첫 줄은 fee > 뒤에 괄호 없이 SELECT를 바로 적었어요. PostgreSQL은 비교 기호 뒤에 SELECT라는 단어가 오면 문법 오류로 봐요. LINE 줄의 꺾쇠가 SELECT를 가리켜요. 두 번째 줄은 괄호를 열기만 하고 안 닫았어요. 세미콜론을 쳐도 앞 표시가 kant_shop(#로 남아서 계속 기다려요. 닫는 괄호와 세미콜론을 마저 치면 돼요. 아래 화면은 FROM 서브쿼리에 AS paid를 안 붙이고 paid.member_id로 불렀어요. paid라는 이름이 어디에도 없어서 그런 표를 못 찾는다고 나와요. 닫는 괄호 뒤에 AS paid를 붙여요." + REAL)
+W("x-paren", o, "위 화면은 괄호 실수 두 가지예요. 첫 줄은 fee > 뒤에 괄호 없이 SELECT를 바로 적었어요. PostgreSQL은 비교 기호 뒤에 SELECT라는 단어가 오면 문법 오류로 봐요. LINE 줄의 꺾쇠가 SELECT를 가리켜요. 두 번째 줄은 괄호를 열기만 하고 안 닫았어요. 세미콜론을 쳐도 앞 표시가 shop_demo(#로 남아서 계속 기다려요. 닫는 괄호와 세미콜론을 마저 치면 돼요. 아래 화면은 FROM 서브쿼리에 AS paid를 안 붙이고 paid.member_id로 불렀어요. paid라는 이름이 어디에도 없어서 그런 표를 못 찾는다고 나와요. 닫는 괄호 뒤에 AS paid를 붙여요." + REAL)
 
 # ---------- real case 1: seats left ----------
 o = frame("r-seat", EB6, "실제 상황 1 · 11월 강좌마다 남은 자리를 계산해요", C6)
