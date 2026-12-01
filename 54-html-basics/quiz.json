@@ -1,0 +1,242 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "같은 글자 `김하늘`에 `<h1>`과 `</h1>`을 붙이면 브라우저는 무엇을 하나요?",
+          "choices": [
+            "태그 글자까지 그대로 보여 줘요",
+            "태그를 읽고 크고 굵은 제목으로 보여 줘요",
+            "글자를 지워요"
+          ],
+          "answer": 1,
+          "explain": "메모 파일은 적은 글자를 그대로 보여 줄 뿐이에요. 태그를 붙이면 브라우저가 태그를 읽고 어디가 제목이고 어디가 문단인지 알아요.",
+          "page": 3
+        },
+        {
+          "id": "w2",
+          "q": "Live Preview는 31에서 배운 것 중 무엇과 같은 일을 하나요?",
+          "choices": [
+            "nginx처럼 폴더에 있는 파일을 그대로 보내는 웹 서버예요",
+            "Docker 이미지를 만들어요",
+            "데이터베이스에 접속해요"
+          ],
+          "answer": 0,
+          "explain": "VS Code에서 저장하면 폴더에 파일이 남고, Live Preview 서버(`127.0.0.1:3000`)가 그 파일을 브라우저에 보내요.",
+          "page": 4
+        },
+        {
+          "id": "w3",
+          "q": "`<h1>안녕하세요</h1>`에서 `</h1>`은 무엇인가요?",
+          "choices": [
+            "여는 태그",
+            "속성",
+            "빈 요소",
+            "닫는 태그"
+          ],
+          "answer": 3,
+          "explain": "꺾쇠 안에 `/`가 붙은 것이 닫는 태그예요. 여는 태그부터 닫는 태그까지 한 덩어리를 요소라고 불러요.",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "part": "도구 준비",
+      "questions": [
+        {
+          "id": "t1",
+          "q": "수업에서 VS Code에 설치하는 확장 두 개는 무엇인가요?",
+          "choices": [
+            "Live Preview(Microsoft)와 Prettier - Code formatter",
+            "Docker와 Python",
+            "GitLens와 Live Share"
+          ],
+          "answer": 0,
+          "explain": "Live Preview는 브라우저로 보여 줄 서버를 켜고, Prettier는 저장할 때 코드를 가지런히 정리해요. 비슷한 이름이 많아서 만든 곳을 꼭 확인해요.",
+          "page": 7
+        },
+        {
+          "id": "t2",
+          "q": "저장할 때 Prettier가 정리하게 하려면 설정에서 무엇을 바꾸나요?",
+          "choices": [
+            "`Editor: Format On Save`를 켜고 `Editor: Default Formatter`를 Prettier로 골라요",
+            "`launch.json`을 고쳐요",
+            "파일 이름을 `index.html`로 바꿔요"
+          ],
+          "answer": 0,
+          "explain": "설정 두 개를 바꾸면 `settings.json`에 `editor.formatOnSave`와 `editor.defaultFormatter`가 남아요. 이 파일을 직접 고칠 필요는 없어요.",
+          "page": 9
+        },
+        {
+          "id": "t3",
+          "q": "`launch.json`의 `url`이 `http://127.0.0.1:3000/${relativeFile}`이에요. `about.html`을 연 채로 F5를 누르면 어떤 주소가 열리나요?",
+          "choices": [
+            "`http://127.0.0.1:3000/index.html`",
+            "`http://127.0.0.1:3000/about.html`",
+            "`http://127.0.0.1:3000/${relativeFile}`"
+          ],
+          "answer": 1,
+          "explain": "`${relativeFile}`은 F5를 누르는 순간 지금 연 파일 이름으로 바뀌어요. 그래서 `about.html`을 열고 누르면 `about.html`이 열려요.",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "part": "HTML 뼈대",
+      "questions": [
+        {
+          "id": "h1",
+          "q": "`<meta charset=\"UTF-8\" />`에서 `charset`은 무엇인가요?",
+          "choices": [
+            "태그 이름",
+            "속성 이름이고, 값은 `UTF-8`이에요",
+            "닫는 태그",
+            "주석"
+          ],
+          "answer": 1,
+          "explain": "속성은 `이름=\"값\"` 모양이에요. `charset`은 파일의 글자를 어떤 방식으로 읽을지 알려 줘요. 내용이 없는 빈 요소라서 닫는 태그가 없어요.",
+          "page": 17
+        },
+        {
+          "id": "h2",
+          "q": "`<head>` 안의 `<title>김하늘의 프로필</title>`은 어디에 나오나요?",
+          "choices": [
+            "화면 맨 위의 큰 제목",
+            "브라우저 탭 이름",
+            "화면에 나오지 않아요"
+          ],
+          "answer": 1,
+          "explain": "`head` 안의 내용은 화면 본문 대신 탭 이름과 브라우저 설정에 쓰여요. 화면에 나오는 내용은 `body`에 적어요.",
+          "page": 20
+        },
+        {
+          "id": "h3",
+          "q": "`<!-- 자기소개 -->`는 브라우저에서 어떻게 보이나요?",
+          "choices": [
+            "굵은 글자로 보여요",
+            "작은 글자로 보여요",
+            "화면에 나오지 않아요"
+          ],
+          "answer": 2,
+          "explain": "주석은 나를 위한 메모예요. 브라우저는 읽고 지나가서 화면에 아무것도 보이지 않아요.",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "part": "앞에서 배운 것과 비교",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "28의 파이썬과 비교해서, `<body>` 안의 `<h1>`을 들여 쓰지 않으면 어떻게 되나요?",
+          "choices": [
+            "`IndentationError`가 나요",
+            "오류 없이 제대로 그려요",
+            "화면이 비어요"
+          ],
+          "answer": 1,
+          "explain": "파이썬은 들여쓰기가 문법이라 틀리면 `IndentationError`가 나요. HTML은 여는 태그와 닫는 태그가 상자를 정해서, 들여쓰기는 사람이 읽기 좋게 하려는 거예요.",
+          "page": 26
+        },
+        {
+          "id": "c2",
+          "q": "`launch.json`의 `{ }`로 키와 값을 짝짓는 모양은 파이썬의 무엇과 같은가요?",
+          "choices": [
+            "튜플",
+            "집합",
+            "딕셔너리",
+            "함수"
+          ],
+          "answer": 2,
+          "explain": "중괄호 안에 키와 값을 짝짓는 모양이 15의 딕셔너리와 같아요. 대괄호 `[ ]`는 13의 리스트와 같아요.",
+          "page": 27
+        },
+        {
+          "id": "c3",
+          "q": "31의 `localhost:8080`과 Live Preview의 `127.0.0.1:3000`은 무엇이 같나요?",
+          "choices": [
+            "둘 다 내 컴퓨터를 가리켜요",
+            "둘 다 인터넷의 다른 컴퓨터를 가리켜요",
+            "둘 다 Docker로만 켤 수 있어요"
+          ],
+          "answer": 0,
+          "explain": "`localhost`와 `127.0.0.1`은 둘 다 내 컴퓨터예요. 둘 다 폴더의 파일을 그대로 보내는 웹 서버라서 브라우저 입장에서는 하는 일이 같아요.",
+          "page": 28
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`<head>`에서 `meta charset` 줄을 빠뜨렸더니 한글이 깨졌어요. 오류 메시지는 어떻게 나오나요?",
+          "choices": [
+            "`SyntaxError`가 나와요",
+            "`ModuleNotFoundError`가 나와요",
+            "오류 메시지 없이 글자만 깨져요"
+          ],
+          "answer": 2,
+          "explain": "브라우저가 글자를 어떤 방식으로 읽을지 몰라서 다른 방식으로 읽어요. `head` 맨 위에 `<meta charset=\"UTF-8\" />`가 있는지 먼저 확인해요.",
+          "page": 29
+        },
+        {
+          "id": "e2",
+          "q": "`<h1>김하늘`처럼 `</h1>`을 빠뜨리면 어떻게 되나요?",
+          "choices": [
+            "오류 없이 아래 문단까지 `h1` 안에 들어가서 크고 굵게 나와요",
+            "페이지가 열리지 않아요",
+            "`h1`이 문단으로 바뀌어요"
+          ],
+          "answer": 0,
+          "explain": "HTML은 오류를 보여 주지 않아요. F12 개발자 도구로 열어 보면 `p`가 `h1` 상자 안에 들어가 있어요.",
+          "page": 30
+        },
+        {
+          "id": "e3",
+          "q": "Show Preview를 누르기 전에 F5를 눌렀더니 `ERR_CONNECTION_REFUSED`가 나왔어요. 무엇이 문제인가요?",
+          "choices": [
+            "3000번에서 기다리는 서버가 아직 없어요",
+            "`index.html`이 없어요",
+            "Chrome이 설치되지 않았어요",
+            "Prettier가 꺼져 있어요"
+          ],
+          "answer": 0,
+          "explain": "`launch.json`은 Chrome을 열어 줄 뿐 서버를 켜 주지 않아요. Show Preview로 서버를 켜고, Chrome 창을 닫은 뒤 다시 F5를 눌러요.",
+          "page": 32
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "`index.html`에 `!` + `Tab`으로 뼈대를 만든 뒤 수업에서 고치는 세 가지는 무엇인가요?",
+          "choices": [
+            "`lang`을 `ko`로, `title`을 바꾸고, `viewport` 줄을 지워요",
+            "`doctype`을 지우고 `body`를 비워요",
+            "파일 이름을 바꿔요"
+          ],
+          "answer": 0,
+          "explain": "`!` + `Tab`은 Emmet이 만들어 주는 기본 뼈대예요. `lang=\"en\"`을 `ko`로, `Document`를 페이지 제목으로 바꾸고, 오늘은 쓰지 않는 `viewport` 줄은 지워요.",
+          "page": 35
+        },
+        {
+          "id": "s2",
+          "q": "새 폴더 `cafe-site`에서 F5로 열 때 `launch.json`을 어떻게 준비하면 쉬운가요?",
+          "choices": [
+            "처음부터 다시 외워서 만들어요",
+            "`profile` 폴더의 `.vscode` 폴더를 통째로 복사해 넣어요",
+            "필요 없어요"
+          ],
+          "answer": 1,
+          "explain": "폴더마다 `.vscode` 폴더가 있어야 F5가 그 폴더의 파일을 열어요. 31의 `cafe` 폴더와 헷갈리지 않게 폴더 이름은 `cafe-site`로 해요.",
+          "page": 36
+        }
+      ]
+    }
+  ]
+}
