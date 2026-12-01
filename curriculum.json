@@ -177,7 +177,10 @@
      "commands": "`<form action=\"thanks.html\">` `<input type=\"text\" name=\"nickname\" />` `<label for=\"email\">` `required`", "slides": "html-forms-slides.html"},
     {"dir": "59-html-semantic", "title": "HTML 6: 의미 있는 태그로 페이지 완성하기", "track": "웹",
      "goal": "header, nav, main, section, article, aside, footer로 프로필 페이지를 칸으로 나누고 W3C 검사기로 확인해요",
-     "commands": "`<header>` `<nav>` `<main>` `<section>` `<article>` `<aside>` `<footer>` `id=\"contact\"`", "slides": "html-semantic-slides.html"}
+     "commands": "`<header>` `<nav>` `<main>` `<section>` `<article>` `<aside>` `<footer>` `id=\"contact\"`", "slides": "html-semantic-slides.html"},
+    {"dir": "60-css-basics", "title": "CSS 1: 글자와 색", "track": "웹",
+     "goal": "style.css를 붙이고 태그, 클래스, 아이디 선택자로 글자 크기, 굵기, 글꼴, 색을 바꿔요",
+     "commands": "`<link rel=\"stylesheet\">` `color` `font-size` `font-weight` `font-family` `text-align` `background-color`", "slides": "css-basics-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],

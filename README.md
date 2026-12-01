@@ -67,6 +67,7 @@
 | [57 · HTML 4: 목록과 표](./57-html-lists-tables) | 웹 | 프로필 페이지에 할 줄 아는 것은 ul 목록으로, 이번 주 시간표는 table 표로 담고 칸을 합쳐요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/57-html-lists-tables/html-lists-tables-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/57-html-lists-tables/html-lists-tables-slides.pdf) |
 | [58 · HTML 5: 입력 폼](./58-html-forms) | 웹 | form과 input, label, select, textarea, button으로 방문자가 적어 보내는 페이지를 만들고, 보낸 값이 주소에 이름=값 짝으로 실리는 것을 읽어요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/58-html-forms/html-forms-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/58-html-forms/html-forms-slides.pdf) |
 | [59 · HTML 6: 의미 있는 태그로 페이지 완성하기](./59-html-semantic) | 웹 | header, nav, main, section, article, aside, footer로 프로필 페이지를 칸으로 나누고 W3C 검사기로 확인해요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/59-html-semantic/html-semantic-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/59-html-semantic/html-semantic-slides.pdf) |
+| [60 · CSS 1: 글자와 색](./60-css-basics) | 웹 | style.css를 붙이고 태그, 클래스, 아이디 선택자로 글자 크기, 굵기, 글꼴, 색을 바꿔요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/60-css-basics/css-basics-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/60-css-basics/css-basics-slides.pdf) |
 
 <!-- /curriculum:chapters -->
 

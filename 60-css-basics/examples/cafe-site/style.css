@@ -1,0 +1,23 @@
+body {
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.7;
+}
+
+h1 {
+  color: #6b4423;
+}
+
+.menu-name {
+  color: #6b4423;
+  font-size: 26px;
+}
+
+.price {
+  color: #c2410c;
+  font-weight: 700;
+}
+
+footer {
+  color: #6a7180;
+  text-align: center;
+}

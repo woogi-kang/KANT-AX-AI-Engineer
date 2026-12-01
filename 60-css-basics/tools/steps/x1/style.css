@@ -1,0 +1,21 @@
+body {
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.7;
+}
+
+h1 {
+  font-size: 44px;
+}
+
+.hello {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 30px;
+}
+
+footer {
+  text-align: center;
+}
