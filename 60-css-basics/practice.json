@@ -1,0 +1,103 @@
+{
+  "v": 1,
+  "kind": "html",
+  "source": "수업 덱의 코드를 브라우저 안에서 바로 고쳐 보는 칸이에요",
+  "cells": [
+    {
+      "id": "c60a",
+      "page": 5,
+      "part": "1. 규칙 쓰기",
+      "title": "한 줄이면 제목 색이 바뀌어요",
+      "goal": "red를 blue로 바꿔 보세요.",
+      "code": "<style>\n  h1 {\n    color: red;\n  }\n</style>\n<h1>김하늘의 프로필</h1>\n<p>안녕하세요.</p>\n"
+    },
+    {
+      "id": "c60b",
+      "page": 6,
+      "part": "1. 규칙 쓰기",
+      "title": "선택자, 속성, 값",
+      "goal": "p를 h1로 바꿔 보세요. 규칙을 거는 곳이 달라져요.",
+      "code": "<style>\n  p {\n    color: #2459c9;\n    font-size: 24px;\n  }\n</style>\n<h1>제목</h1>\n<p>이 문단만 파랗고 커요.</p>\n<p>이 문단도 같아요.</p>\n"
+    },
+    {
+      "id": "c60c",
+      "page": 12,
+      "part": "2. 선택자",
+      "title": "class 선택자",
+      "goal": "price 앞의 점을 지워 보세요. 규칙이 조용히 사라져요.",
+      "code": "<style>\n  .price {\n    color: crimson;\n    font-weight: 700;\n  }\n</style>\n<p>라떼 <span class=\"price\">4,500원</span></p>\n<p>아메리카노 <span class=\"price\">3,500원</span></p>\n"
+    },
+    {
+      "id": "c60d",
+      "page": 13,
+      "part": "2. 선택자",
+      "title": "id 선택자",
+      "goal": "id 규칙은 # 으로 시작해요.",
+      "code": "<style>\n  #hello {\n    background-color: #fff3c4;\n  }\n</style>\n<p id=\"hello\">하나뿐인 id로 골랐어요.</p>\n<p>이 문단은 그대로예요.</p>\n"
+    },
+    {
+      "id": "c60e",
+      "page": 14,
+      "part": "2. 선택자",
+      "title": "묶어서 고르기와 안쪽 고르기",
+      "goal": "쉼표는 둘 다, 띄어쓰기는 안쪽을 골라요.",
+      "code": "<style>\n  h1, h2 {\n    color: darkgreen;\n  }\n  nav a {\n    color: purple;\n  }\n</style>\n<h1>제목</h1>\n<h2>부제목</h2>\n<nav><a href=\"#\">메뉴 링크</a></nav>\n<p><a href=\"#\">본문 링크는 그대로예요</a></p>\n"
+    },
+    {
+      "id": "c60f",
+      "page": 16,
+      "part": "3. 글자 속성",
+      "title": "color와 font-size",
+      "goal": "px 숫자를 바꿔 보세요.",
+      "code": "<style>\n  h1 {\n    color: #2459c9;\n    font-size: 44px;\n  }\n</style>\n<h1>큰 제목</h1>\n"
+    },
+    {
+      "id": "c60g",
+      "page": 18,
+      "part": "3. 글자 속성",
+      "title": "font-family와 굵기",
+      "goal": "sans-serif를 serif로 바꿔 보세요.",
+      "code": "<style>\n  p {\n    font-family: \"Noto Sans KR\", sans-serif;\n    font-weight: 700;\n    line-height: 1.8;\n  }\n</style>\n<p>글꼴을 목록으로 적어요. 앞의 글꼴이 없으면 다음 것을 써요.</p>\n"
+    },
+    {
+      "id": "c60h",
+      "page": 19,
+      "part": "3. 글자 속성",
+      "title": "text-align과 text-decoration",
+      "goal": "center를 right로, none을 underline으로 바꿔 보세요.",
+      "code": "<style>\n  h1 {\n    text-align: center;\n  }\n  a {\n    text-decoration: none;\n  }\n</style>\n<h1>가운데 제목</h1>\n<a href=\"#\">밑줄이 없는 링크</a>\n"
+    },
+    {
+      "id": "c60i",
+      "page": 21,
+      "part": "4. 색",
+      "title": "같은 색을 세 가지로",
+      "goal": "세 줄이 모두 같은 파랑이에요. 한 줄만 바꿔 보세요.",
+      "code": "<style>\n  .a { color: royalblue; }\n  .b { color: #2459c9; }\n  .c { color: rgb(36, 89, 201); }\n</style>\n<p class=\"a\">이름</p>\n<p class=\"b\">#hex</p>\n<p class=\"c\">rgb()</p>\n"
+    },
+    {
+      "id": "c60j",
+      "page": 25,
+      "part": "5. 겹칠 때",
+      "title": "나중에 쓴 규칙이 이겨요",
+      "goal": "두 규칙의 순서를 바꿔 보세요.",
+      "code": "<style>\n  p { color: red; }\n  p { color: blue; }\n</style>\n<p>이 글은 무슨 색일까요?</p>\n"
+    },
+    {
+      "id": "c60k",
+      "page": 26,
+      "part": "5. 겹칠 때",
+      "title": "id가 class를, class가 태그를 이겨요",
+      "goal": "순서와 상관없이 센 쪽이 이겨요.",
+      "code": "<style>\n  #big { color: green; }\n  .mid { color: orange; }\n  p { color: red; }\n</style>\n<p id=\"big\" class=\"mid\">id가 이겨요.</p>\n<p class=\"mid\">class가 이겨요.</p>\n<p>태그 규칙만 걸려요.</p>\n"
+    },
+    {
+      "id": "c60l",
+      "page": 28,
+      "part": "6. 오류",
+      "title": "세미콜론이 빠지면",
+      "goal": "color 줄 끝에 ; 를 넣어 보세요. 빠지면 다음 줄까지 같이 무시돼요.",
+      "code": "<style>\n  p {\n    color: red\n    font-size: 30px;\n  }\n</style>\n<p>빨간색도 30px도 적용되지 않아요.</p>\n"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "v": 1,
+  "kind": "html",
+  "source": "수업 덱의 코드를 브라우저 안에서 바로 고쳐 보는 칸이에요",
+  "cells": [
+    {
+      "id": "h57a",
+      "page": 4,
+      "part": "1. 목록",
+      "title": "br로 바꾼 줄은 그냥 글이에요",
+      "goal": "br 세 줄을 ul과 li로 바꿔 보세요.",
+      "code": "<p>파이썬<br />SQL<br />HTML</p>\n"
+    },
+    {
+      "id": "h57b",
+      "page": 7,
+      "part": "1. 목록",
+      "title": "ul과 li",
+      "goal": "li를 하나 더 넣어 보세요.",
+      "code": "<ul>\n  <li>파이썬</li>\n  <li>SQL</li>\n  <li>HTML</li>\n</ul>\n"
+    },
+    {
+      "id": "h57c",
+      "page": 8,
+      "part": "1. 목록",
+      "title": "ul을 ol로",
+      "goal": "ul을 ol로 바꾸면 점 대신 번호가 붙어요. 중간에 한 줄 넣으면 번호가 저절로 밀려요.",
+      "code": "<ol>\n  <li>일어나기</li>\n  <li>코딩하기</li>\n  <li>잠자기</li>\n</ol>\n"
+    },
+    {
+      "id": "h57d",
+      "page": 11,
+      "part": "1. 목록",
+      "title": "start와 reversed",
+      "goal": "start 값을 바꿔 보고 reversed를 붙여 보세요.",
+      "code": "<ol start=\"3\">\n  <li>셋째</li>\n  <li>넷째</li>\n</ol>\n<ol reversed>\n  <li>맨 아래가 1</li>\n  <li>가운데가 2</li>\n  <li>맨 위가 3</li>\n</ol>\n"
+    },
+    {
+      "id": "h57e",
+      "page": 13,
+      "part": "1. 목록",
+      "title": "목록 안의 목록",
+      "goal": "li 안에 ul을 하나 더 넣어요.",
+      "code": "<h2>할 줄 아는 것</h2>\n<ul>\n  <li>\n    파이썬\n    <ul>\n      <li>변수</li>\n      <li>함수</li>\n    </ul>\n  </li>\n  <li>SQL</li>\n</ul>\n"
+    },
+    {
+      "id": "h57f",
+      "page": 16,
+      "part": "2. 표",
+      "title": "table, tr, td",
+      "goal": "td를 하나 더 넣어 보세요. 줄마다 칸 수가 같아야 해요.",
+      "code": "<table border=\"1\">\n  <tr>\n    <td>이름</td>\n    <td>점수</td>\n  </tr>\n  <tr>\n    <td>하늘</td>\n    <td>90</td>\n  </tr>\n</table>\n"
+    },
+    {
+      "id": "h57g",
+      "page": 19,
+      "part": "2. 표",
+      "title": "제목 칸 th와 caption",
+      "goal": "th를 td로 바꿔 보세요. 굵은 글씨와 가운데 맞춤이 사라져요.",
+      "code": "<table border=\"1\">\n  <caption>시험 점수</caption>\n  <tr>\n    <th>이름</th>\n    <th>점수</th>\n  </tr>\n  <tr>\n    <td>하늘</td>\n    <td>90</td>\n  </tr>\n</table>\n"
+    },
+    {
+      "id": "h57h",
+      "page": 22,
+      "part": "2. 표",
+      "title": "colspan으로 옆 칸 합치기",
+      "goal": "colspan 값을 바꿔 보세요. 합친 만큼 td를 빼야 해요.",
+      "code": "<table border=\"1\">\n  <tr>\n    <th colspan=\"2\">월요일</th>\n  </tr>\n  <tr>\n    <td>오전</td>\n    <td>오후</td>\n  </tr>\n</table>\n"
+    },
+    {
+      "id": "h57i",
+      "page": 23,
+      "part": "2. 표",
+      "title": "rowspan으로 아래 칸 합치기",
+      "goal": "rowspan을 2에서 3으로 바꿔 보세요. 칸 수가 안 맞아서 모양이 흐트러져요.",
+      "code": "<table border=\"1\">\n  <tr>\n    <td rowspan=\"2\">커피</td>\n    <td>라떼</td>\n  </tr>\n  <tr>\n    <td>아메리카노</td>\n  </tr>\n</table>\n"
+    }
+  ]
+}

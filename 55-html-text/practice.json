@@ -1,0 +1,79 @@
+{
+  "v": 1,
+  "kind": "html",
+  "source": "수업 덱의 코드를 브라우저 안에서 바로 고쳐 보는 칸이에요",
+  "cells": [
+    {
+      "id": "h55a",
+      "page": 4,
+      "part": "1. 제목과 문단",
+      "title": "태그 없이 쓴 글",
+      "goal": "엔터를 쳐도 한 줄로 붙는 것을 봐요. p 태그를 붙여 보세요.",
+      "code": "엔터를 쳐도\n한 줄로 이어져요.\n\n빈 줄을 넣어도 마찬가지예요.\n"
+    },
+    {
+      "id": "h55b",
+      "page": 7,
+      "part": "1. 제목과 문단",
+      "title": "h1부터 h6까지",
+      "goal": "숫자를 바꿔 보세요. 숫자가 작을수록 커요. 크기가 아니라 차례로 골라요.",
+      "code": "<h1>제목 1</h1>\n<h2>제목 2</h2>\n<h3>제목 3</h3>\n<h4>제목 4</h4>\n<h5>제목 5</h5>\n<h6>제목 6</h6>\n<p>글 한 줄</p>\n"
+    },
+    {
+      "id": "h55c",
+      "page": 10,
+      "part": "1. 제목과 문단",
+      "title": "엔터와 여러 칸은 한 칸이 돼요",
+      "goal": "띄어쓰기를 더 늘려 봐도 화면은 같아요.",
+      "code": "<p>엔터를\n치고     띄어쓰기를\n\n여러 번      했어요.</p>\n"
+    },
+    {
+      "id": "h55d",
+      "page": 12,
+      "part": "2. 줄바꿈과 강조",
+      "title": "br과 hr",
+      "goal": "br을 지우면 한 줄로 이어져요. hr은 이야기가 바뀌는 곳에 써요.",
+      "code": "<p>이메일: haneul@example.com<br />깃허브: github.com/haneul</p>\n<hr />\n<p>위 글과 이야기가 바뀌었어요.</p>\n"
+    },
+    {
+      "id": "h55e",
+      "page": 14,
+      "part": "2. 줄바꿈과 강조",
+      "title": "strong과 em",
+      "goal": "strong을 b로, em을 i로 바꿔 보세요. 모양은 같고 뜻이 달라요.",
+      "code": "<p><strong>매일 30분</strong>씩 코딩해요.</p>\n<p>저는 <em>파이썬</em>이 제일 좋아요.</p>\n<p>과제는 <strong>꼭 <em>금요일</em>까지</strong> 내요.</p>\n"
+    },
+    {
+      "id": "h55f",
+      "page": 18,
+      "part": "3. 인용과 코드",
+      "title": "blockquote와 code",
+      "goal": "blockquote 안의 p를 지워 보세요. 따로 떼어 들여쓴 모양은 그대로예요.",
+      "code": "<blockquote>\n  <p>천 리 길도 한 걸음부터.</p>\n</blockquote>\n<p>파이썬 파일은 <code>uv run main.py</code>로 실행해요.</p>\n"
+    },
+    {
+      "id": "h55g",
+      "page": 19,
+      "part": "3. 인용과 코드",
+      "title": "pre는 친 그대로",
+      "goal": "pre를 p로 바꿔 보세요. 줄과 칸이 사라져요.",
+      "code": "<pre>\n이름   점수\n하늘     90\n바다     85\n</pre>\n"
+    },
+    {
+      "id": "h55h",
+      "page": 21,
+      "part": "4. 특수 문자",
+      "title": "글에 쓴 <는 태그로 읽혀요",
+      "goal": "&lt;를 <로 바꿔 보세요. h1이 사라져요.",
+      "code": "<p>큰 제목은 &lt;h1&gt;으로 써요.</p>\n<p>이름:&nbsp;&nbsp;&nbsp;&nbsp;김하늘</p>\n<p>&copy; 2026 김하늘</p>\n"
+    },
+    {
+      "id": "h55i",
+      "page": 29,
+      "part": "5. 실제 상황",
+      "title": "프로필 페이지",
+      "goal": "본문을 나의 소개로 바꿔 보세요.",
+      "code": "<h1>김하늘</h1>\n<p>안녕하세요. <strong>AI 엔지니어</strong>를 꿈꾸는 김하늘이에요.</p>\n<hr />\n<h2>배우고 있는 것</h2>\n<p>파이썬, SQL, 그리고 <em>오늘은</em> HTML을 배워요.</p>\n<h2>좋아하는 말</h2>\n<blockquote>\n  <p>천 리 길도 한 걸음부터.</p>\n</blockquote>\n<h2>연락처</h2>\n<p>이메일: haneul@example.com<br />깃허브: github.com/haneul</p>\n<hr />\n<p>&copy; 2026 김하늘</p>\n"
+    }
+  ]
+}

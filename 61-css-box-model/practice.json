@@ -1,0 +1,79 @@
+{
+  "v": 1,
+  "kind": "html",
+  "source": "수업 덱의 코드를 브라우저 안에서 바로 고쳐 보는 칸이에요",
+  "cells": [
+    {
+      "id": "c61a",
+      "page": 6,
+      "part": "1. 상자 보기",
+      "title": "모든 태그에 테두리 걸기",
+      "goal": "다른 태그를 더 넣어 보세요. 모든 글자가 상자라는 게 보여요.",
+      "code": "<style>\n  * {\n    border: 1px solid red;\n  }\n</style>\n<h1>제목</h1>\n<p>문단도 상자예요.</p>\n"
+    },
+    {
+      "id": "c61b",
+      "page": 10,
+      "part": "2. padding과 margin",
+      "title": "padding은 안쪽, margin은 바깥쪽",
+      "goal": "padding과 margin 숫자를 바꿔 보세요.",
+      "code": "<style>\n  p {\n    border: 2px solid #2459c9;\n    padding: 20px;\n    margin: 30px;\n  }\n</style>\n<p>안쪽 여백은 padding,\n바깥 여백은 margin이에요.</p>\n"
+    },
+    {
+      "id": "c61c",
+      "page": 12,
+      "part": "2. padding과 margin",
+      "title": "값 넷은 시계 방향",
+      "goal": "위 오른쪽 아래 왼쪽 순서예요. 숫자를 바꿔 보세요.",
+      "code": "<style>\n  p {\n    border: 2px solid #1f8a4c;\n    padding: 10px 40px 20px 0;\n  }\n</style>\n<p>위 10, 오른쪽 40, 아래 20, 왼쪽 0이에요.</p>\n"
+    },
+    {
+      "id": "c61d",
+      "page": 15,
+      "part": "3. border",
+      "title": "굵기, 모양, 색을 한 줄에",
+      "goal": "solid를 빼 보세요. 테두리가 안 보여요.",
+      "code": "<style>\n  p {\n    border: 3px solid purple;\n    padding: 12px;\n  }\n</style>\n<p>테두리 한 줄이에요.</p>\n"
+    },
+    {
+      "id": "c61e",
+      "page": 16,
+      "part": "3. border",
+      "title": "border-radius로 둥글게",
+      "goal": "50%를 써 보세요. 정사각형이면 동그라미가 돼요.",
+      "code": "<style>\n  div {\n    width: 120px;\n    height: 120px;\n    background: #dbe7ff;\n    border: 3px solid #2459c9;\n    border-radius: 24px;\n  }\n</style>\n<div></div>\n"
+    },
+    {
+      "id": "c61f",
+      "page": 17,
+      "part": "4. 카드 만들기",
+      "title": "규칙 다섯 줄이면 카드가 돼요",
+      "goal": "padding과 margin을 바꿔 보세요.",
+      "code": "<style>\n  article {\n    border: 1px solid #ccc;\n    border-radius: 12px;\n    padding: 16px;\n    margin: 16px;\n    background: #fff;\n  }\n</style>\n<article>\n  <h3>라떼</h3>\n  <p>4,500원</p>\n</article>\n"
+    },
+    {
+      "id": "c61g",
+      "page": 19,
+      "part": "4. 카드 만들기",
+      "title": "max-width와 margin: 0 auto",
+      "goal": "width가 있어야 가운데로 가요. 400px을 바꿔 보세요.",
+      "code": "<style>\n  main {\n    max-width: 400px;\n    margin: 0 auto;\n    border: 2px solid #b26a00;\n    padding: 16px;\n  }\n</style>\n<main>\n  <p>가운데 좁은 칼럼이에요.</p>\n</main>\n"
+    },
+    {
+      "id": "c61h",
+      "page": 22,
+      "part": "5. 크기",
+      "title": "box-sizing: border-box",
+      "goal": "맨 위 규칙을 지워 보세요. 상자가 더 커져요.",
+      "code": "<style>\n  * {\n    box-sizing: border-box;\n  }\n  div {\n    width: 300px;\n    padding: 40px;\n    border: 10px solid #2459c9;\n  }\n</style>\n<div>폭 300px 안에 padding과 border가 들어가요.</div>\n"
+    },
+    {
+      "id": "c61i",
+      "page": 23,
+      "part": "5. 크기",
+      "title": "위아래 margin은 겹쳐요",
+      "goal": "두 상자 사이 간격이 합이 아니라 큰 쪽 하나예요. (60px이 아니라 40px)",
+      "code": "<style>\n  .a { margin-bottom: 40px; background: #dbe7ff; }\n  .b { margin-top: 20px; background: #ffe3b0; }\n</style>\n<p class=\"a\">위 문단 (아래 margin 40)</p>\n<p class=\"b\">아래 문단 (위 margin 20)</p>\n"
+    }
+  ]
+}
