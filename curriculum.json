@@ -171,7 +171,10 @@
      "commands": "`<a href=\"about.html\">` `href=\"../index.html\"` `target=\"_blank\"` `<img src=\"images/me.png\" alt=\"...\" width=\"200\" />` `href=\"index.html#contact\"`", "slides": "html-links-images-slides.html"},
     {"dir": "57-html-lists-tables", "title": "HTML 4: 목록과 표", "track": "웹",
      "goal": "프로필 페이지에 할 줄 아는 것은 ul 목록으로, 이번 주 시간표는 table 표로 담고 칸을 합쳐요",
-     "commands": "`<ul>` `<ol>` `<li>` `<table>` `<tr>` `<th>` `<td>` `colspan` `rowspan`", "slides": "html-lists-tables-slides.html"}
+     "commands": "`<ul>` `<ol>` `<li>` `<table>` `<tr>` `<th>` `<td>` `colspan` `rowspan`", "slides": "html-lists-tables-slides.html"},
+    {"dir": "58-html-forms", "title": "HTML 5: 입력 폼", "track": "웹",
+     "goal": "form과 input, label, select, textarea, button으로 방문자가 적어 보내는 페이지를 만들고, 보낸 값이 주소에 이름=값 짝으로 실리는 것을 읽어요",
+     "commands": "`<form action=\"thanks.html\">` `<input type=\"text\" name=\"nickname\" />` `<label for=\"email\">` `required`", "slides": "html-forms-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
