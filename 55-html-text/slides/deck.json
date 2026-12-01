@@ -1,0 +1,94 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-30T10:00:00Z"
+  },
+  "lists": "css",
+  "title": "HTML 2: 글자 태그",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why",
+    "big",
+    "min",
+    "heads",
+    "outline",
+    "paras",
+    "ws",
+    "fmt",
+    "br",
+    "hr",
+    "strong",
+    "em",
+    "span",
+    "nest",
+    "quote",
+    "pre",
+    "code",
+    "lt",
+    "ent",
+    "nbsp",
+    "cmp",
+    "e-close",
+    "e-order",
+    "e-ent",
+    "e-head",
+    "x-profile",
+    "x-cafe",
+    "x-memo",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "제목과 문단",
+      "start": "heads"
+    },
+    "p3": {
+      "description": "글자에 뜻 더하기",
+      "start": "strong"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e-close"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-profile"
+    },
+    "trouble": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "recap": {
+      "description": "정리",
+      "start": "recap"
+    },
+    "p4": {
+      "description": "인용, 코드, 특수 문자",
+      "start": "quote"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
