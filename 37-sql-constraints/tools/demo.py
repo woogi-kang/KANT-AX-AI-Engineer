@@ -3,7 +3,7 @@
     uv run --with pyte python tools/demo.py              (all scenes)
     uv run --with pyte python tools/demo.py tc-reset     (only these scenes, merged into out.json)
 Real Docker and the official postgres:18 image, with the names of 35 (the class repo): container my-pg,
-password admin1234, database kant_shop. Each scene starts from an empty kant_shop. Statements a scene needs but
+password cafe1234, database shop_demo. Each scene starts from an empty shop_demo. Statements a scene needs but
 does not show run first without being recorded (setup). psql runs in a pseudo-terminal 160 columns wide, and the
 statements are typed line by line after the prompt shows, the way a student types them."""
 import json, os, subprocess, sys
@@ -16,8 +16,8 @@ HOME = "/home/kim"
 ENV = {"HOME": HOME, "NO_COLOR": "1"}
 OUT = {}
 PROMPT = rb"(=# |-# |\(# |=> |\$ |# )$"
-RUN = "docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 postgres:18"
-PSQL = "docker exec -it my-pg psql -U postgres -d kant_shop"
+RUN = "docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18"
+PSQL = "docker exec -it my-pg psql -U postgres -d shop_demo"
 
 
 def sh(cmd, stdin=None):
@@ -25,9 +25,9 @@ def sh(cmd, stdin=None):
 
 
 def fresh(setup=()):
-    sh('docker exec my-pg psql -U postgres -c "DROP DATABASE IF EXISTS kant_shop WITH (FORCE)" -c "CREATE DATABASE kant_shop"')
+    sh('docker exec my-pg psql -U postgres -c "DROP DATABASE IF EXISTS shop_demo WITH (FORCE)" -c "CREATE DATABASE shop_demo"')
     if setup:
-        r = sh("docker exec -i my-pg psql -U postgres -d kant_shop -v ON_ERROR_STOP=1", "\n".join(setup) + "\n")
+        r = sh("docker exec -i my-pg psql -U postgres -d shop_demo -v ON_ERROR_STOP=1", "\n".join(setup) + "\n")
         if r.returncode:
             raise SystemExit(r.stderr)
 

@@ -27,16 +27,16 @@
 | --- | :---: |
 | 데이터베이스, 표, 행과 열, 기본 키 읽기 | 32 |
 | `postgres:18` 컨테이너 켜기, `psql`로 들어가기, `\d` `\dt` `\q` | 34 |
-| 컨테이너 `my-pg`, 데이터베이스 `kant_shop` | 35 |
+| 컨테이너 `my-pg`, 데이터베이스 `shop_demo` | 35 |
 | 자료형, `INSERT`, `SELECT`, `WHERE`, `UPDATE`, `DELETE`, `DROP TABLE` | 36 |
 | 장바구니 미니 프로젝트(`product.py`, `cart.py`) | 28 |
 
 35에서 켠 `my-pg` 컨테이너로 들어가 따라 쳐요. 컨테이너가 없으면 먼저 켜요.
 
 ```bash
-docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 postgres:18
-docker exec -it my-pg psql -U postgres -c "CREATE DATABASE kant_shop;"
-docker exec -it my-pg psql -U postgres -d kant_shop
+docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18
+docker exec -it my-pg psql -U postgres -c "CREATE DATABASE shop_demo;"
+docker exec -it my-pg psql -U postgres -d shop_demo
 ```
 
 실습마다 같은 이름의 표를 다시 만들어요. 앞 실습의 표가 남아 있으면 `DROP TABLE 이름;`으로 지우고 시작해요. 외래 키로 이어진 표는 자식 표부터 지워요.
@@ -389,7 +389,7 @@ sql-constraints-slides.html  배포용 HTML
 sql-constraints-slides.pdf   슬라이드 PDF
 ```
 
-- 장면마다 빈 `kant_shop`에서 시작해요. 장면에 필요한 앞 단계는 `demo.py`가 기록하지 않고 먼저 실행해요.
+- 장면마다 빈 `shop_demo`에서 시작해요. 장면에 필요한 앞 단계는 `demo.py`가 기록하지 않고 먼저 실행해요.
 - 상품 이름은 28의 `product.py`를 영어로 옮겼어요. psql은 한글을 두 칸으로 세어 줄을 맞추는데 슬라이드 글꼴은 한글을 그보다 좁게 그려서 표가 어긋나요.
 - 시각은 컨테이너의 시간대(UTC) 그대로예요.
 
