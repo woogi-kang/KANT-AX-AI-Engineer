@@ -74,6 +74,9 @@
 .rp-in:focus-within { border-color: var(--ac); box-shadow: 0 0 0 3px var(--ac-s); }
 .rp-in > span { font-family: var(--font-mono); color: var(--mute); }
 .rp-in input { flex: 1; min-width: 0; border: none; background: transparent; font-family: var(--font-mono); font-size: 16px; color: var(--ink); height: 36px; outline: none; }
+.rp-in textarea { flex: 1; min-width: 0; border: none; background: transparent; font-family: var(--font-mono); font-size: 16px; color: var(--ink); line-height: 1.5; padding: 6px 0; resize: vertical; outline: none; }
+.rp-in { align-items: flex-start; }
+.rp-in > span { padding-top: 8px; }
 .rp-in .btn { height: 36px; padding: 0 12px; }
 
 @media (max-width: 720px) {

@@ -6,9 +6,10 @@
 | --- | --- | --- | --- |
 | `python` | 12~27, 45 | 브라우저 안 Pyodide(파이썬 3.14) | 챕터 `tools/run_nb.py`를 실제 Jupyter 커널로 실행한 출력 |
 | `sql` | 36~43 | 브라우저 안 PGlite(PostgreSQL 19) | 챕터 `tools/demo.py`가 실제 `postgres:18` psql에서 담은 `tools/out.json` |
-| `replay` | 01~11, 28~31, 33~35, 44, 46 | 실행하지 않아요. 친 명령이 맞으면 수업 출력을 보여 줘요 | 덱의 터미널 화면, 또는 `tools/out.json`, `tools/demo-output.txt` |
+| `replay` | 01~11, 28~35, 44, 46~53 | 실행하지 않아요. 친 명령이 맞으면 수업 출력을 보여 줘요 | 덱의 터미널 화면, `tools/out.json`, `tools/demo-output.txt`, 노트북 챕터는 `tools/demo.log` |
 
-32는 읽기만 하는 챕터라 칸이 없어요.
+32는 MySQL과 PostgreSQL 화면을 읽는 챕터라, 수업에서 실제로 친 SQL을 따라 치면 그 화면이 나오는 재생형이에요(프롬프트 `mysql>`, `cafe=#`은 step의 `ps`).
+47~53(머신러닝)은 브라우저에서 돌리지 않고, 수업에서 실제 Jupyter 커널로 실행한 출력을 보여 줘요. 셀 하나가 step 하나이고, 여러 줄 코드는 칸에 그대로 붙여 넣어 Ctrl+Enter(Mac은 Cmd+Enter)로 실행해요. 그림이 나오는 셀은 `note`로 슬라이드를 보라고 알려요.
 
 ## practice.json
 
@@ -47,6 +48,8 @@ python3 build_sql.py 36-sql-basics
 # 재생형: 덱의 터미널 화면에서, 또는 tools/out.json, tools/demo-output.txt에서
 python3 build_replay.py 02-git-basics
 python3 build_replay_out.py 35-docker-cli
+python3 build_replay_db.py 32-database-basics   # tools/out.json의 mysql, psql 화면
+python3 build_replay_nb.py 53-logistic-regression   # tools/demo.log의 노트북 셀 출력(47~53)
 ```
 
 ## 수업 출력과 대조하기
