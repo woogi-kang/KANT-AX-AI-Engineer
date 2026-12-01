@@ -1,0 +1,99 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-30T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "웹 페이지의 뼈대 (HTML 1)",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "big",
+    "hello",
+    "folder",
+    "ext",
+    "preview",
+    "prettier-set",
+    "prettier-run",
+    "why-launch",
+    "launch-make",
+    "launch-fields",
+    "relfile",
+    "f5",
+    "tag",
+    "attr",
+    "emmet",
+    "skeleton",
+    "headbody",
+    "charset",
+    "comment",
+    "indent",
+    "devtools",
+    "source",
+    "cmp-indent",
+    "cmp-json",
+    "cmp-server",
+    "e-charset",
+    "e-unclosed",
+    "e-unsaved",
+    "e-refused",
+    "e-folder",
+    "e-formatter",
+    "x-profile",
+    "x-cafe",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "도구 준비",
+      "start": "folder"
+    },
+    "p3": {
+      "description": "HTML 뼈대",
+      "start": "tag"
+    },
+    "p4": {
+      "description": "앞에서 배운 것과 비교",
+      "start": "cmp-indent"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e-charset"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-profile"
+    },
+    "trouble": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "recap": {
+      "description": "정리",
+      "start": "recap"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
