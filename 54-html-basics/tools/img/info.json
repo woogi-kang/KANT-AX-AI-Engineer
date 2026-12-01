@@ -1,0 +1,90 @@
+{
+ "memo": {
+  "url": "http://127.0.0.1:3000/tools/pages/memo.txt",
+  "title": "",
+  "charset": "UTF-8",
+  "text": "김하늘\n안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.\n"
+ },
+ "tags": {
+  "url": "http://127.0.0.1:3000/tools/pages/tags.html",
+  "title": "",
+  "charset": "UTF-8",
+  "text": "김하늘\n\n안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요."
+ },
+ "hello": {
+  "url": "http://127.0.0.1:3000/tools/pages/hello.html",
+  "title": "",
+  "charset": "UTF-8",
+  "text": "안녕하세요"
+ },
+ "profile": {
+  "url": "http://127.0.0.1:3000/examples/profile/index.html",
+  "title": "김하늘의 프로필",
+  "charset": "UTF-8",
+  "text": "김하늘\n\n안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요."
+ },
+ "flat": {
+  "url": "http://127.0.0.1:3000/tools/pages/flat.html",
+  "title": "김하늘의 프로필",
+  "charset": "UTF-8",
+  "text": "김하늘\n\n안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요."
+ },
+ "nocharset": {
+  "url": "http://127.0.0.1:3000/bare/tools/pages/nocharset.html",
+  "title": "ê¹€í•˜ëŠ˜ì˜ í”„ë¡œí•„",
+  "charset": "windows-1252",
+  "text": "ê¹€í•˜ëŠ˜\n\nì•ˆë…•í•˜ì„¸ìš”. AI ì—”ì§€ë‹ˆì–´ë¥¼ ê¿ˆê¾¸ëŠ” ê¹€í•˜ëŠ˜ì´ì—ìš”."
+ },
+ "nocharset-utf8": {
+  "url": "http://127.0.0.1:3000/tools/pages/nocharset.html",
+  "title": "김하늘의 프로필",
+  "charset": "UTF-8",
+  "text": "김하늘\n\n안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요."
+ },
+ "unclosed": {
+  "url": "http://127.0.0.1:3000/tools/pages/unclosed.html",
+  "title": "김하늘의 프로필",
+  "charset": "UTF-8",
+  "text": "김하늘\n\n안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요."
+ },
+ "cafe": {
+  "url": "http://127.0.0.1:3000/examples/cafe-site/index.html",
+  "title": "카페 하루",
+  "charset": "UTF-8",
+  "text": "카페 하루\n\n매일 아침 8시에 문을 여는 동네 카페예요.\n\n아메리카노 4000원, 카페라테 4500원"
+ },
+ "bodyflat": {
+  "url": "http://127.0.0.1:3000/tools/pages/bodyflat.html",
+  "title": "",
+  "charset": "UTF-8",
+  "text": "김하늘"
+ },
+ "nocharset-file": {
+  "charset": "UTF-8",
+  "text": "김하늘\n\n안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요."
+ },
+ "boxes": [
+  [
+   "BODY",
+   8,
+   21.4375,
+   544,
+   86.4375
+  ],
+  [
+   "H1",
+   8,
+   21.4375,
+   544,
+   44
+  ],
+  [
+   "P",
+   8,
+   86.875,
+   544,
+   21
+  ]
+ ],
+ "unclosedTree": "<!-- 자기소개 -->\n    <h1>김하늘\n    <p>안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.</p>\n  \n\n</h1>"
+}

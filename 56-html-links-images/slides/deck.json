@@ -1,0 +1,85 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-30T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "링크와 이미지",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why",
+    "big",
+    "min",
+    "a-parts",
+    "addr",
+    "rel",
+    "dotdot",
+    "blank",
+    "mailto",
+    "img",
+    "alt",
+    "width",
+    "figure",
+    "idjump",
+    "menu",
+    "combo",
+    "vs",
+    "e-folder",
+    "e-404",
+    "e-case",
+    "e-space",
+    "e-cpath",
+    "e-close",
+    "x-profile",
+    "x-map",
+    "x-cafe",
+    "x-cafe2",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p3": {
+      "description": "이미지 넣기",
+      "start": "img"
+    },
+    "p4": {
+      "description": "메뉴 만들기",
+      "start": "idjump"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e-folder"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-profile"
+    },
+    "p2": {
+      "description": "링크 걸기",
+      "start": "a-parts"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

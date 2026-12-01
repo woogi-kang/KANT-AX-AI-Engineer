@@ -1,0 +1,94 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-30T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "HTML 4: 목록과 표",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why",
+    "why2",
+    "big",
+    "ul",
+    "ol",
+    "ol-insert",
+    "ul-or-ol",
+    "ol-attr",
+    "li-tags",
+    "nested",
+    "prettier",
+    "vs13",
+    "table",
+    "f12",
+    "vs14",
+    "th",
+    "caption",
+    "thead",
+    "colspan",
+    "rowspan",
+    "count",
+    "vs36",
+    "vs45",
+    "e-li",
+    "e-ultext",
+    "e-short",
+    "e-tabletext",
+    "e-rowspan",
+    "x-menu",
+    "x-profile",
+    "x-week",
+    "x-cafe",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "trouble": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "recap": {
+      "description": "정리",
+      "start": "recap"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "목록",
+      "start": "ul"
+    },
+    "p3": {
+      "description": "표",
+      "start": "table"
+    },
+    "p4": {
+      "description": "오류와 함정",
+      "start": "e-li"
+    },
+    "p5": {
+      "description": "실제 상황",
+      "start": "x-menu"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
