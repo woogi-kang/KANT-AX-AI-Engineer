@@ -1,0 +1,343 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "HTML과 CSS의 역할을 바르게 나눈 것은 무엇인가요?",
+          "choices": [
+            "HTML은 모양, CSS는 뜻을 정해요",
+            "HTML은 뜻, CSS는 모양을 정해요",
+            "둘 다 뜻만 정해요",
+            "둘 다 모양만 정해요"
+          ],
+          "answer": 1,
+          "explain": "59까지는 태그로 뜻을 갖췄고, CSS로 모양(색, 크기, 글꼴)을 입혀요.",
+          "page": 3
+        },
+        {
+          "id": "w2",
+          "q": "브라우저가 `index.html`을 받은 뒤 `style.css`를 얻는 방법은 무엇인가요?",
+          "choices": [
+            "서버가 처음부터 두 파일을 합쳐서 보내 줘요",
+            "HTML 안의 `link` 줄을 읽다가 `style.css`가 나오면 서버에 한 번 더 달라고 해요",
+            "브라우저가 컴퓨터에서 `.css` 파일을 알아서 찾아요",
+            "CSS는 따로 받지 않고 브라우저에 들어 있어요"
+          ],
+          "answer": 1,
+          "explain": "파일은 둘이고 화면은 하나예요. 두 파일이 모이면 그제야 모양이 입혀져요.",
+          "page": 4
+        },
+        {
+          "id": "w3",
+          "q": "`h1 { color: tomato; }`에서 `h1`, `color`, `tomato`의 이름이 순서대로 맞는 것은 무엇인가요?",
+          "choices": [
+            "속성, 값, 선택자",
+            "값, 선택자, 속성",
+            "선택자, 값, 속성",
+            "선택자, 속성, 값"
+          ],
+          "answer": 3,
+          "explain": "선택자는 누구를 꾸밀지, 속성은 무엇을 바꿀지, 값은 어떻게 바꿀지예요.",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "part": "CSS 붙이기",
+      "questions": [
+        {
+          "id": "l1",
+          "q": "`style.css`를 HTML에 붙이는 줄은 어디에 어떻게 쓰나요?",
+          "choices": [
+            "`body` 맨 끝에 `<style src=\"style.css\">`",
+            "`head` 안에 `<link rel=\"stylesheet\" href=\"style.css\" />`",
+            "`head` 안에 `<css href=\"style.css\">`",
+            "`body` 맨 위에 `<a href=\"style.css\">`"
+          ],
+          "answer": 1,
+          "explain": "`rel=\"stylesheet\"`는 이 파일의 역할, `href`는 파일 위치예요. `link`는 빈 태그라 닫는 태그가 없어요.",
+          "page": 7
+        },
+        {
+          "id": "l2",
+          "q": "CSS를 파일로 쓰면 좋은 점은 무엇인가요?",
+          "choices": [
+            "규칙이 한곳에 모이고, 페이지가 늘어도 `link` 한 줄이면 돼요",
+            "저장할 때 Prettier가 필요 없어져요",
+            "HTML을 쓰지 않아도 돼요",
+            "그 태그 하나에만 먹어요"
+          ],
+          "answer": 0,
+          "explain": "`style` 태그는 그 페이지에만, `style` 속성은 그 태그에만 먹어요. 파일로 쓰면 한 파일로 모든 페이지를 꾸밀 수 있어요.",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "part": "선택자",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "`<p class=\"hello\">`만 꾸미고 싶어요. 알맞은 선택자는 무엇인가요?",
+          "choices": [
+            "`hello { }`",
+            "`#hello { }`",
+            "`.hello { }`",
+            "`p.hello { }`만 돼요"
+          ],
+          "answer": 2,
+          "explain": "class 이름 앞에는 점(.)을 붙여요. 점을 빼면 `hello`라는 태그를 찾는데, 그런 태그는 없어서 아무 일도 안 일어나요.",
+          "page": 12
+        },
+        {
+          "id": "s2",
+          "q": "`<h2 id=\"contact\">`에 맞는 선택자는 무엇인가요?",
+          "choices": [
+            "`#contact { }`",
+            "`.contact { }`",
+            "`contact { }`",
+            "`h2.contact { }`"
+          ],
+          "answer": 0,
+          "explain": "샵(#)은 id예요. id는 한 페이지에 하나뿐이라 딱 한 곳을 콕 집어 고를 때 써요.",
+          "page": 13
+        },
+        {
+          "id": "s3",
+          "q": "`h1, h2 { }`와 `nav a { }`에서 쉼표와 띄어쓰기의 뜻은 무엇인가요?",
+          "choices": [
+            "쉼표는 안쪽만, 띄어쓰기는 둘 다 골라요",
+            "둘 다 안쪽만 골라요",
+            "쉼표는 둘 다, 띄어쓰기는 안쪽만 골라요",
+            "둘 다 둘 다 골라요"
+          ],
+          "answer": 2,
+          "explain": "`h1, h2`는 h1과 h2를 모두, `nav a`는 nav 안에 있는 a만 골라요.",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "part": "글자 꾸미기",
+      "questions": [
+        {
+          "id": "f1",
+          "q": "제목을 굵지 않게 보통 굵기로 바꾸는 줄은 무엇인가요?",
+          "choices": [
+            "`font-weight: 400;`",
+            "`font-weight: 700;`",
+            "`font-size: 400;`",
+            "`font-style: 400;`"
+          ],
+          "answer": 0,
+          "explain": "400은 보통, 700은 굵게(`bold`와 같은 말)예요. 제목이 굵은 건 브라우저가 기본으로 700을 줬기 때문이에요.",
+          "page": 17
+        },
+        {
+          "id": "f2",
+          "q": "`font-family: \"Malgun Gothic\", \"Apple SD Gothic Neo\", sans-serif;`에서 두 글꼴이 모두 없는 컴퓨터는 무엇으로 그리나요?",
+          "choices": [
+            "글자가 안 보여요",
+            "`Malgun Gothic`을 내려받아요",
+            "`sans-serif`로 그려요",
+            "오류가 나요"
+          ],
+          "answer": 2,
+          "explain": "왼쪽부터 찾아서 처음 있는 걸 써요. 맨 뒤의 `sans-serif`는 대체 글꼴이에요.",
+          "page": 18
+        },
+        {
+          "id": "f3",
+          "q": "링크 메뉴의 밑줄을 없애는 줄은 무엇인가요?",
+          "choices": [
+            "`text-align: none;`",
+            "`line-height: none;`",
+            "`text-decoration: none;`",
+            "`font-weight: none;`"
+          ],
+          "answer": 2,
+          "explain": "`text-decoration`이 밑줄(`underline`), 취소선(`line-through`), 없음(`none`)을 정해요. 링크의 밑줄은 브라우저의 기본값이에요.",
+          "page": 20
+        }
+      ]
+    },
+    {
+      "part": "색",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "`#2459c9`에서 `59`는 무엇인가요?",
+          "choices": [
+            "빨강",
+            "파랑",
+            "초록",
+            "투명도"
+          ],
+          "answer": 2,
+          "explain": "`24`는 빨강, `59`는 초록, `c9`는 파랑이에요. 16진수 두 자리가 0부터 255까지의 숫자 하나예요.",
+          "page": 22
+        },
+        {
+          "id": "c2",
+          "q": "`background-color`를 정할 때 같이 봐야 하는 것은 무엇인가요?",
+          "choices": [
+            "글자 크기",
+            "글자색. 둘이 비슷하면 안 읽혀요",
+            "줄 간격",
+            "파일 이름"
+          ],
+          "answer": 1,
+          "explain": "바탕을 연하게, 글자를 진하게 두면 읽기 쉬워요.",
+          "page": 23
+        },
+        {
+          "id": "c3",
+          "q": "개발자 도구(F12)의 색 고르개로 색을 바꿨어요. 이 값은 어떻게 되나요?",
+          "choices": [
+            "내 화면에서만 바뀌고, 파일에는 직접 옮겨 적어야 해요",
+            "`style.css`에 저절로 저장돼요",
+            "서버에 올라가서 모두가 봐요",
+            "한 번 바꾸면 새로 고침해도 그대로예요"
+          ],
+          "answer": 0,
+          "explain": "고르개로 바꾼 값은 새로 고침하면 돌아와요. 마음에 드는 값을 `style.css`에 옮겨 적어요.",
+          "page": 24
+        }
+      ]
+    },
+    {
+      "part": "겹칠 때",
+      "questions": [
+        {
+          "id": "o1",
+          "q": "같은 `p`에 두 규칙이 겹쳤어요. 글자색은 무엇이 되나요?\n\n`p { color: tomato; }`\n`p { color: teal; }`",
+          "choices": [
+            "`tomato`",
+            "`teal`",
+            "두 색이 섞여요",
+            "둘 다 안 먹어요"
+          ],
+          "answer": 1,
+          "explain": "같은 종류의 선택자가 겹치면 뒤에 쓴 규칙이 이겨요. 순서를 바꾸면 결과도 바뀌어요.",
+          "page": 25
+        },
+        {
+          "id": "o2",
+          "q": "`<p id=\"hello\" class=\"hello\">`에 `#hello`(보라), `.hello`(tomato), `p`(teal) 규칙이 모두 있어요. `p`를 맨 아래에 써도 이기는 것은 무엇인가요?",
+          "choices": [
+            "`p`, 맨 아래에 있으니까요",
+            "`.hello`, class가 더 세니까요",
+            "`#hello`, id가 가장 세니까요",
+            "셋이 섞여요"
+          ],
+          "answer": 2,
+          "explain": "종류가 다르면 순서가 아니라 센 쪽이 이겨요. id, class, 태그 순으로 세요.",
+          "page": 26
+        },
+        {
+          "id": "o3",
+          "q": "`body`에 `color`를 정했는데 링크 `a`만 파란색 그대로예요. 왜 그런가요?",
+          "choices": [
+            "`color`는 아무도 물려받지 않아요",
+            "링크의 파란색은 브라우저가 `a`에 직접 정해 둔 값이라 `body` 색을 안 따라가요",
+            "`a`는 `body` 안에 없어요",
+            "`body`에 `class`를 안 붙였어요"
+          ],
+          "answer": 1,
+          "explain": "`color`, `font-family`, `font-size` 같은 글자 모양은 안쪽 태그가 물려받아요. 링크 색을 바꾸려면 `nav a`처럼 `a`에 직접 규칙을 줘요.",
+          "page": 27
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`color: tomato` 줄 끝의 `;`를 빼먹으면 어떻게 되나요?",
+          "choices": [
+            "그 줄만 안 먹고 나머지는 다 먹어요",
+            "그 줄과 다음 줄이 같이 무시돼요. 저장할 때 Prettier가 `Missed semicolon`을 알려 줘요",
+            "화면이 하얗게 비어요",
+            "아무 일도 안 일어나고 색은 바뀌어요"
+          ],
+          "answer": 1,
+          "explain": "다음 줄의 `font-size`도 같이 무시돼요. 저장해도 줄이 안 정리되면 줄 끝의 세미콜론부터 찾아봐요.",
+          "page": 28
+        },
+        {
+          "id": "e2",
+          "q": "`hello { color: tomato; }`로 `class=\"hello\"`를 꾸미려는데 안 먹어요. 원인은 무엇인가요?",
+          "choices": [
+            "`color`를 `colour`로 써야 해요",
+            "`p`를 앞에 붙여야 해요",
+            "앞에 점(.)이 빠졌어요",
+            "`tomato`를 따옴표로 감싸야 해요"
+          ],
+          "answer": 2,
+          "explain": "점이 없으면 `hello`라는 태그를 찾아요. 오류 메시지도 없으니 HTML의 class와 CSS 선택자를 나란히 놓고 비교해요.",
+          "page": 29
+        },
+        {
+          "id": "e3",
+          "q": "CSS가 하나도 안 먹어요. F12 Console에 `404 (Not Found)`가 보이고 Network에 `sytle.css`가 있어요. 원인은 무엇인가요?",
+          "choices": [
+            "`link`의 `href`에 파일 이름을 `sytle.css`로 잘못 적었어요",
+            "Prettier가 CSS를 지웠어요",
+            "브라우저가 CSS를 못 읽어요",
+            "`style.css`에 세미콜론이 많아요"
+          ],
+          "answer": 0,
+          "explain": "파일 이름은 `style.css`인데 `href`에 `sytle.css`라고 적었어요. 56에서 본 404와 같은 번호예요. 이름과 위치를 맞추면 돼요.",
+          "page": 30
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "프로필 페이지를 꾸미면서 HTML에서 고친 것은 무엇인가요?",
+          "choices": [
+            "`head`에 `link` 한 줄만 늘었어요",
+            "모든 태그에 `style` 속성을 붙였어요",
+            "태그를 모두 `div`로 바꿨어요",
+            "`script` 태그를 넣었어요"
+          ],
+          "answer": 0,
+          "explain": "HTML은 `link` 한 줄만 늘었고, 나머지 색과 크기는 모두 `style.css`에서 바꿨어요.",
+          "page": 32
+        },
+        {
+          "id": "r2",
+          "q": "`<p><span class=\"price\">4500원</span> 우유를 듬뿍 넣었어요.</p>`에서 가격만 주황색으로 칠하려면 무엇을 쓰나요?",
+          "choices": [
+            "`p { color: #c2410c; }`",
+            "`.price { color: #c2410c; }`",
+            "`price { color: #c2410c; }`",
+            "`#p { color: #c2410c; }`"
+          ],
+          "answer": 1,
+          "explain": "`p` 규칙은 설명 글까지 통째로 칠해요. 가격만 `span`으로 감싸고 `class`로 이름을 붙여서 `.price`로 골라요.",
+          "page": 34
+        },
+        {
+          "id": "r3",
+          "q": "F12 Styles 탭에서 `user agent stylesheet`라고 적힌 회색 규칙은 무엇인가요?",
+          "choices": [
+            "내가 `style.css`에 쓴 규칙이에요",
+            "서버가 보낸 규칙이에요",
+            "브라우저가 미리 정해 둔 기본 규칙이에요. 내 규칙이 덮어써요",
+            "오류가 난 규칙이에요"
+          ],
+          "answer": 2,
+          "explain": "내 규칙은 파일 이름과 줄 번호(`style.css:16`)로 나와요. 안 먹는 규칙은 줄이 그어져요.",
+          "page": 35
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가와 큰 그림",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "모든 태그에 `* { border: 1px solid red; }`를 걸면 무엇이 보이나요?",
+          "choices": [
+            "태그마다 글자 색이 빨개져요",
+            "상자 안에 상자가 들어 있는 상자 지도가 보여요",
+            "페이지가 지워져요",
+            "빨간 줄이 맨 위에만 하나 생겨요"
+          ],
+          "answer": 1,
+          "explain": "태그 하나가 상자 하나예요. `border`는 상자의 가장자리를 눈에 보이게 해 줘요.",
+          "page": 6
+        },
+        {
+          "id": "w2",
+          "q": "상자의 네 겹을 안쪽부터 순서대로 나열한 것은 무엇인가요?",
+          "choices": [
+            "content, border, padding, margin",
+            "margin, border, padding, content",
+            "content, padding, border, margin",
+            "padding, content, margin, border"
+          ],
+          "answer": 2,
+          "explain": "내용(content), 안쪽 여백(padding), 테두리(border), 바깥 여백(margin) 순서예요. 선물, 완충재, 상자 벽, 상자 사이 빈 자리에 비유해요.",
+          "page": 7
+        },
+        {
+          "id": "w3",
+          "q": "CSS를 하나도 안 썼는데 `body`와 `p`에 여백이 있어요. 왜 그런가요?",
+          "choices": [
+            "HTML 태그에 여백이 직접 들어 있어요",
+            "브라우저가 기본 규칙으로 여백을 조금씩 줘요",
+            "Live Preview가 여백을 넣어요",
+            "여백은 사실 없고 눈속임이에요"
+          ],
+          "answer": 1,
+          "explain": "`body`는 `margin: 8px`, `p`는 위아래 `margin: 16px`, `ul`은 왼쪽 `padding: 40px`이 기본이에요. 오늘은 우리 규칙으로 덮어써요.",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "part": "안쪽 여백과 바깥 여백",
+      "questions": [
+        {
+          "id": "p1",
+          "q": "배경색이 칠해지는 여백은 어느 쪽인가요?",
+          "choices": [
+            "`margin`",
+            "`padding`",
+            "둘 다예요",
+            "둘 다 아니에요"
+          ],
+          "answer": 1,
+          "explain": "`padding`은 안쪽이라 배경색이 칠해져요. `margin`은 투명한 바깥 빈 자리예요.",
+          "page": 10
+        },
+        {
+          "id": "p2",
+          "q": "`padding: 10px 40px 20px 60px;`에서 `20px`은 어느 방향인가요?",
+          "choices": [
+            "위",
+            "오른쪽",
+            "아래",
+            "왼쪽"
+          ],
+          "answer": 2,
+          "explain": "값 넷은 12시 방향부터 시계 방향이에요. 위 10px, 오른쪽 40px, 아래 20px, 왼쪽 60px이에요.",
+          "page": 12
+        },
+        {
+          "id": "p3",
+          "q": "`padding: 10px 40px;`은 어떤 뜻인가요?",
+          "choices": [
+            "위 10px, 오른쪽 40px만 줘요",
+            "위아래 40px, 좌우 10px",
+            "네 방향 모두 40px",
+            "위아래 10px, 좌우 40px"
+          ],
+          "answer": 3,
+          "explain": "값이 하나면 네 방향이 같고, 둘이면 위아래와 좌우예요.",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "part": "테두리와 카드",
+      "questions": [
+        {
+          "id": "b1",
+          "q": "`border: 3px #2459c9;`로 썼더니 선이 안 보여요. 원인은 무엇인가요?",
+          "choices": [
+            "색이 너무 연해요",
+            "굵기가 너무 얇아요",
+            "모양(`solid`)이 빠졌어요",
+            "`border-radius`가 없어요"
+          ],
+          "answer": 2,
+          "explain": "모양 값이 없으면 기본값이 `none`(선 없음)이라서 굵기를 줘도 안 보여요. 오류 메시지도 없어요.",
+          "page": 15
+        },
+        {
+          "id": "b2",
+          "q": "가로와 세로가 같은 정사각형 사진을 동그란 프로필 사진으로 만드는 줄은 무엇인가요?",
+          "choices": [
+            "`border-radius: 50%;`",
+            "`border-radius: 0;`",
+            "`border: 50%;`",
+            "`padding: 50%;`"
+          ],
+          "answer": 0,
+          "explain": "`0`은 각진 모서리(기본값), `24px`은 살짝 깎인 모서리, `50%`는 동그라미예요.",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "part": "크기",
+      "questions": [
+        {
+          "id": "s3b",
+          "q": "`span { margin-top: 40px; }`을 줬는데 줄이 안 내려가요. 왜 그런가요?",
+          "choices": [
+            "단위가 틀렸어요",
+            "`span`은 인라인이라 위아래 margin을 무시해요",
+            "`margin-top`은 CSS에 없어요",
+            "`padding`을 먼저 줘야 해요"
+          ],
+          "answer": 1,
+          "explain": "인라인 태그는 위아래 margin이 안 먹어요. 위아래 여백이 필요하면 블록 태그에 줘요.",
+          "page": 20
+        },
+        {
+          "id": "s1",
+          "q": "`width: 300px; padding: 20px; border: 10px solid;`를 줬어요. `box-sizing`을 정하지 않았을 때 화면에서 상자의 가로 폭은 얼마인가요?",
+          "choices": [
+            "300px",
+            "320px",
+            "340px",
+            "360px"
+          ],
+          "answer": 3,
+          "explain": "`width`는 내용 상자의 가로예요. 300 + 20 + 20 + 10 + 10 = 360px이에요.",
+          "page": 21
+        },
+        {
+          "id": "s2",
+          "q": "`* { box-sizing: border-box; }`를 넣으면 `width: 300px`은 무엇을 뜻하나요?",
+          "choices": [
+            "내용만 300px이에요",
+            "padding과 border까지 포함해서 화면 폭이 300px이에요",
+            "margin까지 포함해서 300px이에요",
+            "아무것도 안 바뀌어요"
+          ],
+          "answer": 1,
+          "explain": "내용은 300 − 20 − 20 − 10 − 10 = 240px이 돼요. 이 규칙은 CSS 맨 위에 한 번 넣어 두고 시작해요.",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`.a { margin-bottom: 40px; }`와 `.b { margin-top: 30px; }`인 두 상자가 위아래로 만났어요. 사이 간격은 얼마인가요?",
+          "choices": [
+            "70px",
+            "10px",
+            "30px",
+            "40px"
+          ],
+          "answer": 3,
+          "explain": "위아래 margin이 만나면 더해지지 않고 큰 쪽 하나만 남아요. 이름은 margin 겹침이고, 간격은 한 쪽에만 줘요.",
+          "page": 23
+        },
+        {
+          "id": "e2",
+          "q": "`.b { margin: 0 auto; }`만 쓰고 `width`를 안 줬어요. 상자가 가운데로 안 가요. 고치려면 무엇을 해야 하나요?",
+          "choices": [
+            "`width`나 `max-width`를 먼저 줘요",
+            "`padding`을 0으로 만들어요",
+            "`border`를 줘요",
+            "`auto`를 `center`로 바꿔요"
+          ],
+          "answer": 0,
+          "explain": "블록은 기본이 창 폭 전체라 남는 자리가 없어요. 폭을 먼저 줘야 남는 자리를 양옆에 반반 나눌 수 있어요.",
+          "page": 25
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "프로필 페이지를 가운데 좁은 칼럼으로 만드는 두 줄은 무엇인가요?",
+          "choices": [
+            "`max-width: 720px;`와 `margin: 0 auto;`",
+            "`width: 100%;`와 `padding: 0;`",
+            "`border: 720px;`와 `margin: auto;`",
+            "`max-width: 0;`와 `margin: 720px;`"
+          ],
+          "answer": 0,
+          "explain": "`max-width`로 넓어지는 한계를 정하고, `margin: 0 auto`로 남는 자리를 양옆에 반반 나눠요. 좁은 창에서는 창 폭을 따라 줄어들어요.",
+          "page": 26
+        },
+        {
+          "id": "r2",
+          "q": "`article { ... }` 규칙 하나를 쓰면 블로그 글과 카페 메뉴에 어떻게 먹나요?",
+          "choices": [
+            "첫 번째 `article`에만 먹어요",
+            "class를 붙인 `article`에만 먹어요",
+            "`article`은 몇 개든 같은 카드가 돼요",
+            "프로필에만 먹고 카페에는 안 먹어요"
+          ],
+          "answer": 2,
+          "explain": "태그 이름으로 규칙을 걸었으니 같은 태그는 모두 같은 카드가 돼요.",
+          "page": 27
+        },
+        {
+          "id": "r3",
+          "q": "`border-radius: 0 0 16px 16px;`는 어느 모서리를 둥글게 하나요?",
+          "choices": [
+            "위쪽 두 모서리",
+            "아래쪽 두 모서리",
+            "왼쪽 두 모서리",
+            "네 모서리 모두"
+          ],
+          "answer": 1,
+          "explain": "값 넷은 왼쪽 위, 오른쪽 위, 오른쪽 아래, 왼쪽 아래 순서예요. 머리 띠는 아래쪽, 바닥 띠(`16px 16px 0 0`)는 위쪽을 둥글게 했어요.",
+          "page": 28
+        }
+      ]
+    }
+  ]
+}
