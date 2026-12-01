@@ -62,6 +62,7 @@ KANT AX/AI 엔지니어 트랙의 공식 학습 자료 저장소예요. 터미�
 | [52 · 사진으로 사람 맞히기 (얼굴 데이터와 KNN)](./52-face-knn) | 파&#8288;이&#8288;썬 | 얼굴 사진이 숫자 표라는 것과 거리를 손으로 계산해 보고, 가장 가까운 사진들의 다수결로 사람을 맞히는 KNN을 학습하고 채점해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/52-face-knn/face-knn-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/52-face-knn/face-knn-slides.pdf) |
 | [53 · 합격할 확률 구하기 (로지스틱 회귀)](./53-logistic-regression) | 파&#8288;이&#8288;썬 | 합격과 불합격처럼 보기 중에 고르는 분류를 배우고, 로지스틱 회귀로 새 학생이 합격할 확률을 구해요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/53-logistic-regression/logistic-regression-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/53-logistic-regression/logistic-regression-slides.pdf) |
 | [54 · 웹 페이지의 뼈대 (HTML 1)](./54-html-basics) | 웹 | 태그로 제목과 문단을 나누고 doctype, head, body로 뼈대를 세운 뒤, Live Preview와 수업 launch.json으로 Chrome에서 열어 봐요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/54-html-basics/html-basics-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/54-html-basics/html-basics-slides.pdf) |
+| [55 · HTML 2: 글자 태그](./55-html-text) | 웹 | 제목, 문단, 강조, 인용, 코드, 특수 문자 태그로 글마다 무엇인지 알려 주고, 수업 과제인 프로필 페이지를 HTML 태그만으로 채워요 | [열&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/55-html-text/html-text-slides.html) | [받&#8288;기](https://woogi-kang.github.io/KANT-AX-AI-Engineer/55-html-text/html-text-slides.pdf) |
 
 <!-- /curriculum:chapters -->
 

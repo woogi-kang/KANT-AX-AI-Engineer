@@ -162,7 +162,10 @@
      "commands": "`y = df[\"score\"] >= 60` `train_test_split(..., stratify=y)` `LogisticRegression(max_iter=1000)` `model.predict_proba(X)[:, 1]`", "slides": "logistic-regression-slides.html"},
     {"dir": "54-html-basics", "title": "웹 페이지의 뼈대 (HTML 1)", "track": "웹",
      "goal": "태그로 제목과 문단을 나누고 doctype, head, body로 뼈대를 세운 뒤, Live Preview와 수업 launch.json으로 Chrome에서 열어 봐요",
-     "commands": "`<!doctype html>` `<meta charset=\"UTF-8\" />` `<h1>김하늘</h1>` `! + Tab` `F5` `F12`", "slides": "html-basics-slides.html"}
+     "commands": "`<!doctype html>` `<meta charset=\"UTF-8\" />` `<h1>김하늘</h1>` `! + Tab` `F5` `F12`", "slides": "html-basics-slides.html"},
+    {"dir": "55-html-text", "title": "HTML 2: 글자 태그", "track": "웹",
+     "goal": "제목, 문단, 강조, 인용, 코드, 특수 문자 태그로 글마다 무엇인지 알려 주고, 수업 과제인 프로필 페이지를 HTML 태그만으로 채워요",
+     "commands": "`<h1>` `<p>` `<br />` `<strong>` `<blockquote>` `<code>` `&lt;` `&nbsp;`", "slides": "html-text-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
