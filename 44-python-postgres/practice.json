@@ -10,16 +10,16 @@
    "part": "들어가기",
    "steps": [
     {
-     "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
      "out": [
-      "kant_shop=# UPDATE members SET phone = '010-1111-2222' WHERE member_id = 10;",
+      "shop_demo=# UPDATE members SET phone = '010-1111-2222' WHERE member_id = 10;",
       "UPDATE 1"
      ]
     },
     {
-     "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
      "out": [
-      "kant_shop=# SELECT member_id, name, phone FROM members WHERE member_id = 10;",
+      "shop_demo=# SELECT member_id, name, phone FROM members WHERE member_id = 10;",
       " member_id |  name  |     phone",
       "-----------+--------+---------------",
       "        10 | 임준서 | 010-1111-2222",
@@ -69,7 +69,7 @@
     {
      "cmd": "uv run main.py",
      "out": [
-      "연결 성공: ('kant_shop', 'postgres')",
+      "연결 성공: ('shop_demo', 'postgres')",
       "Traceback (most recent call last):",
       "  File \"/home/kim/sports-app/main.py\", line 9, in <module>",
       "    row = conn.execute(\"SELECT COUNT(*) FROM members\").fetchone()",
@@ -164,7 +164,7 @@
     {
      "cmd": "uv run main.py",
      "out": [
-      "연결 성공: ('kant_shop', 'postgres')"
+      "연결 성공: ('shop_demo', 'postgres')"
      ],
      "cwd": "~/sports-app"
     }
@@ -405,7 +405,7 @@
     {
      "cmd": "uv run main.py",
      "out": [
-      "연결 성공: <bound method Cursor.fetchone of <psycopg.Cursor [TUPLES_OK] [INTRANS] (host=localhost user=postgres database=kant_shop) at 0x7f4ae99e2390>>"
+      "연결 성공: <bound method Cursor.fetchone of <psycopg.Cursor [TUPLES_OK] [INTRANS] (host=localhost user=postgres database=shop_demo) at 0x7f4ae99e2390>>"
      ],
      "cwd": "~/sports-app"
     }
@@ -535,9 +535,9 @@
    "part": "5 · 비교와 오류",
    "steps": [
     {
-     "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
      "out": [
-      "kant_shop=# SELECT COUNT(*) FROM enrollments;",
+      "shop_demo=# SELECT COUNT(*) FROM enrollments;",
       " count",
       "-------",
       "   187",
@@ -552,9 +552,9 @@
      "cwd": "~/sports-app"
     },
     {
-     "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
      "out": [
-      "kant_shop=# SELECT * FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;",
+      "shop_demo=# SELECT * FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;",
       " enrollment_id | member_id | course_id | enroll_month | status | pay_amount",
       "---------------+-----------+-----------+--------------+--------+------------",
       "           188 |        10 |         5 | 2026-11      | 신청   |      60000",
@@ -571,9 +571,9 @@
    "part": "5 · 비교와 오류",
    "steps": [
     {
-     "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
      "out": [
-      "kant_shop=# SELECT course_id, course_name, fee FROM courses LIMIT 3;",
+      "shop_demo=# SELECT course_id, course_name, fee FROM courses LIMIT 3;",
       " course_id |   course_name    |  fee",
       "-----------+------------------+-------",
       "         1 | 수영 초급 아침반 | 70000",
@@ -606,9 +606,9 @@
      "cwd": "~/sports-app"
     },
     {
-     "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
      "out": [
-      "kant_shop=# SELECT COUNT(*) FROM enrollments;",
+      "shop_demo=# SELECT COUNT(*) FROM enrollments;",
       " count",
       "-------",
       "   187",
@@ -633,9 +633,9 @@
      "cwd": "~/sports-app"
     },
     {
-     "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
      "out": [
-      "kant_shop=# SELECT enrollment_id, member_id, course_id FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;",
+      "shop_demo=# SELECT enrollment_id, member_id, course_id FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;",
       " enrollment_id | member_id | course_id",
       "---------------+-----------+-----------",
       "           188 |        10 |         5",
@@ -659,9 +659,9 @@
      "cwd": "~/sports-app"
     },
     {
-     "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
      "out": [
-      "kant_shop=# SELECT member_id, name, phone FROM members WHERE member_id = 10;",
+      "shop_demo=# SELECT member_id, name, phone FROM members WHERE member_id = 10;",
       " member_id |  name  | phone",
       "-----------+--------+-------",
       "        10 | 임준서 |",
@@ -676,9 +676,9 @@
      "cwd": "~/sports-app"
     },
     {
-     "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
      "out": [
-      "kant_shop=# SELECT member_id, name, phone FROM members WHERE member_id = 10;",
+      "shop_demo=# SELECT member_id, name, phone FROM members WHERE member_id = 10;",
       " member_id |  name  |     phone",
       "-----------+--------+---------------",
       "        10 | 임준서 | 010-1111-2222",

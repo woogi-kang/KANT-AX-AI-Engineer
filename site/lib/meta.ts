@@ -6,6 +6,7 @@ export const TRACKS = {
   파이썬: "py",
   Docker: "docker",
   데이터베이스: "db",
+  웹: "web",
 } as const;
 export type TrackName = keyof typeof TRACKS;
 export type TrackKey = (typeof TRACKS)[TrackName];

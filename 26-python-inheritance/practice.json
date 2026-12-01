@@ -263,7 +263,7 @@
   {
    "id": "r5c1",
    "chain": "r5",
-   "code": "class Card:\n    shop = \"KANT 카페\"\n    goal = 10\n\n    def __init__(self, name):\n        self.name = name\n        self.stamps = 0\n\n    def add(self):\n        self.stamps = self.stamps + 1\n\n    def __str__(self):\n        left = Card.goal - self.stamps\n        return f\"[{Card.shop}] {self.name}: 도장 {self.stamps}개, {left}개 남음\"\n\nclass VipCard(Card):\n    def add(self):\n        self.stamps = self.stamps + 2",
+   "code": "class Card:\n    shop = \"우리 카페\"\n    goal = 10\n\n    def __init__(self, name):\n        self.name = name\n        self.stamps = 0\n\n    def add(self):\n        self.stamps = self.stamps + 1\n\n    def __str__(self):\n        left = Card.goal - self.stamps\n        return f\"[{Card.shop}] {self.name}: 도장 {self.stamps}개, {left}개 남음\"\n\nclass VipCard(Card):\n    def add(self):\n        self.stamps = self.stamps + 2",
    "expect": [],
    "page": 25,
    "title": "도장 카드 ①: 틀에 가게와 목표, VIP는 두 배로",
@@ -274,8 +274,8 @@
    "chain": "r5",
    "code": "kim = Card(\"kim\")\nlee = VipCard(\"lee\")\nkim.add()\nkim.add()\nlee.add()\nlee.add()\nprint(kim)\nprint(lee)",
    "expect": [
-    "[KANT 카페] kim: 도장 2개, 8개 남음",
-    "[KANT 카페] lee: 도장 4개, 6개 남음"
+    "[우리 카페] kim: 도장 2개, 8개 남음",
+    "[우리 카페] lee: 도장 4개, 6개 남음"
    ],
    "page": 26,
    "title": "도장 카드 ②: 같은 add인데 카드마다 다르게",

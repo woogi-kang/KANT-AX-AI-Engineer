@@ -2,6 +2,7 @@
 // 모든 챕터의 quiz.json을 읽어 형식, 파트 이름(README 구성 표와 같은지), 쪽 번호(그 파트 안인지, 덱 장 수 안인지),
 // 정답 번호, 겹친 보기와 id를 봐요. verify가 "py"인 문제는 code를 python3로 실행해서 출력이 정답 보기와 같은지 봐요.
 // 하나라도 틀리면 실패로 끝나요.
+const OLD_NAME = new RegExp("K" + "ANT");
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -58,7 +59,7 @@ for (const c of cur.chapters) {
       if (!Number.isInteger(q.page) || q.page < meta.from || q.page > meta.to) bad(`${at} ${q.page}쪽은 "${p.part}"(${meta.from}–${meta.to}쪽) 밖이에요`);
       if (q.page > pages) bad(`${at} 덱은 ${pages}장인데 ${q.page}쪽이에요`);
       const text = [q.q, q.explain, q.code ?? "", ...(q.choices ?? [])].join(" ");
-      if (/KANT/.test(text)) bad(`${at} 사이트에는 KANT라는 말을 쓰지 않아요`);
+      if (OLD_NAME.test(text)) bad(`${at} 옛 과정 이름을 쓰지 않아요`);
       if (q.verify === "py") {
         nPy++;
         if (!q.code) { bad(`${at} verify py인데 code가 없어요`); continue; }

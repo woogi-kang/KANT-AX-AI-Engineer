@@ -382,10 +382,10 @@
   {
    "id": "r4c7",
    "chain": "r4",
-   "code": "print(\"=\" * 33)\nprint(f\"{'KANT 카페':^31}\")\nprint(f\"{'2026-11-03  14:30':^33}\")\nprint(\"=\" * 33)\nprint(f\"{'메뉴명':<7}{'단가':>6}{'수량':>3}{'금액':>8}\")\nprint(\"-\" * 33)\ntotal = 0\ncount = 0\nfor order in orders:\n    amount = order[\"price\"] * order[\"qty\"]\n    print(f\"{order['menu']:<10}{order['price']:>8,}{order['qty']:>5}{amount:>10,}\")\n    total += amount\n    count += order[\"qty\"]\nprint(\"-\" * 33)\nprint(f\"{'수량':<6}{count:>15}\")\nprint(f\"{'합계':<6}{total:>25,}\")\nprint(\"=\" * 33)\nprint(f\"{'감사합니다':^28}\")",
+   "code": "print(\"=\" * 33)\nprint(f\"{'우리 카페':^31}\")\nprint(f\"{'2026-11-03  14:30':^33}\")\nprint(\"=\" * 33)\nprint(f\"{'메뉴명':<7}{'단가':>6}{'수량':>3}{'금액':>8}\")\nprint(\"-\" * 33)\ntotal = 0\ncount = 0\nfor order in orders:\n    amount = order[\"price\"] * order[\"qty\"]\n    print(f\"{order['menu']:<10}{order['price']:>8,}{order['qty']:>5}{amount:>10,}\")\n    total += amount\n    count += order[\"qty\"]\nprint(\"-\" * 33)\nprint(f\"{'수량':<6}{count:>15}\")\nprint(f\"{'합계':<6}{total:>25,}\")\nprint(\"=\" * 33)\nprint(f\"{'감사합니다':^28}\")",
    "expect": [
     "=================================",
-    "            KANT 카페            ",
+    "             우리 카페             ",
     "        2026-11-03  14:30        ",
     "=================================",
     "메뉴명        단가 수량      금액",
@@ -400,7 +400,7 @@
     "           감사합니다            "
    ],
    "page": 25,
-   "title": "KANT 카페 영수증을 딕셔너리로 다시 찍어요",
+   "title": "우리 카페 영수증을 딕셔너리로 다시 찍어요",
    "part": "5. 실제로 써 보기"
   },
   {

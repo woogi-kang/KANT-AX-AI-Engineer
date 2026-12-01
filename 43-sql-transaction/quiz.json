@@ -18,7 +18,7 @@
         },
         {
           "id": "b2",
-          "q": "`BEGIN;`을 친 뒤 프롬프트가 `kant_shop=*#`으로 바뀌었어요. `*`는 무슨 뜻인가요?",
+          "q": "`BEGIN;`을 친 뒤 프롬프트가 `shop_demo=*#`으로 바뀌었어요. `*`는 무슨 뜻인가요?",
           "choices": [
             "지금 트랜잭션 안이고 아직 확정 전이에요",
             "오류가 나서 ROLLBACK만 받아요",
@@ -26,7 +26,7 @@
             "문장이 덜 끝났어요"
           ],
           "answer": 0,
-          "explain": "`*`는 트랜잭션 안이라는 표시예요. `COMMIT`하면 사라지고 `kant_shop=#`으로 돌아와요. 오류 뒤에는 `!`로 바뀌어요.",
+          "explain": "`*`는 트랜잭션 안이라는 표시예요. `COMMIT`하면 사라지고 `shop_demo=#`으로 돌아와요. 오류 뒤에는 `!`로 바뀌어요.",
           "page": 8
         },
         {
@@ -93,7 +93,7 @@
       "questions": [
         {
           "id": "a1",
-          "q": "BEGIN 안에서 UPDATE는 됐는데 다음 INSERT가 `duplicate key` 오류로 실패했어요. 프롬프트가 `kant_shop=!#`일 때 SELECT를 치면 무엇이 나오나요?",
+          "q": "BEGIN 안에서 UPDATE는 됐는데 다음 INSERT가 `duplicate key` 오류로 실패했어요. 프롬프트가 `shop_demo=!#`일 때 SELECT를 치면 무엇이 나오나요?",
           "choices": [
             "UPDATE한 결과가 보여요",
             "`current transaction is aborted, commands ignored until end of transaction block`",

@@ -65,9 +65,9 @@
       "root@0828f05b4674:/# cd /usr/share/nginx/html",
       "root@0828f05b4674:/usr/share/nginx/html# ls",
       "50x.html  index.html",
-      "root@0828f05b4674:/usr/share/nginx/html# echo \"<h1>KANT Cafe</h1>\" > index.html",
+      "root@0828f05b4674:/usr/share/nginx/html# echo \"<h1>My Cafe</h1>\" > index.html",
       "root@0828f05b4674:/usr/share/nginx/html# cat index.html",
-      "<h1>KANT Cafe</h1>",
+      "<h1>My Cafe</h1>",
       "root@0828f05b4674:/usr/share/nginx/html# exit",
       "exit"
      ],
@@ -144,7 +144,7 @@
      "cmd": "docker exec -it web bash",
      "out": [
       "root@74a1a1c60552:/# cd /usr/share/nginx/html",
-      "root@74a1a1c60552:/usr/share/nginx/html# echo \"<h1>KANT Cafe</h1>\" > index.html",
+      "root@74a1a1c60552:/usr/share/nginx/html# echo \"<h1>My Cafe</h1>\" > index.html",
       "root@74a1a1c60552:/usr/share/nginx/html# exit",
       "exit"
      ],

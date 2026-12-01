@@ -157,9 +157,9 @@
   {
    "id": "r4c1",
    "chain": "r4",
-   "code": "shop = \"KANT 카페\"\n\ndef hello():\n    print(f\"{shop}에 어서 오세요\")\n\nhello()",
+   "code": "shop = \"우리 카페\"\n\ndef hello():\n    print(f\"{shop}에 어서 오세요\")\n\nhello()",
    "expect": [
-    "KANT 카페에 어서 오세요"
+    "우리 카페에 어서 오세요"
    ],
    "page": 14,
    "title": "함수 밖에서 만든 변수는 안에서 읽을 수 있어요",

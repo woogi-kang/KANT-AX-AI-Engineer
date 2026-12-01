@@ -67,7 +67,7 @@ class Term(HTMLParser):
 
 def steps_of(lines):
     lines = [l.replace(" ", " ").rstrip() for l in lines]
-    # 프롬프트는 "$ 명령"이거나 01처럼 위치를 앞에 둔 "~/kant $ 명령"이에요
+    # 프롬프트는 "$ 명령"이거나 01처럼 위치를 앞에 둔 "~/practice $ 명령"이에요
     if not any(re.match(r"^(?:[~/]\S* )?\$ ", l) for l in lines):
         return None
     steps, cur = [], None

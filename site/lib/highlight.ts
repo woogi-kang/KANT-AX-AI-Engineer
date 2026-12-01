@@ -78,7 +78,7 @@ export function rehypeHighlight() {
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** 문제 칸처럼 마크다운 밖의 코드 글을 색 칸 HTML(code 안쪽)로 바꿔요. 언어를 모르면 글자만 그대로 돌려줘요.
- *  "~/kant $ 명령"처럼 프롬프트가 있는 터미널 기록은 프롬프트를 흐리게, 명령만 bash 색으로 칠하고 출력 줄은 그대로 둬요. */
+ *  "~/practice $ 명령"처럼 프롬프트가 있는 터미널 기록은 프롬프트를 흐리게, 명령만 bash 색으로 칠하고 출력 줄은 그대로 둬요. */
 export async function highlightCode(code: string, fallback: string | null): Promise<string> {
   const h = await getHl();
   const inner = (text: string, lang: string) => {

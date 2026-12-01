@@ -12,3 +12,4 @@ public/img/
 public/engines/
 public/practice/
 .pyodide-packages/
+__pycache__/

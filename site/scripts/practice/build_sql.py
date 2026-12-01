@@ -52,7 +52,7 @@ def find_file(chapter, name):
 
 def scene_opts(chapter):
     """demo.py의 scene(이름, 입력, setup=/pre=/seed=/keep=) 호출을 읽어 장면마다 숨은 준비를 알아내요.
-    fresh()가 있는 demo.py는 장면마다 kant_shop을 새로 만들어요(keep=True면 앞 장면에 이어서)."""
+    fresh()가 있는 demo.py는 장면마다 shop_demo을 새로 만들어요(keep=True면 앞 장면에 이어서)."""
     path = os.path.join(ROOT, chapter, "tools", "demo.py")
     src = open(path, encoding="utf8").read()
     tree = ast.parse(src)
@@ -103,7 +103,7 @@ def main():
             if "psql" not in cmd or " -c " in cmd:
                 continue
             code, shown = parse(r["out"])
-            if not code or any(PROMPT.match(l) and PROMPT.match(l).group(1) != "kant_shop" for l in shown):
+            if not code or any(PROMPT.match(l) and PROMPT.match(l).group(1) != "shop_demo" for l in shown):
                 continue
             o = opts.get(name, {})
             if o.get("fresh"):
@@ -129,7 +129,7 @@ def main():
         "v": 1,
         "kind": "sql",
         "source": f"{chapter}/tools/demo.py가 실제 postgres:18 psql에서 실행한 화면",
-        "prompt": "kant_shop",
+        "prompt": "shop_demo",
         "cells": cells,
     }
     if setup:

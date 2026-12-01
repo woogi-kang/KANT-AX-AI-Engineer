@@ -1,32 +1,32 @@
 {
   "parts": [
     {
-      "part": "kant_shop에 들어가기",
+      "part": "shop_demo에 들어가기",
       "questions": [
         {
           "id": "k1",
-          "q": "psql 안에서 `postgres` 데이터베이스에 있다가 `kant_shop`으로 옮겨 가는 명령은 무엇인가요?",
+          "q": "psql 안에서 `postgres` 데이터베이스에 있다가 `shop_demo`으로 옮겨 가는 명령은 무엇인가요?",
           "choices": [
-            "`USE kant_shop;`",
-            "`CREATE DATABASE kant_shop;`",
-            "`\\c kant_shop`",
-            "`\\l kant_shop`"
+            "`USE shop_demo;`",
+            "`CREATE DATABASE shop_demo;`",
+            "`\\c shop_demo`",
+            "`\\l shop_demo`"
           ],
           "answer": 2,
-          "explain": "psql에서는 `\\c 이름`으로 다른 데이터베이스로 옮겨요. 옮기면 `You are now connected to database \"kant_shop\"`가 나오고 프롬프트가 `kant_shop=#`으로 바뀌어요.",
+          "explain": "psql에서는 `\\c 이름`으로 다른 데이터베이스로 옮겨요. 옮기면 `You are now connected to database \"shop_demo\"`가 나오고 프롬프트가 `shop_demo=#`으로 바뀌어요.",
           "page": 5
         },
         {
           "id": "k2",
-          "q": "처음 `DROP DATABASE IF EXISTS kant_shop;`을 쳤을 때 `kant_shop`이 아직 없었어요. 어떻게 되나요?",
+          "q": "처음 `DROP DATABASE IF EXISTS shop_demo;`을 쳤을 때 `shop_demo`이 아직 없었어요. 어떻게 되나요?",
           "choices": [
-            "`ERROR: database \"kant_shop\" does not exist`가 나고 멈춰요",
+            "`ERROR: database \"shop_demo\" does not exist`가 나고 멈춰요",
             "`NOTICE`로 없다고 알리고 `DROP DATABASE`로 넘어가요",
-            "빈 `kant_shop`을 새로 만들어요",
+            "빈 `shop_demo`을 새로 만들어요",
             "`my-pg` 컨테이너가 꺼져요"
           ],
           "answer": 1,
-          "explain": "`IF EXISTS`를 붙이면 지울 것이 없어도 오류 없이 `NOTICE: database \"kant_shop\" does not exist, skipping`만 보여 주고 넘어가요.",
+          "explain": "`IF EXISTS`를 붙이면 지울 것이 없어도 오류 없이 `NOTICE: database \"shop_demo\" does not exist, skipping`만 보여 주고 넘어가요.",
           "page": 5
         }
       ]

@@ -69,8 +69,8 @@ const ok = (w, name, pass, info = "") => {
     const fr = p.frames().find((f) => /sql-basics-slides(\.html)?(#|$)/.test(f.url()));
     const sections = fr ? await fr.$$eval("section", (s) => s.length) : 0;
     ok(w, "플레이어: 표지 누르면 덱이 열려요", sections > 10, `장 ${sections}개`);
-    const kant = fr ? await fr.evaluate(() => document.body.innerText.includes("KANT")) : null;
-    ok(w, "플레이어: 덱 첫 화면에 KANT가 없어요", kant === false);
+    const old = fr ? await fr.evaluate(() => document.body.innerText.includes("K" + "ANT")) : null;
+    ok(w, "플레이어: 덱 첫 화면에 옛 과정 이름이 없어요", old === false);
     const parts = await p.$$(".part");
     if (parts[3]) {
       await parts[3].click();

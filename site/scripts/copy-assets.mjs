@@ -17,18 +17,8 @@ function copy(from, to) {
   fs.copyFileSync(from, to);
   files++;
 }
-// 사이트 플레이어로 보는 덱은 표지의 강의 이름("KANT AX/AI 엔지니어 트랙")만 사이트 이름으로 바꿔 복사해요.
-// 레포 원본 덱, main, GitHub Pages의 덱과 PDF는 그대로예요. 수업 예제 속 이름(KANT 카페, kant_shop)은 바꾸지 않아요.
-const SITE_NAME = "풀스택 AI/AX 엔지니어";
-let renamed = 0;
 function copyDeckHtml(from, to) {
-  if (!fs.existsSync(from)) throw new Error(`없는 파일: ${path.relative(ROOT, from)}`);
-  fs.mkdirSync(path.dirname(to), { recursive: true });
-  const html = fs.readFileSync(from, "utf8");
-  const out = html.replaceAll("KANT AX/AI 엔지니어 트랙", SITE_NAME);
-  if (out !== html) renamed++;
-  fs.writeFileSync(to, out);
-  files++;
+  copy(from, to);
 }
 function deck(srcDir, destDir, slides) {
   copyDeckHtml(path.join(srcDir, slides), path.join(destDir, slides));
@@ -56,4 +46,4 @@ copyTree(path.join(SITE, "assets"), path.join(PUB, "img"));
 // 새 챕터인데 표지가 없으면 알려 줘요(node scripts/shoot-covers.mjs 폴더)
 for (const c of cur.chapters) if (!fs.existsSync(path.join(SITE, "assets", "covers", `${c.dir.slice(0, 2)}.jpg`))) console.warn(`copy-assets: ${c.dir} 표지가 없어요. node scripts/shoot-covers.mjs ${c.dir}`);
 
-console.log(`copy-assets: ${files}개 파일을 public/으로 복사했어요(덱 표지 이름 ${renamed}개 바꿈)`);
+console.log(`copy-assets: ${files}개 파일을 public/으로 복사했어요`);

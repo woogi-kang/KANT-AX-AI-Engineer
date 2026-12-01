@@ -94,7 +94,7 @@
       "remote: Total 6 (delta 0), reused 0 (delta 0), pack-reused 0",
       "Unpacking objects: 100% (6/6), 512 bytes | 512.00 KiB/s, done."
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "git remote -v",
@@ -102,7 +102,7 @@
       "origin\thttps://github.com/kim/team-intro.git (fetch)",
       "origin\thttps://github.com/kim/team-intro.git (push)"
      ],
-     "cwd": "~/kant/team-intro"
+     "cwd": "~/practice/team-intro"
     },
     {
      "cmd": "git log --oneline",
@@ -110,7 +110,7 @@
       "1baff03 (HEAD -> main, origin/main, origin/HEAD) feat: kim 소개 추가",
       "a2a187e docs: README 추가"
      ],
-     "cwd": "~/kant/team-intro"
+     "cwd": "~/practice/team-intro"
     },
     {
      "cmd": "gh repo view",
@@ -127,14 +127,14 @@
       "",
       "View this repository on GitHub: https://github.com/kim/team-intro"
      ],
-     "cwd": "~/kant/team-intro"
+     "cwd": "~/practice/team-intro"
     },
     {
      "cmd": "gh browse",
      "out": [
       "Opening https://github.com/kim/team-intro in your browser."
      ],
-     "cwd": "~/kant/team-intro"
+     "cwd": "~/practice/team-intro"
     },
     {
      "cmd": "gh repo list",
@@ -158,9 +158,9 @@
     {
      "cmd": "git init",
      "out": [
-      "Initialized empty Git repository in /home/kim/kant/my-notes/.git/"
+      "Initialized empty Git repository in /home/kim/practice/my-notes/.git/"
      ],
-     "cwd": "~/kant/my-notes"
+     "cwd": "~/practice/my-notes"
     },
     {
      "cmd": "echo '# my-notes' > README.md && git add README.md && git commit -m 'docs: README 추가'",
@@ -169,7 +169,7 @@
       " 1 file changed, 1 insertion(+)",
       " create mode 100644 README.md"
      ],
-     "cwd": "~/kant/my-notes"
+     "cwd": "~/practice/my-notes"
     },
     {
      "cmd": "gh repo create my-notes --public --source=. --remote=origin",
@@ -178,7 +178,7 @@
       "  https://github.com/kim/my-notes",
       "✓ Added remote https://github.com/kim/my-notes.git"
      ],
-     "cwd": "~/kant/my-notes"
+     "cwd": "~/practice/my-notes"
     },
     {
      "cmd": "git remote -v",
@@ -186,7 +186,7 @@
       "origin\thttps://github.com/kim/my-notes.git (fetch)",
       "origin\thttps://github.com/kim/my-notes.git (push)"
      ],
-     "cwd": "~/kant/my-notes"
+     "cwd": "~/practice/my-notes"
     },
     {
      "cmd": "git push origin main",
@@ -198,7 +198,7 @@
       "To https://github.com/kim/my-notes.git",
       " * [new branch]      main -> main"
      ],
-     "cwd": "~/kant/my-notes"
+     "cwd": "~/practice/my-notes"
     },
     {
      "cmd": "gh repo list",
@@ -273,7 +273,7 @@
      "out": [
       "fatal: repository 'https://github.com/kim/my-notes.git/' not found"
      ],
-     "cwd": "~/kant/my-notes"
+     "cwd": "~/practice/my-notes"
     }
    ]
   },
@@ -291,7 +291,7 @@
       "",
       "https://github.com/kim/team-intro/issues/1"
      ],
-     "cwd": "~/kant/team-intro"
+     "cwd": "~/practice/team-intro"
     },
     {
      "cmd": "gh issue list",
@@ -302,14 +302,14 @@
       "ID  TITLE                    LABELS  UPDATED",
       "#1  소개 페이지에 사진 넣기          less than a minute ago"
      ],
-     "cwd": "~/kant/team-intro"
+     "cwd": "~/practice/team-intro"
     },
     {
      "cmd": "git checkout -b feature/kim-hobby",
      "out": [
       "Switched to a new branch 'feature/kim-hobby'"
      ],
-     "cwd": "~/kant/team-intro"
+     "cwd": "~/practice/team-intro"
     },
     {
      "cmd": "echo '취미: 등산' >> kim.md && git add kim.md && git commit -m 'feat: kim 취미 추가'",
@@ -317,7 +317,7 @@
       "[feature/kim-hobby 8039736] feat: kim 취미 추가",
       " 1 file changed, 1 insertion(+)"
      ],
-     "cwd": "~/kant/team-intro"
+     "cwd": "~/practice/team-intro"
     },
     {
      "cmd": "git push origin feature/kim-hobby",
@@ -331,7 +331,7 @@
       "To https://github.com/kim/team-intro.git",
       " * [new branch]      feature/kim-hobby -> feature/kim-hobby"
      ],
-     "cwd": "~/kant/team-intro"
+     "cwd": "~/practice/team-intro"
     },
     {
      "cmd": "gh pr create --title \"feat: kim 취미 추가\" --body \"kim.md에 취미를 적었어요\"",
@@ -341,7 +341,7 @@
       "",
       "https://github.com/kim/team-intro/pull/2"
      ],
-     "cwd": "~/kant/team-intro"
+     "cwd": "~/practice/team-intro"
     },
     {
      "cmd": "gh pr list",
@@ -352,7 +352,7 @@
       "ID  TITLE                BRANCH             CREATED AT",
       "#2  feat: kim 취미 추가  feature/kim-hobby  less than a minute ago"
      ],
-     "cwd": "~/kant/team-intro"
+     "cwd": "~/practice/team-intro"
     },
     {
      "cmd": "gh pr view 2",
@@ -367,14 +367,14 @@
       "",
       "View this pull request on GitHub: https://github.com/kim/team-intro/pull/2"
      ],
-     "cwd": "~/kant/team-intro"
+     "cwd": "~/practice/team-intro"
     },
     {
      "cmd": "gh pr merge 2 --merge",
      "out": [
       "✓ Merged pull request kim/team-intro#2 (feat: kim 취미 추가)"
      ],
-     "cwd": "~/kant/team-intro"
+     "cwd": "~/practice/team-intro"
     },
     {
      "cmd": "git checkout main",
@@ -382,7 +382,7 @@
       "Switched to branch 'main'",
       "Your branch is up to date with 'origin/main'."
      ],
-     "cwd": "~/kant/team-intro"
+     "cwd": "~/practice/team-intro"
     },
     {
      "cmd": "git pull origin main",
@@ -399,7 +399,7 @@
       " kim.md | 1 +",
       " 1 file changed, 1 insertion(+)"
      ],
-     "cwd": "~/kant/team-intro"
+     "cwd": "~/practice/team-intro"
     },
     {
      "cmd": "git log --oneline",
@@ -409,7 +409,7 @@
       "1baff03 feat: kim 소개 추가",
       "a2a187e docs: README 추가"
      ],
-     "cwd": "~/kant/team-intro"
+     "cwd": "~/practice/team-intro"
     }
    ]
   }

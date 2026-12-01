@@ -10,16 +10,16 @@
    "part": "들어가기",
    "steps": [
     {
-     "cmd": "docker exec -i my-pg psql -U postgres < kant_shop.sql",
+     "cmd": "docker exec -i my-pg psql -U postgres < shop_demo.sql",
      "out": [
-      "NOTICE:  database \"kant_shop\" does not exist, skipping",
+      "NOTICE:  database \"shop_demo\" does not exist, skipping",
       "DROP DATABASE",
       "CREATE DATABASE",
-      "You are now connected to database \"kant_shop\" as user \"postgres\".",
+      "You are now connected to database \"shop_demo\" as user \"postgres\".",
       "CREATE TABLE",
       "INSERT 0 5"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -34,7 +34,7 @@
      "out": [
       "b64cc6816076fd241aa3b34121f80f477313a530b3931baf5b0b2e622c154793"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -51,7 +51,7 @@
       "",
       "Run 'docker run --help' for more information"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -66,7 +66,7 @@
      "out": [
       "0f29903380a9023e9b3b3d56997b80edc59464e073b6c482741e268a7f96f5c6"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -99,7 +99,7 @@
       "Status: Downloaded newer image for postgres:18",
       "docker.io/library/postgres:18"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -115,7 +115,7 @@
       "IMAGE         ID             DISK USAGE   CONTENT SIZE   EXTRA",
       "postgres:18   b9f6b8ff03b6        676MB          175MB        "
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -131,7 +131,7 @@
       "CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS         PORTS                    NAMES",
       "b64cc6816076   postgres:18   \"docker-entrypoint.s…\"   2 seconds ago   Up 2 seconds   0.0.0.0:5432->5432/tcp   my-pg"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -148,7 +148,7 @@
       "95d0c81b1e27   postgres:18   \"docker-entrypoint.s…\"   Less than a second ago   Created                                 my-pg2",
       "b64cc6816076   postgres:18   \"docker-entrypoint.s…\"   3 seconds ago            Up 2 seconds   0.0.0.0:5432->5432/tcp   my-pg"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -163,7 +163,7 @@
      "out": [
       "my-pg"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -179,7 +179,7 @@
       "CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS                              PORTS     NAMES",
       "b64cc6816076   postgres:18   \"docker-entrypoint.s…\"   3 seconds ago   Exited (0) Less than a second ago             my-pg"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -194,7 +194,7 @@
      "out": [
       "my-pg"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -210,7 +210,7 @@
       "2026-11-13 04:44:40.139 UTC [1] LOG:  database system is ready to accept connections",
       "^C"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -225,7 +225,7 @@
      "out": [
       "Error response from daemon: cannot remove container \"my-pg\": container is running: stop the container before removing or force remove"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -240,7 +240,7 @@
      "out": [
       "Error response from daemon: conflict: unable to delete postgres:18 (must be forced) - container b64cc6816076 is using its referenced image b9f6b8ff03b6"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -255,7 +255,7 @@
      "out": [
       "my-pg"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -270,7 +270,7 @@
      "out": [
       "my-pg"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -283,7 +283,7 @@
     {
      "cmd": "docker exec my-pg ls /tmp",
      "out": [],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -294,11 +294,11 @@
    "part": "3. 컨테이너 안에서 작업하기",
    "steps": [
     {
-     "cmd": "docker cp kant_shop.sql my-pg:/tmp/kant_shop.sql",
+     "cmd": "docker cp shop_demo.sql my-pg:/tmp/shop_demo.sql",
      "out": [
-      "Successfully copied 610B (transferred 2.56kB) to my-pg:/tmp/kant_shop.sql"
+      "Successfully copied 610B (transferred 2.56kB) to my-pg:/tmp/shop_demo.sql"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -311,9 +311,9 @@
     {
      "cmd": "docker exec my-pg ls /tmp",
      "out": [
-      "kant_shop.sql"
+      "shop_demo.sql"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -324,11 +324,11 @@
    "part": "3. 컨테이너 안에서 작업하기",
    "steps": [
     {
-     "cmd": "docker cp my-pg:/tmp/kant_shop.sql ./copy.sql",
+     "cmd": "docker cp my-pg:/tmp/shop_demo.sql ./copy.sql",
      "out": [
-      "Successfully copied 610B (transferred 2.56kB) to /home/kim/kant-shop/copy.sql"
+      "Successfully copied 610B (transferred 2.56kB) to /home/kim/shop-demo/copy.sql"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -341,9 +341,9 @@
     {
      "cmd": "ls",
      "out": [
-      "copy.sql  kant_shop.sql"
+      "copy.sql  shop_demo.sql"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -354,16 +354,16 @@
    "part": "3. 컨테이너 안에서 작업하기",
    "steps": [
     {
-     "cmd": "docker exec -it my-pg psql -U postgres -f /tmp/kant_shop.sql",
+     "cmd": "docker exec -it my-pg psql -U postgres -f /tmp/shop_demo.sql",
      "out": [
-      "psql:/tmp/kant_shop.sql:2: NOTICE:  database \"kant_shop\" does not exist, skipping",
+      "psql:/tmp/shop_demo.sql:2: NOTICE:  database \"shop_demo\" does not exist, skipping",
       "DROP DATABASE",
       "CREATE DATABASE",
-      "You are now connected to database \"kant_shop\" as user \"postgres\".",
+      "You are now connected to database \"shop_demo\" as user \"postgres\".",
       "CREATE TABLE",
       "INSERT 0 5"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -374,11 +374,11 @@
    "part": "3. 컨테이너 안에서 작업하기",
    "steps": [
     {
-     "cmd": "docker exec -it my-pg psql -U postgres < kant_shop.sql",
+     "cmd": "docker exec -it my-pg psql -U postgres < shop_demo.sql",
      "out": [
       "cannot attach stdin to a TTY-enabled container because stdin is not a terminal"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -389,15 +389,15 @@
    "part": "3. 컨테이너 안에서 작업하기",
    "steps": [
     {
-     "cmd": "docker exec -i my-pg psql -U postgres < kant_shop.sql",
+     "cmd": "docker exec -i my-pg psql -U postgres < shop_demo.sql",
      "out": [
       "DROP DATABASE",
       "CREATE DATABASE",
-      "You are now connected to database \"kant_shop\" as user \"postgres\".",
+      "You are now connected to database \"shop_demo\" as user \"postgres\".",
       "CREATE TABLE",
       "INSERT 0 5"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -408,7 +408,7 @@
    "part": "4. 볼륨",
    "steps": [
     {
-     "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop -c \"SELECT * FROM product\"",
+     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT * FROM product\"",
      "out": [
       " id |     name      | price  | stock",
       "----+---------------+--------+-------",
@@ -419,7 +419,7 @@
       "  5 | 노트북 거치대 |  24000 |     7",
       "(5 rows)"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -430,19 +430,19 @@
    "part": "4. 볼륨",
    "steps": [
     {
-     "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop",
+     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
      "out": [
       "psql (18.7 (Debian 18.7-1.pgdg13+2))",
       "Type \"help\" for help.",
       "",
-      "kant_shop=# \\dt",
+      "shop_demo=# \\dt",
       "           List of tables",
       " Schema |  Name   | Type  |  Owner",
       "--------+---------+-------+----------",
       " public | product | table | postgres",
       "(1 row)",
       "",
-      "kant_shop=# \\d product",
+      "shop_demo=# \\d product",
       "                                    Table \"public.product\"",
       " Column |          Type          | Collation | Nullable |               Default",
       "--------+------------------------+-----------+----------+-------------------------------------",
@@ -453,9 +453,9 @@
       "Indexes:",
       "    \"product_pkey\" PRIMARY KEY, btree (id)",
       "",
-      "kant_shop=# \\q"
+      "shop_demo=# \\q"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -470,7 +470,7 @@
      "out": [
       "1bb2985a53570708f7efc19cf0f1bd50e022dc9153fc14ce194908bf1cde8b62"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -481,16 +481,16 @@
    "part": "4. 볼륨",
    "steps": [
     {
-     "cmd": "docker exec -i my-pg psql -U postgres < kant_shop.sql",
+     "cmd": "docker exec -i my-pg psql -U postgres < shop_demo.sql",
      "out": [
       "DROP DATABASE",
-      "NOTICE:  database \"kant_shop\" does not exist, skipping",
+      "NOTICE:  database \"shop_demo\" does not exist, skipping",
       "CREATE DATABASE",
-      "You are now connected to database \"kant_shop\" as user \"postgres\".",
+      "You are now connected to database \"shop_demo\" as user \"postgres\".",
       "CREATE TABLE",
       "INSERT 0 5"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -505,7 +505,7 @@
      "out": [
       "715280d2bf1fb5ddcdd27f164e05901cabe17fc40b4f325114d1f335767480ec"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -516,7 +516,7 @@
    "part": "4. 볼륨",
    "steps": [
     {
-     "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop -c \"SELECT * FROM product\"",
+     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT * FROM product\"",
      "out": [
       " id |     name      | price  | stock",
       "----+---------------+--------+-------",
@@ -527,7 +527,7 @@
       "  5 | 노트북 거치대 |  24000 |     7",
       "(5 rows)"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -542,7 +542,7 @@
      "out": [
       "Error response from daemon: remove pgdata: volume is in use - [1bb2985a53570708f7efc19cf0f1bd50e022dc9153fc14ce194908bf1cde8b62]"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -557,14 +557,14 @@
      "out": [
       "my-pg"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     },
     {
      "cmd": "docker rm my-pg",
      "out": [
       "my-pg"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -579,7 +579,7 @@
      "out": [
       "pgdata"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -594,7 +594,7 @@
      "out": [
       "DRIVER    VOLUME NAME"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -607,7 +607,7 @@
     {
      "cmd": "docker compose config",
      "out": [
-      "name: kant-shop",
+      "name: shop-demo",
       "services:",
       "  db:",
       "    container_name: my-pg",
@@ -628,12 +628,12 @@
       "        protocol: tcp",
       "networks:",
       "  default:",
-      "    name: kant-shop_default",
+      "    name: shop-demo_default",
       "volumes:",
       "  pgdata:",
-      "    name: kant-shop_pgdata"
+      "    name: shop-demo_pgdata"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -647,11 +647,11 @@
      "cmd": "docker compose up -d",
      "out": [
       "[+] up 3/3",
-      " ✔ Volume kant-shop_pgdata   Created                                        0.0s",
-      " ✔ Network kant-shop_default Created                                        0.0s",
+      " ✔ Volume shop-demo_pgdata   Created                                        0.0s",
+      " ✔ Network shop-demo_default Created                                        0.0s",
       " ✔ Container my-pg           Started                                        0.2s"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -667,7 +667,7 @@
       "NAME      IMAGE         COMMAND                  SERVICE   CREATED         STATUS         PORTS",
       "my-pg     postgres:18   \"docker-entrypoint.s…\"   db        3 seconds ago   Up 2 seconds   0.0.0.0:5432->5432/tcp"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -678,7 +678,7 @@
    "part": "5. YAML과 compose",
    "steps": [
     {
-     "cmd": "docker compose exec db psql -U postgres -d kant_shop -c \"SELECT * FROM product\"",
+     "cmd": "docker compose exec db psql -U postgres -d shop_demo -c \"SELECT * FROM product\"",
      "out": [
       " id |     name      | price  | stock ",
       "----+---------------+--------+-------",
@@ -689,7 +689,7 @@
       "  5 | 노트북 거치대 |  24000 |     7",
       "(5 rows)"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -700,7 +700,7 @@
    "part": "5. YAML과 compose",
    "steps": [
     {
-     "cmd": "docker compose exec db psql -U postgres -d kant_shop -c \"SELECT * FROM product\"",
+     "cmd": "docker compose exec db psql -U postgres -d shop_demo -c \"SELECT * FROM product\"",
      "out": [
       " id |     name      | price  | stock ",
       "----+---------------+--------+-------",
@@ -711,7 +711,7 @@
       "  5 | 노트북 거치대 |  24000 |     7",
       "(5 rows)"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -728,7 +728,7 @@
       "my-pg  | 2026-11-13 04:45:01.084 UTC [73] LOG:  database system was shut down at 2026-11-13 04:45:00 UTC",
       "my-pg  | 2026-11-13 04:45:01.086 UTC [1] LOG:  database system is ready to accept connections"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -745,7 +745,7 @@
       "my-pg  | 2026-11-13 04:45:01.086 UTC [1] LOG:  database system is ready to accept connections",
       "^C"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -761,7 +761,7 @@
       "[+] stop 1/1",
       " ✔ Container my-pg Stopped                                                  0.2s"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -777,7 +777,7 @@
       "NAME      IMAGE         COMMAND                  SERVICE   CREATED         STATUS                              PORTS",
       "my-pg     postgres:18   \"docker-entrypoint.s…\"   db        5 seconds ago   Exited (0) Less than a second ago   "
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -793,7 +793,7 @@
       "[+] start 1/1",
       " ✔ Container my-pg Started                                                  0.1s"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -809,7 +809,7 @@
       " Container my-pg Restarting ",
       " Container my-pg Started "
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -824,10 +824,10 @@
      "out": [
       "[+] down 3/3",
       " ✔ Container my-pg           Removed                                        0.2s",
-      " ✔ Network kant-shop_default Removed                                        0.2s",
-      " ✔ Volume kant-shop_pgdata   Removed                                        0.1s"
+      " ✔ Network shop-demo_default Removed                                        0.2s",
+      " ✔ Volume shop-demo_pgdata   Removed                                        0.1s"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -842,7 +842,7 @@
      "out": [
       "DRIVER    VOLUME NAME"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -856,11 +856,11 @@
      "cmd": "docker compose up -d",
      "out": [
       "[+] up 3/3",
-      " ✔ Network kant-shop_default Created                                        0.0s",
-      " ✔ Volume kant-shop_pgdata   Created                                        0.0s",
-      " ✔ Container kant-shop-db-1  Started                                        0.2s"
+      " ✔ Network shop-demo_default Created                                        0.0s",
+      " ✔ Volume shop-demo_pgdata   Created                                        0.0s",
+      " ✔ Container shop-demo-db-1  Started                                        0.2s"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -874,9 +874,9 @@
      "cmd": "docker compose ls",
      "out": [
       "NAME                STATUS              CONFIG FILES",
-      "kant-shop           running(1)          /home/kim/kant-shop/compose.yaml"
+      "shop-demo           running(1)          /home/kim/shop-demo/compose.yaml"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -892,7 +892,7 @@
       "[+] pull 1/1",
       " ✔ Image postgres:18 Pulled                                                 0.5s"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -906,9 +906,9 @@
      "cmd": "docker compose ps",
      "out": [
       "NAME             IMAGE         COMMAND                  SERVICE   CREATED                  STATUS                  PORTS",
-      "kant-shop-db-1   postgres:18   \"docker-entrypoint.s…\"   db        Less than a second ago   Up Less than a second   0.0.0.0:5432->5432/tcp"
+      "shop-demo-db-1   postgres:18   \"docker-entrypoint.s…\"   db        Less than a second ago   Up Less than a second   0.0.0.0:5432->5432/tcp"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -923,7 +923,7 @@
      "out": [
       "Error response from daemon: No such container: my-pg"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -936,7 +936,7 @@
     {
      "cmd": "docker compose config",
      "out": [
-      "name: kant-shop",
+      "name: shop-demo",
       "services:",
       "  db:",
       "    container_name: my-pg",
@@ -957,12 +957,12 @@
       "        protocol: tcp",
       "networks:",
       "  default:",
-      "    name: kant-shop_default",
+      "    name: shop-demo_default",
       "volumes:",
       "  pgdata:",
-      "    name: kant-shop_pgdata"
+      "    name: shop-demo_pgdata"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -976,11 +976,11 @@
      "cmd": "docker compose up -d",
      "out": [
       "[+] up 3/3",
-      " ✔ Network kant-shop_default Created                                        0.0s",
-      " ✔ Volume kant-shop_pgdata   Created                                        0.0s",
+      " ✔ Network shop-demo_default Created                                        0.0s",
+      " ✔ Volume shop-demo_pgdata   Created                                        0.0s",
       " ✔ Container my-pg           Started                                        0.2s"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -995,7 +995,7 @@
      "out": [
       "go-yaml load error in scanner (while scanning for the next token) at L3.C1: found character that cannot start any token"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1010,7 +1010,7 @@
      "out": [
       "go-yaml load error in scanner at L5.C16: mapping values are not allowed in this context"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1025,7 +1025,7 @@
      "out": [
       "go-yaml load error in scanner at L4.C19: mapping values are not allowed in this context"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1039,11 +1039,11 @@
      "cmd": "docker compose up -d",
      "out": [
       "[+] up 3/3",
-      " ✔ Network kant-shop_default Created                                        0.0s",
-      " ✔ Volume kant-shop_pgdata   Created                                        0.0s",
+      " ✔ Network shop-demo_default Created                                        0.0s",
+      " ✔ Volume shop-demo_pgdata   Created                                        0.0s",
       " ✔ Container my-pg           Started                                        0.2s"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1054,16 +1054,16 @@
    "part": "6. 오류와 실제 상황",
    "steps": [
     {
-     "cmd": "docker exec -i my-pg psql -U postgres < kant_shop.sql",
+     "cmd": "docker exec -i my-pg psql -U postgres < shop_demo.sql",
      "out": [
       "DROP DATABASE",
-      "NOTICE:  database \"kant_shop\" does not exist, skipping",
+      "NOTICE:  database \"shop_demo\" does not exist, skipping",
       "CREATE DATABASE",
-      "You are now connected to database \"kant_shop\" as user \"postgres\".",
+      "You are now connected to database \"shop_demo\" as user \"postgres\".",
       "CREATE TABLE",
       "INSERT 0 5"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1074,7 +1074,7 @@
    "part": "6. 오류와 실제 상황",
    "steps": [
     {
-     "cmd": "docker exec -it my-pg psql -U postgres -d kant_shop -c \"SELECT * FROM product\"",
+     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT * FROM product\"",
      "out": [
       " id |     name      | price  | stock",
       "----+---------------+--------+-------",
@@ -1085,7 +1085,7 @@
       "  5 | 노트북 거치대 |  24000 |     7",
       "(5 rows)"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1101,7 +1101,7 @@
       "CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS         PORTS                    NAMES",
       "4bfbe86d72b7   postgres:18   \"docker-entrypoint.s…\"   3 seconds ago   Up 2 seconds   0.0.0.0:5432->5432/tcp   my-pg"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1116,9 +1116,9 @@
      "out": [
       "[+] down 2/2",
       " ✔ Container my-pg           Removed                                        0.2s",
-      " ✔ Network kant-shop_default Removed                                        0.1s"
+      " ✔ Network shop-demo_default Removed                                        0.1s"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1132,9 +1132,9 @@
      "cmd": "docker volume ls",
      "out": [
       "DRIVER    VOLUME NAME",
-      "local     kant-shop_pgdata"
+      "local     shop-demo_pgdata"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1149,10 +1149,10 @@
      "out": [
       "[+] down 3/3",
       " ✔ Container my-pg           Removed                                        0.2s",
-      " ✔ Volume kant-shop_pgdata   Removed                                        0.1s",
-      " ✔ Network kant-shop_default Removed                                        0.2s"
+      " ✔ Volume shop-demo_pgdata   Removed                                        0.1s",
+      " ✔ Network shop-demo_default Removed                                        0.2s"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1167,7 +1167,7 @@
      "out": [
       "CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1182,7 +1182,7 @@
      "out": [
       "DRIVER    VOLUME NAME"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1198,7 +1198,7 @@
       "Untagged: postgres:18",
       "Deleted: sha256:b9f6b8ff03b62f3cfd9d9ba3fe56226a9991c79d3fb46fd46536263bf02be553"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1213,7 +1213,7 @@
      "out": [
       "IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1229,7 +1229,7 @@
       "IMAGE         ID             DISK USAGE   CONTENT SIZE   EXTRA",
       "postgres:18   b9f6b8ff03b6        676MB          175MB        "
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1245,7 +1245,7 @@
       "CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS         PORTS                    NAMES",
       "b64cc6816076   postgres:18   \"docker-entrypoint.s…\"   2 seconds ago   Up 2 seconds   0.0.0.0:5432->5432/tcp   my-pg"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1259,11 +1259,11 @@
      "cmd": "docker exec -it my-pg bash",
      "out": [
       "root@0f29903380a9:/# ls /tmp",
-      "kant_shop.sql",
+      "shop_demo.sql",
       "root@0f29903380a9:/# exit",
       "exit"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1296,7 +1296,7 @@
       "                      output is automatically suppressed if no terminal",
       "                      is attached"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1311,7 +1311,7 @@
      "out": [
       "my-pg"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1327,7 +1327,7 @@
       "CONTAINER ID   IMAGE         COMMAND                  CREATED          STATUS                  PORTS                    NAMES",
       "b64cc6816076   postgres:18   \"docker-entrypoint.s…\"   14 seconds ago   Up Less than a second   0.0.0.0:5432->5432/tcp   my-pg"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1344,7 +1344,7 @@
       "2026-11-13 04:44:40.137 UTC [30] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1774018, redo lsn=0/1774018",
       "2026-11-13 04:44:40.139 UTC [1] LOG:  database system is ready to accept connections"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1359,7 +1359,7 @@
      "out": [
       "48d1c194469c97d81d48c27d4b50f3a34ea926ed98d99eb8c4245d057a0dc59f"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1377,7 +1377,7 @@
       "Run 'docker run --help' for more information",
       "bash: line 2: -e: command not found"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1392,7 +1392,7 @@
      "out": [
       "pgdata"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1408,7 +1408,7 @@
       "DRIVER    VOLUME NAME",
       "local     pgdata"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1433,7 +1433,7 @@
       "    }",
       "]"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   },
@@ -1447,10 +1447,10 @@
      "cmd": "docker compose up -d",
      "out": [
       "[+] up 2/2",
-      " ✔ Network kant-shop_default Created                                        0.0s",
+      " ✔ Network shop-demo_default Created                                        0.0s",
       " ✔ Container my-pg           Started                                        0.2s"
      ],
-     "cwd": "~/kant-shop"
+     "cwd": "~/shop-demo"
     }
    ]
   }

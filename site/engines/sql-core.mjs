@@ -362,7 +362,7 @@ export function makeSql(PGlite, opts = {}) {
         await pg.exec("RESET ALL;" + TZ).catch(() => {});
       }
       const state = { tx: "" };
-      const { lines, rest } = await session(pg, cell.code, cell.prompt || "kant_shop", state);
+      const { lines, rest } = await session(pg, cell.code, cell.prompt || "shop_demo", state);
       return { out: lines, rest, ms: Date.now() - t0 };
     },
     async close() {

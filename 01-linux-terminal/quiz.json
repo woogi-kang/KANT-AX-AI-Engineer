@@ -5,7 +5,7 @@
       "questions": [
         {
           "id": "c1",
-          "q": "프롬프트 `kim@laptop:~/kant $`에서 `~/kant`는 무엇을 알려 주나요?",
+          "q": "프롬프트 `kim@laptop:~/practice $`에서 `~/practice`는 무엇을 알려 주나요?",
           "choices": [
             "사용자 이름",
             "컴퓨터 이름",
@@ -13,7 +13,7 @@
             "방금 친 명령"
           ],
           "answer": 2,
-          "explain": "프롬프트에는 사용자 이름, 컴퓨터 이름, 현재 위치가 들어 있어요. `~/kant`가 현재 위치이고, 명령은 `$` 뒤에 쳐요. 따라 칠 때 `$`는 치지 않아요.",
+          "explain": "프롬프트에는 사용자 이름, 컴퓨터 이름, 현재 위치가 들어 있어요. `~/practice`가 현재 위치이고, 명령은 `$` 뒤에 쳐요. 따라 칠 때 `$`는 치지 않아요.",
           "page": 4
         },
         {
@@ -49,28 +49,28 @@
         },
         {
           "id": "n2",
-          "q": "홈 폴더에서 `mkdir kant`를 쳤더니 아무 출력이 없어요. 어떻게 된 건가요?",
+          "q": "홈 폴더에서 `mkdir practice`를 쳤더니 아무 출력이 없어요. 어떻게 된 건가요?",
           "choices": [
             "명령이 실패했어요",
-            "kant 폴더를 만들고 그 안으로 들어갔어요",
-            "kant 폴더를 만들었고, 위치는 그대로예요",
-            "kant라는 빈 파일을 만들었어요"
+            "practice 폴더를 만들고 그 안으로 들어갔어요",
+            "practice 폴더를 만들었고, 위치는 그대로예요",
+            "practice라는 빈 파일을 만들었어요"
           ],
           "answer": 2,
-          "explain": "리눅스 명령은 대부분 성공하면 조용해요. `mkdir`은 폴더를 만들기만 하고 안으로 들어가지는 않아요. 들어가려면 `cd kant`를 쳐요.",
+          "explain": "리눅스 명령은 대부분 성공하면 조용해요. `mkdir`은 폴더를 만들기만 하고 안으로 들어가지는 않아요. 들어가려면 `cd practice`를 쳐요.",
           "page": 8
         },
         {
           "id": "n3",
-          "q": "`cd kant`를 친 뒤 바로 확인할 수 있는 변화는 무엇인가요?",
+          "q": "`cd practice`를 친 뒤 바로 확인할 수 있는 변화는 무엇인가요?",
           "choices": [
-            "프롬프트 앞의 위치가 `~`에서 `~/kant`로 바뀌어요",
-            "`ls`에 kant가 하나 더 보여요",
-            "kant 폴더가 지워져요",
+            "프롬프트 앞의 위치가 `~`에서 `~/practice`로 바뀌어요",
+            "`ls`에 practice가 하나 더 보여요",
+            "practice 폴더가 지워져요",
             "화면이 깨끗하게 비워져요"
           ],
           "answer": 0,
-          "explain": "`cd`는 폴더 안으로 들어가요. 프롬프트 앞부분이 `~/kant`로 바뀌고, `pwd`도 `/home/kim/kant`를 보여 줘요.",
+          "explain": "`cd`는 폴더 안으로 들어가요. 프롬프트 앞부분이 `~/practice`로 바뀌고, `pwd`도 `/home/kim/practice`를 보여 줘요.",
           "page": 9
         }
       ]
@@ -81,7 +81,7 @@
         {
           "id": "f1",
           "q": "아래처럼 쳤어요. 마지막 줄에 무엇이 나오나요?",
-          "code": "~/kant $ echo \"# hello\" > memo.md\n~/kant $ cat memo.md",
+          "code": "~/practice $ echo \"# hello\" > memo.md\n~/practice $ cat memo.md",
           "choices": [
             "아무것도 안 나와요",
             "`memo.md`",
@@ -125,7 +125,7 @@
       "questions": [
         {
           "id": "p1",
-          "q": "`/home/kim/kant/notes`와 `notes`의 차이로 맞는 것은 무엇인가요?",
+          "q": "`/home/kim/practice/notes`와 `notes`의 차이로 맞는 것은 무엇인가요?",
           "choices": [
             "둘 다 지금 위치에 따라 가리키는 곳이 바뀌어요",
             "`notes`는 어디서 쳐도 같은 곳이에요",
@@ -138,15 +138,15 @@
         },
         {
           "id": "p2",
-          "q": "현재 위치가 `~/kant/notes`예요. `cd ..`를 치면 어디로 가나요?",
+          "q": "현재 위치가 `~/practice/notes`예요. `cd ..`를 치면 어디로 가나요?",
           "choices": [
-            "`/home/kim/kant`",
+            "`/home/kim/practice`",
             "`/home/kim`",
             "맨 위 폴더 `/`",
-            "그대로 `~/kant/notes`"
+            "그대로 `~/practice/notes`"
           ],
           "answer": 0,
-          "explain": "`..`은 한 칸 위 폴더예요. notes의 한 칸 위는 kant라서 `pwd`가 `/home/kim/kant`를 보여 줘요. 두 칸 위로 가려면 `cd ../..`를 쳐요.",
+          "explain": "`..`은 한 칸 위 폴더예요. notes의 한 칸 위는 practice라서 `pwd`가 `/home/kim/practice`를 보여 줘요. 두 칸 위로 가려면 `cd ../..`를 쳐요.",
           "page": 17
         },
         {
@@ -169,7 +169,7 @@
       "questions": [
         {
           "id": "m1",
-          "q": "kant 폴더에서 plan.md의 이름을 todo.md로 바꾸고 싶어요. 어떤 명령을 치나요?",
+          "q": "practice 폴더에서 plan.md의 이름을 todo.md로 바꾸고 싶어요. 어떤 명령을 치나요?",
           "choices": [
             "`cp plan.md todo.md`",
             "`mv plan.md todo.md`",

@@ -1,6 +1,5 @@
 // 덱 표지를 사이트용 그림(assets/covers/NN.jpg, 꿀팁은 x-폴더.jpg)으로 찍어요.
 // 새 챕터나 꿀팁을 더했을 때 한 번 쳐요: node scripts/shoot-covers.mjs [폴더 이름...]
-// 표지의 "KANT AX/AI 엔지니어 트랙"은 사이트 이름으로 바꿔 찍어요(사이트에는 KANT를 쓰지 않아요).
 // 플레이어와 같은 Chromium이 있어야 해요(require('playwright')).
 import fs from "node:fs";
 import path from "node:path";
@@ -20,9 +19,6 @@ const jobs = [
 ].filter((j) => !only.length || only.includes(j.dir));
 
 function fix() {
-  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  let n;
-  while ((n = w.nextNode())) if (/KANT/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/KANT AX\/AI 엔지니어 트랙/g, "풀스택 AI/AX 엔지니어").replace(/KANT\s*/g, "");
   document.querySelectorAll("[class*=toast],[class*=hint],[class*=fs-tip]").forEach((e) => e.remove());
 }
 

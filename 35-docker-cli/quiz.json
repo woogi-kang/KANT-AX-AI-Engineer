@@ -94,12 +94,12 @@
       "questions": [
         {
           "id": "x1",
-          "q": "내 폴더의 `kant_shop.sql`을 my-pg 컨테이너의 `/tmp`에 넣는 명령은 무엇인가요?",
+          "q": "내 폴더의 `shop_demo.sql`을 my-pg 컨테이너의 `/tmp`에 넣는 명령은 무엇인가요?",
           "choices": [
-            "`docker volume create kant_shop.sql`",
-            "`docker cp kant_shop.sql my-pg:/tmp/kant_shop.sql`",
-            "`docker exec my-pg cp kant_shop.sql /tmp`",
-            "`docker cp my-pg:/tmp/kant_shop.sql kant_shop.sql`"
+            "`docker volume create shop_demo.sql`",
+            "`docker cp shop_demo.sql my-pg:/tmp/shop_demo.sql`",
+            "`docker exec my-pg cp shop_demo.sql /tmp`",
+            "`docker cp my-pg:/tmp/shop_demo.sql shop_demo.sql`"
           ],
           "answer": 1,
           "explain": "`docker cp`는 보낼 파일을 먼저, 받을 곳을 뒤에 써요. 컨테이너 안 경로는 `컨테이너 이름:경로`로 적어요. 앞뒤를 바꾸면 컨테이너 안의 파일을 내 폴더로 꺼내요.",
@@ -107,12 +107,12 @@
         },
         {
           "id": "x2",
-          "q": "처음 `psql -f /tmp/kant_shop.sql`로 실행했더니 첫 줄에 아래 NOTICE가 나왔어요. 무슨 뜻인가요?",
-          "code": "psql:/tmp/kant_shop.sql:2: NOTICE:  database \"kant_shop\" does not exist, skipping",
+          "q": "처음 `psql -f /tmp/shop_demo.sql`로 실행했더니 첫 줄에 아래 NOTICE가 나왔어요. 무슨 뜻인가요?",
+          "code": "psql:/tmp/shop_demo.sql:2: NOTICE:  database \"shop_demo\" does not exist, skipping",
           "choices": [
             "표를 만들지 못했어요",
             "파일을 못 찾아서 실행을 멈췄어요",
-            "kant_shop이 아직 없어서 `DROP DATABASE IF EXISTS`를 건너뛰었어요(오류가 아니에요)",
+            "shop_demo이 아직 없어서 `DROP DATABASE IF EXISTS`를 건너뛰었어요(오류가 아니에요)",
             "비밀번호가 틀렸어요"
           ],
           "answer": 2,
@@ -121,7 +121,7 @@
         },
         {
           "id": "x3",
-          "q": "`docker exec -it my-pg psql -U postgres < kant_shop.sql`을 쳤더니 `cannot attach stdin to a TTY-enabled container because stdin is not a terminal`이 나와요. 어떻게 고치나요?",
+          "q": "`docker exec -it my-pg psql -U postgres < shop_demo.sql`을 쳤더니 `cannot attach stdin to a TTY-enabled container because stdin is not a terminal`이 나와요. 어떻게 고치나요?",
           "choices": [
             "`docker cp`를 먼저 해야만 돼요",
             "`<`를 `>`로 바꿔요",
@@ -205,7 +205,7 @@
             "`down -v`는 볼륨만 지우고 컨테이너는 남겨요"
           ],
           "answer": 2,
-          "explain": "`down` 뒤에도 `kant-shop_pgdata`가 남아서 다시 `up -d`하면 상품이 그대로 나와요. 데이터를 처음부터 다시 만들고 싶을 때만 `-v`를 붙여요.",
+          "explain": "`down` 뒤에도 `shop-demo_pgdata`가 남아서 다시 `up -d`하면 상품이 그대로 나와요. 데이터를 처음부터 다시 만들고 싶을 때만 `-v`를 붙여요.",
           "page": 29
         }
       ]
@@ -223,17 +223,17 @@
             "`-p 5433:5432`로 포트를 바꿔요"
           ],
           "answer": 2,
-          "explain": "compose.yaml에 `container_name`을 안 적으면 이름이 `kant-shop-db-1`처럼 폴더-서비스-번호로 붙어요. `docker compose ps`로 이름을 보거나, `docker compose exec db`처럼 서비스 이름으로 들어가요.",
+          "explain": "compose.yaml에 `container_name`을 안 적으면 이름이 `shop-demo-db-1`처럼 폴더-서비스-번호로 붙어요. `docker compose ps`로 이름을 보거나, `docker compose exec db`처럼 서비스 이름으로 들어가요.",
           "page": 31
         },
         {
           "id": "s2",
           "q": "수업 흐름에서 `docker cp`와 `psql -f` 두 단계를 한 줄로 바꾸면 어떻게 되나요?",
           "choices": [
-            "`docker cp kant_shop.sql my-pg psql`",
-            "`docker run -i my-pg < kant_shop.sql`",
-            "`docker exec -i my-pg psql -U postgres < kant_shop.sql`",
-            "`docker exec -it my-pg psql -U postgres < kant_shop.sql`"
+            "`docker cp shop_demo.sql my-pg psql`",
+            "`docker run -i my-pg < shop_demo.sql`",
+            "`docker exec -i my-pg psql -U postgres < shop_demo.sql`",
+            "`docker exec -it my-pg psql -U postgres < shop_demo.sql`"
           ],
           "answer": 2,
           "explain": "`<`가 내 폴더 파일 내용을 흘려 넣고 `-i`가 그 내용을 컨테이너 안 psql까지 이어 줘요. 복사할 필요가 없어서 파일을 고쳐 가며 여러 번 실행할 때 편해요.",

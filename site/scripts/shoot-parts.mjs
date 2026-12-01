@@ -1,7 +1,6 @@
 // 챕터 화면 "구성" 카드에 넣을 파트 첫 장 그림을 찍어요.
 // 챕터는 assets/parts/<폴더>/<쪽>.jpg, 꿀팁은 assets/parts/extras/<폴더>/<쪽>.jpg 예요. 1쪽은 표지예요.
 // 덱이나 README 구성 표를 고쳤을 때 쳐요: node scripts/shoot-parts.mjs [폴더 이름...]
-// 그림 속 "KANT AX/AI 엔지니어 트랙"은 shoot-covers.mjs처럼 사이트 이름으로 바꿔 찍어요.
 // 크기: 480x270(무대 1920x1080의 1/4), JPEG 품질 78. 카드가 PC에서 240px 안팎이라 레티나에서도 또렷하고, 한 장 20KB 안팎이에요.
 import fs from "node:fs";
 import path from "node:path";
@@ -33,9 +32,6 @@ const jobs = [
 ].filter((j) => !only.length || only.includes(j.dir));
 
 function fix() {
-  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  let n;
-  while ((n = w.nextNode())) if (/KANT/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/KANT AX\/AI 엔지니어 트랙/g, "풀스택 AI/AX 엔지니어").replace(/KANT\s*/g, "");
   document.querySelectorAll("[class*=toast],[class*=hint],[class*=fs-tip]").forEach((e) => e.remove());
 }
 

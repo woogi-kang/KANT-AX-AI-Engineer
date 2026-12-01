@@ -58,18 +58,18 @@
   {
    "id": "s3-mkdir-1",
    "page": 8,
-   "title": "mkdir kant",
+   "title": "mkdir practice",
    "part": "2. 둘러보기",
    "steps": [
     {
-     "cmd": "mkdir kant",
+     "cmd": "mkdir practice",
      "out": [],
      "cwd": "~"
     },
     {
      "cmd": "ls",
      "out": [
-      "Desktop  Documents  kant"
+      "Desktop  Documents  practice"
      ],
      "cwd": "~"
     }
@@ -78,20 +78,20 @@
   {
    "id": "s4-cd-1",
    "page": 9,
-   "title": "cd kant",
+   "title": "cd practice",
    "part": "2. 둘러보기",
    "steps": [
     {
-     "cmd": "cd kant",
+     "cmd": "cd practice",
      "out": [],
      "cwd": "~"
     },
     {
      "cmd": "pwd",
      "out": [
-      "/home/kim/kant"
+      "/home/kim/practice"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     }
    ]
   },
@@ -104,14 +104,14 @@
     {
      "cmd": "touch memo.md",
      "out": [],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls",
      "out": [
       "memo.md"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     }
    ]
   },
@@ -124,14 +124,14 @@
     {
      "cmd": "echo \"# hello\" > memo.md",
      "out": [],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "cat memo.md",
      "out": [
       "# hello"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     }
    ]
   },
@@ -144,14 +144,14 @@
     {
      "cmd": "mkdir notes",
      "out": [],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls",
      "out": [
       "memo.md  notes"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     }
    ]
   },
@@ -164,14 +164,14 @@
     {
      "cmd": "cd notes",
      "out": [],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "pwd",
      "out": [
-      "/home/kim/kant/notes"
+      "/home/kim/practice/notes"
      ],
-     "cwd": "~/kant/notes"
+     "cwd": "~/practice/notes"
     }
    ]
   },
@@ -184,34 +184,34 @@
     {
      "cmd": "cd ..",
      "out": [],
-     "cwd": "~/kant/notes"
+     "cwd": "~/practice/notes"
     },
     {
      "cmd": "pwd",
      "out": [
-      "/home/kim/kant"
+      "/home/kim/practice"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     }
    ]
   },
   {
    "id": "s10-cd-abs-1",
    "page": 18,
-   "title": "cd /home/kim/kant/notes",
+   "title": "cd /home/kim/practice/notes",
    "part": "4. 경로",
    "steps": [
     {
-     "cmd": "cd /home/kim/kant/notes",
+     "cmd": "cd /home/kim/practice/notes",
      "out": [],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "pwd",
      "out": [
-      "/home/kim/kant/notes"
+      "/home/kim/practice/notes"
      ],
-     "cwd": "~/kant/notes"
+     "cwd": "~/practice/notes"
     }
    ]
   },
@@ -224,7 +224,7 @@
     {
      "cmd": "cd ~",
      "out": [],
-     "cwd": "~/kant/notes"
+     "cwd": "~/practice/notes"
     },
     {
      "cmd": "pwd",
@@ -242,28 +242,28 @@
    "part": "5. 옮기고 지우기",
    "steps": [
     {
-     "cmd": "cd kant",
+     "cmd": "cd practice",
      "out": [],
      "cwd": "~"
     },
     {
      "cmd": "mv memo.md notes/",
      "out": [],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls",
      "out": [
       "notes"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls notes",
      "out": [
       "memo.md"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     }
    ]
   },
@@ -276,21 +276,21 @@
     {
      "cmd": "cp notes/memo.md plan.md",
      "out": [],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls",
      "out": [
       "notes  plan.md"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "cat plan.md",
      "out": [
       "# hello"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     }
    ]
   },
@@ -303,14 +303,14 @@
     {
      "cmd": "mv plan.md todo.md",
      "out": [],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls",
      "out": [
       "notes  todo.md"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     }
    ]
   },
@@ -323,14 +323,14 @@
     {
      "cmd": "rm todo.md",
      "out": [],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls",
      "out": [
       "notes"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     }
    ]
   },
@@ -345,19 +345,19 @@
      "out": [
       "rm: cannot remove 'notes': Is a directory"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "rm -r notes",
      "out": [],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls",
      "out": [
       "# 아무것도 없어요"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     }
    ]
   },
@@ -370,45 +370,45 @@
     {
      "cmd": "mkdir old",
      "out": [],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "touch old/a.md old/b.md",
      "out": [],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls old",
      "out": [
       "a.md  b.md"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "rm -rf old",
      "out": [],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls",
      "out": [
       "# 아무것도 없어요"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "rm -r old",
      "out": [
       "rm: cannot remove 'old': No such file or directory"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "rm -rf old",
      "out": [
       "# 없어도 아무 말 없어요"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     }
    ]
   },
@@ -421,23 +421,23 @@
     {
      "cmd": "git init",
      "out": [
-      "Initialized empty Git repository in /home/kim/kant/.git/"
+      "Initialized empty Git repository in /home/kim/practice/.git/"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls",
      "out": [
       "# 아무것도 안 보여요"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls -a",
      "out": [
       ".  ..  .git"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     }
    ]
   },
@@ -450,14 +450,14 @@
     {
      "cmd": "touch README.md",
      "out": [],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls",
      "out": [
       "README.md"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls -al",
@@ -468,7 +468,7 @@
       "drwxr-xr-x 7 kim kim 4096 Oct 28 04:28 .git",
       "-rw-r--r-- 1 kim kim    0 Oct 28 04:28 README.md"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     }
    ]
   },
@@ -483,14 +483,14 @@
      "out": [
       "bash: cd: notse: No such file or directory"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls",
      "out": [
       "notes  todo.md"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     }
    ]
   },
@@ -505,14 +505,14 @@
      "out": [
       "bash: sl: command not found"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls",
      "out": [
       "notes  todo.md"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     }
    ]
   },
@@ -525,7 +525,7 @@
     {
      "cmd": "mkdir my folder",
      "out": [],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls",
@@ -534,19 +534,19 @@
       "",
       "# 이렇게 고쳐요"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "mkdir \"my folder\"",
      "out": [],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     },
     {
      "cmd": "ls",
      "out": [
       "'my folder'"
      ],
-     "cwd": "~/kant"
+     "cwd": "~/practice"
     }
    ]
   }

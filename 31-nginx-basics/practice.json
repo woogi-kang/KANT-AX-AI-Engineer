@@ -110,7 +110,7 @@
      "cmd": "curl localhost:8080",
      "out": [
       "<meta charset=\"utf-8\">",
-      "<h1>KANT 카페</h1>",
+      "<h1>우리 카페</h1>",
       "<p><a href=\"/menu/\">메뉴 보기</a></p>",
       "<p><a href=\"/order/\">주문하기</a></p>"
      ],
@@ -128,7 +128,7 @@
      "cmd": "curl localhost:8080/index.html",
      "out": [
       "<meta charset=\"utf-8\">",
-      "<h1>KANT 카페</h1>",
+      "<h1>우리 카페</h1>",
       "<p><a href=\"/menu/\">메뉴 보기</a></p>",
       "<p><a href=\"/order/\">주문하기</a></p>"
      ],
@@ -293,7 +293,7 @@
      "cmd": "curl localhost:8080",
      "out": [
       "<meta charset=\"utf-8\">",
-      "<h1>KANT 카페</h1>",
+      "<h1>우리 카페</h1>",
       "<p><a href=\"/menu/\">메뉴 보기</a></p>",
       "<p><a href=\"/order/\">주문하기</a></p>"
      ],
@@ -387,7 +387,7 @@
      "cmd": "curl localhost:8080",
      "out": [
       "<meta charset=\"utf-8\">",
-      "<h1>KANT 카페</h1>",
+      "<h1>우리 카페</h1>",
       "<p><a href=\"/menu/\">메뉴 보기</a></p>",
       "<p><a href=\"/order/\">주문하기</a></p>"
      ],
@@ -458,7 +458,7 @@
      "cmd": "curl localhost",
      "out": [
       "<meta charset=\"utf-8\">",
-      "<h1>KANT 카페</h1>",
+      "<h1>우리 카페</h1>",
       "<p><a href=\"/menu/\">메뉴 보기</a></p>",
       "<p><a href=\"/order/\">주문하기</a></p>"
      ],
@@ -871,7 +871,7 @@
      "cmd": "curl localhost",
      "out": [
       "<meta charset=\"utf-8\">",
-      "<h1>KANT 카페</h1>",
+      "<h1>우리 카페</h1>",
       "<p><a href=\"/menu/\">메뉴 보기</a></p>",
       "<p><a href=\"/order/\">주문하기</a></p>"
      ],

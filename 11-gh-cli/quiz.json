@@ -77,7 +77,7 @@
         },
         {
           "id": "c3",
-          "q": "`~/kant/team-intro` 폴더 안에서 `gh repo view`를 주인/이름 없이 쳤는데 `kim/team-intro`를 보여 줬어요. 어떻게 알았나요?",
+          "q": "`~/practice/team-intro` 폴더 안에서 `gh repo view`를 주인/이름 없이 쳤는데 `kim/team-intro`를 보여 줬어요. 어떻게 알았나요?",
           "choices": [
             "지금 폴더의 origin 주소를 보고 알아냈어요",
             "폴더 이름과 같은 레포를 GitHub에서 검색했어요",
@@ -144,7 +144,7 @@
             "GitHub의 휴지통에 레포가 남아요",
             "이슈와 PR 기록이 남아요",
             "다른 사람이 누른 스타가 남아요",
-            "내 컴퓨터의 `~/kant/my-notes` 폴더가 남아요"
+            "내 컴퓨터의 `~/practice/my-notes` 폴더가 남아요"
           ],
           "answer": 3,
           "explain": "GitHub 레포와 그 안의 이슈, PR, 스타는 모두 사라지고 GitHub에는 휴지통이 없어요. 내 컴퓨터 폴더는 그대로 남아요.",
