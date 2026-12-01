@@ -1,6 +1,6 @@
 # 36 · SQL 1 (골라 보기, 고치기, 자료형)
 
-> 34에서 PostgreSQL을 켜고 표 하나를 만들어 전부 꺼내 봤어요. 이번에는 35 수업의 `my-pg` 컨테이너와 `kant_shop` 데이터베이스를 그대로 써서, 열마다 자료형을 고르고 표에서 필요한 줄만 골라 보고 고치고 지워요. 마지막에 회원 목록으로 실제 상황 예제를 풀어요.
+> 34에서 PostgreSQL을 켜고 표 하나를 만들어 전부 꺼내 봤어요. 이번에는 35 수업의 `my-pg` 컨테이너와 `shop_demo` 데이터베이스를 그대로 써서, 열마다 자료형을 고르고 표에서 필요한 줄만 골라 보고 고치고 지워요. 마지막에 회원 목록으로 실제 상황 예제를 풀어요.
 
 <!-- curriculum:top -->
 
@@ -28,7 +28,7 @@
 | --- | :---: |
 | 표, 행과 열, 기본 키, `CREATE TABLE`, `INSERT`, `SELECT` 읽기 | 32 |
 | `docker exec -it pg psql -U postgres`, `\l`, `\c`, `\dt`, `\d`, `\q` | 34 |
-| `my-pg` 컨테이너, `pgdata` 볼륨, `kant_shop` 데이터베이스 | 35 |
+| `my-pg` 컨테이너, `pgdata` 볼륨, `shop_demo` 데이터베이스 | 35 |
 | 리스트 고르기와 정렬(`sorted`, `key=`, 컴프리헨션)과 비교할 때 | 15, 22, 23 |
 
 Docker Desktop을 켜 두고 macOS 터미널이나 Windows Git Bash에서 따라 쳐요. psql 안에서 치는 SQL은 끝에 `;`를 붙여요.
@@ -38,7 +38,7 @@ Docker Desktop을 켜 두고 macOS 터미널이나 Windows Git Bash에서 따라
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
 | 들어가기 | 1–4 | 표지, 오늘의 순서, 몇 줄만 골라 보고 고치는 장면, 네 문장 큰 그림 |
-| 1. kant_shop에 들어가기 | 5 | `my-pg`에 들어가 `kant_shop`을 새로 만들고 `\c`로 옮기기 |
+| 1. shop_demo에 들어가기 | 5 | `my-pg`에 들어가 `shop_demo`을 새로 만들고 `\c`로 옮기기 |
 | 2. 자료형 고르기 | 6–12 | 자료형 지도, `CHAR` `VARCHAR` `TEXT`, 정수 세 가지와 범위 오류, 0.1 + 0.2, `NUMERIC(5, 2)`, `BOOLEAN`, 날짜와 시간대 |
 | 3. 넣고 골라 보기 | 13–23 | `product` 표, 여러 줄 `INSERT`와 `NULL`, `AS`와 계산 열, `WHERE` 비교, `AND` `OR`, `IN` `BETWEEN`, `LIKE` `ILIKE`(`%` 있을 때와 없을 때), `IS NULL`과 `COUNT(*)`, `ORDER BY`, 두 기준, `LIMIT` `OFFSET` |
 | 4. 고치고 지우기 | 24–30 | `UPDATE`, 계산해서 고치기, `DELETE`, `RETURNING`, `WHERE`를 뺀 사고, `DROP ... IF EXISTS`, 파이썬과 비교 |
@@ -80,29 +80,29 @@ Docker Desktop을 켜 두고 macOS 터미널이나 Windows Git Bash에서 따라
 
 ## 실습
 
-### 1. kant_shop 만들고 들어가기
+### 1. shop_demo 만들고 들어가기
 
 35에서 켠 `my-pg`가 없으면 먼저 켜요.
 
 ```bash
-docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18
+docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18
 docker exec -it my-pg psql -U postgres
 ```
 
 ```sql
-DROP DATABASE IF EXISTS kant_shop;
-CREATE DATABASE kant_shop;
-\c kant_shop
+DROP DATABASE IF EXISTS shop_demo;
+CREATE DATABASE shop_demo;
+\c shop_demo
 ```
 
 ```
-NOTICE:  database "kant_shop" does not exist, skipping
+NOTICE:  database "shop_demo" does not exist, skipping
 DROP DATABASE
 CREATE DATABASE
-You are now connected to database "kant_shop" as user "postgres".
+You are now connected to database "shop_demo" as user "postgres".
 ```
 
-다음부터는 `docker exec -it my-pg psql -U postgres -d kant_shop`으로 바로 들어가요.
+다음부터는 `docker exec -it my-pg psql -U postgres -d shop_demo`으로 바로 들어가요.
 
 ### 2. 표 만들고 넣기
 
@@ -263,7 +263,7 @@ DROP TABLE IF EXISTS type_text;
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `docker exec -it my-pg psql -U postgres -d kant_shop` | `kant_shop`으로 바로 들어가기 |
+| `docker exec -it my-pg psql -U postgres -d shop_demo` | `shop_demo`으로 바로 들어가기 |
 | `CREATE TABLE 표 (열 자료형, ...);` | 표 만들기 |
 | `INSERT INTO 표 (열, ...) VALUES (...), (...);` | 여러 줄 넣기 |
 | `SELECT 열 FROM 표 WHERE 조건;` | 조건에 맞는 줄만 보기 |
@@ -296,7 +296,7 @@ DROP TABLE IF EXISTS type_text;
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `column "웹캠" does not exist` | 글자 값을 큰따옴표로 감쌌어요 | 작은따옴표 `'웹캠'`으로 감싸요 |
-| 프롬프트가 `kant_shop'#`로 바뀌고 실행이 안 돼요 | 닫는 작은따옴표가 빠졌어요 | `Ctrl+C`로 쓰던 문장을 지우고 다시 쳐요 |
+| 프롬프트가 `shop_demo'#`로 바뀌고 실행이 안 돼요 | 닫는 작은따옴표가 빠졌어요 | `Ctrl+C`로 쓰던 문장을 지우고 다시 쳐요 |
 | `column "nmae" does not exist` | 열 이름 오타 | `HINT` 줄에 나온 이름으로 고쳐요 |
 | 열이 하나만 나오고 이름이 이상해요 | `SELECT name price`처럼 쉼표가 빠졌어요 | `SELECT name, price`로 쉼표를 넣어요 |
 | `value too long for type character varying(5)` | `VARCHAR(5)`보다 긴 글자 | 값을 줄이거나 표를 만들 때 길이를 넉넉히 잡아요 |
