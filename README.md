@@ -71,6 +71,7 @@
 | [61 · CSS 2: 박스 모델로 여백과 테두리 주기](./61-css-box-model) | 웹 | 모든 태그가 content, padding, border, margin 네 겹 상자라는 것을 이해하고 여백, 테두리, 가운데 놓기, box-sizing으로 프로필 페이지의 모양을 잡아요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/61-css-box-model/css-box-model-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/61-css-box-model/css-box-model-slides.pdf) |
 | [66 · JS 1: 자바스크립트 시작과 값](./66-js-values) | 웹 | Node.js를 설치하고 node main.js로 값을 터미널에 찍어 보며 let과 const, 값의 종류와 typeof, 템플릿 문자열과 글자 메서드를 파이썬과 비교해 익혀요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/66-js-values/js-values-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/66-js-values/js-values-slides.pdf) |
 | [67 · JS 2: 연산과 조건](./67-js-conditions) | 웹 | 계산하고 비교한 결과(true, false)로 if, else if, 삼항 연산자, switch를 골라 주문마다 다른 금액을 내요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/67-js-conditions/js-conditions-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/67-js-conditions/js-conditions-slides.pdf) |
+| [69 · JS 4: 함수](./69-js-functions) | 웹 | 같은 계산을 함수로 묶고 매개변수, 기본값, return, 화살표 함수, 변수가 보이는 범위, 함수를 값으로 넘기기를 파이썬 함수와 비교하며 써요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/69-js-functions/js-functions-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/69-js-functions/js-functions-slides.pdf) |
 
 <!-- /curriculum:chapters -->
 

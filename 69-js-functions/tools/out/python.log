@@ -1,0 +1,25 @@
+$ python3 block.py
+6
+3
+$ python3 count.py
+Traceback (most recent call last):
+  File "tools/samples/py/count.py", line 4, in <module>
+    order("라떼")
+    ~~~~~^^^^^^^^
+TypeError: order() missing 1 required positional argument: 'qty'
+$ python3 local.py
+감사합니다
+Traceback (most recent call last):
+  File "tools/samples/py/local.py", line 6, in <module>
+    print(message)
+          ^^^^^^^
+NameError: name 'message' is not defined
+$ python3 outer.py
+Traceback (most recent call last):
+  File "tools/samples/py/outer.py", line 6, in <module>
+    add_stamp()
+    ~~~~~~~~~^^
+  File "tools/samples/py/outer.py", line 4, in add_stamp
+    stamps = stamps + 1
+             ^^^^^^
+UnboundLocalError: cannot access local variable 'stamps' where it is not associated with a value

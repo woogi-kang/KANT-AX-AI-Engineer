@@ -189,7 +189,10 @@
      "commands": "`node -v` `node main.js` `console.log(값);` `const` `let` `typeof` `${변수}` `.length` `.includes()`", "slides": "js-values-slides.html"},
     {"dir": "67-js-conditions", "title": "JS 2: 연산과 조건", "track": "웹",
      "goal": "계산하고 비교한 결과(true, false)로 if, else if, 삼항 연산자, switch를 골라 주문마다 다른 금액을 내요",
-     "commands": "`+=` `Number()` `===` `&&` `||` `!` `if (조건) { }` `else if` `조건 ? A : B` `switch` `break`", "slides": "js-conditions-slides.html"}
+     "commands": "`+=` `Number()` `===` `&&` `||` `!` `if (조건) { }` `else if` `조건 ? A : B` `switch` `break`", "slides": "js-conditions-slides.html"},
+    {"dir": "69-js-functions", "title": "JS 4: 함수", "track": "웹",
+     "goal": "같은 계산을 함수로 묶고 매개변수, 기본값, return, 화살표 함수, 변수가 보이는 범위, 함수를 값으로 넘기기를 파이썬 함수와 비교하며 써요",
+     "commands": "`function total(price, qty) { }` `return` `qty = 1` `(price, qty) => price * qty` `setTimeout(sayDone, 2000)`", "slides": "js-functions-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
