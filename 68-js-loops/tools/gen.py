@@ -1,31 +1,32 @@
 """Generates every slide of the JavaScript loops deck (68) and slides/deck.json.
 
-Story: chapter 66 set up ~/js-basics (index.html + main.js, Live Preview, F12 Console) and chapter 67 taught operators,
-if and switch. Part 1: five console.log lines for five customers, the loop as four steps (start, condition, body, update)
-with one color each, the shortest for, and the order the head runs in. Part 2: the three parts of the head, Python's range
-beside each head, braces instead of indentation (Prettier shows what a missing brace does), a sum and a count built in a
-loop. Part 3: while beside chapter 18's Python while, while when the number of turns is unknown, a while that runs zero
-times against do...while (name only), the infinite loop that freezes the tab and how to get out, for or while. Part 4:
-break, continue, both on one loop, while (true) with break, a loop in a loop, the inner break, Python and JS in one table.
-Part 5: commas in the head, const in the head, < against <=, counting the wrong way. Part 6: a booking timetable, a price
-list by cups, a week of opening hours with switch. Then trouble and a cheat sheet.
+Story: chapter 66 set up ~/js-basics (main.js only, run with `node main.js` in VS Code's terminal) and chapter 67 taught
+operators, if and switch. Part 1: five console.log lines for five customers, the loop as four steps (start, condition,
+body, update) with one color each, the shortest for, and the order the head runs in. Part 2: the three parts of the head,
+Python's range beside each head, braces instead of indentation (Prettier shows what a missing brace does), a sum and a
+count built in a loop. Part 3: while beside chapter 18's Python while, while when the number of turns is unknown, a while
+that runs zero times against do...while (name only), the infinite loop that floods the terminal and Ctrl+C, for or while.
+Part 4: break, continue, both on one loop, while (true) with break, a loop in a loop, the inner break, Python and JS in
+one table. Part 5: commas in the head, const in the head, < against <=, counting the wrong way. Part 6: a booking
+timetable, a price list by cups, a week of opening hours with switch. Then trouble and a cheat sheet.
 
-Every console line is real: tools/run.js runs each tools/samples/*.js as main.js in Chromium and keeps what the Console
-shows (text, source line, uncaught errors) in tools/out/console.json. The infinite loops are run too: the page stops
-answering and the logs are counted for three seconds. Python lines come from tools/py/compare.py (tools/out/python.txt).
-Every sample is saved the way Prettier 3.8.1 writes it (the two broken ones are shown as typed). The Console window, the
-browser window and Chrome's 응답 없는 페이지 dialog are drawn; the dialog's words are Chromium's own Korean strings.
+Every terminal line is real: tools/run.js runs each tools/samples/*.js as main.js with `node main.js` in a pty (so node
+colors numbers the way the VS Code terminal shows them) and keeps the output in tools/out/console.json. The infinite
+loops run for three seconds, then Ctrl+C is pressed in that terminal; the lines are counted. Long runs of node-internal
+`at` lines in errors are folded into one marked row. Python lines come from tools/py/compare.py (tools/out/python.txt).
+Every sample is saved the way Prettier 3.8.1 writes it (the two broken ones are shown as typed). The terminal panel is
+drawn; its text is node's.
 
 Layout rules (Stageshow skill, github.com/benjitaylor/skills, SKILL.md and references/craft, framing, annotations,
 motion, teaching, verify, review and teaching/*.tsx read for this deck):
-1. one focal object per slide: the editor with main.js, the loop picture or the Console; the rest small (framing.md 1)
+1. one focal object per slide: the editor with main.js, the loop picture or the terminal; the rest small (framing.md 1)
 2. one color per loop part on every slide: start blue, condition orange, body green, update purple (craft.md, Color)
 3. terms are labelled on the code with leader tags in the part's color, not in cards (annotations.md)
 4. say it once: the notes carry the explanation, the slide keeps one caption at most (craft.md, Restraint)
 5. values move instead of swapping: i, total and money change in place with text(), counts roll (motion.md)
 6. a comparison changes one thing: the same loop with break and with continue, Python and JS of one task (teaching.md)
-7. real chrome only where it helps: VS Code's dark editor (54's look), DevTools' light Console (66's drawing)
-8. no empty bands: the editor or Console runs to the caption line (craft.md, Restraint; framing.md 4)
+7. real chrome only where it helps: VS Code's dark editor (54's look) and its terminal panel
+8. no empty bands: the editor or terminal runs to the caption line (craft.md, Restraint; framing.md 4)
 Highlights come from tools/HIGHLIGHT.md, as many kinds as fit. No typing effect.
 Usage: python3 tools/gen.py slides
 """
@@ -38,6 +39,7 @@ OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 HERE = os.path.dirname(os.path.abspath(__file__))
 CON = json.load(open(os.path.join(HERE, "out", "console.json")))["samples"]
+NODEV = json.load(open(os.path.join(HERE, "out", "console.json")))["node"]
 PYOUT = open(os.path.join(HERE, "out", "python.txt")).read().rstrip("\n").split("\n")
 SANS = "'Noto Sans KR', Arial, sans-serif"
 MONO = "'JetBrains Mono', 'Noto Sans KR', monospace"
@@ -50,7 +52,7 @@ WEB = "#E8590C"
 PC = {"start": BL, "cond": OR, "body": GR, "upd": PUR, "end": GRAY}
 PBG = {"start": "#E5ECFA", "cond": "#F7EEDD", "body": "#E6F4EC", "upd": "#ECE7F8", "end": "#ECEDEF"}
 PK = {"start": "시작", "cond": "조건", "body": "실행", "upd": "바꾸기"}
-REAL = " 콘솔 창은 그림이고, 글자는 Chromium에서 main.js를 실제로 실행한 결과예요."
+REAL = " 터미널 창은 그림이고, 글자는 VS Code 터미널처럼 node main.js를 실제로 실행한 결과예요. Node.js 22로 실행했어요."
 PRET = " 코드는 저장할 때 Prettier가 맞춘 모양이에요."
 PYREAL = " 파이썬 출력도 실제로 실행한 결과예요."
 
@@ -302,67 +304,109 @@ def outbox(left, top, w, lines, fs=26, attrs="", label="출력", h=None):
             + p(f"font-family:{SANS};font-size:18px;font-weight:700;color:#8B949E;line-height:28px", label) + rows + '</div>')
 
 
-# ---------- DevTools Console (light theme, 66's drawing) ----------
-CS_STR, CS_NUM, CS_SRC, CS_ERRBG, CS_ERR = "#1F1F1F", "#1A1AA6", "#5F6368", "#FCEBEB", "#C5221F"
+# ---------- VS Code terminal panel (dark, like the editor) ----------
+# Students run main.js with `node main.js` in VS Code's terminal (Terminal > New Terminal).
+TM_BG, TM_FG, TM_DIM, TM_YEL, TM_TAB = "#181818", "#CCCCCC", "#8A8A8A", "#E5E510", "#9D9D9D"
+ANSI = {"33": TM_YEL, "90": TM_DIM, "32": "#0DBC79", "31": "#F14C4C", "36": "#11A8CD"}
 CON_TABH = 50
 
 
+def ansi_html(s):
+    """Text with node's terminal colors (\x1b[33m numbers, \x1b[90m stack lines) as spans."""
+    out, col = [], None
+    for part in re.split(r"(\x1b\[[0-9;]*m)", s):
+        m = re.fullmatch(r"\x1b\[([0-9;]*)m", part)
+        if m:
+            code = m.group(1)
+            col = ANSI.get(code) if code not in ("0", "39", "") else None
+            continue
+        if part:
+            t = e(part)
+            out.append(f'<span style="color:{col}">{t}</span>' if col else t)
+    return "".join(out)
+
+
+def plain(s):
+    return re.sub(r"\x1b\[[0-9;]*m", "", s)
+
+
 class Con:
-    def __init__(self, left, top, w, rows, fs=26, h=None, tid=None, attrs="", rh=None):
-        """rows: dicts with kind ('log' | 'error' | 'more'), args or text, line, order, badge, dim."""
+    """The VS Code terminal after `$ node main.js`. Row k sits at ry(k); the command line is above row 0."""
+
+    def __init__(self, left, top, w, rows, fs=26, h=None, tid=None, attrs="", rh=None, cmd="node main.js", prompt_after=False, cmd_order=None):
         self.left, self.top, self.w, self.rows, self.fs = left, top, w, rows, fs
-        self.rh = rh or round(fs * 1.8)
-        self.h = h or (CON_TABH + 10 + self.rh * len(rows) + 14)
+        self.rh = rh or round(fs * 1.6)
+        self.cmd, self.prompt_after, self.cmd_order = cmd, prompt_after, cmd_order
+        n = len(rows) + 1 + (1 if prompt_after else 0)
+        self.h = h or (CON_TABH + 10 + self.rh * n + 14)
         self.tid, self.attrs = tid, attrs
 
     def ry(self, k):
-        return self.top + CON_TABH + 10 + k * self.rh
+        return self.top + CON_TABH + 10 + (k + 1) * self.rh
 
     def rcy(self, k):
         return self.ry(k) + self.rh / 2
 
+    def _row(self, y, body, at="", bg="transparent", color=TM_FG, font=None):
+        fs = self.fs
+        return (f'<div{at} style="position:absolute;left:0;top:{y}px;width:{self.w}px;height:{self.rh}px;box-sizing:border-box;padding:0 24px;display:flex;flex-direction:row;align-items:center;background:{bg}">'
+                + p(f"font-family:{font or MONO};font-size:{fs}px;line-height:1.2;color:{color};white-space:pre", body) + '</div>')
+
     def html(self):
         idt = f' id="{self.tid}"' if self.tid else ""
-        fs = self.fs
-        tabs = "".join(p(f"font-family:{SANS};font-size:20px;line-height:{CON_TABH - 4}px;padding:0 18px;" + ("font-weight:700;color:#1F1F1F;border-bottom:3px solid #1A73E8" if t == "Console" else "color:#5F6368;border-bottom:3px solid transparent"), t)
-                       for t in ("Elements", "Console", "Sources", "Network"))
-        out = [f'<div{idt}{self.attrs} style="position:absolute;left:{self.left}px;top:{self.top}px;width:{self.w}px;height:{self.h}px;background:#FFFFFF;border:2px solid #D3D7DE;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(29,35,48,0.08)">',
-               f'<div style="height:{CON_TABH}px;background:#F1F3F4;border-bottom:1px solid #D3D7DE;display:flex;flex-direction:row;align-items:flex-end;padding-left:8px">{tabs}</div>']
+        tabs = "".join(f'<span style="font-family:{SANS};font-size:17px;letter-spacing:0.5px;line-height:{CON_TABH - 6}px;padding:0 14px;'
+                       + (f'color:#E7E7E7;border-bottom:2px solid #0078D4' if t == "TERMINAL" else f'color:{TM_TAB};border-bottom:2px solid transparent') + f'">{t}</span>'
+                       for t in ("PROBLEMS", "OUTPUT", "TERMINAL"))
+        out = [f'<div{idt}{self.attrs} style="position:absolute;left:{self.left}px;top:{self.top}px;width:{self.w}px;height:{self.h}px;background:{TM_BG};border:1px solid #2B2B2B;border-radius:14px;overflow:hidden">',
+               f'<div style="height:{CON_TABH}px;border-bottom:1px solid #2B2B2B;display:flex;flex-direction:row;align-items:flex-end;padding-left:10px">{tabs}</div>']
+        top0 = CON_TABH + 10
+        cat = rise(self.cmd_order) if self.cmd_order else ""
+        out.append(self._row(top0, f'<span style="color:#0DBC79">$</span> {e(self.cmd)}', cat))
         for k, r in enumerate(self.rows):
-            y = CON_TABH + 10 + k * self.rh
+            y = top0 + (k + 1) * self.rh
             at = (rise(r["order"]) if r.get("order") else "") + r.get("attrs", "")
             kind = r.get("kind", "log")
-            bg = CS_ERRBG if kind == "error" else "transparent"
-            line_col = CS_ERR if kind == "error" else CS_STR
-            if kind == "error":
-                body = (f'<span style="display:inline-block;width:{fs * 0.8:.0f}px;height:{fs * 0.8:.0f}px;border-radius:50%;background:{CS_ERR};color:#FFFFFF;font-family:{SANS};font-size:{fs * 0.6:.0f}px;font-weight:900;line-height:{fs * 0.8:.0f}px;text-align:center;margin-right:14px;vertical-align:-2px">×</span>'
-                        + e(r["text"]))
-            elif kind == "more":
-                body = f'<span style="color:#80868B">{e(r["text"])}</span>'
+            if kind == "more":
+                body, color, font = e(r["text"]), "#D7A64A", SANS   # our note inside the terminal, not node's output
             elif r.get("html"):
-                body = r["html"]
+                body, color, font = r["html"], TM_FG, None
             else:
-                parts = []
-                for a in r["args"]:
-                    if a["type"] == "number":
-                        parts.append(f'<span style="color:{CS_NUM}">{e(str(a["value"]))}</span>')
-                    else:
-                        parts.append(e(str(a["value"])))
-                body = " ".join(parts)
-            badge = ""
-            if r.get("badge"):
-                badge = f'<span style="display:inline-block;font-family:{SANS};font-size:{fs * 0.7:.0f}px;font-weight:700;line-height:1.3;color:#FFFFFF;background:#5F6368;border-radius:12px;padding:0 10px;margin-right:12px;vertical-align:2px">{e(r["badge"])}</span>'
-            src = f'<span style="margin-left:auto;padding-left:20px;font-family:{MONO};font-size:{fs * 0.72:.0f}px;color:{CS_SRC};text-decoration:underline;white-space:nowrap">main.js:{r["line"]}</span>' if r.get("line") else ""
-            dim = "opacity:0.35;" if r.get("dim") else ""
-            out.append(f'<div{at} style="position:absolute;left:0;top:{y}px;width:{self.w}px;height:{self.rh}px;box-sizing:border-box;padding:0 22px;display:flex;flex-direction:row;align-items:center;background:{bg};border-bottom:1px solid #ECEDEF;{dim}">'
-                       + p(f"font-family:{MONO};font-size:{fs}px;line-height:1.2;color:{line_col};white-space:pre", badge + body) + src + '</div>')
+                body, color, font = ansi_html(r["text"]), TM_FG, None
+            if r.get("dim"):
+                color = TM_DIM
+            out.append(self._row(y, body, at, r.get("bg", "transparent"), color, font))
+        if self.prompt_after:
+            k = len(self.rows)
+            at = rise(self.rows[-1]["order"]) if self.rows and self.rows[-1].get("order") else ""
+            out.append(self._row(top0 + (k + 1) * self.rh, f'<span style="color:#0DBC79">$</span> <span style="background:{TM_FG};color:{TM_BG}">&#160;</span>', at))
         out.append('</div>')
         return "".join(out)
 
 
+def tlines(name):
+    """Terminal lines of a real run. An error's long list of node-internal `at` lines is folded into one marked row."""
+    out = list(CON[name]["lines"])
+    # fold: keep the first `at` line, replace the rest of the run of `at` lines
+    res, i = [], 0
+    while i < len(out):
+        t = plain(out[i])
+        if t.startswith("    at "):
+            j = i
+            while j < len(out) and plain(out[j]).startswith("    at "):
+                j += 1
+            res.append(out[i])
+            if j - i > 1:
+                res.append({"kind": "more", "text": f"    … node 안쪽 at 줄 {j - i - 1}개는 줄였어요"})
+            i = j
+        else:
+            res.append(out[i])
+            i += 1
+    return res
+
+
 def crows(name, orders=None, limit=None, step=None):
-    """Console rows of a real run. orders: one build order per row (or one for all); step: order of the first row, +1 each."""
-    rs = [dict(r) for r in CON[name]["lines"]][:limit]
+    """Terminal rows of a real run. orders: one build order per row (or one for all); step: order of the first row, +1 each."""
+    rs = [dict(r) if isinstance(r, dict) else {"kind": "log", "text": r} for r in tlines(name)][:limit]
     for k, r in enumerate(rs):
         if isinstance(orders, list):
             r["order"] = orders[k]
@@ -415,29 +459,24 @@ ORDER.append("toc")
 # ======================================================================
 # setup
 # ======================================================================
-o = [sec("setup")] + head("들어가기", "66에서 만든 js-basics 폴더의 main.js를 고쳐 가며 실행해요", WEB)
-TREE = [("js-basics/", INK, 0, True, None), ("index.html", GRAY, 1, False, "그대로 둬요"), ("main.js", JSC, 1, False, "오늘 고칠 파일")]
+o = [sec("setup")] + head("들어가기", "66에서 만든 js-basics 폴더의 main.js를 node로 실행해요", WEB)
+TREE = [("js-basics/", INK, 0, True, None), ("main.js", JSC, 1, False, "오늘 고칠 파일")]
 for i, (n_, c_, d, folder, t_) in enumerate(TREE):
     y = 250 + i * 90
     s_ = ("▸ " if folder else "") + n_
     o.append(p(f"position:absolute;left:{96 + d * 56}px;top:{y}px;font-family:{MONO};font-size:36px;font-weight:700;line-height:72px;color:{c_};white-space:nowrap", e(s_), (rise(1) + DELAY(i * 60)) if i else ""))
     if t_:
-        o.append(tag(96 + d * 56 + tw(s_, 36) + 30, y + 36, t_, c_ if c_ == JSC else GRAY, 1, 28))
-def hsyn(l):
-    out = re.sub(r"(&lt;/?)(\w+)", r'<span style="color:#808080">\1</span><span style="color:#569CD6">\2</span>', e(l).replace(" ", "&#160;"))
-    return out.replace("src=", '<span style="color:#9CDCFE">src</span>=').replace('"main.js"', '<span style="color:#CE9178">"main.js"</span>').replace("&gt;", '<span style="color:#808080">&gt;</span>')
-
-
-ed = Ed(96, 560, 800, ['    <script src="main.js"></script>', "  </body>"], fname="index.html", fs=32, start=9, icon="<>", icolor="#E8590C", syn=hsyn)
-o.append(ed.html())
-o.append(tag(96, int(ed.top + ed.h + 50), "body 맨 끝에서 main.js를 불러요 (66)", GRAY, 1, 28, lead=False))
-STEPS = [("VS Code에서 js-basics 폴더 열기", "File > Open Folder"), ("index.html을 Live Preview로 띄우기", "127.0.0.1:3000/index.html"), ("F12를 눌러 Console 탭 열기", "Mac은 Cmd+Option+I"), ("main.js를 고치고 저장하면 다시 실행돼요", "예제마다 main.js 내용을 바꿔 써요")]
+        o.append(tag(96 + d * 56 + tw(s_, 36) + 30, y + 36, t_, c_, 1, 28))
+tv = Con(96, 470, 800, [dict(kind="log", text=NODEV, order=1)], fs=32, rh=58, cmd="node -v", tid="con-v")
+o.append(tv.html())
+o.append(tag(96, int(tv.top + tv.h + 46), "66에서 설치한 Node.js 버전이 나오면 준비 끝이에요", GRAY, 1, 28, lead=False))
+STEPS = [("VS Code에서 js-basics 폴더 열기", "File > Open Folder"), ("터미널 열기", "Terminal > New Terminal (Windows Ctrl+`, Mac control+`)"), ("node main.js 치기", "결과가 그 아래에 바로 찍혀요"), ("main.js를 고치면 저장하고 다시 실행", "↑ 키로 방금 친 명령을 다시 불러요")]
 for i, (t_, s2) in enumerate(STEPS):
     y = 240 + i * 160
     o.append(f'<div{rise(2 + i)} style="position:absolute;left:1000px;top:{y}px;width:824px;display:flex;flex-direction:row;align-items:center;gap:26px">'
-             + num(i + 1, JSC, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK}", e(t_)) + p(f"font-family:{MONO};font-size:24px;color:{GRAY}", e(s2)) + '</div></div>')
-o.append(caption("출력은 모두 F12 Console에서 봐요. 화면에 그리는 일은 아직 하지 않아요.", 940, 6))
-W("setup", o, "66에서 만든 js-basics 폴더를 그대로 써요. index.html은 body 맨 끝에서 main.js를 불러요. VS Code에서 폴더를 열고 index.html을 Live Preview로 띄운 뒤, 브라우저에서 F12를 눌러 Console 탭을 열어 둬요. 오늘은 예제마다 main.js의 내용을 바꿔 쓰고 저장해요. 저장하면 페이지가 다시 열리면서 main.js가 다시 실행되고, console.log가 찍은 값이 Console에 나와요.")
+             + num(i + 1, JSC, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK}", e(t_)) + p(f"font-family:{SANS if re.search('[가-힣]', s2) else MONO};font-size:{24 if re.search('[가-힣]', s2) else 22}px;color:{GRAY}", e(s2)) + '</div></div>')
+o.append(caption("출력은 모두 VS Code 터미널에서 봐요. 저장만 해서는 다시 실행되지 않아요.", 940, 6))
+W("setup", o, "66에서 만든 js-basics 폴더의 main.js 하나로 실습해요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 열어요. 단축키는 Windows Ctrl+백틱, Mac control+백틱이에요. node -v를 쳐서 버전이 나오면 준비가 끝났어요. 오늘은 예제마다 main.js의 내용을 바꿔 쓰고 저장한 뒤 node main.js를 쳐요. 저장만 해서는 다시 실행되지 않으니 꼭 다시 쳐요. 위쪽 화살표 키를 누르면 방금 친 명령이 다시 나와요. console.log가 찍은 값은 그 터미널에 나와요. 버전 출력은 이 자료를 만든 Node.js 22의 실제 결과예요.")
 
 # ======================================================================
 # part 1: why, big picture, smallest, order
@@ -489,7 +528,7 @@ ed = Ed(96, 200, 900, L, fs=42, tid="ed-small")
 o.append(ed.html())
 con = Con(1060, 200, 764, crows("smallest", 2), fs=34, rh=80, tid="con-small")
 o.append(con.html())
-o.append(tag(1060, int(con.top + con.h + 46), "다섯 줄 모두 main.js 2번 줄이 찍었어요", GRAY, 2, 28, lead=False))
+o.append(tag(1060, int(con.top + con.h + 46), "2번 줄 하나가 다섯 번 실행됐어요", GRAY, 2, 28, lead=False))
 o.append(lspot(1, 96, 200, 900, ed.h, ed.ly(0), 42 * 1.5, ED_BG, JSC))
 o.append(tag(96, int(ed.top + ed.h + 70), "for 머리: 1부터 5까지 1씩 늘려요", JSC, 1, 32, lead=False))
 o.append(lspot(2, 96, 200, 900, ed.h, ed.ly(1), 42 * 1.5, ED_BG, GR))
@@ -562,22 +601,22 @@ W("head3", o, "for 머리는 세미콜론 두 개로 시작, 조건, 바꾸기 �
 o = [sec("range")] + head(EB2, "18의 range를 for 머리로 바꿔 적어요")
 RG = [("range(5)", ("let i = 0", "i < 5", "i++"), "range1", PYOUT[0], "0부터, 5는 빠져요"), ("range(1, 6)", ("let i = 1", "i <= 5", "i++"), "range2", PYOUT[1], "끝까지 넣으려면 <="),
       ("range(0, 10, 2)", ("let i = 0", "i < 10", "i += 2"), "range3", PYOUT[2], "2씩 뛰기"), ("range(5, 0, -1)", ("let i = 5", "i > 0", "i--"), "range4", PYOUT[3], "거꾸로 세기")]
-for j, h_ in enumerate(["파이썬 · 18", "자바스크립트 for 머리", "Console에 찍힌 값"]):
+for j, h_ in enumerate(["파이썬 · 18", "자바스크립트 for 머리", "터미널에 찍힌 값"]):
     o.append(p(f"position:absolute;left:{[96, 560, 1390][j]}px;top:212px;font-size:28px;font-weight:700;color:{GRAY}", h_))
 for k, (py, (a, b, c), nm, pyo, why_) in enumerate(RG):
     y = 270 + k * 168
     at = rise(k + 1)
-    vals = " ".join(r["text"] for r in CON[nm]["lines"])
+    vals = " ".join(plain(r) for r in CON[nm]["lines"])
     o.append(f'<div{at} style="position:absolute;left:96px;top:{y}px;width:1728px;height:150px;border-top:2px solid {LINE}"></div>')
     o.append(p(f"position:absolute;left:96px;top:{y + 26}px;font-family:{MONO};font-size:32px;font-weight:700;color:{INK};white-space:nowrap", e(py), at))
     o.append(p(f"position:absolute;left:96px;top:{y + 82}px;font-family:{MONO};font-size:22px;color:{GRAY};white-space:nowrap", e(pyo), at))
     hl = [("for (", None, None), (a, "start", None), ("; ", None, None), (b, "cond", None), ("; ", None, None), (c, "upd", None), (")", None, None)]
     o.append(p(f"position:absolute;left:560px;top:{y + 30}px;font-family:{MONO};font-size:32px;font-weight:700;line-height:1.5;white-space:nowrap", headline(hl, 32), at))
-    o.append(p(f"position:absolute;left:1390px;top:{y + 26}px;font-family:{MONO};font-size:34px;font-weight:700;color:{CS_NUM};white-space:pre", e(vals.replace(" ", "  ")), at))
+    o.append(p(f"position:absolute;left:1390px;top:{y + 26}px;font-family:{MONO};font-size:34px;font-weight:700;color:{INK};white-space:pre", e(vals.replace(" ", "  ")), at))
     o.append(p(f"position:absolute;left:1390px;top:{y + 84}px;font-size:24px;font-weight:700;color:{OR}", e(why_), at))
 o.append(underline(5, 560 + round(tw("for (let i = 1; i ", 32)) + 16, 560 + round(tw("for (let i = 1; i <=", 32)) + 16, 270 + 168 + 86, RED, 5))
 o.append(caption("range는 끝 숫자가 빠지지만, for는 조건에 적은 대로 돌아요.", 962, 5))
-W("range", o, "18의 range를 for 머리로 바꿔 적으면 시작, 조건, 바꾸기가 보여요. range(5)는 0부터 4까지라서 i < 5예요. range(1, 6)은 1부터 5까지예요. 끝 숫자 6이 빠지는 대신, for에서는 i <= 5처럼 끝까지 넣는다고 적을 수 있어요. 2씩 뛰려면 바꾸기 칸에 i += 2를, 거꾸로 세려면 시작을 크게 두고 i--를 적어요. 콘솔에는 한 줄에 하나씩 찍힌 값을 옆으로 모아 적었어요." + REAL + PYREAL)
+W("range", o, "18의 range를 for 머리로 바꿔 적으면 시작, 조건, 바꾸기가 보여요. range(5)는 0부터 4까지라서 i < 5예요. range(1, 6)은 1부터 5까지예요. 끝 숫자 6이 빠지는 대신, for에서는 i <= 5처럼 끝까지 넣는다고 적을 수 있어요. 2씩 뛰려면 바꾸기 칸에 i += 2를, 거꾸로 세려면 시작을 크게 두고 i--를 적어요. 터미널에는 한 줄에 하나씩 찍힌 값을 옆으로 모아 적었어요." + REAL + PYREAL)
 
 # braces
 o = [sec("braces")] + head(EB2, "반복할 범위는 들여쓰기가 아니라 중괄호가 정해요")
@@ -589,13 +628,13 @@ o.append(ed1.html())
 o.append(p(f"position:absolute;left:96px;top:{ed1.top + ed1.h + 18}px;font-size:28px;font-weight:700;color:{RED}", "저장하면 Prettier가 이렇게 바꿔요", fade(1)))
 ed2 = Ed(96, ed1.top + ed1.h + 66, 900, P1, fs=20, tid="ed-nb2", attrs=rise(1))
 o.append(ed2.html())
-con1 = Con(96, ed2.top + ed2.h + 24, 900, crows("nobrace", 2), fs=22, rh=38, tid="con-nb")
+con1 = Con(96, ed2.top + ed2.h + 24, 900, crows("nobrace", 2), fs=22, rh=33, tid="con-nb")
 o.append(con1.html())
 o.append(box(3, 96 + 6, round(con1.ry(3)) + 2, 888, 34, RED, 4, 6))
 o.append(p(f"position:absolute;left:1060px;top:200px;font-size:28px;font-weight:700;color:{GR}", "중괄호로 감쌌어요", fade(4)))
 ed3 = Ed(1060, 250, 764, sample("brace"), fs=24, tid="ed-br", attrs=rise(4))
 o.append(ed3.html())
-con2 = Con(1060, ed3.top + ed3.h + 24, 764, crows("brace", 5), fs=22, rh=38, tid="con-br")
+con2 = Con(1060, ed3.top + ed3.h + 24, 764, crows("brace", 5), fs=22, rh=33, tid="con-br")
 o.append(con2.html())
 o.append(tag(1060, con2.top + con2.h + 48, "파이썬은 들여쓰기 4칸, JS는 { }", BL, 6, 28, lead=False))
 o.append(caption("한 줄이라도 { }로 감싸요. Prettier가 들여쓰기를 맞추니 줄이 어디에 붙었는지 바로 보여요.", 940, 6))
@@ -618,7 +657,7 @@ o.append(f'<div{STAGGER(2, 90)} style="position:absolute;left:1060px;top:250px;w
          + "".join(f'<div style="height:52px;display:flex;flex-direction:row;align-items:center;border-bottom:1px solid {LINE}">'
                    + p(f"width:220px;font-family:{MONO};font-size:30px;font-weight:700;color:{PUR}", str(i))
                    + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{GR}", str(t)) + '</div>' for i, t in TT) + '</div>')
-con = Con(96, 800, 900, [dict(r, order=3, html=f'1부터 10까지 더하면 <span{COUNT(3, 1200)}>55</span>') for r in crows("sum")], fs=30, tid="con-sum")
+con = Con(96, 760, 900, [dict(r, order=3, html=f'1부터 10까지 더하면 <span{COUNT(3, 1200)}>55</span>') for r in crows("sum")], fs=30, tid="con-sum")
 o.append(con.html())
 o.append(caption("밖에서 만든 total에 반복 안에서 쌓아요. 18의 파이썬과 같은 모양이에요.", 962, 4))
 W("sum", o, "합계는 반복 앞에서 total을 0으로 만들고, 반복 안에서 한 바퀴마다 더해요. let total = 0은 for보다 위에 있어서 반복이 끝난 뒤에도 쓸 수 있어요. 오른쪽 표처럼 1, 3, 6, 10으로 늘다가 i가 10일 때 55가 돼요. 마지막 줄은 반복이 다 끝난 뒤 한 번만 실행돼서 55를 찍어요. 18에서 파이썬으로 합계를 쌓은 모양과 같아요. total += i는 67에서 배운 복합 대입이에요." + REAL)
@@ -712,7 +751,7 @@ o.append(caption("조건이 처음부터 false면 while은 0번, do...while은 1
 W("dowhile", o, "while은 실행하기 전에 먼저 조건을 물어요. 돈이 3000원이라 3000 >= 4500이 false예요. 그래서 위쪽 while은 한 번도 돌지 않아요. 아래쪽 do...while은 중괄호 안을 먼저 한 번 실행하고, 끝에서 조건을 물어요. 그래서 조건이 false인데도 한 줄이 찍혀요. do...while은 이름과 모양만 알아 두면 돼요. 파이썬에는 이 문법이 없고, 수업 예제는 while로 써요." + REAL)
 
 # infinite loop
-o = [sec("infinite")] + head(EB3, "바꾸기를 빼먹으면 반복이 끝나지 않고 탭이 멈춰요")
+o = [sec("infinite")] + head(EB3, "바꾸기를 빼먹으면 반복이 끝나지 않아요")
 L = sample("infinite")
 ed = Ed(96, 200, 800, L[:3] + [""] + L[3:], fs=38, tid="ed-inf", nums=["1", "2", "3", "", "4"], lh=1.7)
 o.append(ed.html())
@@ -720,45 +759,39 @@ o.append(f'<div{fade(1)} style="position:absolute;left:{ed.left + ed.gut - 10 + 
 o.append(p(f"position:absolute;left:{ed.left + ed.gut:.0f}px;top:{ed.ly(3):.0f}px;font-family:{MONO};font-size:38px;line-height:{38 * 1.7:.1f}px;color:{LRED_};white-space:pre", "  count++;", fade(1)))
 o.append(tag(ed.left + ed.gut + tw("  count++;", 38) + 30, ed.cy(3), "이 줄이 빠졌어요", LRED_, 1, 28))
 o.append(tag(96, int(ed.top + ed.h + 60), "count가 계속 1이라 조건이 늘 true예요", RED, 1, 30, lead=False))
-# browser + dialog
-BX, BY, BW, BH = 920, 200, 904, 470
-o.append(f'<div id="br-inf" style="position:absolute;left:{BX}px;top:{BY}px;width:{BW}px;height:{BH}px;background:#FFFFFF;border-radius:14px;overflow:hidden;box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.10)">'
-         f'<div style="position:absolute;left:0;top:0;width:{BW}px;height:62px;background:#E9EBEF;border-bottom:2px solid #D3D7DE;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 20px">'
-         + "".join(f'<div style="width:16px;height:16px;flex:none;border-radius:50%;background:{c}"></div>' for c in ("#EC6A5E", "#F4BF4F", "#61C554"))
-         + f'<div style="margin-left:16px;flex:1;height:38px;border-radius:19px;background:#FFFFFF;display:flex;align-items:center;padding:0 20px">' + p(f"font-size:21px;color:#4A5262", "127.0.0.1:3000/index.html") + '</div></div>'
-         + p(f"position:absolute;left:30px;top:90px;font-size:34px;font-weight:700;color:#C9CED8", "JS 연습") + '</div>')
-DX, DY, DW = BX + 150, BY + 110, 620
-o.append(f'<div id="dlg" {SLIDE(2, 0, -40)} style="position:absolute;left:{DX}px;top:{DY}px;width:{DW}px;background:#FFFFFF;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,0.28);padding:30px 32px 26px;box-sizing:border-box">'
-         + p(f"font-size:30px;font-weight:700;color:#1F1F1F", "응답 없는 페이지")
-         + p(f"margin-top:16px;font-size:23px;color:#1F1F1F", "• JS 연습")
-         + p(f"margin-top:12px;font-size:23px;line-height:1.5;color:#444746;word-break:keep-all", "페이지가 응답할 때까지 기다리거나 페이지를 종료할 수 있습니다.")
-         + f'<div style="margin-top:26px;display:flex;flex-direction:row;justify-content:flex-end;gap:14px">'
-         + p(f"font-size:22px;font-weight:700;color:#1A73E8;border:2px solid #C4C7C5;border-radius:22px;padding:6px 24px", "대기")
-         + p(f"font-size:22px;font-weight:700;color:#FFFFFF;background:#1A73E8;border-radius:22px;padding:8px 24px", "페이지 나가기") + '</div></div>')
-o.append(shake(3, "dlg"))
-n_inf = CON["infinite"]["total"]
-rows = [dict(kind="log", args=[{"type": "string", "value": "1번째"}], line=3, badge=f"{n_inf:,}".replace(",", ""), order=2)]
-con = Con(920, 700, 904, rows, fs=30, tid="con-inf")
+inf = CON["infinite"]
+n_inf = inf["total"] - 1          # the last line is the ^C the terminal echoes
+o.append(tag(96, int(ed.top + ed.h + 130), f"3초 만에 같은 줄이 {n_inf:,}번 찍혔어요", OR, 2, 30, lead=False))
+rows = [dict(kind="log", text=l, order=2, attrs=DELAY(k * 70)) for k, l in enumerate(inf["lines"][:7])]
+rows += [dict(kind="more", text=f"… 같은 줄이 {n_inf - 8:,}번 더", order=2, attrs=DELAY(560))]
+rows += [dict(kind="log", text=inf["tail"][-2], order=2, attrs=DELAY(630)), dict(kind="log", text=inf["tail"][-1], order=3)]
+con = Con(960, 200, 864, rows, fs=30, rh=52, tid="con-inf", prompt_after=True)
 o.append(con.html())
-o.append(tag(920, int(con.top + con.h + 46), f"3초 만에 같은 줄이 {n_inf:,}번 찍혔어요", OR, 2, 28, lead=False))
-o.append(caption("탭 하나는 한 번에 한 가지 일만 해요. 반복에 붙잡히면 클릭도, 새로 고침도 안 먹어요.", 940, 4))
-W("infinite", o, "반복 안에서 조건의 값을 바꾸지 않으면 반복이 끝나지 않아요. 앞에서 본 while에서 count++ 줄을 빼먹었어요. count가 계속 1이라 1 <= 3이 늘 true예요. 이걸 무한 반복이라고 해요. 브라우저 탭은 main.js를 한 번에 하나씩 실행해서, 반복에 붙잡히면 클릭도 스크롤도 새로 고침도 안 먹어요. 잠시 뒤 Chrome이 응답 없는 페이지 창을 띄워요. Console에는 같은 줄이 계속 쌓이고 옆의 숫자가 늘어요. 실제로 3초 동안 1번째가 " + f"{n_inf}" + "번 찍혔어요. 브라우저 창과 응답 없는 페이지 창은 그림이고, 창의 문구는 Chromium의 한국어 문구를 그대로 옮겼어요." + REAL)
+# Ctrl+C keycaps under the terminal
+ky = int(ed.top + ed.h + 210)
+def keycap(x, y, t, w):
+    return (f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:76px;border-radius:12px;background:#FFFFFF;border:2px solid #C9CED8;box-shadow:0 5px 0 #C9CED8;display:flex;align-items:center;justify-content:center">'
+            + p(f"font-family:{SANS};font-size:32px;font-weight:700;color:{INK}", e(t)) + '</div>')
+o.append(f'<div id="keys" {SLIDE(3, 0, 30)} style="position:absolute;left:96px;top:{ky}px;width:800px;height:82px">' + keycap(0, 0, "Ctrl", 140) + p(f"position:absolute;left:158px;top:14px;font-size:36px;font-weight:700;color:{GRAY}", "+") + keycap(200, 0, "C", 90)
+         + p(f"position:absolute;left:330px;top:2px;width:470px;font-size:28px;font-weight:700;line-height:1.4;color:{RED};word-break:keep-all", "터미널을 누르고 Ctrl+C<br>Mac도 control+C예요") + '</div>')
+o.append(caption("그냥 두면 줄이 끝없이 쌓여요. 터미널에서 Ctrl+C로 멈춰요.", 962, 4))
+W("infinite", o, "반복 안에서 조건의 값을 바꾸지 않으면 반복이 끝나지 않아요. 앞에서 본 while에서 count++ 줄을 빼먹었어요. count가 계속 1이라 1 <= 3이 늘 true예요. 이걸 무한 반복이라고 해요. 터미널에 1번째가 끝없이 찍혀요. 실제로 3초 동안 " + f"{n_inf:,}" + "줄이 찍혔어요. 멈추려면 터미널을 한 번 누르고 Ctrl+C를 눌러요. Mac도 Command가 아니라 control+C예요. 터미널에 ^C가 찍히고 프롬프트 $가 다시 나오면 멈춘 거예요. 18에서 노트북의 반복을 Ctrl+C로 멈춘 것과 같아요. 가운데 줄은 줄여서 보여 줬어요." + REAL)
 
 # how to stop
-o = [sec("stop")] + head(EB3, "탭을 닫고, 고쳐서 저장한 뒤 다시 열어요")
-ST = [("페이지 나가기를 누르거나 탭을 닫아요", "Chrome 창이 안 뜨면 탭의 × 를 눌러요", RED), ("main.js에 바꾸기 줄을 넣고 저장해요", "count++;", PUR), ("Live Preview로 index.html을 다시 열어요", "127.0.0.1:3000/index.html", GR)]
+o = [sec("stop")] + head(EB3, "Ctrl+C로 멈추고, 고쳐서 저장한 뒤 다시 실행해요")
+ST = [("터미널을 누르고 Ctrl+C", "Mac도 control+C (Command가 아니에요)", RED), ("main.js에 바꾸기 줄을 넣고 저장해요", "count++;", PUR), ("다시 실행해요", "node main.js", GR)]
 for i, (t_, s_, c_) in enumerate(ST):
     y = 240 + i * 215
     o.append(f'<div{rise(i + 1)} style="position:absolute;left:96px;top:{y}px;width:1000px;display:flex;flex-direction:row;align-items:center;gap:30px">'
              + num(i + 1, c_, 52) + '<div style="display:flex;flex-direction:column;gap:6px">' + p(f"font-size:38px;font-weight:700;color:{INK};word-break:keep-all", e(t_))
              + p(f"font-family:{MONO};font-size:28px;color:{c_}", e(s_)) + '</div></div>')
 o.append(f'<div{rise(4)} style="position:absolute;left:1180px;top:230px;width:644px;border-radius:20px;background:#FFFFFF;border:2px solid {LINE};padding:36px 40px;box-sizing:border-box">'
-         + p(f"font-size:30px;font-weight:700;color:{GRAY}", "파이썬 노트북과 달라요")
-         + f'<div style="margin-top:30px;display:flex;flex-direction:row;align-items:center;gap:20px">' + p(f"width:64px;height:64px;border-radius:12px;background:#ECEDEF;font-size:34px;line-height:64px;text-align:center;color:{INK}", "■") + p(f"font-size:30px;line-height:1.4;color:{INK};word-break:keep-all", "18: ■ 버튼이나 Ctrl+C로 멈췄어요") + '</div>'
-         + f'<div style="margin-top:30px;display:flex;flex-direction:row;align-items:center;gap:20px">' + p(f"width:64px;height:64px;flex:none;border-radius:12px;background:#FCEBEB;font-size:34px;line-height:64px;text-align:center;color:{RED}", "×") + p(f"font-size:30px;line-height:1.4;color:{INK};word-break:keep-all", "브라우저 탭에는 멈춤 버튼이 없어요. 탭을 닫아요") + '</div>'
-         + p(f"margin-top:36px;font-size:28px;line-height:1.5;color:{RED};font-weight:700;word-break:keep-all", "고치기 전에 다시 열면 또 멈춰요.") + '</div>')
-o.append(caption("while을 쓰면 저장하기 전에 \"조건을 바꾸는 줄이 안에 있나?\"부터 봐요.", 940, 5))
-W("stop", o, "무한 반복에 빠지면 탭을 닫고, 고쳐서 저장한 뒤 다시 열어요. Chrome이 응답 없는 페이지 창을 띄우면 페이지 나가기를 눌러요. 창이 안 뜨면 탭의 엑스를 눌러 닫아요. 그다음 main.js에 빠진 count++ 줄을 넣고 저장한 뒤, Live Preview로 index.html을 다시 열어요. 18의 노트북에는 네모 정지 버튼과 Ctrl+C가 있었지만, 브라우저 탭에는 반복을 멈추는 버튼이 없어요. 고치기 전에 다시 열면 같은 코드가 또 실행돼서 또 멈춰요.")
+         + p(f"font-size:30px;font-weight:700;color:{GRAY}", "18의 파이썬과 같아요")
+         + f'<div style="margin-top:30px;display:flex;flex-direction:row;align-items:center;gap:20px">' + p(f"width:64px;height:64px;flex:none;border-radius:12px;background:#ECEDEF;font-size:34px;line-height:64px;text-align:center;color:{INK}", "■") + p(f"font-size:30px;line-height:1.4;color:{INK};word-break:keep-all", "18: ■ 버튼이나 Ctrl+C로 멈췄어요") + '</div>'
+         + f'<div style="margin-top:30px;display:flex;flex-direction:row;align-items:center;gap:20px">' + p(f"width:64px;height:64px;flex:none;border-radius:12px;background:{TM_BG};font-family:{MONO};font-size:28px;line-height:64px;text-align:center;color:{TM_FG}", "^C") + p(f"font-size:30px;line-height:1.4;color:{INK};word-break:keep-all", "터미널에 ^C가 찍히고 $가 다시 나오면 멈춘 거예요") + '</div>'
+         + p(f"margin-top:36px;font-size:28px;line-height:1.5;color:{RED};font-weight:700;word-break:keep-all", "고치기 전에 다시 실행하면 또 끝나지 않아요.") + '</div>')
+o.append(caption("while을 쓰면 실행하기 전에 \"조건을 바꾸는 줄이 안에 있나?\"부터 봐요.", 940, 5))
+W("stop", o, "무한 반복에 빠지면 Ctrl+C로 멈추고, 고쳐서 저장한 뒤 다시 실행해요. 줄이 쌓이는 터미널을 한 번 누르고 Ctrl+C를 눌러요. Mac에서도 Command가 아니라 control 키예요. ^C가 찍히고 $가 다시 나오면 반복이 멈춘 거예요. 그다음 main.js에 빠진 count++ 줄을 넣고 저장한 뒤 node main.js를 다시 쳐요. 18의 노트북에서 네모 정지 버튼이나 Ctrl+C로 멈춘 것과 같아요. 고치기 전에 다시 실행하면 같은 코드가 또 돌아서 또 끝나지 않아요.")
 
 # for or while
 o = [sec("forwhile")] + head(EB3, "같은 네 단계를 for는 한 줄에, while은 따로 적어요")
@@ -772,7 +805,7 @@ for ed_, i_, pre, s_, part, od in [(fe, 0, "for (", "let i = 1", "start", 1), (f
                                    (we, 0, "", "let i = 1;", "start", 2), (we, 1, "while (", "i <= 3", "cond", 2), (we, 2, "  ", "console.log(i);", "body", 2), (we, 3, "  ", "i++;", "upd", 2)]:
     o.append(tint(od, *ed_.seg(i_, pre, s_), PC[part], 0.45))
 for ed_ in (fe, we):
-    o.append(p(f"position:absolute;left:{ed_.left}px;top:{ed_.top + ed_.h + 18}px;font-family:{MONO};font-size:28px;color:{CS_NUM};white-space:pre", f'<span style="font-family:{SANS};font-size:24px;font-weight:700;color:{GRAY}">Console</span>   1   2   3'))
+    o.append(p(f"position:absolute;left:{ed_.left}px;top:{ed_.top + ed_.h + 18}px;font-family:{MONO};font-size:28px;color:{INK};white-space:pre", f'<span style="font-family:{SANS};font-size:24px;font-weight:700;color:{GRAY}">출력</span>   1   2   3'))
 TB = [("", "for", "while"), ("언제", "횟수를 알 때", "\"~인 동안\"만 알 때"), ("예", "1번부터 5번 손님까지", "돈이 남아 있는 동안"), ("바꾸기", "머리에 있어서 덜 빼먹어요", "직접 적어야 해요")]
 for k, (a, b, c) in enumerate(TB):
     y = 650 + k * 70
@@ -873,7 +906,7 @@ for k in range(4):
 con = Con(1060, 680, 764, [dict(r, order=3) for r in crows("while-true")], fs=30, tid="con-wt")
 o.append(con.html())
 o.append(caption("끝나는 조건을 반복 중간에 확인하고 싶을 때 이 모양을 써요.", 962, 4))
-W("whiletrue", o, "while (true)는 조건이 늘 true라서 안쪽의 break가 유일한 출구예요. 하루에 도장을 3개씩 받고, 10개 이상이 되면 break로 나가요. 오른쪽 표처럼 3, 6, 9일 때는 계속 돌고, 넷째 날 12개가 되면 나가요. 반복이 끝난 뒤 마지막 줄이 4일째에 도장 12개를 찍어요. break를 빼먹으면 3파트의 무한 반복이 돼서 탭이 멈춰요. 18의 while True와 break를 그대로 옮긴 모양이에요." + REAL)
+W("whiletrue", o, "while (true)는 조건이 늘 true라서 안쪽의 break가 유일한 출구예요. 하루에 도장을 3개씩 받고, 10개 이상이 되면 break로 나가요. 오른쪽 표처럼 3, 6, 9일 때는 계속 돌고, 넷째 날 12개가 되면 나가요. 반복이 끝난 뒤 마지막 줄이 4일째에 도장 12개를 찍어요. break를 빼먹으면 3파트의 무한 반복이 돼서 Ctrl+C로 멈춰야 해요. 18의 while True와 break를 그대로 옮긴 모양이에요." + REAL)
 
 # nested
 o = [sec("nested")] + head(EB4, "안쪽 반복이 한 바퀴를 다 돌아야 바깥이 한 칸 가요")
@@ -918,7 +951,7 @@ W("innerbreak", o, "break는 자기를 감싼 가장 가까운 반복 하나만 
 # python vs js table
 o = [sec("pyjs")] + head(EB4, "파이썬 반복과 JS 반복을 한 표에 모았어요")
 PJ = [("정한 횟수", "for i in range(1, 6):", "for (let i = 1; i <= 5; i++) {"), ("조건이 맞는 동안", "while money >= 4500:", "while (money >= 4500) {"), ("반복할 범위", "콜론과 들여쓰기 4칸", "{ }  (들여쓰기는 Prettier가 2칸)"),
-      ("1 더하기", "i += 1", "i++;  또는  i += 1;"), ("멈추기, 건너뛰기", "break / continue", "break; / continue;"), ("먼저 한 번 실행", "없어요", "do { } while (조건);"), ("무한 반복 멈추기", "■ 버튼, Ctrl+C", "탭 닫기, 페이지 나가기")]
+      ("1 더하기", "i += 1", "i++;  또는  i += 1;"), ("멈추기, 건너뛰기", "break / continue", "break; / continue;"), ("먼저 한 번 실행", "없어요", "do { } while (조건);"), ("무한 반복 멈추기", "■ 버튼, Ctrl+C", "터미널에서 Ctrl+C")]
 for j, h_ in enumerate(["", "파이썬 · 18", "자바스크립트 · 68"]):
     o.append(p(f"position:absolute;left:{[96, 480, 1100][j]}px;top:200px;font-size:28px;font-weight:700;color:{[GRAY, BL, JSC][j]}", h_))
 for k, (a, b, c) in enumerate(PJ):
@@ -928,14 +961,14 @@ for k, (a, b, c) in enumerate(PJ):
              + p(f"width:620px;font-family:{MONO if k not in (2, 5) else SANS};font-size:28px;font-weight:700;color:{BL};white-space:nowrap", e(b))
              + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{JSC};white-space:nowrap", e(c)) + '</div>')
 o.append(caption("반복의 생각은 같고, 적는 모양만 달라요. 18에서 쓴 문제를 그대로 JS로 옮길 수 있어요.", 962, 2))
-W("pyjs", o, "파이썬 반복과 자바스크립트 반복을 한 표에 모았어요. 정한 횟수는 파이썬이 range, 자바스크립트가 for 머리 세 칸으로 적어요. 조건 반복은 둘 다 while이고, 자바스크립트는 조건을 괄호로 감싸요. 범위는 들여쓰기 대신 중괄호가 정하고, 들여쓰기는 Prettier가 2칸으로 맞춰요. break와 continue는 이름이 같고 세미콜론만 붙어요. do...while은 자바스크립트에만 있어요. 무한 반복은 노트북처럼 멈춤 버튼이 없어서 탭을 닫아요.")
+W("pyjs", o, "파이썬 반복과 자바스크립트 반복을 한 표에 모았어요. 정한 횟수는 파이썬이 range, 자바스크립트가 for 머리 세 칸으로 적어요. 조건 반복은 둘 다 while이고, 자바스크립트는 조건을 괄호로 감싸요. 범위는 들여쓰기 대신 중괄호가 정하고, 들여쓰기는 Prettier가 2칸으로 맞춰요. break와 continue는 이름이 같고 세미콜론만 붙어요. do...while은 자바스크립트에만 있어요. 무한 반복은 둘 다 Ctrl+C로 멈춰요. 실행도 node main.js처럼 터미널에서 해요.")
 
 # ======================================================================
 # part 5: errors and traps
 # ======================================================================
 EB5 = "5 · 오류와 함정"
-def errslide(sid, title, name, lines_note, notes, extra=None, fs=34, con_rows=None, fix=None, fixnote=None):
-    """Wrong code on the left, the fix on the right at the same size, the Console across the whole width below."""
+def errslide(sid, title, name, lines_note, notes, extra=None, fs=34, con_rows=None, fix=None, fixnote=None, con_w=1728):
+    """Wrong code on the left, the fix on the right at the same size, the terminal below (narrower when tags sit beside it)."""
     o = [sec(sid)] + head(EB5, title)
     L = sample(name)
     ed = Ed(96, 200, 840, L, fs=fs, tid="ed-" + sid)
@@ -948,26 +981,34 @@ def errslide(sid, title, name, lines_note, notes, extra=None, fs=34, con_rows=No
         o.append(p(f"position:absolute;left:984px;top:{int(fe_.top + fe_.h + 16)}px;width:840px;font-size:28px;font-weight:700;line-height:1.45;color:{GR};word-break:keep-all", fixnote or "", rise(3)))
         bottom = fe_.top + fe_.h + 16 + (84 if len(fixnote or "") > 26 else 42)
     rows = con_rows if con_rows is not None else crows(name, 2)
-    big = len(rows) <= 3
-    con = Con(96, int(bottom + 36), 1728, rows, fs=32 if big else 28, rh=64 if big else 50, tid="con-" + sid)
+    for r in rows:
+        if re.match(r"(SyntaxError|TypeError)", plain(r.get("text", ""))):
+            r["bg"] = "#4A2626"
+    n = len(rows)
+    fs_, rh_ = (32, 64) if n <= 3 else (28, 50) if n <= 5 else (22, 33) if n <= 9 else (21, 30)
+    con = Con(96, int(bottom + 36), con_w, rows, fs=fs_, rh=rh_, tid="con-" + sid)
     o.append(con.html())
     return o, ed, con
 
 
-o, ed, con = errslide("e-comma", "for 머리에 쉼표를 쓰면 엉뚱한 SyntaxError가 나요", "e-comma", None, "", fs=34,
-                      extra=lambda ed: [box(1, round(ed.cx(0, "for (let i = 0")) - 4, round(ed.ly(0)) + 4, round(tw(",", 34)) + 8, 43, LRED_, 4, 6), box(1, round(ed.cx(0, "for (let i = 0, i < 3")) - 4, round(ed.ly(0)) + 4, round(tw(",", 34)) + 8, 43, LRED_, 4, 6)],
-                      fix=["for (let i = 0; i < 3; i++) {", "  console.log(i);", "}"], fixnote="쉼표 두 개를 세미콜론으로 바꿔요")
-o.append(tag(96, int(con.top + con.h + 50), "let i = 0, i …를 \"i를 두 번 만든다\"로 읽었어요", RED, 2, 28, lead=False))
-o.append(tag(96, int(con.top + con.h + 106), "Prettier도 저장할 때 SyntaxError: Unexpected token (1:21)을 띄워요", GRAY, 2, 26, lead=False))
+o, ed, con = errslide("e-comma", "for 머리에 쉼표를 쓰면 엉뚱한 SyntaxError가 나요", "e-comma", None, "", fs=30,
+                      extra=lambda ed: [box(1, round(ed.cx(0, "for (let i = 0")) - 1, round(ed.ly(0)) + 4, round(tw(",", 30)) + 6, 38, LRED_, 4, 6), box(1, round(ed.cx(0, "for (let i = 0, i < 3")) - 1, round(ed.ly(0)) + 4, round(tw(",", 30)) + 6, 38, LRED_, 4, 6)],
+                      fix=["for (let i = 0; i < 3; i++) {", "  console.log(i);", "}"], fixnote="쉼표 두 개를 세미콜론으로 바꿔요", con_w=1100)
+TX = con.left + con.w + 30
+o.append(tag(TX, con.rcy(2), "^가 걸린 자리를 가리켜요", OR, 2, 28))
+o.append(tag(TX, con.rcy(4), "let으로 i를 또 만든다고 읽었어요", RED, 2, 28))
+o.append(note(TX, int(con.top + con.h - 90), 1824 - TX, "Prettier도 저장할 때 SyntaxError: Unexpected token (1:21)을 띄워요", GRAY, 24, fade(2)))
 o.append(caption("메시지가 이상해 보여도 main.js:1부터 봐요. 머리의 칸 구분이 세미콜론인지 확인해요.", 962, 4))
-W("e-comma", o, "for 머리에 쉼표를 쓰면 SyntaxError가 나요. 파이썬 range(0, 3)처럼 쉼표로 칸을 나눴어요. 그런데 메시지는 i가 이미 선언됐다고 해요. let i = 0 뒤의 쉼표를 보고 let으로 이름을 하나 더 만드는 줄로 읽었기 때문이에요. 이렇게 메시지가 엉뚱해 보여도 오른쪽 끝의 main.js:1을 보고 그 줄로 가요. 문법 오류는 한 줄도 실행되지 않아서 Console에 오류 한 줄만 나와요. 저장할 때 Prettier도 1번째 줄 21번째 칸에서 SyntaxError를 알려 줘요. 쉼표 두 개를 세미콜론으로 바꾸면 돼요." + REAL + " 이 장의 왼쪽 코드는 손으로 친 모양이에요.")
+W("e-comma", o, "for 머리에 쉼표를 쓰면 SyntaxError가 나요. 파이썬 range(0, 3)처럼 쉼표로 칸을 나눴어요. 그런데 메시지는 i가 이미 선언됐다고 해요. let i = 0 뒤의 쉼표를 보고 let으로 이름을 하나 더 만드는 줄로 읽었기 때문이에요. 이렇게 메시지가 엉뚱해 보여도 첫 줄의 main.js:1을 보고 그 줄로 가요. 둘째 줄은 그 줄의 코드이고, 셋째 줄의 ^가 걸린 자리를 가리켜요. 문법 오류는 한 줄도 실행되지 않아서 출력 없이 오류만 나와요. 아래 회색 at 줄은 node 안쪽 이야기라 지금은 읽지 않아도 돼요. 마지막 줄은 Node.js 버전이에요. 저장할 때 Prettier도 1번째 줄 21번째 칸에서 SyntaxError를 알려 줘요. 쉼표 두 개를 세미콜론으로 바꾸면 돼요." + REAL + " 이 장의 왼쪽 코드는 손으로 친 모양이고, at 줄 가운데 node 안쪽 줄은 줄여서 보여 줬어요.")
 
-o, ed, con = errslide("e-const", "for 머리에 const를 쓰면 한 번 돌고 TypeError가 나요", "e-const", None, "", fs=34,
+o, ed, con = errslide("e-const", "for 머리에 const를 쓰면 한 번 돌고 TypeError가 나요", "e-const", None, "", fs=28,
                       extra=lambda ed: [tint(1, *ed.seg(0, "for (", "const"), RED, 0.5)],
-                      fix=["for (let i = 0; i < 3; i++) {", "  console.log(i);", "}"], fixnote="i는 바뀌는 값이라 let으로 만들어요")
-o.append(tag(96, int(con.top + con.h + 50), "0을 찍은 뒤 i++에서 const를 바꾸려다 멈췄어요 (66)", RED, 2, 28, lead=False))
+                      fix=["for (let i = 0; i < 3; i++) {", "  console.log(i);", "}"], fixnote="i는 바뀌는 값이라 let으로 만들어요", con_w=1100)
+TX = con.left + con.w + 30
+o.append(tag(TX, con.rcy(0), "첫 바퀴는 0을 찍었어요", INK, 2, 28))
+o.append(tag(TX, con.rcy(5), "i++에서 const를 바꾸려다 멈췄어요 (66)", RED, 2, 28))
 o.append(caption("반복에서 바뀌는 이름은 let이에요. const는 한 번 넣으면 못 바꿔요.", 962, 4))
-W("e-const", o, "for 머리에 const를 쓰면 0을 한 번 찍고 TypeError가 나요. 첫 바퀴는 i를 0으로 만들고 0을 찍을 때까지 문제가 없어요. 한 바퀴가 끝나고 i++로 i를 바꾸려는 순간 오류가 나요. 66에서 본 const 다시 넣기 오류와 같은 메시지예요. 반복에서 바뀌는 이름은 let으로 만들어요." + REAL)
+W("e-const", o, "for 머리에 const를 쓰면 0을 한 번 찍고 TypeError가 나요. 첫 바퀴는 i를 0으로 만들고 0을 찍을 때까지 문제가 없어요. 한 바퀴가 끝나고 i++로 i를 바꾸려는 순간 오류가 나요. 66에서 본 const 다시 넣기 오류와 같은 메시지예요. ^는 i++의 자리를 가리키고, at 줄의 main.js:1:27은 1번 줄 27번째 칸이라는 뜻이에요. 반복에서 바뀌는 이름은 let으로 만들어요." + REAL + " at 줄 가운데 node 안쪽 줄은 줄여서 보여 줬어요.")
 
 o, ed, con = errslide("e-off", "< 와 <= 하나 차이로 한 번 덜 돌아요", "e-off", None, "", fs=34,
                       extra=lambda ed: [box(1, round(ed.cx(0, "for (let i = 1; i ")) - 4, round(ed.ly(0)) + 4, round(tw("<", 34)) + 8, 43, LRED_, 4, 6)],
@@ -978,11 +1019,13 @@ W("e-off", o, "조건의 < 와 <= 하나 차이로 반복 횟수가 하나 달�
 
 def wrong_extra(ed):
     return [tint(1, *ed.seg(0, "for (let i = 5; i > 0; ", "i++"), RED, 0.5)]
-rows = crows("e-wrong", 2, limit=4) + [dict(kind="more", text=f"… 3초 동안 {CON['e-wrong']['total']}줄, 탭이 멈춰요", order=2)]
+ew = CON["e-wrong"]
+n_ew = ew["total"] - 1
+rows = crows("e-wrong", 2, limit=4) + [dict(kind="more", text=f"… 3초 동안 {n_ew - 5:,}줄 더", order=2), dict(kind="log", text=ew["tail"][-2], order=2), dict(kind="log", text=ew["tail"][-1], order=3)]
 o, ed, con = errslide("e-wrong", "거꾸로 세면서 i++를 쓰면 조건이 늘 true예요", "e-wrong", None, "", fs=34, extra=wrong_extra, con_rows=rows,
                       fix=["for (let i = 5; i > 0; i--) {", "  console.log(i);", "}"], fixnote="거꾸로 세면 i-- 예요. 시작, 조건, 바꾸기의 방향을 맞춰요")
 o.append(caption("조건 i > 0을 false로 만들려면 i가 작아져야 해요. 바꾸기가 그 방향인지 봐요.", 962, 4))
-W("e-wrong", o, "5에서 거꾸로 세면서 i++를 쓰면 i가 커지기만 해서 i > 0이 늘 true예요. 5, 6, 7로 끝없이 늘어나고 탭이 멈춰요. 실제로 3초 동안 " + f"{CON['e-wrong']['total']}" + "줄이 찍혔어요. 3파트처럼 탭을 닫고 고친 뒤 다시 열어요. 조건을 false로 만들려면 i가 작아져야 하니 바꾸기는 i--예요. 시작, 조건, 바꾸기가 같은 방향을 보는지 확인해요." + REAL)
+W("e-wrong", o, "5에서 거꾸로 세면서 i++를 쓰면 i가 커지기만 해서 i > 0이 늘 true예요. 5, 6, 7로 끝없이 늘어나요. 실제로 3초 동안 " + f"{n_ew:,}" + "줄이 찍혀서 " + plain(ew["tail"][-2]) + "까지 갔어요. 3파트처럼 Ctrl+C로 멈추고 고친 뒤 다시 실행해요. 조건을 false로 만들려면 i가 작아져야 하니 바꾸기는 i--예요. 시작, 조건, 바꾸기가 같은 방향을 보는지 확인해요." + REAL)
 
 # ======================================================================
 # part 6: real situations
@@ -1044,7 +1087,7 @@ W("x-week", o, "1일이 월요일인 주의 영업 안내를 찍어요. for가 d
 # closing
 # ======================================================================
 o = [sec("trouble")] + head("정리", "막히면 이 표를 봐요")
-TR = [("탭이 멈추고 응답 없는 페이지가 떠요", "조건이 늘 true예요", "탭 닫기, 바꾸기 줄 확인"), ("SyntaxError: Identifier 'i' has already been declared", "머리를 쉼표로 나눴어요", "세미콜론 두 개"),
+TR = [("같은 줄이 끝없이 찍혀요", "조건이 늘 true예요", "Ctrl+C, 바꾸기 줄 확인"), ("SyntaxError: Identifier 'i' has already been declared", "머리를 쉼표로 나눴어요", "세미콜론 두 개"),
       ("TypeError: Assignment to constant variable.", "for 머리에 const를 썼어요", "let i"), ("한 번 덜 돌거나 더 돌아요", "< 와 <= 를 헷갈렸어요", "끝 값을 조건에 넣어 보기"),
       ("한 줄만 반복돼요", "중괄호를 뺐어요", "{ }로 감싸기"), ("break 뒤에도 반복이 계속돼요", "switch나 안쪽 반복의 break예요", "어느 반복 안에 있는지 보기")]
 for j, h_ in enumerate(["이렇게 보이면", "이래서예요", "이렇게 고쳐요"]):
@@ -1055,7 +1098,7 @@ for i, (a, b, c) in enumerate(TR):
     o.append(p(f"position:absolute;left:96px;top:{y + 24}px;width:780px;font-family:{MONO if 'Error' in a else SANS};font-size:{24 if 'Error' in a else 30}px;font-weight:700;color:{RED};word-break:keep-all", e(a), rise(1) + DELAY(i * 80)))
     o.append(p(f"position:absolute;left:900px;top:{y + 24}px;width:480px;font-size:28px;color:{INK};word-break:keep-all", e(b), rise(1) + DELAY(i * 80)))
     o.append(p(f"position:absolute;left:1400px;top:{y + 24}px;width:424px;font-size:28px;font-weight:700;color:{GR};word-break:keep-all", e(c), rise(1) + DELAY(i * 80)))
-W("trouble", o, "막히면 이 표를 봐요. 탭이 멈추면 조건이 늘 true인 무한 반복이에요. 탭을 닫고 바꾸기 줄을 확인해요. i가 이미 선언됐다는 SyntaxError는 머리를 쉼표로 나눠서 나요. const 다시 넣기 TypeError는 머리에 const를 써서 나요. 횟수가 하나 다르면 < 와 <= 를 봐요. 한 줄만 반복되면 중괄호가 빠졌어요. break를 썼는데 반복이 계속되면 그 break가 switch나 안쪽 반복을 끝낸 거예요.")
+W("trouble", o, "막히면 이 표를 봐요. 같은 줄이 끝없이 찍히면 조건이 늘 true인 무한 반복이에요. Ctrl+C로 멈추고 바꾸기 줄을 확인해요. i가 이미 선언됐다는 SyntaxError는 머리를 쉼표로 나눠서 나요. const 다시 넣기 TypeError는 머리에 const를 써서 나요. 횟수가 하나 다르면 < 와 <= 를 봐요. 한 줄만 반복되면 중괄호가 빠졌어요. break를 썼는데 반복이 계속되면 그 break가 switch나 안쪽 반복을 끝낸 거예요.")
 
 o = [sec("cheatsheet")] + head("한 장 요약", "반복문 한눈에 보기")
 SHEET = ["// 횟수를 알 때", "for (let i = 1; i <= 5; i++) {", "  console.log(i);", "}", "", "// \"~인 동안\"만 알 때", "let money = 10000;", "while (money >= 4500) {", "  money -= 4500;", "}",
