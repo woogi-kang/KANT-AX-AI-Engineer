@@ -22,7 +22,8 @@
 
 ## 시작하기 전에
 
-- 66의 `~/js-basics` 폴더(`index.html`과 `main.js`), VS Code Live Preview, F12 Console을 그대로 써요. `main.js`를 저장하면 Prettier가 줄을 정리하고 Live Preview가 페이지를 새로 고쳐요.
+- 66의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 아래쪽 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요. `console.log`로 찍은 값이 터미널에 나와요.
+- 저장하면 Prettier가 줄을 정리해요. 저장하지 않고 실행하면 예전 내용이 실행되니 탭의 흰 점을 확인해요. 같은 명령은 위 화살표 키로 다시 불러요.
 - 66의 `let` `const`, 템플릿 문자열, 67의 비교 연산과 `!`, `if` `else`, 68의 `for`, 69의 화살표 함수와 함수를 값으로 넘기기를 이어서 써요.
 - 파이썬 비교는 13(리스트), 15(딕셔너리), 17(`if`로 세기), 21(map, filter), 23(컴프리헨션), 28(장바구니)을 다시 봐요.
 
@@ -30,14 +31,14 @@
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
-| 들어가기 | 1~3 | 표지, 순서, `js-basics` 폴더의 `main.js` |
+| 들어가기 | 1~3 | 표지, 순서, `js-basics` 폴더와 `node main.js` |
 | 1 · 배열 만들고 꺼내기 | 4~10 | 변수 30개가 필요한 장면, 배열과 객체 큰 그림, 가장 짧은 배열, 번호와 `length`, `const` 배열의 칸 바꾸기, `push` `pop`, `includes` `indexOf` `join` |
 | 2 · 배열 돌기와 map, filter | 11~16 | 68의 `for`에서 `for...of`로, `forEach`, `map`, `filter`, 이어 쓰기, 파이썬 리스트와 비교 |
 | 3 · 객체 | 17~23 | 배열 두 개로 짝 맞추기의 문제, 객체 만들고 꺼내기, 변수로 꺼내기와 없는 키, 바꾸기·더하기·지우기, `in`과 `Object.keys` `values` `entries`, 키와 값 같이 돌기, 파이썬 딕셔너리와 비교 |
 | 4 · 객체가 담긴 배열 | 24~26 | 장바구니, `console.table`, 객체 배열에 `map`과 `filter` |
 | 5 · 오류와 함정 | 27~30 | 없는 번호와 -1, 키 오타 뒤의 TypeError, `return` 없는 `map`, 객체를 돌려주는 화살표 함수 |
-| 6 · 실제 상황 | 31~35 | 영수증과 합계, 품절 메뉴 빼기, 메뉴별 주문 수 세기, 다음 수업 맛보기 버튼 카운터, 직접 눌러 보기 |
-| 정리 | 36~38 | 막힐 때, 언제 무엇을 쓰는지, 한 장 요약 |
+| 6 · 실제 상황 | 31~34 | 영수증과 합계, 품절 메뉴 빼기, 메뉴별 주문 수 세기, 다음 시간 맛보기(브라우저에서 버튼 카운터) |
+| 정리 | 35~37 | 막힐 때, 언제 무엇을 쓰는지, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -68,7 +69,12 @@
 
 ## 실습
 
-`main.js` 내용을 아래 코드로 바꾸고 저장해요. 결과는 F12 Console에 찍혀요. 출력은 Chromium에서 실제로 실행한 결과예요.
+`main.js` 내용을 아래 코드로 바꾸고 저장한 뒤, 터미널에서 실행해요. 출력은 Node.js v22.23.5로 실제로 실행한 결과예요.
+
+```bash
+cd ~/js-basics
+node main.js
+```
 
 ### 1. 배열 만들고 꺼내기
 
@@ -102,9 +108,9 @@ console.log(menus.join(", "));
 ```
 
 ```
-(3) ['아메리카노', '라떼', '모카']
+[ '아메리카노', '라떼', '모카' ]
 모카
-(2) ['아메리카노', '라떼']
+[ '아메리카노', '라떼' ]
 true
 -1
 아메리카노, 라떼
@@ -128,8 +134,8 @@ console.log(big);
 5000
 6500
 3000
-(4) [5000, 5500, 7000, 3500]
-(2) [5000, 6500]
+[ 5000, 5500, 7000, 3500 ]
+[ 5000, 6500 ]
 ```
 
 ### 4. 객체
@@ -149,9 +155,9 @@ console.log(Object.keys(latte));
 ```
 라떼
 5000
-{price: 5500, size: 'L'}
+{ price: 5500, size: 'L' }
 true
-(2) ['price', 'size']
+[ 'price', 'size' ]
 ```
 
 ### 5. 장바구니로 영수증 만들기
@@ -196,12 +202,14 @@ console.log(counts);
 ```
 
 ```
-{라떼: 3, 아메리카노: 1, 모카: 1}
+{ '라떼': 3, '아메리카노': 1, '모카': 1 }
 ```
 
-### 7. 다음 수업 맛보기: 버튼 카운터
+Node는 한글 키를 작은따옴표로 감싸서 보여 줘요. 키는 그대로 `라떼`예요.
 
-`index.html`의 `body`를 아래처럼 바꾸고, `main.js`도 바꿔요. 버튼을 누를 때마다 주문 배열에 라떼가 들어가고 글자가 1잔, 2잔으로 바뀌어요. `querySelector`와 `addEventListener`는 다음 DOM 수업에서 자세히 배워요. 완성 파일은 [examples/js-basics](examples/js-basics)에 있어요.
+### 7. 다음 시간 맛보기: 브라우저에서 버튼 카운터
+
+이 코드는 따라 치지 않고 읽기만 해요. `document`는 브라우저에만 있어서 `node main.js`로는 돌아가지 않아요. 다음 시간에 HTML 페이지와 같이 브라우저에서 실행해요. 버튼을 누를 때마다 주문 배열에 라떼가 들어가고 글자가 1잔, 2잔으로 바뀌어요. `querySelector`와 `addEventListener`는 다음 DOM 수업에서 자세히 배워요. 완성 파일은 [examples/js-basics](examples/js-basics)에 있어요.
 
 ```html
 <h1>우리 카페 주문</h1>
@@ -222,7 +230,7 @@ button.addEventListener("click", () => {
 });
 ```
 
-버튼을 세 번 누른 뒤 Console이에요.
+브라우저에서 버튼을 세 번 누른 뒤 F12 Console이에요.
 
 ```
 ['라떼']
@@ -261,12 +269,14 @@ button.addEventListener("click", () => {
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
+| `Error: Cannot find module '/Users/haneul/main.js'` | 터미널이 `js-basics`가 아닌 폴더에 있어요 | `cd ~/js-basics` 뒤 다시 `node main.js` |
+| 고친 결과가 안 나와요 | 저장하지 않고 실행했어요 | 탭의 흰 점을 보고 저장한 뒤 실행해요 |
 | `undefined` (번호) | 없는 번호나 `-1`을 넣었어요 | 마지막 칸은 `xs[xs.length - 1]` |
 | `undefined` (키) | 키 이름 오타, 점 뒤에 변수 이름 | 키 이름을 다시 보고, 변수는 `m[key]` |
-| `Uncaught TypeError: Cannot read properties of undefined (reading 'length')` | 점 앞에 있는 것이 `undefined`예요 | 앞 줄로 거슬러 올라가 찍어 봐요 |
-| `map` 결과가 `(3) [undefined, undefined, undefined]` | 중괄호를 열고 `return`을 뺐어요 | `return`을 적거나 중괄호 없이 한 줄로 써요 |
+| `TypeError: Cannot read properties of undefined (reading 'length')` | 점 앞에 있는 것이 `undefined`예요 | 앞 줄로 거슬러 올라가 찍어 봐요 |
+| `map` 결과가 `[ undefined, undefined, undefined ]` | 중괄호를 열고 `return`을 뺐어요 | `return`을 적거나 중괄호 없이 한 줄로 써요 |
 | 객체 대신 `undefined`가 담겨요 | `(p) => { price: p }`처럼 썼어요 | `(p) => ({ price: p })` |
-| `Uncaught TypeError: Assignment to constant variable.` | `const` 변수에 새 배열을 담았어요 | 칸만 고치거나, 다시 담을 거면 `let` |
+| `TypeError: Assignment to constant variable.` | `const` 변수에 새 배열을 담았어요 | 칸만 고치거나, 다시 담을 거면 `let` |
 | `indexOf`가 `-1`이에요 | 배열에 그 값이 없어요 | `includes`로 있는지 먼저 물어요 |
 
 ## 강사용
@@ -282,21 +292,24 @@ slides/
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
   snippets/        장마다 넣은 main.js 원본 (저장 전 모양)
-  demo.js          snippets를 Prettier로 저장하고 Chromium으로 열어 콘솔 값을 받아요. 버튼 카운터도 실제로 눌러 찍어요
-  out/             Prettier가 정리한 코드, console.json, 카운터 캡처
+  demo.js          snippets를 Prettier로 저장해요. 버튼 카운터는 Chromium으로 열어 실제로 눌러 찍어요
+  run_node.js      Prettier가 정리한 main.js를 ~/js-basics에서 node main.js로 실행해 터미널 출력을 받아요
+  capture.cjs      run_node.js가 불러요. console 호출마다 출력이 어디서 끝나는지 나눠 적어요
+  out/             Prettier가 정리한 코드, node.json(터미널 출력), console.json과 카운터 캡처
   gen.py           이 챕터의 장 생성
 js-arrays-objects-slides.html   배포용 HTML
 js-arrays-objects-slides.pdf    슬라이드 PDF
 ```
 
-- 코드 칸은 Prettier 3.8.1로 저장한 모양 그대로예요. 콘솔 줄은 Chromium이 DevTools 프로토콜로 보낸 값(`Runtime.consoleAPICalled`)으로 그렸고, 접힌 모양 `(3) ['a', 'b', 'c']`는 DevTools가 쓰는 미리보기 값을 그대로 옮겼어요. Console 창 자체는 66과 같은 모양으로 그린 그림이에요.
-- 34장 브라우저 화면은 실제 Chromium 캡처이고 리눅스 글꼴로 보여요. 35장은 슬라이드 안에서 버튼을 눌러 보는 장이에요. PDF에는 0잔인 처음 화면이 들어가요.
+- 수업은 Node.js를 깔고 VS Code 터미널에서 `node main.js`로 실행해요. 터미널 줄은 Node.js v22.23.5에서 `FORCE_COLOR=1`로 실제로 실행한 출력(색 포함)이고, 터미널 창은 그 출력으로 그린 그림이에요. 덱의 경로 `/Users/haneul/js-basics`는 오류 줄의 경로를 수강생 화면과 비슷하게 보이려고 만든 폴더예요.
+- 34장(다음 시간 맛보기)만 브라우저예요. 브라우저 화면은 실제 Chromium 캡처이고 리눅스 글꼴로 보여요. Console 줄은 그때 받은 값이에요. 따라 치지 않는 장이라고 장에 적었어요.
 - 66~69의 약속을 따라요. 큰따옴표와 세미콜론(Prettier), `let`과 `const`만, `alert` `prompt`는 쓰지 않아요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 
 ```bash
 node tools/demo.js
+node tools/run_node.js
 python3 tools/gen.py slides
 node ../tools/check.js slides shots
 node ../tools/build_player.js slides js-arrays-objects-slides.html

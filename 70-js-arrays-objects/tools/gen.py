@@ -52,7 +52,7 @@ JSC = "#A67C00"    # JS chapters' eyebrow color (66 to 70)
 WEB = "#E8590C"    # web chapters' eyebrow color
 PYC = "#3F5873"    # Python satellite
 IDX, KEY, VAL = BL, PUR, TEAL   # index numbers, object keys, values
-REAL = " 콘솔 줄은 Chromium에서 이 main.js를 실제로 실행해서 받은 값이고, Console 창은 그 값으로 그린 그림이에요."
+REAL = " 터미널 줄은 ~/js-basics에서 node main.js(Node.js v22.23.5)로 이 main.js를 실제로 실행한 출력 그대로이고, 터미널 창은 그 출력으로 그린 그림이에요."
 PRET = " 코드는 저장할 때 Prettier가 정리한 모양 그대로예요."
 SHOT = " 브라우저 화면은 실제 Chromium으로 연 캡처예요."
 
@@ -399,6 +399,135 @@ class Con:
                 + bar + "".join(body) + '</div>')
 
 
+# ---------- VS Code terminal (where the class runs `node main.js`) ----------
+NODE = json.load(open(os.path.join(HERE, "out", "node.json")))
+NS = NODE["snippets"]
+NODE_V = NODE["nodeV"].strip()
+T_BG, T_BAR, T_INK, T_DIM = "#181818", "#1F1F1F", "#CCCCCC", "#8B8B8B"
+ANSI = {"32": "#0DBC79", "33": "#E5E510", "90": T_DIM, "31": "#F14C4C", "36": "#11A8CD"}
+PROMPT = "js-basics %"
+T_TAB = 46
+
+
+def ttw(s, fs):
+    """Terminal width: a Hangul letter takes two cells (1.2 em), the rest one cell (0.6 em)."""
+    hw = 1.2 if any(c in s for c in "│┌└├─") else 1.0
+    return sum(fs * (hw if '가' <= ch <= '힣' else 0.6) for ch in s)
+
+
+def hang(txt, hw=1.0):
+    """Escape and give every Hangul letter a fixed width. In console.table lines it takes two cells (1.2 em),
+    the way a terminal draws it, so the box lines up; elsewhere 1 em so words don't look spaced out."""
+    out = re.sub(r"([가-힣])", rf'<span style="display:inline-block;width:{hw}em;text-align:center">\1</span>', e(txt))
+    if hw > 1:  # box lines come from a fallback font that is wider than one cell: pin each to one cell
+        out = re.sub(r"([─┌┐└┘├┤┬┴┼│])", r'<span style="display:inline-block;width:0.6em;overflow:visible;white-space:nowrap">\1</span>', out)
+    return out
+
+
+def ansi_html(line):
+    out, col, bold = [], None, False
+    hw = 1.2 if any(c in line for c in "│┌└├─") else 1.0
+    for m in re.finditer(r"\x1b\[([0-9;]*)m|([^\x1b]+)", line):
+        if m.group(2) is not None:
+            st = (f"color:{col};" if col else "") + ("font-weight:700;" if bold else "")
+            out.append(f'<span style="{st}">{hang(m.group(2), hw)}</span>' if st else hang(m.group(2), hw))
+            continue
+        for c in (m.group(1) or "0").split(";"):
+            if c in ("0", "39"):
+                col = None
+            elif c == "1":
+                bold = True
+            elif c == "22":
+                bold = False
+            elif c in ANSI:
+                col = ANSI[c]
+    return "".join(out)
+
+
+def plain(line):
+    return re.sub(r"\x1b\[[0-9;]*m", "", line)
+
+
+def term_rows(name, only=None):
+    """One row per console call (its lines), and one row for an uncaught error."""
+    rows = []
+    for k, c in enumerate(NS[name]["logs"]):
+        if only is None or k in only:
+            rows.append(("out", c.rstrip("\n").split("\n")))
+    if NS[name]["stderr"] and (only is None or "err" in only):
+        rows.append(("err", NS[name]["stderr"].rstrip("\n").split("\n")))
+    return rows
+
+
+class Term:
+    """A drawn VS Code terminal panel: the prompt and `node main.js`, then each output row, then the prompt again.
+    Same handles as the old Console drawing: ys, cy(i), ry(i), h, html(); lx(i, j, prefix) for a spot inside line j of row i."""
+    def __init__(self, left, top, w, rows, fs=26, h=None, tid=None, attrs="", row_attrs=None, prompt=True, row_h=None, first=None, cmd="node main.js", lh=1.5, cmd_h=None):
+        self.left, self.top, self.w, self.rows, self.fs = left, top, w, rows, fs
+        self.lh = fs * lh
+        self.tid, self.attrs, self.row_attrs, self.prompt, self.force, self.cmd = tid, attrs, row_attrs or {}, prompt, row_h, cmd
+        self.pad = 6
+        y = top + T_TAB + (first if first is not None else 12)
+        self.cmd_y = y
+        self.cmd_h = cmd_h or (self.lh + 4)
+        if cmd:
+            y += self.cmd_h
+        self.ys = []
+        for r in rows:
+            n = len(r[1])
+            hh = self.force if (self.force and n == 1) else int(self.lh * n + 2 * self.pad)
+            self.ys.append((y, hh))
+            y += hh
+        self.end_y = y
+        self.h = h or int(y - top + (self.lh + 16 if prompt else 12))
+
+    def cy(self, i):
+        y, hh = self.ys[i]
+        return y + hh / 2
+
+    def ry(self, i):
+        return self.ys[i][0]
+
+    def x0(self):
+        return self.left + 24
+
+    def ly(self, i, j=0):
+        y, hh = self.ys[i]
+        top_ = (hh - self.lh) / 2 if (self.force and len(self.rows[i][1]) == 1) else self.pad
+        return y + top_ + j * self.lh
+
+    def lx(self, i, j, prefix):
+        return self.x0() + ttw(prefix, self.fs)
+
+    def line_html(self, txt, extra=""):
+        return p(f"font-family:{MONO};font-size:{self.fs}px;line-height:{self.lh:.1f}px;white-space:pre;color:{T_INK}{extra}", txt)
+
+    def prompt_html(self, cmd):
+        c = f'&#160;<span style="color:#FFFFFF;font-weight:700">{e(cmd)}</span>' if cmd else '&#160;<span style="display:inline-block;width:0.6em;height:1.1em;vertical-align:-0.2em;background:#CCCCCC"></span>'
+        return self.line_html(f'<span style="color:{T_INK}">{e(PROMPT)}</span>' + c)
+
+    def html(self):
+        idt = f' id="{self.tid}"' if self.tid else ""
+        tabs = "".join(p(f"font-family:{SANS};font-size:16px;letter-spacing:0.5px;line-height:{T_TAB - 2}px;color:{'#E7E7E7' if t == 'TERMINAL' else '#9D9D9D'};border-bottom:{'2px solid #E7E7E7' if t == 'TERMINAL' else '2px solid transparent'};white-space:nowrap", t)
+                       for t in (("PROBLEMS", "OUTPUT", "DEBUG CONSOLE", "TERMINAL", "PORTS") if self.w >= 700 else ("PROBLEMS", "OUTPUT", "TERMINAL")))
+        bar = (f'<div style="height:{T_TAB}px;background:{T_BAR};border-bottom:1px solid #2B2B2B;display:flex;flex-direction:row;align-items:flex-end;gap:24px;padding:0 22px">{tabs}'
+               + p(f"margin-left:auto;align-self:center;font-family:{SANS};font-size:16px;color:#9D9D9D", "zsh") + '</div>')
+        body = []
+        if self.cmd:
+            body.append(f'<div style="position:absolute;left:24px;top:{self.cmd_y - self.top + (self.cmd_h - self.lh) / 2:.0f}px">' + self.prompt_html(self.cmd) + '</div>')
+        for i, (kind, lines) in enumerate(self.rows):
+            y, hh = self.ys[i]
+            ra = self.row_attrs.get(i, "")
+            top_ = self.ly(i) - y
+            txt = "".join(self.line_html(ansi_html(l) if l else "&#160;") for l in lines)
+            body.append(f'<div{ra} style="position:absolute;left:0;top:{y - self.top:.0f}px;width:{self.w}px;height:{hh}px">'
+                        f'<div style="position:absolute;left:24px;top:{top_:.0f}px">{txt}</div></div>')
+        if self.prompt:
+            body.append(f'<div style="position:absolute;left:24px;top:{self.end_y - self.top + 4:.0f}px">' + self.prompt_html(None) + '</div>')
+        return (f'<div{idt}{self.attrs} style="position:absolute;left:{self.left}px;top:{self.top}px;width:{self.w}px;height:{self.h}px;background:{T_BG};border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(29,35,48,0.12)">'
+                + bar + "".join(body) + '</div>')
+
+
 # ---------- Python satellite (light, quiet) ----------
 PY = {"kw": "#0000FF", "ctl": "#AF00DB", "str": "#A31515", "num": "#098658", "fn": "#795E26", "var": "#001080", "punc": "#3B3B3B", "com": "#008000"}
 PYKW = {"True", "False", "None", "in", "not", "and", "or", "lambda", "def"}
@@ -479,10 +608,10 @@ def eds(name, left, top, w, fs=30, **kw):
 
 
 def pair(name, ed_w=1000, fs=30, con_fs=26, top=200, con_left=None, only=None, ed_kw=None, con_kw=None, gap=40):
-    """The usual pair: main.js on the left, its Console on the right."""
+    """The usual pair: main.js on the left, the terminal that ran it on the right."""
     ed = eds(name, 96, top, ed_w, fs, **(ed_kw or {}))
     cl = con_left or 96 + ed_w + gap
-    con = Con(cl, top, 1824 - cl, con_rows(name, only), con_fs, **(con_kw or {}))
+    con = Term(cl, top, 1824 - cl, term_rows(name, only), con_fs, **(con_kw or {}))
     return ed, con
 
 
@@ -513,25 +642,25 @@ ORDER.append("toc")
 # =====================================================================================================================
 # setup
 # =====================================================================================================================
-o = [sec("setup")] + head("들어가기", "66에서 만든 js-basics 폴더의 main.js를 이어서 고쳐요", WEB)
-TREE = [("js-basics/", INK, 0, True, None), ("index.html", GRAY, 1, False, "66에서 만든 그대로"), ("main.js", JSC, 1, False, "오늘 고칠 파일")]
+o = [sec("setup")] + head("들어가기", "66에서 만든 js-basics 폴더의 main.js를 node로 실행해요", WEB)
+TREE = [("js-basics/", INK, 0, True, None), ("main.js", JSC, 1, False, "오늘 고칠 파일")]
 for i, (n_, c_, d, folder, t_) in enumerate(TREE):
     y = 230 + i * 80
     s_ = ("▸ " if folder else "") + n_
     o.append(p(f"position:absolute;left:{96 + d * 56}px;top:{y}px;font-family:{MONO};font-size:34px;font-weight:700;line-height:64px;color:{c_};white-space:nowrap", e(s_), (rise(1) + DELAY(i * 60)) if i else ""))
     if t_:
-        o.append(tag(96 + d * 56 + tw(s_, 34) + 30, y + 32, t_, JSC if c_ == JSC else GRAY, 1, 26))
-o.append(Ed(96, 520, 820, ['<script src="main.js"></script>'], fname="index.html", fs=30, start=10,
-            raw_html={0: f'<span style="color:#808080">&lt;</span><span style="color:#569CD6">script</span>&#160;<span style="color:#9CDCFE">src</span><span style="color:#CCCCCC">=</span><span style="color:#CE9178">"main.js"</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">script</span><span style="color:#808080">&gt;</span>'},
-            attrs=rise(1)).html())
-o.append(tag(96, 740, "body 맨 끝에서 main.js를 불러요", GRAY, 1, 26, lead=False))
-STEPS = [("VS Code에서 js-basics 폴더 열기", "File > Open Folder"), ("index.html을 Live Preview로 띄우기", "127.0.0.1:3000/index.html"), ("F12를 누르고 Console 탭 열기", "Mac은 Cmd+Option+I"), ("main.js를 고치고 저장하면 화면이 새로 고쳐져요", "Prettier가 저장할 때 정리해요")]
+        o.append(tag(96 + d * 56 + tw(s_, 34) + 30, y + 32, t_, JSC, 1, 26))
+st = Term(96, 440, 820, [("out", [NODE_V])], 28, cmd="node -v", attrs=rise(1))
+o.append(st.html())
+o.append(tag(96, st.top + st.h + 40, "66에서 설치한 Node.js 버전이 나오면 준비 끝이에요", GRAY, 1, 26, lead=False))
+STEPS = [("VS Code에서 js-basics 폴더 열기", "File > Open Folder"), ("터미널 열기", "Terminal > New Terminal · Windows Ctrl+` · Mac control+`"),
+         ("node main.js 치기", "결과는 그 터미널에 바로 나와요"), ("main.js를 고치고 저장한 뒤 다시 실행", "↑ 키를 누르면 앞 명령이 다시 나와요")]
 for i, (t_, s2) in enumerate(STEPS):
     y = 240 + i * 160
     o.append(f'<div{rise(2 + i)} style="position:absolute;left:1010px;top:{y}px;width:810px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + num(i + 1, JSC, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK};word-break:keep-all", e(t_)) + p(f"font-size:24px;color:{GRAY}", e(s2)) + '</div></div>')
-o.append(caption("예제마다 main.js 내용을 바꾸고 저장해요. 결과는 Console에서 봐요.", 940, 6))
-W("setup", o, "66에서 만든 js-basics 폴더를 그대로 써요. VS Code에서 폴더를 열고 index.html을 Live Preview로 띄워요. F12를 눌러 Console 탭을 열어 두면 console.log 결과가 거기 찍혀요. 오늘은 예제마다 main.js 내용을 바꿔 가며 저장해요. 저장하면 Prettier가 줄을 정리하고 Live Preview가 페이지를 새로 고쳐서 Console도 새로 찍혀요.")
+o.append(caption("예제마다 main.js를 바꿔 저장하고 node main.js로 실행해요. 결과는 터미널에 나와요.", 940, 6))
+W("setup", o, "66에서 만든 js-basics 폴더를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 아래쪽 터미널을 열어요. 터미널은 열린 폴더에서 시작해요. node -v를 쳐서 버전이 나오면 Node.js가 깔려 있는 거예요. 오늘은 예제마다 main.js 내용을 바꿔 저장하고 node main.js를 쳐요. console.log로 찍은 값이 터미널에 나와요. 저장하지 않고 실행하면 예전 내용이 실행되니 탭의 흰 점을 확인해요. 같은 명령은 위 화살표 키로 다시 불러요." + " node -v 줄은 이 덱을 만든 Node.js로 실제로 친 결과예요.")
 
 # =====================================================================================================================
 # Part 1: arrays
@@ -576,26 +705,25 @@ o = [sec("smallest")] + head(P1, "대괄호에 값을 쉼표로 나눠 담으면
 ed = eds("small", 96, 200, 1728, 44, h=260)
 o.append(ed.html())
 o.append(ed.under(1, 0, 'const menus = ', '["아메리카노", "라떼", "모카"]', JSC, 6))
-con = Con(96, 500, 1150, con_rows("small"), 34)
+con = Term(96, 500, 1150, term_rows("small"), 34)
 o.append(con.html())
-yx = con.cy(0)
-x3 = con.left + 56 + tw("▸ ", 34)
-o.append(underline(2, x3, x3 + tw("(3)", 34), yx + 26, IDX, 5))
-o.append(tag(1290, 580, "(3): 칸이 3개예요", IDX, 2, 32, lead=False))
-o.append(tag(1290, 650, "'작은따옴표': 글자라는 표시예요", C_STR, 3, 32, lead=False))
-o.append(tag(1290, 720, "▸를 누르면 칸마다 펼쳐져요", GRAY, 4, 32, lead=False))
-o.append(pybox(96, 770, 1150, ['print(["아메리카노", "라떼", "모카"])   # 13'], "파이썬 print와 거의 같은 모양이에요", 28, ["['아메리카노', '라떼', '모카']"], rise(5)))
-W("smallest", o, "가장 짧은 배열이에요. 대괄호 안에 값을 쉼표로 나눠 적고 const 변수에 담아요. console.log로 찍으면 Console에 한 줄이 나와요. 앞의 괄호 3은 칸이 3개라는 뜻이에요. 글자는 작은따옴표로 감싸서 보여 줘요. 우리는 큰따옴표로 적었지만 Console은 작은따옴표로 보여 줄 뿐 같은 글자예요. 맨 앞 삼각형을 누르면 칸마다 펼쳐서 번호와 값을 보여 줘요. 파이썬 13에서 리스트를 print한 모양과 거의 같아요." + REAL + PRET)
+yx = con.ly(0) + con.lh
+o.append(underline(2, con.lx(0, 0, "[ "), con.lx(0, 0, "[ '아메리카노'"), yx - 2, "#0DBC79", 5))
+o.append(tag(1290, 600, "'작은따옴표': 글자라는 표시예요", GR, 2, 32, lead=False))
+o.append(tag(1290, 670, "글자는 초록으로 칠해 보여 줘요", GR, 3, 32, lead=False))
+o.append(tag(1290, 740, "대괄호 안쪽 양 끝에 한 칸씩 띄어요", GRAY, 4, 32, lead=False))
+o.append(pybox(96, 800, 1150, ['print(["아메리카노", "라떼", "모카"])   # 13'], "파이썬 print와 거의 같은 모양이에요", 28, ["['아메리카노', '라떼', '모카']"], rise(5)))
+W("smallest", o, "가장 짧은 배열이에요. 대괄호 안에 값을 쉼표로 나눠 적고 const 변수에 담아요. node main.js로 실행하면 터미널에 한 줄이 나와요. 글자는 작은따옴표로 감싸고 초록으로 칠해 보여 줘요. 우리는 큰따옴표로 적었지만 Node는 작은따옴표로 보여 줄 뿐 같은 글자예요. 대괄호 안쪽 양 끝에 한 칸씩 띄는 것만 빼면 파이썬 13에서 리스트를 print한 모양과 같아요." + REAL + PRET)
 
 # index and length
 o = [sec("index")] + head(P1, "번호는 0부터 세고, 칸 수는 length예요")
 ed = eds("index", 96, 200, 1000, 30, lh=2.0)
 LH_ = ed.fs * ed.lh
-con = Con(1136, int(ed.ly(1) - CON_TAB), 688, con_rows("index"), 28, row_h=int(LH_), first=0)
+con = Term(1136, int(ed.ly(0) - T_TAB), 688, term_rows("index"), 28, row_h=int(LH_), first=0, cmd_h=int(LH_))
 o.append(ed.html())
 o.append(con.html())
 for k, (li, oi, col) in enumerate([(1, 0, IDX), (2, 1, IDX), (3, 2, OR), (4, 3, GR)]):
-    o.append(link(k + 1, ed.end(li) + 14, ed.cy(li), con.left + 40, con.cy(oi), col, 4))
+    o.append(link(k + 1, ed.end(li) + 14, ed.cy(li), con.left + 12, con.cy(oi), col, 4))
 o.append(cells(150, 720, ['"아메리카노"', '"라떼"', '"모카"'], w=270, h=100, fs=30, ids=["ix0", "ix1", "ix2"]))
 o.append(tag(150, 880, "번호 0, 1, 2 · 칸은 3개", IDX, None, 30, lead=False))
 o.append(pybox(con.left, 660, 1824 - con.left, ["menus[-1]   # '모카'"], "파이썬은 -1이 마지막 칸이었어요", 26, None, rise(5)))
@@ -604,24 +732,27 @@ W("index", o, "배열 이름 뒤 대괄호에 번호를 넣으면 그 칸을 꺼
 
 # change, const
 o = [sec("change")] + head(P1, "const 배열도 칸 안의 값은 바꿀 수 있어요")
-ed, con = pair("change", 880, 26, 26, top=200)
+ed = eds("change", 96, 196, 820, 26)
 o.append(ed.html())
+con = Term(96, ed.top + ed.h + 20, 1728, term_rows("change"), 19, lh=1.32)
 o.append(con.html())
 o.append(ed.lsp(1, 1))
 o.append(ed.lsp(3, 3, bar=RED))
 o.append(lspot_off(4))
-o.append(box(3, con.left + 6, con.ry(1) + 4, con.w - 12, con.ys[1][1] - 8, RED, 5, 10))
-CY = 640
-o.append(p(f"position:absolute;left:96px;top:{CY}px;font-family:{MONO};font-size:30px;font-weight:700;color:{INK}", "menus", rise(2)))
-o.append(cells(96, CY + 100, ['"아메리카노"', '"바닐라라떼"', '"모카"'], w=300, h=96, fs=28))
-o.append(tint(2, 96 + 300, CY + 100, 300, 96, GR, 0.18, 0))
-o.append(tag(96, CY + 250, "칸 안의 값 바꾸기: 돼요", GR, 2, 30, lead=False))
-o.append(f'<div{rise(3)} style="position:absolute;left:1180px;top:{CY + 100}px;width:300px;height:96px;box-sizing:border-box;border:3px dashed {RED};border-radius:12px;display:flex;align-items:center;justify-content:center">'
-         + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{RED}", '"녹차"') + '</div>')
-o.append(p(f"position:absolute;left:1180px;top:{CY}px;font-family:{MONO};font-size:30px;font-weight:700;color:{RED}", "menus = 새 배열", rise(3)))
-o.append(tag(1180, CY + 250, "변수에 다른 배열 담기: 안 돼요", RED, 3, 30, lead=False))
-o.append(caption("const는 변수에 다른 배열을 다시 담는 것만 막아요. 그래서 배열은 보통 const로 만들어요.", 950, 4))
-W("change", o, "번호 칸에 값을 넣으면 그 칸이 바뀌어요. 1번 칸이 바닐라라떼가 됐어요. 그런데 menus는 const로 만들었어요. 66에서 const는 다시 담을 수 없다고 배웠는데 왜 될까요? const가 막는 건 변수 menus에 다른 배열을 통째로 다시 담는 거예요. 4번 줄처럼 새 배열을 담으면 Assignment to constant variable 오류가 나요. 배열 안의 칸을 고치는 건 같은 배열을 그대로 쓰는 거라 괜찮아요. 그래서 배열은 보통 const로 만들어요." + REAL + PRET)
+# the lines worth reading: where (path:line, code, ^) and what (TypeError ...)
+ER = len(con.rows) - 1
+o.append(box(3, con.left + 10, con.ly(ER, 0) - 4, 1000, con.lh * 3 + 8, RED, 4, 8))
+o.append(underline(3, con.lx(ER, 4, ""), con.lx(ER, 4, "TypeError: Assignment to constant variable."), con.ly(ER, 4) + con.lh, RED, 4))
+o.append(tag(con.left + 1040, con.ly(ER, 1) + con.lh / 2, "어디서: 4번 줄, ^ 아래 글자", RED, 3, 26))
+o.append(tag(con.left + 1040, con.ly(ER, 4) + con.lh / 2, "무엇이: const 변수에 다시 담았어요", RED, 3, 26))
+o.append(tag(con.left + 1040, con.ly(ER, 8) + con.lh / 2, "회색 줄은 Node 안쪽 기록이라 건너뛰어요", GRAY, 3, 24))
+CY = 210
+o.append(p(f"position:absolute;left:980px;top:{CY}px;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "menus", rise(2)))
+o.append(cells(980, CY + 70, ['"아메리카노"', '"바닐라라떼"', '"모카"'], w=250, h=76, fs=24, idxfs=22))
+o.append(tint(2, 980 + 250, CY + 70, 250, 76, GR, 0.18, 0))
+o.append(tag(980, CY + 190, "칸 안의 값 바꾸기: 돼요", GR, 2, 28, lead=False))
+o.append(tag(1400, CY + 190, "변수에 새 배열 담기: 안 돼요", RED, 3, 28, lead=False))
+W("change", o, "번호 칸에 값을 넣으면 그 칸이 바뀌어요. 1번 칸이 바닐라라떼가 됐어요. 그런데 menus는 const로 만들었어요. 66에서 const는 다시 담을 수 없다고 배웠는데 왜 될까요? const가 막는 건 변수 menus에 다른 배열을 통째로 다시 담는 거예요. 4번 줄처럼 새 배열을 담으면 Assignment to constant variable 오류가 나고 프로그램이 거기서 멈춰요. 그래서 3번 줄 결과까지만 찍혀요. 오류는 맨 위 세 줄(파일과 줄 번호, 그 줄의 코드, ^ 표시)과 TypeError 줄만 읽으면 돼요. 아래 at으로 시작하는 줄은 Node 안쪽 기록이에요. 배열 안의 칸을 고치는 건 같은 배열을 그대로 쓰는 거라 괜찮아요. 그래서 배열은 보통 const로 만들어요." + REAL + PRET)
 
 # push and pop
 o = [sec("push")] + head(P1, "push는 맨 뒤에 넣고, pop은 맨 뒤에서 꺼내요")
@@ -692,7 +823,7 @@ B_ = Ed(96, 200, 1000, code_lines("forof"), fs=32, attrs=MORPH(1, "ed-fori"), lh
 o.append(A.html().replace(' data-build-in="fade order 1"', ''))
 o.append(B_.html())
 o.append(p(f"position:absolute;left:96px;top:{B_.top + B_.h + 20}px;font-size:26px;color:{GRAY}", "68의 숫자 세기 for가 for...of로 바뀌어요", fade(1)))
-con = Con(1136, 200, 688, con_rows("forof"), 30, row_attrs={0: rise(2), 1: rise(3), 2: rise(4)})
+con = Term(1136, 200, 688, term_rows("forof"), 30, row_attrs={0: rise(2), 1: rise(3), 2: rise(4)})
 o.append(con.html())
 MY = 600
 o.append(p(f"position:absolute;left:96px;top:{MY}px;font-family:{MONO};font-size:30px;font-weight:700;color:{INK}", "menus", rise(2)))
@@ -738,7 +869,7 @@ B_ = Ed(96, 200, 900, code_lines("map"), fs=30, attrs=MORPH(1, "ed-maploop"), h=
 o.append(A.html())
 o.append(B_.html())
 o.append(p(f"position:absolute;left:96px;top:640px;font-size:26px;color:{GRAY}", "빈 배열, for, push 네 줄이 한 줄로 줄어요", fade(1)))
-con = Con(1036, 200, 788, con_rows("map"), 26, row_attrs={0: rise(2), 1: rise(3)})
+con = Term(1036, 200, 788, term_rows("map"), 26, row_attrs={0: rise(2), 1: rise(3)})
 o.append(con.html())
 PR = [4500, 5000, 6500, 3000]
 for k, v in enumerate(PR):
@@ -746,7 +877,7 @@ for k, v in enumerate(PR):
     o.append(p(f"position:absolute;left:{x}px;top:720px;width:200px;height:80px;box-sizing:border-box;border:3px solid {IDX};border-radius:12px;background:#FFFFFF;font-family:{MONO};font-size:30px;font-weight:700;line-height:74px;text-align:center;color:{INK}", str(v), rise(2)))
     o.append(p(f"position:absolute;left:{x}px;top:808px;width:200px;text-align:center;font-family:{MONO};font-size:24px;font-weight:700;color:{GR}", "↓ p + 500", rise(2) + DELAY(150 + k * 100)))
     o.append(p(f"position:absolute;left:{x}px;top:860px;width:200px;height:80px;box-sizing:border-box;border:3px solid {GR};border-radius:12px;background:#FFFFFF;font-family:{MONO};font-size:30px;font-weight:700;line-height:74px;text-align:center;color:{GR}", str(v + 500), rise(2) + DELAY(250 + k * 100)))
-o.append(tag(1036, 572, "원래 배열 prices는 그대로예요", IDX, 3, 28, lead=False))
+o.append(tag(1036, con.top + con.h + 50, "원래 배열 prices는 그대로예요", IDX, 3, 28, lead=False))
 o.append(pybox(1036, 640, 788, ["list(map(lambda p: p + 500, prices))", "[p + 500 for p in prices]"], "파이썬 21, 23", 24, None, rise(4)))
 o.append(tag(1036, 870, "JS map은 바로 배열을 돌려줘요. list()가 필요 없어요", GR, 4, 26, lead=False, w=788))
 W("map", o, "칸마다 값을 바꿔서 새 배열을 만들 때 map을 써요. 먼저 for...of와 push로 만들던 네 줄을 보고, 같은 일을 map 한 줄로 바꿔요. map 괄호 안에 바꾸는 법을 적은 함수를 넘기면, 칸마다 함수를 불러서 돌려받은 값을 새 배열에 모아요. 원래 배열 prices는 바뀌지 않아요. 파이썬 21의 map은 결과를 list로 감싸야 했지만 JS의 map은 바로 배열을 돌려줘요. 23의 컴프리헨션과도 같은 결과예요." + REAL + PRET)
@@ -834,7 +965,7 @@ W("obj-why", o, "메뉴 이름과 가격을 배열 두 개에 나눠 담았다�
 
 # object
 o = [sec("obj")] + head(P3, "중괄호에 키: 값을 쉼표로 나눠 담으면 객체예요")
-ed, con = pair("obj", 1040, 28, 28, top=200)
+ed, con = pair("obj", 1000, 28, 24, top=200)
 o.append(ed.html())
 o.append(con.html())
 o.append(ed.under(1, 0, "const latte = ", '{ name: "라떼", price: 5000, hot: true }', JSC, 5))
@@ -851,7 +982,7 @@ W("obj", o, "객체는 중괄호 안에 키와 값을 쌍점으로 이어 적고
 o = [sec("obj-key")] + head(P3, "키가 변수에 있으면 대괄호, 없는 키는 undefined예요")
 ed = eds("objkey", 96, 200, 1040, 28, lh=2.0)
 LH_ = ed.fs * ed.lh
-con = Con(1176, int(ed.ly(2) - CON_TAB), 648, con_rows("objkey"), 28, row_h=int(LH_), first=0)
+con = Term(1176, int(ed.ly(1) - T_TAB), 648, term_rows("objkey"), 28, row_h=int(LH_), first=0, cmd_h=int(LH_))
 o.append(ed.html())
 o.append(con.html())
 for k, (li, oi, col) in enumerate([(2, 0, GR), (3, 1, RED), (4, 2, GRAY)]):
@@ -902,7 +1033,7 @@ o.append(ed.under(2, 3, "console.log(", "Object", OR, 5))
 o.append(tag(96, ed.top + ed.h + 46, "Object.keys(객체) 모양으로 불러요. latte.keys()가 아니에요", OR, 2, 28, lead=False))
 o.append(tag(96, ed.top + ed.h + 106, "entries는 [키, 값] 짝의 배열이에요", TEAL, 3, 28, lead=False))
 o.append(pybox(96, 760, 1000, ['"price" in latte', "list(latte.keys())", "list(latte.items())"], "파이썬 15", 26, None, rise(4)))
-W("obj-in", o, "키가 있는지는 in으로 물어요. 키를 글자로 적고 in 뒤에 객체를 적어요. 파이썬과 모양이 같아요. 키만 모은 배열은 Object.keys, 값만 모은 배열은 Object.values, 키와 값의 짝을 모은 배열은 Object.entries예요. 파이썬은 latte.keys처럼 딕셔너리에 점을 찍었지만 JS는 Object 뒤에 점을 찍고 괄호에 객체를 넣어요. entries의 칸은 키와 값 두 칸짜리 배열이에요. 그래서 Console에 Array(2)가 두 번 보여요. 0번 칸을 꺼내면 name과 라떼가 들어 있어요." + REAL + PRET)
+W("obj-in", o, "키가 있는지는 in으로 물어요. 키를 글자로 적고 in 뒤에 객체를 적어요. 파이썬과 모양이 같아요. 키만 모은 배열은 Object.keys, 값만 모은 배열은 Object.values, 키와 값의 짝을 모은 배열은 Object.entries예요. 파이썬은 latte.keys처럼 딕셔너리에 점을 찍었지만 JS는 Object 뒤에 점을 찍고 괄호에 객체를 넣어요. entries의 칸은 키와 값 두 칸짜리 배열이에요. 그래서 대괄호 안에 두 칸짜리 대괄호가 두 개 보여요. 0번 칸을 꺼내면 name과 라떼가 들어 있어요." + REAL + PRET)
 
 # loop over an object
 o = [sec("obj-loop")] + head(P3, "Object.entries와 for...of로 키와 값을 같이 돌아요")
@@ -945,7 +1076,7 @@ W("py-dict", o, "객체를 파이썬 딕셔너리와 나란히 정리했어요. 
 P4 = "4. 객체가 담긴 배열"
 o = [sec("cart")] + head(P4, "같은 모양의 객체를 배열에 담으면 장바구니가 돼요")
 ed = eds("cart", 96, 200, 1000, 26)
-con = Con(1136, 200, 688, con_rows("cart"), 25)
+con = Term(1136, 200, 688, term_rows("cart"), 21)
 o.append(ed.html())
 o.append(con.html())
 CX_ = [96, 446, 796]
@@ -955,10 +1086,10 @@ for k, (nm, pr, q) in enumerate([("아메리카노", 4500, 2), ("라떼", 5000, 
 o.append(spot(2, CX_[1], ed.top + ed.h + 74, 330, 168, pad=8, r=14, dim=0.35))
 o.append(spot(3, CX_[1] + 3, ed.top + ed.h + 77, 324, 54, pad=4, r=8, dim=0.35))
 o.append(spot_off(4))
-o.append(tag(con.left, con.top + con.h + 50, "{…}는 접혀 있는 객체예요", GRAY, 1, 28, lead=False))
-o.append(tag(con.left, con.top + con.h + 100, "cart[1].name: 1번 칸 객체의 name", BL, 3, 28, lead=False))
-o.append(pybox(con.left, 780, 688, ['cart[1]["name"]   # 15 딕셔너리 리스트'], "파이썬", 24, None, rise(4)))
-W("cart", o, "28에서 만든 장바구니를 JS로 옮겨요. 메뉴 하나는 name, price, qty가 있는 객체이고, 객체 세 개를 배열 하나에 담았어요. 배열을 그대로 찍으면 Console은 객체를 중괄호와 점 세 개로 접어서 보여 줘요. 삼각형을 누르면 펼쳐져요. cart[1]은 1번 칸 객체 전체이고, cart[1].name은 그 객체의 name이에요. 번호로 칸을 고르고, 점으로 키를 골라요. 파이썬 15의 딕셔너리 리스트와 같은 모양이에요." + REAL + PRET, ("p4", "객체가 담긴 배열"))
+o.append(tag(con.left, con.top + con.h + 50, "객체 배열은 한 줄에 객체 하나씩 펼쳐 보여 줘요", GRAY, 1, 26, lead=False, w=688))
+o.append(tag(con.left, con.top + con.h + 140, "cart[1].name: 1번 칸 객체의 name", BL, 3, 28, lead=False))
+o.append(pybox(con.left, con.top + con.h + 200, 688, ['cart[1]["name"]   # 15 딕셔너리 리스트'], "파이썬", 24, None, rise(4)))
+W("cart", o, "28에서 만든 장바구니를 JS로 옮겨요. 메뉴 하나는 name, price, qty가 있는 객체이고, 객체 세 개를 배열 하나에 담았어요. 배열을 그대로 찍으면 Node는 대괄호 안에 객체를 한 줄에 하나씩 펼쳐서 보여 줘요. cart[1]은 1번 칸 객체 전체이고, cart[1].name은 그 객체의 name이에요. 번호로 칸을 고르고, 점으로 키를 골라요. 파이썬 15의 딕셔너리 리스트와 같은 모양이에요." + REAL + PRET, ("p4", "객체가 담긴 배열"))
 
 # console.table
 o = [sec("cart-table")] + head(P4, "console.table은 객체 배열을 표로 그려 줘요")
@@ -966,17 +1097,17 @@ ed = eds("carttable", 96, 200, 1000, 26)
 o.append(ed.html())
 o.append(ed.lsp(1, 5))
 o.append(lspot_off(2))
-con = Con(96, 556, 1300, con_rows("carttable"), 30)
+con = Term(96, 556, 1300, term_rows("carttable"), 28, lh=1.2)
 o.append(con.html())
 o.append(tag(1440, 676, "(index) 칸이 배열 번호예요", IDX, 2, 28, lead=False))
 o.append(tag(1440, 736, "키가 칸 제목이 돼요", KEY, 3, 28, lead=False))
 o.append(note(1440, 816, 384, "36의 psql 표, 45의 DataFrame처럼 줄은 객체 하나, 칸은 키 하나예요.", SUB, 26, rise(4)))
-W("cart-table", o, "객체가 담긴 배열은 console.log 대신 console.table로 찍으면 표로 보여요. 맨 왼쪽 index 칸이 배열 번호이고, 객체의 키가 칸 제목이 돼요. 줄 하나가 객체 하나예요. 36에서 psql로 본 표, 45에서 본 pandas DataFrame과 같은 모양이에요. 데이터를 한눈에 확인할 때 써요." + REAL + PRET)
+W("cart-table", o, "객체가 담긴 배열은 console.log 대신 console.table로 찍으면 터미널에 선으로 그린 표가 나와요. 맨 왼쪽 index 칸이 배열 번호이고, 객체의 키가 칸 제목이 돼요. 줄 하나가 객체 하나예요. 36에서 psql로 본 표, 45에서 본 pandas DataFrame과 같은 모양이에요. 데이터를 한눈에 확인할 때 써요." + REAL + PRET)
 
 # map and filter on objects
 o = [sec("cart-map")] + head(P4, "map으로 이름만 뽑고, filter로 싼 메뉴만 골라요")
-ed = eds("cartmap", 96, 200, 1060, 26)
-con = Con(1196, 200, 628, con_rows("cartmap"), 25)
+ed = eds("cartmap", 96, 200, 960, 24)
+con = Term(1096, 200, 728, term_rows("cartmap"), 21)
 o.append(ed.html())
 o.append(con.html())
 o.append(ed.lsp(1, 5, 2))
@@ -984,7 +1115,7 @@ o.append(ed.lsp(2, 7, 3))
 o.append(lspot_off(3))
 o.append(tag(con.left, con.top + con.h + 50, "map: 객체마다 item.name", GR, 1, 28, lead=False))
 o.append(tag(con.left, con.top + con.h + 106, "filter: 객체째 남아요", OR, 2, 28, lead=False))
-o.append(pybox(96, ed.top + ed.h + 40, 1060, ['[m["name"] for m in cart]', '[m for m in cart if m["price"] < 5000]'], "파이썬 23의 컴프리헨션과 같은 일이에요", 26, None, rise(3)))
+o.append(pybox(96, ed.top + ed.h + 40, 960, ['[m["name"] for m in cart]', '[m for m in cart if m["price"] < 5000]'], "파이썬 23의 컴프리헨션과 같은 일이에요", 26, None, rise(3)))
 W("cart-map", o, "객체 배열에도 map과 filter를 그대로 써요. 함수에는 칸 하나, 즉 객체 하나가 들어와요. 그래서 이름을 item으로 짓고 item.name, item.price처럼 꺼내요. map은 돌려준 값으로 새 배열을 만드니 이름 세 개짜리 배열이 돼요. filter는 객체를 바꾸지 않고 골라내기만 해서, 결과는 객체 하나가 든 배열이에요. 그 객체의 name을 꺼내면 아메리카노예요." + REAL + PRET)
 
 # =====================================================================================================================
@@ -994,7 +1125,7 @@ P5 = "5. 오류와 함정"
 o = [sec("e-index")] + head(P5, "없는 번호를 꺼내면 오류 대신 undefined가 나와요", RED)
 ed = eds("eindex", 96, 200, 1040, 30, lh=1.9)
 LH_ = ed.fs * ed.lh
-con = Con(1176, int(ed.ly(1) - CON_TAB), 648, con_rows("eindex"), 28, row_h=int(LH_), first=0)
+con = Term(1176, int(ed.ly(0) - T_TAB), 648, term_rows("eindex"), 28, row_h=int(LH_), first=0, cmd_h=int(LH_))
 o.append(ed.html())
 o.append(con.html())
 o.append(ed.ringw(1, 1, "console.log(menus", "[3]", RED))
@@ -1011,17 +1142,22 @@ W("e-index", o, "배열에 없는 번호를 꺼내면 파이썬은 IndexError가
 
 # typo in a key, then TypeError
 o = [sec("e-typo")] + head(P5, "키 이름을 틀리면 다음 줄에서 TypeError가 나요", RED)
-ed = eds("etypo", 96, 200, 1728, 32, lh=1.7)
+ed = eds("etypo", 96, 196, 1728, 28, lh=1.5)
 o.append(ed.html())
 o.append(ed.ringw(1, 1, "console.log(latte.", "nmae", RED))
 o.append(ed.ringw(2, 2, "console.log(latte.", "nmae", RED))
-con = Con(96, ed.top + ed.h + 40, 1728, con_rows("etypo"), 30)
+con = Term(96, ed.top + ed.h + 20, 1180, term_rows("etypo"), 19, lh=1.32)
 o.append(con.html())
-o.append(underline(2, con.left + 56 + tw("Uncaught TypeError: Cannot read properties of ", 30), con.left + 56 + tw("Uncaught TypeError: Cannot read properties of undefined", 30), con.ry(1) + 10 + 30 * 1.45 - 2, RED, 5))
-o.append(tag(96, con.top + con.h + 50, "undefined에서 무언가를 꺼내려 하면 TypeError예요", RED, 2, 30, lead=False))
-o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:{con.top + con.h + 100}px;display:flex;flex-direction:row;align-items:center;gap:24px">'
-         + p(f"font-size:30px;font-weight:700;color:{INK}", "고치기") + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{INK}", f'latte.<span style="color:{RED};text-decoration:line-through">nmae</span> → latte.<span style="color:{GR}">name</span>') + '</div>')
-W("e-typo", o, "키 이름을 틀려도 2번 줄은 오류가 안 나요. 없는 키라서 undefined가 나올 뿐이에요. 문제는 그 다음이에요. undefined에서 length를 꺼내려고 하면 Cannot read properties of undefined, reading length라는 TypeError가 나요. 읽을 수 없는 대상이 undefined라는 뜻이에요. 이 오류가 보이면 점 앞에 있는 것이 왜 undefined인지 거슬러 올라가요. 대부분 키 이름이나 번호를 잘못 적은 거예요. 오류 아래 main.js:3:24는 3번 줄 24번째 글자라는 뜻이에요." + REAL + PRET)
+ER = len(con.rows) - 1
+o.append(box(1, con.left + 10, con.ry(0) + 2, 220, con.ys[0][1] - 4, GRAY, 4, 8))
+o.append(box(2, con.left + 10, con.ly(ER, 0) - 4, 1090, con.lh * 3 + 8, RED, 4, 8))
+o.append(underline(2, con.lx(ER, 4, "TypeError: Cannot read properties of "), con.lx(ER, 4, "TypeError: Cannot read properties of undefined"), con.ly(ER, 4) + con.lh, RED, 4))
+RX = 1320
+o.append(tag(RX, con.cy(0), "2번 줄: 없는 키라 undefined", GRAY, 1, 26, lead=False))
+o.append(note(RX, con.ly(ER, 0) - 6, 504, "3번 줄: undefined에서 length를 꺼내려다 TypeError가 나요. ^ 표시가 그 자리예요.", RED, 26, fade(2)))
+o.append(f'<div{rise(3)} style="position:absolute;left:{RX}px;top:{con.ly(ER, 6):.0f}px;width:504px">'
+         + p(f"font-size:28px;font-weight:700;color:{INK}", "고치기") + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{INK};margin-top:8px", f'latte.<span style="color:{RED};text-decoration:line-through">nmae</span> → latte.<span style="color:{GR}">name</span>') + '</div>')
+W("e-typo", o, "키 이름을 틀려도 2번 줄은 오류가 안 나요. 없는 키라서 undefined가 나올 뿐이에요. 문제는 그 다음이에요. undefined에서 length를 꺼내려고 하면 Cannot read properties of undefined, reading length라는 TypeError가 나요. 읽을 수 없는 대상이 undefined라는 뜻이에요. 맨 위 줄의 main.js:3은 3번 줄이라는 뜻이고, 코드 아래 ^ 표시가 문제가 난 글자를 가리켜요. 이 오류가 보이면 점 앞에 있는 것이 왜 undefined인지 거슬러 올라가요. 대부분 키 이름이나 번호를 잘못 적은 거예요." + REAL + PRET)
 
 # map with braces and no return
 o = [sec("e-noreturn")] + head(P5, "map에 중괄호를 쓰면 return을 꼭 적어요", RED)
@@ -1049,7 +1185,7 @@ o.append(B_.html().replace('style="position:absolute;left:1000px', f'{rise(1)} s
 o.append(p(f"position:absolute;left:1000px;top:{B_.top + B_.h + 14}px;font-size:24px;color:{GRAY}", "저장한 뒤 (Prettier가 정리)", rise(1)))
 o.append(A.ringw(1, 1, "const wrong = prices.map((p) => ", "{ price: p }", RED))
 o.append(B_.ringw(2, 2, "  ", "price: p;", RED))
-con = Con(96, 640, 1150, con_rows("eobjarrow"), 26)
+con = Term(96, 640, 1150, term_rows("eobjarrow"), 26)
 o.append(con.html().replace('style="position:absolute;left:96px;top:640px', f'{rise(3)} style="position:absolute;left:96px;top:640px', 1))
 o.append(tag(1290, 700, "중괄호를 함수 몸통으로 읽었어요", RED, 2, 28, lead=False))
 o.append(tag(1290, 760, "그래서 돌려준 값이 없어요", RED, 3, 28, lead=False))
@@ -1064,7 +1200,7 @@ P6 = "6. 실제 상황"
 o = [sec("x-receipt")] + head(P6, "장바구니로 영수증 줄과 합계를 만들어요", GR)
 ed = eds("xreceipt", 96, 200, 1180, 22, lh=1.55)
 o.append(ed.html())
-con = Con(1316, 200, 508, con_rows("xreceipt"), 24)
+con = Term(1316, 200, 508, term_rows("xreceipt"), 24)
 o.append(con.html())
 o.append(ed.lsp(1, 5, 4, bar=GR))
 o.append(ed.lsp(2, 9))
@@ -1077,7 +1213,7 @@ W("x-receipt", o, "장바구니 배열로 영수증을 만들어요. 합계는 f
 o = [sec("x-soldout")] + head(P6, "품절 메뉴를 빼고 주문 가능한 이름만 보여 줘요", GR)
 ed = eds("xsoldout", 96, 200, 1160, 25, lh=1.5)
 o.append(ed.html())
-con = Con(1296, 200, 528, con_rows("xsoldout"), 26)
+con = Term(1296, 200, 528, term_rows("xsoldout"), 22)
 o.append(con.html())
 o.append(ed.ringw(1, 2, '  { name: "라떼", price: 5000, ', "soldOut: true", RED))
 o.append(ed.lsp(2, 6))
@@ -1098,7 +1234,7 @@ W("x-soldout", o, "메뉴마다 품절인지를 soldOut 키에 true나 false로 
 o = [sec("x-count")] + head(P6, "객체를 숫자판처럼 써서 메뉴별 주문 수를 세요", GR)
 ed = eds("xcount", 96, 200, 960, 24, lh=1.5)
 o.append(ed.html())
-con = Con(1096, 200, 728, con_rows("xcount"), 24)
+con = Term(1096, 200, 728, term_rows("xcount"), 22)
 o.append(con.html())
 o.append(ed.lsp(1, 3, 1))
 o.append(ed.lsp(2, 4, 2, bar=GR))
@@ -1107,7 +1243,7 @@ o.append(lspot_off(4))
 o.append(pybox(1096, con.top + con.h + 40, 728, ["if name in counts:", "    counts[name] += 1", "else:", "    counts[name] = 1"], "파이썬 17에서 세던 방법과 같아요", 24, None, rise(4)))
 o.append(objcard(96, ed.top + ed.h + 40, 620, [("라떼", "3"), ("아메리카노", "1"), ("모카", "1")], title="counts", fs=26, rowh=52, keyw=260, attrs=rise(4)))
 o.append(tag(740, ed.top + ed.h + 140, "키는 메뉴 이름, 값은 잔 수예요", KEY, 4, 28))
-W("x-count", o, "주문 기록 배열에서 메뉴마다 몇 잔인지 세요. 빈 객체 counts를 숫자판으로 써요. 주문을 하나씩 돌면서 그 메뉴 이름이 키로 있으면 1을 더하고, 없으면 1로 새 칸을 만들어요. 키가 변수 name에 들어 있으니 대괄호로 꺼내요. 결과를 찍으면 라떼 3, 아메리카노 1, 모카 1이에요. 파이썬 17에서 딕셔너리와 if로 세던 방법과 같아요. JS의 if와 else는 67에서 배웠어요." + REAL + PRET)
+W("x-count", o, "주문 기록 배열에서 메뉴마다 몇 잔인지 세요. 빈 객체 counts를 숫자판으로 써요. 주문을 하나씩 돌면서 그 메뉴 이름이 키로 있으면 1을 더하고, 없으면 1로 새 칸을 만들어요. 키가 변수 name에 들어 있으니 대괄호로 꺼내요. 결과를 찍으면 라떼 3, 아메리카노 1, 모카 1이에요. Node는 한글 키를 작은따옴표로 감싸서 보여 주지만 키는 그대로 라떼예요. 파이썬 17에서 딕셔너리와 if로 세던 방법과 같아요. JS의 if와 else는 67에서 배웠어요." + REAL + PRET)
 
 # ---------- the button counter (a taste of the next class) ----------
 EXD = os.path.join(HERE, "..", "examples", "js-basics")
@@ -1144,7 +1280,7 @@ def htmlsyn(line):
     return "".join(out)
 
 
-o = [sec("x-button")] + head(P6, "다음 수업 맛보기: 버튼을 누를 때마다 배열에 주문을 넣어요", GR)
+o = [sec("x-button")] + head(P6, "다음 시간 맛보기: 브라우저에서 버튼을 누르면 배열에 주문이 쌓여요", GR)
 BODY = HTML_L[7:11]
 hed = Ed(96, 196, 820, [l[4:] for l in BODY], fname="index.html", fs=22, start=8, raw_html={k: htmlsyn(l[4:]) for k, l in enumerate(BODY)})
 o.append(hed.html())
@@ -1165,75 +1301,17 @@ cc = Con(BX, BY + IMG_H + 56 + 24, BW, counter_rows(3), 24)
 o.append(cc.html().replace(f'style="position:absolute;left:{BX}px', f'{rise(2)} style="position:absolute;left:{BX}px', 1))
 o.append(med.lsp(3, 5, 2, bar=GR))
 o.append(lspot_off(4))
-o.append(tag(96, med.top + med.h + 22, "querySelector, addEventListener는 다음 DOM 수업에서 자세히 봐요", GRAY, 4, 24, lead=False, w=820))
-W("x-button", o, "오늘 배운 배열이 화면과 만나면 어떻게 되는지 맛만 봐요. index.html에 버튼 하나와 몇 잔인지 보여 줄 p를 두었어요. main.js 맨 위 두 줄은 HTML에서 버튼과 p를 찾아 오는 줄이에요. addEventListener는 버튼을 누를 때마다 화살표 함수를 불러 달라는 뜻이에요. 69에서 함수를 값으로 넘긴 것과 같아요. 함수 안에서는 오늘 배운 push로 주문 배열에 라떼를 넣고, length로 몇 잔인지 글자를 바꿔요. 세 번 누르면 화면은 3잔, Console에는 칸이 하나씩 늘어난 배열이 찍혀요. 찾아 오기와 누를 때 부르기는 다음 DOM 수업에서 자세히 배워요." + " 브라우저 그림은 이 index.html과 main.js를 실제 Chromium으로 열고 버튼을 세 번 누른 캡처예요. 콘솔 줄도 그때 받은 값이에요." + PRET)
+o.append(tag(96, med.top + med.h + 22, "이 장은 따라 치지 않아요. node가 아니라 브라우저에서 도는 코드예요", GRAY, 4, 24, lead=False, w=820))
+W("x-button", o, "이 장은 따라 치지 않고 보기만 해요. 오늘은 node로 터미널에서 실행했지만, 다음 시간에는 브라우저에서 HTML과 같이 실행해요. 그때 오늘 배운 배열이 화면과 어떻게 만나는지 맛만 봐요. index.html에 버튼 하나와 몇 잔인지 보여 줄 p를 두었어요. main.js 맨 위 두 줄은 HTML에서 버튼과 p를 찾아 오는 줄이에요. addEventListener는 버튼을 누를 때마다 화살표 함수를 불러 달라는 뜻이에요. 69에서 함수를 값으로 넘긴 것과 같아요. 함수 안에서는 오늘 배운 push로 주문 배열에 라떼를 넣고, length로 몇 잔인지 글자를 바꿔요. 세 번 누르면 화면은 3잔, 브라우저 F12의 Console에는 칸이 하나씩 늘어난 배열이 찍혀요. querySelector와 addEventListener는 다음 DOM 수업에서 자세히 배워요." + " 브라우저 그림은 이 index.html과 main.js를 실제 Chromium으로 열고 버튼을 세 번 누른 캡처예요. 콘솔 줄도 그때 받은 값이에요." + PRET)
 
-# ---------- try it on the slide ----------
-o = [sec("x-try")] + head(P6, "직접 눌러 봐요: 누를 때마다 배열이 한 칸씩 늘어나요", GR)
-ted = Ed(96, 196, 860, MAIN_L, fs=25, tid="tr-ed")
-o.append(ted.html())
-o.append(f'<div id="tr-hl" style="position:absolute;left:{ted.left + ted.gut - 8}px;top:{ted.ly(5):.0f}px;width:{ted.w - ted.gut}px;height:{2 * ted.fs * ted.lh:.0f}px;border-radius:6px;background:rgba(31,138,76,0.38);opacity:0;transition:opacity .25s"></div>')
-PX, PY_, PW, PH = 1000, 196, 824, 330
-o.append(f'<div style="position:absolute;left:{PX}px;top:{PY_}px;width:{PW}px;height:{PH}px;border-radius:14px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.10)">'
-         f'<div style="height:56px;background:#DEE1E6;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 20px">'
-         + "".join(f'<div style="width:16px;height:16px;border-radius:50%;background:{c}"></div>' for c in ("#FF5F57", "#FEBC2E", "#28C840"))
-         + p(f"margin-left:18px;flex:1;height:36px;border-radius:18px;background:#FFFFFF;font-family:{SANS};font-size:20px;line-height:36px;padding-left:20px;color:#3C4043", "127.0.0.1:3000/index.html")
-         + '</div>'
-         + p(f"position:absolute;left:32px;top:84px;font-family:{SANS};font-size:48px;font-weight:700;color:#000000", "우리 카페 주문")
-         + f'<button id="tr-add" style="position:absolute;left:32px;top:170px;height:60px;padding:0 26px;border:2px solid #767676;border-radius:8px;background:#EFEFEF;font-family:{SANS};font-size:28px;color:#000000;cursor:pointer">라떼 한 잔 추가</button>'
-         + p(f"position:absolute;left:32px;top:256px;font-family:{SANS};font-size:32px;color:#000000", "0잔", ' id="tr-count"')
-         + '</div>')
-CTOP = PY_ + PH + 24
-tcon = Con(PX, CTOP, PW, [], 24, h=1000 - CTOP, prompt=False)
-o.append(tcon.html())
-o.append(f'<div id="tr-rows" style="position:absolute;left:{PX}px;top:{CTOP + CON_TAB}px;width:{PW}px;height:{1000 - CTOP - CON_TAB}px;overflow:hidden"></div>')
-o.append(f'<button id="tr-reset" style="position:absolute;left:96px;top:{ted.top + ted.h + 30}px;height:60px;padding:0 26px;border:2px solid {LINE};border-radius:30px;background:#FFFFFF;font-family:{SANS};font-size:24px;font-weight:700;color:{SUB};cursor:pointer">처음으로</button>')
-o.append(p(f"position:absolute;left:96px;top:{ted.top + ted.h + 120}px;width:860px;font-size:28px;line-height:1.6;color:{SUB};word-break:keep-all", "오른쪽 화면의 <b>라떼 한 잔 추가</b> 버튼을 눌러 보세요.<br>누를 때마다 6, 7번 줄이 실행되고 Console에 배열이 찍혀요.", ' id="tr-help"'))
-STR, NUMC, GRY, INKC = C_STR, C_NUM, C_GRAY, C_INK
-o.append('<script type="text/slide-js">\n' + f"""
-const $ = id => sec.querySelector('#' + id);
-const MONO = "'JetBrains Mono','Noto Sans KR',monospace";
-let orders = [], timer = null;
-function row(arr) {{
-  const n = arr.length;
-  const items = arr.map(x => '<span style="color:{STR}">\\'' + x + '\\'</span>').join(', ');
-  const pre = n > 1 ? '<span style="color:{INKC}">(' + n + ')&#160;</span>' : '';
-  return '<div style="position:relative;height:55px;border-bottom:1px solid #E8EAED;animation:trIn .35s ease">'
-    + '<p style="position:absolute;left:56px;top:10px;font-family:' + MONO + ';font-size:24px;line-height:35px;white-space:nowrap;color:{INKC}"><span style="color:{GRY}">▸&#160;</span>' + pre + '[' + items + ']</p>'
-    + '<p style="position:absolute;right:18px;top:10px;font-family:' + MONO + ';font-size:17px;line-height:35px;color:#5F6368;text-decoration:underline">main.js:8</p></div>';
-}}
-function prompt() {{
-  return '<p id="tr-pr" style="margin:10px 0 0 22px;font-family:' + MONO + ';font-size:24px;line-height:35px;font-weight:700;color:#1A73E8">&gt;</p>';
-}}
-function draw() {{
-  const box = $('tr-rows');
-  box.innerHTML = orders.map((_, i) => row(orders.slice(0, i + 1))).join('') + prompt();
-  box.scrollTop = box.scrollHeight;
-  $('tr-count').textContent = orders.length + '잔';
-}}
-if (!document.getElementById('tr-style')) {{
-  const st = document.createElement('style'); st.id = 'tr-style';
-  st.textContent = '@keyframes trIn{{from{{opacity:0;transform:translateY(12px)}}to{{opacity:1;transform:none}}}}#tr-add:active{{background:#DADADA}}';
-  document.head.appendChild(st);
-}}
-$('tr-add').addEventListener('click', ev => {{
-  ev.stopPropagation();
-  orders.push('라떼');
-  draw();
-  const hl = $('tr-hl'); hl.style.opacity = 1;
-  clearTimeout(timer); timer = setTimeout(() => {{ hl.style.opacity = 0; }}, 700);
-}});
-$('tr-reset').addEventListener('click', ev => {{ ev.stopPropagation(); orders = []; draw(); }});
-draw();
-return {{ enter() {{ orders = []; draw(); }} }};
-""" + '</script>')
-W("x-try", o, "앞 장의 코드를 슬라이드 안에서 직접 눌러 봐요. 오른쪽 화면의 버튼을 누르면 6번과 7번 줄이 초록으로 반짝이고, 아래 Console에 배열이 한 줄 찍혀요. 누를수록 배열 칸이 하나씩 늘고 위의 글자도 1잔, 2잔으로 바뀌어요. 처음으로를 누르면 0잔으로 돌아가요. 수강생 화면에서는 js-basics 폴더에 앞 장의 index.html과 main.js를 저장하고 Live Preview에서 눌러 보면 같은 결과가 나와요." + " 슬라이드 속 화면과 Console은 그림이고, 찍히는 줄의 모양은 실제 Chromium에서 받은 값과 같게 맞췄어요.")
 
 # =====================================================================================================================
 # end: trouble, recap, cheatsheet
 # =====================================================================================================================
 o = [sec("trouble")] + head("막힐 때", "이렇게 나오면 여기를 봐요", RED)
-TR = [("undefined가 나와요 (번호)", "없는 번호, 또는 -1을 넣었어요", "마지막 칸은 xs[xs.length - 1]"),
+TR = [("Cannot find module", "js-basics가 아닌 폴더에서 실행했어요", "cd ~/js-basics 뒤 다시 실행"),
+      ("고친 결과가 안 나와요", "저장하지 않고 실행했어요", "탭의 흰 점을 보고 저장해요"),
+      ("undefined가 나와요 (번호)", "없는 번호, 또는 -1을 넣었어요", "마지막 칸은 xs[xs.length - 1]"),
       ("undefined가 나와요 (키)", "키 이름 오타, 점 뒤에 변수 이름", "키를 다시 보고, 변수는 obj[key]"),
       ("Cannot read properties of undefined", "점 앞에 있는 것이 undefined예요", "앞 줄로 거슬러 올라가 찍어 봐요"),
       ("map 결과가 모두 undefined", "중괄호를 열고 return을 뺐어요", "return을 적거나 한 줄로 써요"),
@@ -1246,12 +1324,12 @@ o.append(p(f"position:absolute;left:1290px;top:196px;font-size:26px;font-weight:
 rows_ = []
 for k, (a, b, c) in enumerate(TR):
     mono_a = a[0].isascii()
-    rows_.append(f'<div style="height:100px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
+    rows_.append(f'<div style="height:80px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
                  + p(f"width:644px;box-sizing:border-box;padding-right:24px;font-family:{MONO if mono_a else SANS};font-size:{26 if mono_a else 28}px;font-weight:700;color:{RED}", e(a))
                  + p(f"width:550px;box-sizing:border-box;padding-right:24px;font-size:26px;line-height:1.4;color:{SUB}", e(b))
                  + p(f"flex:1;font-size:26px;line-height:1.4;font-weight:700;color:{GR}", e(c)) + '</div>')
 o.append(f'<div{STAGGER(1, 60)} style="position:absolute;left:96px;top:244px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("trouble", o, "막혔을 때 보는 표예요. 오늘 본 함정 대부분은 오류 없이 undefined가 나오는 경우예요. undefined가 보이면 번호와 키 이름부터 확인해요. Cannot read properties of undefined는 점 앞에 있는 것이 undefined라는 뜻이니 앞 줄로 거슬러 올라가요. map 결과가 모두 undefined면 중괄호 안에 return이 있는지 봐요. 객체를 돌려줄 때는 소괄호로 감싸요.", ("end", "정리"))
+W("trouble", o, "막혔을 때 보는 표예요. Cannot find module이 나오면 터미널이 js-basics 폴더에 있는지 봐요. 고친 내용이 안 나오면 저장했는지 봐요. 오늘 본 함정 대부분은 오류 없이 undefined가 나오는 경우예요. undefined가 보이면 번호와 키 이름부터 확인해요. Cannot read properties of undefined는 점 앞에 있는 것이 undefined라는 뜻이니 앞 줄로 거슬러 올라가요. map 결과가 모두 undefined면 중괄호 안에 return이 있는지 봐요. 객체를 돌려줄 때는 소괄호로 감싸요.", ("end", "정리"))
 
 o = [sec("recap")] + head("정리", "이럴 때 이걸 써요")
 RC = [("순서가 있는 같은 종류 값 여러 개", "배열", 'const menus = ["라떼", "모카"];', IDX),
@@ -1298,13 +1376,13 @@ W("cheatsheet", o, "배열과 객체에서 자주 쓰는 줄을 한 장에 모�
 # ---------- order and toc ----------
 PARTS = [("Archive", IDX, "배열 만들고 꺼내기", "why", "find"), ("Activity", TEAL, "배열 돌기와 map, filter", "forof", "py-list"),
          ("Key", KEY, "객체", "obj-why", "py-dict"), ("Database", OR, "객체가 담긴 배열", "cart", "cart-map"),
-         ("Warning", RED, "오류와 함정", "e-index", "e-objarrow"), ("Star", GR, "실제 상황", "x-receipt", "x-try")]
+         ("Warning", RED, "오류와 함정", "e-index", "e-objarrow"), ("Star", GR, "실제 상황", "x-receipt", "x-button")]
 want = ["cover", "toc", "setup", "why", "big", "smallest", "index", "change", "push", "find",
         "forof", "foreach", "map", "filter", "chain", "py-list",
         "obj-why", "obj", "obj-key", "obj-edit", "obj-in", "obj-loop", "py-dict",
         "cart", "cart-table", "cart-map",
         "e-index", "e-typo", "e-noreturn", "e-objarrow",
-        "x-receipt", "x-soldout", "x-count", "x-button", "x-try",
+        "x-receipt", "x-soldout", "x-count", "x-button",
         "trouble", "recap", "cheatsheet"]
 FINAL = sorted(want) == sorted(ORDER)
 if FINAL:
@@ -1325,7 +1403,7 @@ for i, (ic, c, h, a, b) in enumerate(PARTS):
              f'<p style="flex:1;font-size:40px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("setup", 0)}쪽은 준비, {page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 배열을 만들고 번호로 꺼내요. 2파트는 배열을 도는 for...of와 forEach, 새 배열을 만드는 map과 filter예요. 3파트는 이름으로 꺼내는 객체, 4파트는 객체를 배열에 담은 장바구니예요. 5파트는 오류 없이 undefined가 나오는 함정들, 6파트는 영수증, 품절 메뉴, 주문 세기, 그리고 다음 수업 맛보기로 버튼 카운터를 눌러 봐요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 배열을 만들고 번호로 꺼내요. 2파트는 배열을 도는 for...of와 forEach, 새 배열을 만드는 map과 filter예요. 3파트는 이름으로 꺼내는 객체, 4파트는 객체를 배열에 담은 장바구니예요. 5파트는 오류 없이 undefined가 나오는 함정들, 6파트는 영수증, 품절 메뉴, 주문 세기예요. 마지막 장은 다음 수업에서 브라우저로 넘어가면 어떻게 되는지 맛만 봐요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-02T09:00:00Z"}, "lists": "js", "title": "JS 5: 배열과 객체로 값 묶어 쓰기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
