@@ -1,0 +1,2184 @@
+{
+ "prettier": "3.8.1",
+ "chromium": "158.0.8127.36",
+ "snippets": {
+  "cart": {
+   "raw": "const cart = [\n  { name: \"아메리카노\", price: 4500, qty: 2 },\n  { name: \"라떼\", price: 5000, qty: 1 },\n  { name: \"모카\", price: 5500, qty: 1 },\n];\nconsole.log(cart);\nconsole.log(cart[1]);\nconsole.log(cart[1].name);\nconsole.log(cart.length);\n",
+   "code": "const cart = [\n  { name: \"아메리카노\", price: 4500, qty: 2 },\n  { name: \"라떼\", price: 5000, qty: 1 },\n  { name: \"모카\", price: 5500, qty: 1 },\n];\nconsole.log(cart);\nconsole.log(cart[1]);\nconsole.log(cart[1].name);\nconsole.log(cart.length);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 6,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(3)",
+       "objectId": "4342431985908051379.3.1",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(3)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "object",
+          "value": "Object"
+         },
+         {
+          "name": "1",
+          "type": "object",
+          "value": "Object"
+         },
+         {
+          "name": "2",
+          "type": "object",
+          "value": "Object"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 7,
+     "args": [
+      {
+       "type": "object",
+       "className": "Object",
+       "description": "Object",
+       "objectId": "4342431985908051379.3.2",
+       "preview": {
+        "type": "object",
+        "description": "Object",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "name",
+          "type": "string",
+          "value": "라떼"
+         },
+         {
+          "name": "price",
+          "type": "number",
+          "value": "5000"
+         },
+         {
+          "name": "qty",
+          "type": "number",
+          "value": "1"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 8,
+     "args": [
+      {
+       "type": "string",
+       "value": "라떼"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 9,
+     "args": [
+      {
+       "type": "number",
+       "value": 3,
+       "description": "3"
+      }
+     ]
+    }
+   ]
+  },
+  "cartmap": {
+   "raw": "const cart = [\n  { name: \"아메리카노\", price: 4500, qty: 2 },\n  { name: \"라떼\", price: 5000, qty: 1 },\n  { name: \"모카\", price: 5500, qty: 1 },\n];\nconst names = cart.map((item) => item.name);\nconsole.log(names);\nconst cheap = cart.filter((item) => item.price < 5000);\nconsole.log(cheap);\nconsole.log(cheap[0].name);\n",
+   "code": "const cart = [\n  { name: \"아메리카노\", price: 4500, qty: 2 },\n  { name: \"라떼\", price: 5000, qty: 1 },\n  { name: \"모카\", price: 5500, qty: 1 },\n];\nconst names = cart.map((item) => item.name);\nconsole.log(names);\nconst cheap = cart.filter((item) => item.price < 5000);\nconsole.log(cheap);\nconsole.log(cheap[0].name);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 7,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(3)",
+       "objectId": "4258575590076071952.3.1",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(3)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "string",
+          "value": "아메리카노"
+         },
+         {
+          "name": "1",
+          "type": "string",
+          "value": "라떼"
+         },
+         {
+          "name": "2",
+          "type": "string",
+          "value": "모카"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 9,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(1)",
+       "objectId": "4258575590076071952.3.2",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(1)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "object",
+          "value": "Object"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 10,
+     "args": [
+      {
+       "type": "string",
+       "value": "아메리카노"
+      }
+     ]
+    }
+   ]
+  },
+  "carttable": {
+   "raw": "const cart = [\n  { name: \"아메리카노\", price: 4500, qty: 2 },\n  { name: \"라떼\", price: 5000, qty: 1 },\n  { name: \"모카\", price: 5500, qty: 1 },\n];\nconsole.table(cart);\n",
+   "code": "const cart = [\n  { name: \"아메리카노\", price: 4500, qty: 2 },\n  { name: \"라떼\", price: 5000, qty: 1 },\n  { name: \"모카\", price: 5500, qty: 1 },\n];\nconsole.table(cart);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "table",
+     "line": 6,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(3)",
+       "objectId": "-7269086983719724332.3.1",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(3)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "object",
+          "value": "Object",
+          "valuePreview": {
+           "type": "object",
+           "description": "Object",
+           "overflow": false,
+           "properties": [
+            {
+             "name": "name",
+             "type": "string",
+             "value": "아메리카노"
+            },
+            {
+             "name": "price",
+             "type": "number",
+             "value": "4500"
+            },
+            {
+             "name": "qty",
+             "type": "number",
+             "value": "2"
+            }
+           ]
+          }
+         },
+         {
+          "name": "1",
+          "type": "object",
+          "value": "Object",
+          "valuePreview": {
+           "type": "object",
+           "description": "Object",
+           "overflow": false,
+           "properties": [
+            {
+             "name": "name",
+             "type": "string",
+             "value": "라떼"
+            },
+            {
+             "name": "price",
+             "type": "number",
+             "value": "5000"
+            },
+            {
+             "name": "qty",
+             "type": "number",
+             "value": "1"
+            }
+           ]
+          }
+         },
+         {
+          "name": "2",
+          "type": "object",
+          "value": "Object",
+          "valuePreview": {
+           "type": "object",
+           "description": "Object",
+           "overflow": false,
+           "properties": [
+            {
+             "name": "name",
+             "type": "string",
+             "value": "모카"
+            },
+            {
+             "name": "price",
+             "type": "number",
+             "value": "5500"
+            },
+            {
+             "name": "qty",
+             "type": "number",
+             "value": "1"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "chain": {
+   "raw": "const prices = [4500, 5000, 6500, 3000];\nconst result = prices.filter((p) => p >= 5000).map((p) => p + 500);\nconsole.log(result);\n",
+   "code": "const prices = [4500, 5000, 6500, 3000];\nconst result = prices.filter((p) => p >= 5000).map((p) => p + 500);\nconsole.log(result);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(2)",
+       "objectId": "-5178293790146230717.3.1",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(2)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "number",
+          "value": "5500"
+         },
+         {
+          "name": "1",
+          "type": "number",
+          "value": "7000"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "change": {
+   "raw": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nmenus[1] = \"바닐라라떼\";\nconsole.log(menus);\nmenus = [\"녹차\"];\n",
+   "code": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nmenus[1] = \"바닐라라떼\";\nconsole.log(menus);\nmenus = [\"녹차\"];\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(3)",
+       "objectId": "7027031595166367607.3.1",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(3)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "string",
+          "value": "아메리카노"
+         },
+         {
+          "name": "1",
+          "type": "string",
+          "value": "바닐라라떼"
+         },
+         {
+          "name": "2",
+          "type": "string",
+          "value": "모카"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "error",
+     "text": "TypeError: Assignment to constant variable.\n    at http://127.0.0.1:3000/main.js:4:7",
+     "line": 4,
+     "col": 7
+    }
+   ]
+  },
+  "eindex": {
+   "raw": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nconsole.log(menus[3]);\nconsole.log(menus[-1]);\nconsole.log(menus[menus.length - 1]);\n",
+   "code": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nconsole.log(menus[3]);\nconsole.log(menus[-1]);\nconsole.log(menus[menus.length - 1]);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 2,
+     "args": [
+      {
+       "type": "undefined"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "undefined"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 4,
+     "args": [
+      {
+       "type": "string",
+       "value": "모카"
+      }
+     ]
+    }
+   ]
+  },
+  "enoreturn": {
+   "raw": "const prices = [4500, 5000, 6500, 3000];\nconst up = prices.map((p) => {\n  p + 500;\n});\nconsole.log(up);\nconst fixed = prices.map((p) => {\n  return p + 500;\n});\nconsole.log(fixed);\n",
+   "code": "const prices = [4500, 5000, 6500, 3000];\nconst up = prices.map((p) => {\n  p + 500;\n});\nconsole.log(up);\nconst fixed = prices.map((p) => {\n  return p + 500;\n});\nconsole.log(fixed);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 5,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(4)",
+       "objectId": "-3943889325011488285.3.1",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(4)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "undefined",
+          "value": "undefined"
+         },
+         {
+          "name": "1",
+          "type": "undefined",
+          "value": "undefined"
+         },
+         {
+          "name": "2",
+          "type": "undefined",
+          "value": "undefined"
+         },
+         {
+          "name": "3",
+          "type": "undefined",
+          "value": "undefined"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 9,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(4)",
+       "objectId": "-3943889325011488285.3.2",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(4)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "number",
+          "value": "5000"
+         },
+         {
+          "name": "1",
+          "type": "number",
+          "value": "5500"
+         },
+         {
+          "name": "2",
+          "type": "number",
+          "value": "7000"
+         },
+         {
+          "name": "3",
+          "type": "number",
+          "value": "3500"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "eobjarrow": {
+   "raw": "const prices = [4500, 5000];\nconst wrong = prices.map((p) => { price: p });\nconsole.log(wrong);\nconst right = prices.map((p) => ({ price: p }));\nconsole.log(right);\n",
+   "code": "const prices = [4500, 5000];\nconst wrong = prices.map((p) => {\n  price: p;\n});\nconsole.log(wrong);\nconst right = prices.map((p) => ({ price: p }));\nconsole.log(right);\n",
+   "changed": true,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 5,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(2)",
+       "objectId": "-6900787636067346916.3.1",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(2)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "undefined",
+          "value": "undefined"
+         },
+         {
+          "name": "1",
+          "type": "undefined",
+          "value": "undefined"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 7,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(2)",
+       "objectId": "-6900787636067346916.3.2",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(2)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "object",
+          "value": "Object"
+         },
+         {
+          "name": "1",
+          "type": "object",
+          "value": "Object"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "etypo": {
+   "raw": "const latte = { name: \"라떼\", price: 5000 };\nconsole.log(latte.nmae);\nconsole.log(latte.nmae.length);\n",
+   "code": "const latte = { name: \"라떼\", price: 5000 };\nconsole.log(latte.nmae);\nconsole.log(latte.nmae.length);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 2,
+     "args": [
+      {
+       "type": "undefined"
+      }
+     ]
+    },
+    {
+     "kind": "error",
+     "text": "TypeError: Cannot read properties of undefined (reading 'length')\n    at http://127.0.0.1:3000/main.js:3:24",
+     "line": 3,
+     "col": 24
+    }
+   ]
+  },
+  "filter": {
+   "raw": "const prices = [4500, 5000, 6500, 3000];\nconst big = prices.filter((p) => p >= 5000);\nconsole.log(big);\nconsole.log(big.length);\n",
+   "code": "const prices = [4500, 5000, 6500, 3000];\nconst big = prices.filter((p) => p >= 5000);\nconsole.log(big);\nconsole.log(big.length);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(2)",
+       "objectId": "-4460295007986831377.3.1",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(2)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "number",
+          "value": "5000"
+         },
+         {
+          "name": "1",
+          "type": "number",
+          "value": "6500"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 4,
+     "args": [
+      {
+       "type": "number",
+       "value": 2,
+       "description": "2"
+      }
+     ]
+    }
+   ]
+  },
+  "find": {
+   "raw": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nconsole.log(menus.includes(\"라떼\"));\nconsole.log(menus.includes(\"녹차\"));\nconsole.log(menus.indexOf(\"모카\"));\nconsole.log(menus.indexOf(\"녹차\"));\nconsole.log(menus.join(\", \"));\n",
+   "code": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nconsole.log(menus.includes(\"라떼\"));\nconsole.log(menus.includes(\"녹차\"));\nconsole.log(menus.indexOf(\"모카\"));\nconsole.log(menus.indexOf(\"녹차\"));\nconsole.log(menus.join(\", \"));\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 2,
+     "args": [
+      {
+       "type": "boolean",
+       "value": true
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "boolean",
+       "value": false
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 4,
+     "args": [
+      {
+       "type": "number",
+       "value": 2,
+       "description": "2"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 5,
+     "args": [
+      {
+       "type": "number",
+       "value": -1,
+       "description": "-1"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 6,
+     "args": [
+      {
+       "type": "string",
+       "value": "아메리카노, 라떼, 모카"
+      }
+     ]
+    }
+   ]
+  },
+  "foreach": {
+   "raw": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nmenus.forEach((menu, i) => {\n  console.log(i, menu);\n});\n",
+   "code": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nmenus.forEach((menu, i) => {\n  console.log(i, menu);\n});\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "number",
+       "value": 0,
+       "description": "0"
+      },
+      {
+       "type": "string",
+       "value": "아메리카노"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "number",
+       "value": 1,
+       "description": "1"
+      },
+      {
+       "type": "string",
+       "value": "라떼"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "number",
+       "value": 2,
+       "description": "2"
+      },
+      {
+       "type": "string",
+       "value": "모카"
+      }
+     ]
+    }
+   ]
+  },
+  "fori": {
+   "raw": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nfor (let i = 0; i < menus.length; i++) {\n  console.log(menus[i]);\n}\n",
+   "code": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nfor (let i = 0; i < menus.length; i++) {\n  console.log(menus[i]);\n}\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "string",
+       "value": "아메리카노"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "string",
+       "value": "라떼"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "string",
+       "value": "모카"
+      }
+     ]
+    }
+   ]
+  },
+  "forof": {
+   "raw": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nfor (const menu of menus) {\n  console.log(menu);\n}\n",
+   "code": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nfor (const menu of menus) {\n  console.log(menu);\n}\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "string",
+       "value": "아메리카노"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "string",
+       "value": "라떼"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "string",
+       "value": "모카"
+      }
+     ]
+    }
+   ]
+  },
+  "index": {
+   "raw": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nconsole.log(menus[0]);\nconsole.log(menus[2]);\nconsole.log(menus.length);\nconsole.log(menus[menus.length - 1]);\n",
+   "code": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nconsole.log(menus[0]);\nconsole.log(menus[2]);\nconsole.log(menus.length);\nconsole.log(menus[menus.length - 1]);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 2,
+     "args": [
+      {
+       "type": "string",
+       "value": "아메리카노"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "string",
+       "value": "모카"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 4,
+     "args": [
+      {
+       "type": "number",
+       "value": 3,
+       "description": "3"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 5,
+     "args": [
+      {
+       "type": "string",
+       "value": "모카"
+      }
+     ]
+    }
+   ]
+  },
+  "map": {
+   "raw": "const prices = [4500, 5000, 6500, 3000];\nconst up = prices.map((p) => p + 500);\nconsole.log(up);\nconsole.log(prices);\n",
+   "code": "const prices = [4500, 5000, 6500, 3000];\nconst up = prices.map((p) => p + 500);\nconsole.log(up);\nconsole.log(prices);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(4)",
+       "objectId": "1251918239304081762.3.1",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(4)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "number",
+          "value": "5000"
+         },
+         {
+          "name": "1",
+          "type": "number",
+          "value": "5500"
+         },
+         {
+          "name": "2",
+          "type": "number",
+          "value": "7000"
+         },
+         {
+          "name": "3",
+          "type": "number",
+          "value": "3500"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 4,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(4)",
+       "objectId": "1251918239304081762.3.2",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(4)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "number",
+          "value": "4500"
+         },
+         {
+          "name": "1",
+          "type": "number",
+          "value": "5000"
+         },
+         {
+          "name": "2",
+          "type": "number",
+          "value": "6500"
+         },
+         {
+          "name": "3",
+          "type": "number",
+          "value": "3000"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "maploop": {
+   "raw": "const prices = [4500, 5000, 6500, 3000];\nconst up = [];\nfor (const p of prices) {\n  up.push(p + 500);\n}\nconsole.log(up);\n",
+   "code": "const prices = [4500, 5000, 6500, 3000];\nconst up = [];\nfor (const p of prices) {\n  up.push(p + 500);\n}\nconsole.log(up);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 6,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(4)",
+       "objectId": "-6283047127383395166.3.1",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(4)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "number",
+          "value": "5000"
+         },
+         {
+          "name": "1",
+          "type": "number",
+          "value": "5500"
+         },
+         {
+          "name": "2",
+          "type": "number",
+          "value": "7000"
+         },
+         {
+          "name": "3",
+          "type": "number",
+          "value": "3500"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "obj": {
+   "raw": "const latte = { name: \"라떼\", price: 5000, hot: true };\nconsole.log(latte);\nconsole.log(latte.name);\nconsole.log(latte[\"price\"]);\n",
+   "code": "const latte = { name: \"라떼\", price: 5000, hot: true };\nconsole.log(latte);\nconsole.log(latte.name);\nconsole.log(latte[\"price\"]);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 2,
+     "args": [
+      {
+       "type": "object",
+       "className": "Object",
+       "description": "Object",
+       "objectId": "-1648510847952589631.3.1",
+       "preview": {
+        "type": "object",
+        "description": "Object",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "name",
+          "type": "string",
+          "value": "라떼"
+         },
+         {
+          "name": "price",
+          "type": "number",
+          "value": "5000"
+         },
+         {
+          "name": "hot",
+          "type": "boolean",
+          "value": "true"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "string",
+       "value": "라떼"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 4,
+     "args": [
+      {
+       "type": "number",
+       "value": 5000,
+       "description": "5000"
+      }
+     ]
+    }
+   ]
+  },
+  "objedit": {
+   "raw": "const latte = { name: \"라떼\", price: 5000 };\nlatte.price = 5500;\nlatte.size = \"L\";\ndelete latte.name;\nconsole.log(latte);\n",
+   "code": "const latte = { name: \"라떼\", price: 5000 };\nlatte.price = 5500;\nlatte.size = \"L\";\ndelete latte.name;\nconsole.log(latte);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 5,
+     "args": [
+      {
+       "type": "object",
+       "className": "Object",
+       "description": "Object",
+       "objectId": "-6858514616074122636.3.1",
+       "preview": {
+        "type": "object",
+        "description": "Object",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "price",
+          "type": "number",
+          "value": "5500"
+         },
+         {
+          "name": "size",
+          "type": "string",
+          "value": "L"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "objin": {
+   "raw": "const latte = { name: \"라떼\", price: 5000 };\nconsole.log(\"price\" in latte);\nconsole.log(\"size\" in latte);\nconsole.log(Object.keys(latte));\nconsole.log(Object.values(latte));\nconsole.log(Object.entries(latte));\nconsole.log(Object.entries(latte)[0]);\n",
+   "code": "const latte = { name: \"라떼\", price: 5000 };\nconsole.log(\"price\" in latte);\nconsole.log(\"size\" in latte);\nconsole.log(Object.keys(latte));\nconsole.log(Object.values(latte));\nconsole.log(Object.entries(latte));\nconsole.log(Object.entries(latte)[0]);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 2,
+     "args": [
+      {
+       "type": "boolean",
+       "value": true
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "boolean",
+       "value": false
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 4,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(2)",
+       "objectId": "4075057872968764828.3.1",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(2)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "string",
+          "value": "name"
+         },
+         {
+          "name": "1",
+          "type": "string",
+          "value": "price"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 5,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(2)",
+       "objectId": "4075057872968764828.3.2",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(2)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "string",
+          "value": "라떼"
+         },
+         {
+          "name": "1",
+          "type": "number",
+          "value": "5000"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 6,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(2)",
+       "objectId": "4075057872968764828.3.3",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(2)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "object",
+          "value": "Array(2)",
+          "subtype": "array"
+         },
+         {
+          "name": "1",
+          "type": "object",
+          "value": "Array(2)",
+          "subtype": "array"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 7,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(2)",
+       "objectId": "4075057872968764828.3.4",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(2)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "string",
+          "value": "name"
+         },
+         {
+          "name": "1",
+          "type": "string",
+          "value": "라떼"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "objkey": {
+   "raw": "const latte = { name: \"라떼\", price: 5000, hot: true };\nconst key = \"price\";\nconsole.log(latte[key]);\nconsole.log(latte.key);\nconsole.log(latte.size);\n",
+   "code": "const latte = { name: \"라떼\", price: 5000, hot: true };\nconst key = \"price\";\nconsole.log(latte[key]);\nconsole.log(latte.key);\nconsole.log(latte.size);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "number",
+       "value": 5000,
+       "description": "5000"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 4,
+     "args": [
+      {
+       "type": "undefined"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 5,
+     "args": [
+      {
+       "type": "undefined"
+      }
+     ]
+    }
+   ]
+  },
+  "objloop": {
+   "raw": "const menu = { americano: 4500, latte: 5000, mocha: 5500 };\nfor (const [name, price] of Object.entries(menu)) {\n  console.log(name, price);\n}\n",
+   "code": "const menu = { americano: 4500, latte: 5000, mocha: 5500 };\nfor (const [name, price] of Object.entries(menu)) {\n  console.log(name, price);\n}\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "string",
+       "value": "americano"
+      },
+      {
+       "type": "number",
+       "value": 4500,
+       "description": "4500"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "string",
+       "value": "latte"
+      },
+      {
+       "type": "number",
+       "value": 5000,
+       "description": "5000"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "string",
+       "value": "mocha"
+      },
+      {
+       "type": "number",
+       "value": 5500,
+       "description": "5500"
+      }
+     ]
+    }
+   ]
+  },
+  "objwhy": {
+   "raw": "const names = [\"아메리카노\", \"라떼\", \"모카\"];\nconst prices = [4500, 5000, 5500];\nnames.push(\"녹차\");\nconsole.log(names[3], prices[3]);\n",
+   "code": "const names = [\"아메리카노\", \"라떼\", \"모카\"];\nconst prices = [4500, 5000, 5500];\nnames.push(\"녹차\");\nconsole.log(names[3], prices[3]);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 4,
+     "args": [
+      {
+       "type": "string",
+       "value": "녹차"
+      },
+      {
+       "type": "undefined"
+      }
+     ]
+    }
+   ]
+  },
+  "push": {
+   "raw": "const menus = [\"아메리카노\", \"라떼\"];\nmenus.push(\"모카\");\nconsole.log(menus);\nconst last = menus.pop();\nconsole.log(last);\nconsole.log(menus);\n",
+   "code": "const menus = [\"아메리카노\", \"라떼\"];\nmenus.push(\"모카\");\nconsole.log(menus);\nconst last = menus.pop();\nconsole.log(last);\nconsole.log(menus);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(3)",
+       "objectId": "1439036898832844288.3.1",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(3)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "string",
+          "value": "아메리카노"
+         },
+         {
+          "name": "1",
+          "type": "string",
+          "value": "라떼"
+         },
+         {
+          "name": "2",
+          "type": "string",
+          "value": "모카"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 5,
+     "args": [
+      {
+       "type": "string",
+       "value": "모카"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 6,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(2)",
+       "objectId": "1439036898832844288.3.2",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(2)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "string",
+          "value": "아메리카노"
+         },
+         {
+          "name": "1",
+          "type": "string",
+          "value": "라떼"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "readme2": {
+   "raw": "const menus = [\"아메리카노\", \"라떼\"];\nmenus.push(\"모카\");\nconsole.log(menus);\nconst last = menus.pop();\nconsole.log(last);\nconsole.log(menus);\nconsole.log(menus.includes(\"라떼\"));\nconsole.log(menus.indexOf(\"녹차\"));\nconsole.log(menus.join(\", \"));\n",
+   "code": "const menus = [\"아메리카노\", \"라떼\"];\nmenus.push(\"모카\");\nconsole.log(menus);\nconst last = menus.pop();\nconsole.log(last);\nconsole.log(menus);\nconsole.log(menus.includes(\"라떼\"));\nconsole.log(menus.indexOf(\"녹차\"));\nconsole.log(menus.join(\", \"));\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(3)",
+       "objectId": "-8458157637491589837.3.1",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(3)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "string",
+          "value": "아메리카노"
+         },
+         {
+          "name": "1",
+          "type": "string",
+          "value": "라떼"
+         },
+         {
+          "name": "2",
+          "type": "string",
+          "value": "모카"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 5,
+     "args": [
+      {
+       "type": "string",
+       "value": "모카"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 6,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(2)",
+       "objectId": "-8458157637491589837.3.2",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(2)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "string",
+          "value": "아메리카노"
+         },
+         {
+          "name": "1",
+          "type": "string",
+          "value": "라떼"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 7,
+     "args": [
+      {
+       "type": "boolean",
+       "value": true
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 8,
+     "args": [
+      {
+       "type": "number",
+       "value": -1,
+       "description": "-1"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 9,
+     "args": [
+      {
+       "type": "string",
+       "value": "아메리카노, 라떼"
+      }
+     ]
+    }
+   ]
+  },
+  "readme3": {
+   "raw": "const prices = [4500, 5000, 6500, 3000];\nfor (const price of prices) {\n  console.log(price);\n}\nconst up = prices.map((p) => p + 500);\nconsole.log(up);\nconst big = prices.filter((p) => p >= 5000);\nconsole.log(big);\n",
+   "code": "const prices = [4500, 5000, 6500, 3000];\nfor (const price of prices) {\n  console.log(price);\n}\nconst up = prices.map((p) => p + 500);\nconsole.log(up);\nconst big = prices.filter((p) => p >= 5000);\nconsole.log(big);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "number",
+       "value": 4500,
+       "description": "4500"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "number",
+       "value": 5000,
+       "description": "5000"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "number",
+       "value": 6500,
+       "description": "6500"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "number",
+       "value": 3000,
+       "description": "3000"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 6,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(4)",
+       "objectId": "4154460400015110836.3.1",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(4)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "number",
+          "value": "5000"
+         },
+         {
+          "name": "1",
+          "type": "number",
+          "value": "5500"
+         },
+         {
+          "name": "2",
+          "type": "number",
+          "value": "7000"
+         },
+         {
+          "name": "3",
+          "type": "number",
+          "value": "3500"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 8,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(2)",
+       "objectId": "4154460400015110836.3.2",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(2)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "number",
+          "value": "5000"
+         },
+         {
+          "name": "1",
+          "type": "number",
+          "value": "6500"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "readme4": {
+   "raw": "const latte = { name: \"라떼\", price: 5000 };\nconsole.log(latte.name);\nconsole.log(latte[\"price\"]);\nlatte.price = 5500;\nlatte.size = \"L\";\ndelete latte.name;\nconsole.log(latte);\nconsole.log(\"price\" in latte);\nconsole.log(Object.keys(latte));\n",
+   "code": "const latte = { name: \"라떼\", price: 5000 };\nconsole.log(latte.name);\nconsole.log(latte[\"price\"]);\nlatte.price = 5500;\nlatte.size = \"L\";\ndelete latte.name;\nconsole.log(latte);\nconsole.log(\"price\" in latte);\nconsole.log(Object.keys(latte));\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 2,
+     "args": [
+      {
+       "type": "string",
+       "value": "라떼"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 3,
+     "args": [
+      {
+       "type": "number",
+       "value": 5000,
+       "description": "5000"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 7,
+     "args": [
+      {
+       "type": "object",
+       "className": "Object",
+       "description": "Object",
+       "objectId": "-1143326575847761644.3.1",
+       "preview": {
+        "type": "object",
+        "description": "Object",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "price",
+          "type": "number",
+          "value": "5500"
+         },
+         {
+          "name": "size",
+          "type": "string",
+          "value": "L"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 8,
+     "args": [
+      {
+       "type": "boolean",
+       "value": true
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 9,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(2)",
+       "objectId": "-1143326575847761644.3.2",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(2)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "string",
+          "value": "price"
+         },
+         {
+          "name": "1",
+          "type": "string",
+          "value": "size"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "small": {
+   "raw": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nconsole.log(menus);\n",
+   "code": "const menus = [\"아메리카노\", \"라떼\", \"모카\"];\nconsole.log(menus);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 2,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(3)",
+       "objectId": "-4295004758952093419.3.1",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(3)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "string",
+          "value": "아메리카노"
+         },
+         {
+          "name": "1",
+          "type": "string",
+          "value": "라떼"
+         },
+         {
+          "name": "2",
+          "type": "string",
+          "value": "모카"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "why": {
+   "raw": "const menu1 = \"아메리카노\";\nconst menu2 = \"라떼\";\nconst menu3 = \"모카\";\nconsole.log(menu1, menu2, menu3);\n",
+   "code": "const menu1 = \"아메리카노\";\nconst menu2 = \"라떼\";\nconst menu3 = \"모카\";\nconsole.log(menu1, menu2, menu3);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 4,
+     "args": [
+      {
+       "type": "string",
+       "value": "아메리카노"
+      },
+      {
+       "type": "string",
+       "value": "라떼"
+      },
+      {
+       "type": "string",
+       "value": "모카"
+      }
+     ]
+    }
+   ]
+  },
+  "xcount": {
+   "raw": "const orders = [\"라떼\", \"아메리카노\", \"라떼\", \"모카\", \"라떼\"];\nconst counts = {};\nfor (const name of orders) {\n  if (name in counts) {\n    counts[name] = counts[name] + 1;\n  } else {\n    counts[name] = 1;\n  }\n}\nconsole.log(counts);\nconsole.log(counts[\"라떼\"]);\n",
+   "code": "const orders = [\"라떼\", \"아메리카노\", \"라떼\", \"모카\", \"라떼\"];\nconst counts = {};\nfor (const name of orders) {\n  if (name in counts) {\n    counts[name] = counts[name] + 1;\n  } else {\n    counts[name] = 1;\n  }\n}\nconsole.log(counts);\nconsole.log(counts[\"라떼\"]);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 10,
+     "args": [
+      {
+       "type": "object",
+       "className": "Object",
+       "description": "Object",
+       "objectId": "6362917197008671693.3.1",
+       "preview": {
+        "type": "object",
+        "description": "Object",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "라떼",
+          "type": "number",
+          "value": "3"
+         },
+         {
+          "name": "아메리카노",
+          "type": "number",
+          "value": "1"
+         },
+         {
+          "name": "모카",
+          "type": "number",
+          "value": "1"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 11,
+     "args": [
+      {
+       "type": "number",
+       "value": 3,
+       "description": "3"
+      }
+     ]
+    }
+   ]
+  },
+  "xreceipt": {
+   "raw": "const cart = [\n  { name: \"아메리카노\", price: 4500, qty: 2 },\n  { name: \"라떼\", price: 5000, qty: 1 },\n  { name: \"모카\", price: 5500, qty: 1 },\n];\nlet total = 0;\nfor (const item of cart) {\n  total = total + item.price * item.qty;\n}\nconst lines = cart.map((it) => `${it.name} ${it.qty}잔 ${it.price * it.qty}원`);\nconsole.log(lines.join(\"\\n\"));\nconsole.log(\"합계\", total);\n",
+   "code": "const cart = [\n  { name: \"아메리카노\", price: 4500, qty: 2 },\n  { name: \"라떼\", price: 5000, qty: 1 },\n  { name: \"모카\", price: 5500, qty: 1 },\n];\nlet total = 0;\nfor (const item of cart) {\n  total = total + item.price * item.qty;\n}\nconst lines = cart.map((it) => `${it.name} ${it.qty}잔 ${it.price * it.qty}원`);\nconsole.log(lines.join(\"\\n\"));\nconsole.log(\"합계\", total);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 11,
+     "args": [
+      {
+       "type": "string",
+       "value": "아메리카노 2잔 9000원\n라떼 1잔 5000원\n모카 1잔 5500원"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 12,
+     "args": [
+      {
+       "type": "string",
+       "value": "합계"
+      },
+      {
+       "type": "number",
+       "value": 19500,
+       "description": "19500"
+      }
+     ]
+    }
+   ]
+  },
+  "xsoldout": {
+   "raw": "const menus = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldOut: false },\n];\nconst ready = menus.filter((m) => !m.soldOut);\nconst names = ready.map((m) => m.name);\nconsole.log(names);\nconsole.log(`주문 가능 ${names.length}개`);\n",
+   "code": "const menus = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldOut: false },\n];\nconst ready = menus.filter((m) => !m.soldOut);\nconst names = ready.map((m) => m.name);\nconsole.log(names);\nconsole.log(`주문 가능 ${names.length}개`);\n",
+   "changed": false,
+   "logs": [
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 9,
+     "args": [
+      {
+       "type": "object",
+       "subtype": "array",
+       "className": "Array",
+       "description": "Array(3)",
+       "objectId": "6204551009166875291.3.1",
+       "preview": {
+        "type": "object",
+        "subtype": "array",
+        "description": "Array(3)",
+        "overflow": false,
+        "properties": [
+         {
+          "name": "0",
+          "type": "string",
+          "value": "아메리카노"
+         },
+         {
+          "name": "1",
+          "type": "string",
+          "value": "모카"
+         },
+         {
+          "name": "2",
+          "type": "string",
+          "value": "녹차"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 10,
+     "args": [
+      {
+       "type": "string",
+       "value": "주문 가능 3개"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "counter": {
+  "button": {
+   "x": 8,
+   "y": 86.875,
+   "width": 107.078125,
+   "height": 24
+  },
+  "text": "3잔",
+  "logs": [
+   {
+    "line": 8,
+    "args": [
+     {
+      "type": "object",
+      "subtype": "array",
+      "className": "Array",
+      "description": "Array(1)",
+      "objectId": "6909078977267444760.3.1",
+      "preview": {
+       "type": "object",
+       "subtype": "array",
+       "description": "Array(1)",
+       "overflow": false,
+       "properties": [
+        {
+         "name": "0",
+         "type": "string",
+         "value": "라떼"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "args": [
+     {
+      "type": "object",
+      "subtype": "array",
+      "className": "Array",
+      "description": "Array(2)",
+      "objectId": "6909078977267444760.3.2",
+      "preview": {
+       "type": "object",
+       "subtype": "array",
+       "description": "Array(2)",
+       "overflow": false,
+       "properties": [
+        {
+         "name": "0",
+         "type": "string",
+         "value": "라떼"
+        },
+        {
+         "name": "1",
+         "type": "string",
+         "value": "라떼"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "args": [
+     {
+      "type": "object",
+      "subtype": "array",
+      "className": "Array",
+      "description": "Array(3)",
+      "objectId": "6909078977267444760.3.3",
+      "preview": {
+       "type": "object",
+       "subtype": "array",
+       "description": "Array(3)",
+       "overflow": false,
+       "properties": [
+        {
+         "name": "0",
+         "type": "string",
+         "value": "라떼"
+        },
+        {
+         "name": "1",
+         "type": "string",
+         "value": "라떼"
+        },
+        {
+         "name": "2",
+         "type": "string",
+         "value": "라떼"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
