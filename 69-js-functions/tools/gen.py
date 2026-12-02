@@ -1,6 +1,6 @@
 """Generates every slide of the JS functions deck (69) and slides/deck.json.
 
-Story: chapter 66 set up ~/js-basics (index.html loads main.js, Live Preview, F12 Console); 67 and 68 added
+Story: chapter 66 set up ~/js-basics (one main.js, run with `node main.js` in the VS Code terminal); 67 and 68 added
 conditions and loops. Today the same order code is copied three times, and one price rule change means three edits.
 Part 1: the copy-paste problem, a function as an order machine (ingredients in, result out), the smallest function,
 the four parts of a function. Part 2: the run jumping into the function and back, parameters and arguments,
@@ -8,20 +8,22 @@ too few or too many arguments (undefined, Python's TypeError), default values, r
 return ends the function. Part 3: the function expression, the arrow function, the declaration shortened to one line
 step by step, calling before the line (declaration works, const does not), Python def and lambda side by side.
 Part 4: a variable made in a function stays inside, let in a block, changing an outside variable (Python's
-UnboundLocalError) and why return is better. Part 5: a function is a value (typeof, logged as ƒ), passing it to another
-function, a callback, setTimeout. Part 6: errors and traps with the real Console text. Then three cafe examples
+UnboundLocalError) and why return is better. Part 5: a function is a value (typeof, logged as [Function: name]), passing it to another
+function, a callback, setTimeout. Part 6: errors and traps with the real Node.js text. Then three cafe examples
 (order price, swappable discount, vibrating bell), trouble, recap, cheat sheet.
 
-Every Console line is real: tools/demo.js runs each tools/samples/*.js as main.js in Playwright Chromium and keeps
-what the Chrome DevTools Protocol reports (tools/out/console.json). The Console window itself is drawn (66's look).
+Every terminal line is real: tools/demo.js copies each tools/samples/*.js to /Users/haneul/js-basics/main.js, runs
+`node main.js` (Node.js 22) with FORCE_COLOR=1 and keeps each line with its colors (tools/out/console.json). An uncaught
+error keeps its lines up to the message; the stack and the "Node.js v22" line are cut (said in the notes).
+The terminal window itself is drawn.
 Python lines are real python3 output (tools/out/python.log). Code is Prettier-formatted (prettier --check).
 
 Layout rules (Stageshow skill, github.com/benjitaylor/skills: SKILL.md and references/craft, framing, annotations,
 motion, teaching, verify, review read for this deck):
-1. one focal object per slide: the editor, or the drawing; the Console is the smaller satellite (framing.md 1, 19)
+1. one focal object per slide: the editor, or the drawing; the terminal is the smaller satellite (framing.md 1, 19)
 2. terms are labelled on the code with leader tags in one color per role, not in cards (annotations.md)
 3. say it once: notes carry the explanation, the slide keeps one caption (craft.md, Restraint)
-4. no empty bands: the editor and Console run to the caption line (craft.md, Restraint)
+4. no empty bands: the editor and terminal run to the caption line (craft.md, Restraint)
 5. values move instead of swapping: arguments fly into parameters, return values fly into variables
    (motion.md, Changing text and values; Things that appear, travel and leave)
 6. a comparison changes one thing (teaching.md, Making a comparison): JS and Python with the same code
@@ -46,7 +48,8 @@ BL, GR, OR, PUR, RED, TEAL, GRAY = "#2459C9", "#1F8A4C", "#B26A00", "#5A3BB8", "
 MAG = "#A23B72"
 BLBG, GRBG, ORBG, PURBG, REDBG, TEALBG = "#E5ECFA", "#E6F4EC", "#F7EEDD", "#ECE7F8", "#F8E6E6", "#E2F2F3"
 JSC = "#A67C00"   # JS chapters' eyebrow color (66~70)
-REAL = " 콘솔 출력은 같은 코드를 실제 Chromium에서 실행해서 받은 값이고, 콘솔 창은 그림으로 그렸어요."
+REAL = " 터미널 출력은 같은 코드를 실제 Node.js 22(node main.js)로 실행한 결과이고, 터미널 창은 그림으로 그렸어요."
+ERRCUT = " 오류 아래에 이어지는 at으로 시작하는 줄과 마지막 Node.js 버전 줄은 장에서 줄였어요. 경로는 Mac 예시이고 Windows는 C:\\Users\\로 시작해요."
 PYREAL = " 파이썬 쪽은 같은 코드를 실제 python3로 실행한 출력이에요."
 
 
@@ -306,32 +309,79 @@ def hl(ed, i, kind, order=None, n=1, word=None):
     return "".join(out)
 
 
-# ---------- Chrome DevTools Console (66's look: light theme) ----------
-CN = {"tab": "#F1F3F4", "line": "#E8EAED", "blue": "#1A73E8", "str": "#C41A16", "num": "#1A1AA6", "undef": "#80868B",
-      "errbg": "#FCEBEB", "err": "#C5221F", "src": "#5F6368", "txt": "#202124"}
-CN_TABH = 56
+# ---------- VS Code terminal (66's setup: `node main.js`, real Node.js output with its terminal colors) ----------
+CN = {"bg": "#181818", "tab": "#181818", "line": "#2B2B2B", "blue": "#0078D4", "txt": "#CCCCCC", "num": "#E5C07B",
+      "dim": "#7F848E", "fn": "#3FB6D6", "str": "#98C379", "red": "#F14C4C", "mag": "#C678DD", "err": "#F48771",
+      "prompt": "#8B949E", "cmd": "#E6EDF3"}
+CN_TABH = 48
+
+
+def r_blank(t):
+    return not t.strip()
+
+
+def term_rows(lines):
+    """Node lines -> rows: one row per stdout line, one row per uncaught error (stderr block).
+    An error keeps the lines up to its message (file:line, code, ^, message); the stack ("    at ...") and the
+    "Node.js v22" line are left out. For an error thrown inside Node itself, the stack line in main.js is kept."""
+    rows, i = [], 0
+    while i < len(lines):
+        l = lines[i]
+        if l["stream"] == "out":
+            rows.append({"type": "log", "segs": l["segs"], "ms": l["ms"]})
+            i += 1
+            continue
+        block = []
+        while i < len(lines) and lines[i]["stream"] == "err":
+            block.append(lines[i]["segs"])
+            i += 1
+        text = lambda s: "".join(t for t, _ in s)
+        keep = []
+        for s in block:
+            if text(s).startswith("    at "):
+                break
+            keep.append(s)
+        while keep and not text(keep[-1]).strip():
+            keep.pop()
+        if text(block[0]).startswith("node:internal"):
+            keep += [s for s in block if "main.js" in text(s) and text(s).startswith("    at ")][:1]
+        rows.append({"type": "error", "lines": keep})
+    return rows
+
+
+CON = {k: term_rows(v) for k, v in CON.items()}
 
 
 class Con:
-    """A Console panel showing rows of tools/out/console.json (real Chromium output)."""
+    """A VS Code terminal panel: `$ node main.js` and the rows of tools/out/console.json (real Node.js output)."""
     def __init__(self, left, top, w, h, rows, fs=28, tid="con", attrs="", src=True, gap=None):
-        self.left, self.top, self.w, self.rows, self.fs, self.tid, self.attrs, self.src = left, top, w, rows, fs, tid, attrs, src
+        self.left, self.top, self.w, self.rows, self.fs, self.tid, self.attrs = left, top, w, rows, fs, tid, attrs
+        self.lh = fs * 1.4
+        self.compact = True
+        self.cmdh = self.lh + 12
+        self.avail = w - 48
         self.rowh = []
         for r in rows:
-            n = 1 + self.text(r).count("\n")
-            if r["type"] == "error" and tw(r["text"], fs) > w - 62 - (150 if src else 20):
-                n += 1
-            self.rowh.append(n * fs * 1.4 + 20)
-        self.h = h or (CN_TABH + 10 + sum(self.rowh) + 24)
+            n = sum(self.wraps(s) for s in self.lines(r))
+            self.rowh.append(n * self.lh + (8 if r["type"] == "log" else 14))
+        self.h = h or (CN_TABH + 10 + self.cmdh + sum(self.rowh) + 20)
+
+    @staticmethod
+    def lines(r):
+        return [r["segs"]] if r["type"] == "log" else r["lines"]
 
     @staticmethod
     def text(r):
-        if r["type"] == "error":
-            return r["text"]
-        return " ".join(a["text"] for a in r["args"])
+        return "\n".join("".join(t for t, _ in s) for s in Con.lines(r))
+
+    def wraps(self, s):
+        t = "".join(x for x, _ in s)
+        if r_blank(t) and s is not None and self.compact:
+            return 0.5
+        return max(1, -(-int(tw(t, self.fs)) // int(self.avail)))
 
     def ry(self, k):
-        return self.top + CN_TABH + 10 + sum(self.rowh[:k])
+        return self.top + CN_TABH + 10 + self.cmdh + sum(self.rowh[:k])
 
     def rcy(self, k):
         return self.ry(k) + self.rowh[k] / 2
@@ -339,50 +389,38 @@ class Con:
     def rbox(self, k):
         return (self.left + 8, self.ry(k), self.w - 16, self.rowh[k])
 
-    def args_html(self, r):
-        out = []
-        for a in r["args"]:
-            c = {"str": CN["txt"], "num": CN["num"], "undef": CN["undef"], "fn": CN["txt"], "other": CN["txt"]}[a["kind"]]
-            t = e(a["text"])
-            if a["kind"] == "fn" and t.startswith("ƒ"):
-                t = '<i style="font-style:italic;color:#A142F4">ƒ</i>' + t[1:]
-            out.append(f'<span style="color:{c}">{t}</span>')
-        return " ".join(out)
+    def seg_html(self, s, err=False):
+        t = "".join(x for x, _ in s)
+        if err and re.match(r"^[A-Za-z]*Error\b", t):
+            return f'<span style="color:{CN["err"]}">{e(t)}</span>'
+        return "".join(f'<span style="color:{CN[k] if k in CN else CN["txt"]}">{e(x)}</span>' for x, k in s)
 
     def html(self, orders=None):
         """orders: list of build orders, one per row (None = shown at once)."""
         idt = f' id="{self.tid}"' if self.tid else ""
-        tabs = "".join(p(f"font-family:{SANS};font-size:22px;{'font-weight:700;color:' + CN['blue'] + ';border-bottom:4px solid ' + CN['blue'] if t == 'Console' else 'color:#5F6368;border-bottom:4px solid transparent'};height:{CN_TABH}px;line-height:{CN_TABH}px;padding:0 4px", t)
-                       for t in ("Elements", "Console", "Sources", "Network"))
-        bar = f'<div style="position:absolute;left:0;top:0;width:{self.w}px;height:{CN_TABH}px;background:{CN["tab"]};border-bottom:2px solid #DADCE0;display:flex;flex-direction:row;gap:30px;padding:0 24px;box-sizing:border-box">{tabs}</div>'
+        names = ("PROBLEMS", "OUTPUT", "DEBUG CONSOLE", "TERMINAL", "PORTS") if self.w >= 900 else ("PROBLEMS", "OUTPUT", "TERMINAL") if self.w >= 560 else ("TERMINAL",)
+        tabs = "".join(p(f"font-family:{SANS};font-size:16px;letter-spacing:0.5px;{'color:#E7E7E7;border-bottom:2px solid ' + CN['blue'] if t == 'TERMINAL' else 'color:#9D9D9D;border-bottom:2px solid transparent'};height:{CN_TABH - 12}px;line-height:{CN_TABH - 12}px;margin-top:6px", t)
+                       for t in names)
+        bar = f'<div style="position:absolute;left:0;top:0;width:{self.w}px;height:{CN_TABH}px;background:{CN["tab"]};border-bottom:1px solid {CN["line"]};display:flex;flex-direction:row;gap:26px;padding:0 24px;box-sizing:border-box">{tabs}</div>'
+        cmd = p(f"position:absolute;left:24px;top:{CN_TABH + 10 + 6}px;font-family:{MONO};font-size:{self.fs}px;line-height:1.4;white-space:pre;color:{CN['cmd']}",
+                f'<span style="color:{CN["prompt"]}">$</span> node main.js')
         rows = []
         for k, r in enumerate(self.rows):
-            at = ""
-            if orders and orders[k] is not None:
-                at = rise(orders[k])
+            at = rise(orders[k]) if orders and orders[k] is not None else ""
             y = self.ry(k) - self.top
             h = self.rowh[k]
             err = r["type"] == "error"
-            bg = f"background:{CN['errbg']};" if err else ""
-            src = p(f"position:absolute;right:20px;top:{(min(h, self.fs * 1.4 + 20) - 26) / 2:.0f}px;font-family:{MONO};font-size:20px;color:{CN['src']};text-decoration:underline;white-space:nowrap", f"main.js:{r['line']}") if self.src and r.get("line") else ""
-            if err:
-                ic = f'<div style="position:absolute;left:18px;top:{(h - 30) / 2:.0f}px;width:30px;height:30px;border-radius:50%;background:{CN["err"]};color:#FFFFFF;font-family:{SANS};font-size:22px;font-weight:900;line-height:30px;text-align:center">×</div>'
-                body = p(f"position:absolute;left:62px;top:10px;width:{self.w - 62 - (150 if self.src else 20)}px;font-family:{MONO};font-size:{self.fs}px;line-height:1.4;color:{CN['err']};white-space:normal", e(r["text"]))
-            else:
-                ic = ""
-                body = p(f"position:absolute;left:24px;top:10px;font-family:{MONO};font-size:{self.fs}px;line-height:1.4;color:{CN['txt']};white-space:pre", self.args_html(r))
+            body = "".join(f'<span style="display:block;height:{self.lh / 2:.1f}px"></span>' if r_blank("".join(x for x, _ in s)) else f'<span style="display:block">{self.seg_html(s, err) or "&nbsp;"}</span>' for s in self.lines(r))
+            wrap = f"width:{self.avail:.0f}px;white-space:pre-wrap;overflow-wrap:anywhere" if err else "white-space:pre"
+            text = p(f"position:absolute;left:24px;top:{4 if not err else 7}px;{wrap};font-family:{MONO};font-size:{self.fs}px;line-height:1.4;color:{CN['txt']}", body)
             rid = f' id="{self.tid}-r{k}"'
-            rows.append(f'<div{rid}{at} style="position:absolute;left:0;top:{y:.0f}px;width:{self.w}px;height:{h:.0f}px;{bg}border-bottom:1px solid {CN["line"]}">{ic}{body}{src}</div>')
-        return (f'<div{idt}{self.attrs} style="position:absolute;left:{self.left:.0f}px;top:{self.top:.0f}px;width:{self.w:.0f}px;height:{self.h:.0f}px;background:#FFFFFF;border-radius:14px;overflow:hidden;box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.10)">'
-                + bar + "".join(rows) + '</div>')
+            rows.append(f'<div{rid}{at} style="position:absolute;left:0;top:{y:.0f}px;width:{self.w}px;height:{h:.0f}px">{text}</div>')
+        return (f'<div{idt}{self.attrs} style="position:absolute;left:{self.left:.0f}px;top:{self.top:.0f}px;width:{self.w:.0f}px;height:{self.h:.0f}px;background:{CN["bg"]};border-radius:14px;overflow:hidden;box-shadow:0 2px 0 #0D0D0D, 0 18px 40px rgba(29,35,48,0.18)">'
+                + bar + cmd + "".join(rows) + '</div>')
 
 
 def under(ed, gap=32):
     return ed.top + ed.h + gap
-
-
-def con_title(x, y, text="F12 Console", color=SUB):
-    return label(x, y, e(text), color, size=24)
 
 
 # ---------- Python panel (teal accent, real python3 output) ----------
@@ -421,31 +459,26 @@ W("cover", o, "함수는 한 번 써 두고 이름으로 여러 번 부르는 �
 # =====================================================================================
 # setup
 o = [sec("setup")] + head("준비", "66에서 만든 js-basics 폴더의 main.js에 써요")
-TREE = [("js-basics/", BL, 0), ("index.html", INK, 1), ("main.js", OR, 1)]
-o.append(rect(96, 220, 700, 330, CARD, border=(2, LINE), r=18))
+TREE = [("js-basics/", BL, 0), ("main.js", OR, 1)]
+o.append(rect(96, 220, 700, 250, CARD, border=(2, LINE), r=18))
 for k, (nm, c, ind) in enumerate(TREE):
-    o.append(label(140 + ind * 60, 250 + k * 90, e(nm), c, size=40, mono=True, attrs=rise(1 + k)))
-o.append(tag(500, 445, "오늘 고치는 파일", OR, order=3, size=28))
-IDX = ["<body>", "  <h1>JS 연습</h1>", '  <script src="main.js"></script>', "</body>"]
-o.append(rect(96, 590, 700, 310, ED_BG, r=16))
-for k, l in enumerate(IDX):
-    col = "#808080"
-    t = e(l)
-    t = re.sub(r"&lt;(/?)(\w+)", lambda m: f'<span style="color:#808080">&lt;{m.group(1)}</span><span style="color:#569CD6">{m.group(2)}</span>', t)
-    t = t.replace('src=', '<span style="color:#9CDCFE">src</span>=').replace('"main.js"', '<span style="color:#CE9178">"main.js"</span>').replace("JS 연습", '<span style="color:#CCCCCC">JS 연습</span>')
-    o.append(p(f"position:absolute;left:130px;top:{612 + k * 52}px;font-family:{MONO};font-size:30px;line-height:1.5;white-space:pre;color:#808080", t.replace("  ", "&#160;&#160;")))
-o.append(label(130, 834, "index.html의 body 맨 끝에서 main.js를 불러요", "#8B949E", size=22))
-# browser + console
-o.append(rect(880, 220, 944, 670, CARD, border=(2, LINE), r=18))
-o.append(f'<div style="position:absolute;left:880px;top:220px;width:944px;height:62px;background:#E9EBEF;border-radius:18px 18px 0 0;display:flex;align-items:center;gap:10px;padding:0 20px;box-sizing:border-box">'
-         + "".join(f'<div style="width:16px;height:16px;border-radius:50%;background:{c}"></div>' for c in ("#EC6A5E", "#F4BF4F", "#61C554"))
-         + f'<div style="margin-left:16px;flex:1;height:38px;border-radius:19px;background:#FFFFFF;display:flex;align-items:center;padding:0 20px">{p(f"font-family:{SANS};font-size:21px;color:#4A5262", "127.0.0.1:3000/index.html")}</div></div>')
-o.append(p(f"position:absolute;left:920px;top:310px;font-family:{SANS};font-size:44px;font-weight:700;color:{INK}", "JS 연습"))
-con = Con(880, 450, 944, 440, CON["min"][:2], fs=30, tid="con-setup")
-o.append(con.html([4, 4]))
-o.append(keys(4, 1590, 380, "F12"))
-o.append(caption("저장하고 F12 Console에서 출력을 봐요. Live Preview를 켜 두면 저장할 때마다 새로 실행돼요."))
-W("setup", o, "66에서 만든 js-basics 폴더를 그대로 써요. index.html의 body 맨 끝에서 script 태그로 main.js를 불러요. 오늘은 main.js 내용을 지우고 장마다 새 코드를 써요. VS Code에서 index.html을 Live Preview로 열고, 브라우저에서 F12를 눌러 Console 탭을 봐요. Mac은 Cmd+Option+I예요. 저장하면 Prettier가 모양을 맞춰요." + REAL)
+    o.append(label(140 + ind * 60, 256 + k * 96, e(nm), c, size=40, mono=True, attrs=rise(1 + k)))
+o.append(tag(440, 375, "오늘 고치는 파일", OR, order=2, size=28))
+o.append(rect(96, 510, 700, 390, CARD, border=(2, LINE), r=18))
+o.append(label(140, 546, "터미널 열기", INK, size=30))
+o.append(label(140, 604, "메뉴 Terminal > New Terminal", SUB, size=26, weight=500))
+o.append(label(140, 676, "Windows", SUB, size=24, weight=500))
+o.append(keys(3, 300, 660, "Ctrl+`"))
+o.append(label(140, 776, "Mac", SUB, size=24, weight=500))
+o.append(keys(3, 300, 760, "control+`"))
+# editor + terminal, the way VS Code shows them
+ed = Ed(880, 220, 944, sample("min"), fs=26, tid="ed-setup")
+o.append(ed.html())
+con = Con(880, ed.top + ed.h + 24, 944, None, CON["min"], fs=26, tid="con-setup")
+o.append(con.html([5, 5, 5, 5]))
+o.append(box(4, con.left + 8, con.top + CN_TABH + 10, tw("$ node main.js", 26) + 32, con.cmdh, color="#F2C94C", width=4))
+o.append(caption("저장한 뒤 터미널에서 node main.js를 쳐요. 위 화살표 키를 누르면 지난 명령이 다시 나와요."))
+W("setup", o, "66에서 만든 js-basics 폴더를 그대로 써요. 폴더 안에는 main.js 하나만 있어요. 오늘은 main.js 내용을 지우고 장마다 새 코드를 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 아래쪽에 터미널을 열어요. 단축키는 Windows Ctrl+백틱, Mac control+백틱이에요. 저장하고 터미널에서 node main.js를 치면 결과가 바로 아래에 찍혀요. 코드를 고치면 저장하고 다시 쳐야 해요. 저장하면 Prettier가 모양을 맞춰요." + REAL)
 
 # =====================================================================================
 # why
@@ -456,7 +489,7 @@ o.append(ed.html())
 for k, i in enumerate((1, 5, 9)):
     x, y, w, h = ed.span(i, "const price1 = ", "4500 * 2")
     o.append(box(1 + k, x, y, w, h, color=OR, width=5))
-con = Con(1150, 200, 674, 330, CON["why"], fs=30, tid="con-why")
+con = Con(1150, 200, 674, None, CON["why"], fs=30, tid="con-why")
 o.append(con.html())
 o.append(rect(1150, 570, 674, 330, ORBG, r=18))
 o.append(label(1190, 600, "새 규칙: 포장이면 500원 빼기", OR, size=32, attrs=rise(4)))
@@ -545,7 +578,7 @@ L = sample("flow")
 ed = Ed(96, 200, 1060, L, fs=36, tid="ed-flow")
 o.append(ed.html())
 steps = [0, 6, 3, 7]
-con = Con(1210, 200, 614, 400, CON["flow"], fs=30, tid="con-flow")
+con = Con(1210, 200, 614, None, CON["flow"], fs=30, tid="con-flow")
 o.append(con.html([1, None, 3, 4]))
 # row 1 (index1) is "2. 커피를..." at step 3 ; fix ordering
 o[-1] = con.html([1, 3, 4])
@@ -595,7 +628,7 @@ o.append(chip(296, 718, '"아메리카노"', OR, ORBG, fs=32, attrs=fly(2, "arg1
 o.append(rect(696, 690, 400, 120, CARD, border=(3, TEAL), r=16))
 o.append(label(726, 724, "qty", TEAL, size=34, mono=True))
 o.append(chip(856, 718, "2", TEAL, TEALBG, fs=32, attrs=fly(2, "arg2")))
-con = Con(1250, 200, 574, 260, CON["params"], fs=30, tid="con-par")
+con = Con(1250, 200, 574, None, CON["params"], fs=30, tid="con-par")
 o.append(con.html([3, 3]))
 o.append(rect(1250, 520, 574, 380, CARD, border=(2, LINE), r=18, attrs=rise(4)))
 o.append(label(1290, 550, "이름 정리", INK, size=30, attrs=rise(4)))
@@ -614,7 +647,7 @@ o.append(ed.html())
 con = Con(96, under(ed), 960, None, CON["count"], fs=30, tid="con-cnt")
 o.append(con.html([1, 2]))
 cx_ = con.left + 24 + tw("라떼 ", 30)
-o.append(underline(1, cx_, cx_ + tw("undefined", 30), con.ry(0) + con.rowh[0] - 12, color=RED))
+o.append(underline(1, cx_, cx_ + tw("undefined", 30), con.ry(0) + con.rowh[0] - 4, color="#F14C4C"))
 o.append(tag(con.left + 20, con.top + con.h + 36, '두 번째 줄: 남는 인자 "포장"은 조용히 버려요', SUB, order=2, size=26, lead=""))
 PYC = ["def order(menu, qty):", '    print(f"{menu} {qty}잔 주문")', "", 'order("라떼")']
 pyh, _, _ = pypanel(1110, 200, 714, PYC, ["TypeError: order() missing 1 required", "positional argument: 'qty'"], fs=24, title="파이썬 19는 바로 오류", outc=[RED, RED], attrs=rise(3))
@@ -677,17 +710,17 @@ ed = Ed(96, 200, 1000, L, fs=30, tid="ed-lr")
 o.append(ed.html())
 o.append(hl(ed, 1, "note", order=None, word="찍기만"))
 o.append(hl(ed, 5, "run", order=None, word="돌려줘요"))
-con = Con(1150, 200, 674, 300, CON["logret"], fs=30, tid="con-lr")
+con = Con(1150, 200, 674, None, CON["logret"], fs=30, tid="con-lr")
 o.append(con.html([1, 2, 3]))
 ux = con.left + 24 + tw("a: ", 30)
-o.append(underline(2, ux, ux + tw("undefined", 30), con.ry(1) + con.rowh[1] - 12, color=RED))
+o.append(underline(2, ux, ux + tw("undefined", 30), con.ry(1) + con.rowh[1] - 4, color="#F14C4C"))
 o.append(rect(1150, 540, 674, 360, CARD, border=(2, LINE), r=18, attrs=rise(4)))
 o.append(label(1190, 570, "totalLog를 부른 자리", OR, size=28, attrs=rise(4)))
 o.append(label(1190, 620, "9000은 화면에만 찍히고<br>a에는 undefined가 담겨요.", INK, size=28, w=600, weight=500, attrs=rise(4)))
 o.append(label(1190, 740, "totalReturn을 부른 자리", GR, size=28, attrs=rise(4)))
 o.append(label(1190, 790, "9000이 돌아와서 b에 담겨요.", INK, size=28, w=600, weight=500, attrs=rise(4)))
 o.append(caption("계산한 값을 다시 쓸 거면 return, 확인만 할 거면 console.log예요.", order=5))
-W("logret", o, "두 함수 모두 9000을 계산해요. totalLog는 console.log로 화면에 찍기만 해요. 그래서 a에는 아무것도 돌아오지 않고 undefined가 담겨요. totalReturn은 return으로 값을 돌려줘서 b에 9000이 담겨요. 콘솔 첫 줄 9000은 totalLog 안에서 찍은 거예요. 파이썬 19에서 print와 return을 비교한 것과 같아요. 파이썬은 None, 자바스크립트는 undefined가 돌아와요." + REAL)
+W("logret", o, "두 함수 모두 9000을 계산해요. totalLog는 console.log로 화면에 찍기만 해요. 그래서 a에는 아무것도 돌아오지 않고 undefined가 담겨요. totalReturn은 return으로 값을 돌려줘서 b에 9000이 담겨요. 터미널 첫 줄 9000은 totalLog 안에서 찍은 거예요. 파이썬 19에서 print와 return을 비교한 것과 같아요. 파이썬은 None, 자바스크립트는 undefined가 돌아와요." + REAL)
 
 # =====================================================================================
 # stop
@@ -698,7 +731,7 @@ o.append(ed.html())
 o.append(hl(ed, 2, "run", order=1, word="checkStock(0)"))
 o.append(hl(ed, 4, "run", order=2, word="checkStock(5)"))
 o.append(hl(ed, 5, "skip", order=3, word="안 와요"))
-con = Con(1250, 200, 574, 230, CON["stop"], fs=32, tid="con-stop")
+con = Con(1250, 200, 574, None, CON["stop"], fs=32, tid="con-stop")
 o.append(con.html([1, 2]))
 o.append(rect(1250, 470, 574, 430, CARD, border=(2, LINE), r=18, attrs=rise(4)))
 o.append(label(1290, 500, "return이 하는 두 가지", INK, size=30, attrs=rise(4)))
@@ -804,13 +837,13 @@ W("arrow1", o, "매개변수가 하나면 괄호를 빼고 n => n * 2처럼 쓸 
 # hoist
 o = [sec("hoist")] + head("세 가지 모양의 차이", "선언은 위에서 불러도 되고, const에 담은 함수는 안 돼요")
 L = sample("hoist")
-ed = Ed(96, 200, 1060, L, fs=30, tid="ed-ho")
+ed = Ed(96, 200, 1060, L, fs=26, tid="ed-ho")
 o.append(ed.html())
 o.append(hl(ed, 0, "run", order=1, word="add1은 3"))
 o.append(hl(ed, 1, "err", order=2, word="add2는 오류"))
 o.append(tint(1, *ed.band(3, 3), "#4C8DFF", 0.16))
 o.append(tint(2, *ed.band(7, 1), "#E3A008", 0.22))
-con = Con(96, under(ed), 1060, None, CON["hoist"], fs=28, tid="con-ho")
+con = Con(96, under(ed), 1060, None, CON["hoist"], fs=24, tid="con-ho")
 o.append(con.html([1, 2]))
 o.append(rect(1210, 200, 614, 700, CARD, border=(2, LINE), r=18, attrs=rise(3)))
 o.append(label(1250, 230, "어느 모양을 쓸까", INK, size=32, attrs=rise(3)))
@@ -819,7 +852,7 @@ for k, (a, b, c) in enumerate(rows):
     o.append(label(1250, 310 + k * 110, e(a), c, size=30, attrs=rise(3)))
     o.append(label(1250, 356 + k * 110, e(b), SUB, size=26, attrs=rise(3), weight=500))
 o.append(label(1250, 660, "수업에서는 이름 있는 큰 함수는 선언으로, 짧은 계산과 넘겨줄 함수는 화살표로 써요.", INK, size=26, w=540, weight=500, attrs=rise(4)))
-W("hoist", o, "함수 선언으로 만든 add1은 정의가 아래에 있어도 1번 줄에서 불러져요. 브라우저가 실행 전에 선언을 먼저 훑어 두기 때문이에요. const에 담은 add2는 8번 줄에 와야 생겨서, 2번 줄에서 부르면 초기화 전에 쓸 수 없다는 ReferenceError가 나요. 오류가 나면 그 아래 줄은 실행되지 않아요. 헷갈리지 않으려면 함수는 부르는 줄보다 위에 만들어 두는 습관을 들여요. 수업에서는 이름 있는 큰 함수는 선언으로, 짧은 계산이나 다른 함수에 넘길 함수는 화살표로 써요." + REAL)
+W("hoist", o, "함수 선언으로 만든 add1은 정의가 아래에 있어도 1번 줄에서 불러져요. 자바스크립트가 실행 전에 선언을 먼저 훑어 두기 때문이에요. const에 담은 add2는 8번 줄에 와야 생겨서, 2번 줄에서 부르면 초기화 전에 쓸 수 없다는 ReferenceError가 나요. 오류가 나면 그 아래 줄은 실행되지 않아요. 헷갈리지 않으려면 함수는 부르는 줄보다 위에 만들어 두는 습관을 들여요. 수업에서는 이름 있는 큰 함수는 선언으로, 짧은 계산이나 다른 함수에 넘길 함수는 화살표로 써요." + REAL + ERRCUT)
 
 # =====================================================================================
 # py compare
@@ -848,36 +881,36 @@ W("pycomp", o, "파이썬과 나란히 놓으면 같은 자리에 같은 일을 
 # scope: local
 o = [sec("local")] + head("변수가 보이는 범위", "함수 안에서 만든 변수는 함수 밖에서 안 보여요")
 L = sample("local")
-ed = Ed(96, 200, 1000, L, fs=32, tid="ed-loc")
+ed = Ed(96, 200, 1000, L, fs=28, tid="ed-loc")
 o.append(ed.html())
 o.append(rect(ed.left + ed.gut - 14, ed.ly(0) - 4, 640, ed.ly(4) - ed.ly(0) + 8, "transparent", border=(4, PUR), r=12, attrs=fade(1)))
 o.append(tag(ed.left + 64, ed.cy(4), "message는 이 상자 안에서만", PUR, order=1, size=26, lead="↑ "))
 o.append(hl(ed, 6, "err", order=3))
-con = Con(96, under(ed), 1000, None, CON["local"], fs=28, tid="con-loc")
+con = Con(96, under(ed), 1000, None, CON["local"], fs=24, tid="con-loc")
 o.append(con.html([2, 3]))
 pyh, _, _ = pypanel(1150, 200, 674, ["def make_receipt():", '    message = "감사합니다"', "", "make_receipt()", "print(message)"],
                      ["NameError: name 'message'", "is not defined"], fs=24, title="파이썬 20도 같아요", outc=[RED, RED], attrs=rise(4))
 o.append(pyh)
-o.append(caption("함수 안 변수는 부를 때마다 새로 생기고, 함수가 끝나면 사라져요.", order=5, top=970))
-W("local", o, "makeReceipt 안에서 만든 message는 함수 안에서만 쓰는 지역 변수예요. 함수 안에서는 잘 찍히지만, 함수 밖 7번 줄에서 찍으면 message가 정의되지 않았다는 ReferenceError가 나요. 함수를 부를 때마다 새로 생기고 함수가 끝나면 사라지기 때문이에요. 파이썬 20의 NameError와 같은 상황이에요. 함수 밖에서 그 값이 필요하면 return으로 돌려줘요." + REAL + PYREAL)
+o.append(caption("함수 안 변수는 부를 때마다 새로 생기고, 함수가 끝나면 사라져요.", order=5, top=985))
+W("local", o, "makeReceipt 안에서 만든 message는 함수 안에서만 쓰는 지역 변수예요. 함수 안에서는 잘 찍히지만, 함수 밖 7번 줄에서 찍으면 message가 정의되지 않았다는 ReferenceError가 나요. 함수를 부를 때마다 새로 생기고 함수가 끝나면 사라지기 때문이에요. 파이썬 20의 NameError와 같은 상황이에요. 함수 밖에서 그 값이 필요하면 return으로 돌려줘요." + REAL + PYREAL + ERRCUT)
 
 # =====================================================================================
 # scope: block
 o = [sec("block")] + head("변수가 보이는 범위", "let과 const는 중괄호 { } 블록 안에서만 살아 있어요")
 L = sample("block")
-ed = Ed(96, 200, 960, L, fs=30, tid="ed-blk")
+ed = Ed(96, 200, 960, L, fs=26, tid="ed-blk")
 o.append(ed.html())
 o.append(rect(ed.left + ed.gut - 14, ed.ly(2) - 4, 680, ed.ly(5) - ed.ly(2) + 8, "transparent", border=(4, PUR), r=12, attrs=fade(1)))
-o.append(tag(ed.left + 64, ed.cy(5), "i는 이 상자 안에서만", PUR, order=1, size=26, lead="↑ "))
+o.append(tag(ed.left + 64, ed.cy(5), "i는 이 상자 안에서만", PUR, order=1, size=22, lead="↑ "))
 o.append(hl(ed, 0, "run", order=2, word="블록 밖"))
 o.append(hl(ed, 7, "err", order=3))
-con = Con(96, under(ed), 960, None, CON["block"], fs=28, tid="con-blk")
+con = Con(96, under(ed), 960, None, CON["block"], fs=22, tid="con-blk")
 o.append(con.html([2, 3]))
 o.append(shake(4, "con-blk-r1"))
 pyh, _, _ = pypanel(1110, 200, 714, ["total = 0", "for i in range(1, 4):", "    total = total + i", "print(total)", "print(i)"], ["6", "3"], fs=24, title="파이썬은 반복이 끝나도 i가 남아요", attrs=rise(5))
 o.append(pyh)
-o.append(caption("if와 for의 { } 안에서 let으로 만든 변수도 함수 안 변수처럼 밖에서 안 보여요.", order=6, top=970))
-W("block", o, "68에서 for 머리의 let i를 반복 안에서만 쓰는 이름이라고 했어요. 오늘 그 뜻을 확인해요. let과 const는 자기가 들어 있는 중괄호 블록 안에서만 살아 있어요. 반복 안에서 쌓은 total은 반복 앞에 만들었으니 밖에서도 6이 찍혀요. i는 for 블록 안에서 만들었으니 밖에서 찍으면 ReferenceError가 나요. if의 중괄호도 똑같아요. 파이썬은 for가 끝나도 i가 남아서 3이 찍혀요. 여기는 두 언어가 달라요." + REAL + PYREAL)
+o.append(caption("if와 for의 { } 안에서 let으로 만든 변수도 함수 안 변수처럼 밖에서 안 보여요.", order=6, top=985))
+W("block", o, "68에서 for 머리의 let i를 반복 안에서만 쓰는 이름이라고 했어요. 오늘 그 뜻을 확인해요. let과 const는 자기가 들어 있는 중괄호 블록 안에서만 살아 있어요. 반복 안에서 쌓은 total은 반복 앞에 만들었으니 밖에서도 6이 찍혀요. i는 for 블록 안에서 만들었으니 밖에서 찍으면 ReferenceError가 나요. if의 중괄호도 똑같아요. 파이썬은 for가 끝나도 i가 남아서 3이 찍혀요. 여기는 두 언어가 달라요." + REAL + PYREAL + ERRCUT)
 
 # =====================================================================================
 # scope: outer
@@ -909,7 +942,7 @@ o = [sec("value")] + head("함수를 값으로", "괄호를 빼면 함수를 부
 L = sample("value")
 ed = Ed(96, 200, 900, L, fs=32, tid="ed-val")
 o.append(ed.html())
-con = Con(1040, 200, 784, 470, CON["value"], fs=28, tid="con-val")
+con = Con(1040, 200, 784, None, CON["value"], fs=28, tid="con-val")
 o.append(con.html([1, 2, 3, 4]))
 o.append(link(1, ed.left + ed.w - 300, ed.cy(4), con.left + 6, con.rcy(0), color=GR))
 o.append(link(2, ed.left + ed.w - 380, ed.cy(5), con.left + 6, con.rcy(1), color=OR))
@@ -918,8 +951,8 @@ o.append(link(4, ed.left + ed.w - 380, ed.cy(9), con.left + 6, con.rcy(3), color
 o.append(rect(1040, 700, 784, 200, CARD, border=(2, LINE), r=18, attrs=rise(5)))
 o.append(label(1080, 726, '<span style="font-family:JetBrains Mono, monospace">hello()</span>  부른 결과', GR, size=28, attrs=rise(5)))
 o.append(label(1080, 786, '<span style="font-family:JetBrains Mono, monospace">hello</span>  함수 그 자체', OR, size=28, attrs=rise(5)))
-o.append(label(1080, 846, "콘솔은 함수를 ƒ 로 보여 줘요.", SUB, size=24, attrs=rise(5), weight=500))
-W("value", o, "괄호를 붙인 hello()는 함수를 불러서 받은 값이에요. 괄호를 뺀 hello는 함수 그 자체예요. console.log(hello)는 함수 코드를 찍고, 콘솔은 앞에 ƒ를 붙여 함수라고 보여 줘요. typeof로 물으면 function이에요. 숫자, 문자열처럼 함수도 값이라서 다른 변수 greet에 담을 수 있고, greet()로 불러도 같은 결과가 나와요. 함수 표현식이 const에 함수를 담은 것도 같은 원리예요." + REAL)
+o.append(label(1080, 846, "Node는 함수를 [Function: 이름]으로 보여 줘요.", SUB, size=24, attrs=rise(5), weight=500))
+W("value", o, "괄호를 붙인 hello()는 함수를 불러서 받은 값이에요. 괄호를 뺀 hello는 함수 그 자체예요. console.log(hello)를 하면 Node는 [Function: hello]라고 찍어서 함수라고 알려 줘요. typeof로 물으면 function이에요. 숫자, 문자열처럼 함수도 값이라서 다른 변수 greet에 담을 수 있고, greet()로 불러도 같은 결과가 나와요. 함수 표현식이 const에 함수를 담은 것도 같은 원리예요." + REAL)
 
 # =====================================================================================
 # pass
@@ -977,7 +1010,7 @@ o.append(box(1, x, y, w, h, color=OR, width=4))
 o.append(tag(x + w + 40, y + h / 2, "2000밀리초 = 2초", OR, order=1, size=26))
 con = Con(96, under(ed), 980, None, CON["timeout"], fs=30, tid="con-to")
 o.append(con.html([2, 3, 5]))
-o.append(tag(con.left + con.w - 340, con.rcy(2), "2초 뒤", OR, order=5, size=26, lead=""))
+o.append(tag(con.left + con.w - 340, con.rcy(2), "2초 뒤", "#F2C94C", order=5, size=26, lead=""))
 # timeline
 TX0, TX1, TY = 1160, 1780, 470
 o.append(label(1130, 200, "시간 순서", INK, size=30))
@@ -994,14 +1027,14 @@ o.append(label(TX1 - 200, 400, "라떼 나왔어요", OR, size=26, attrs=rise(5)
 o.append(rect(1130, 600, 694, 300, CARD, border=(2, LINE), r=18, attrs=rise(6)))
 o.append(label(1170, 630, "setTimeout(함수, 밀리초)", OR, size=30, mono=True, attrs=rise(6)))
 o.append(label(1170, 700, "기다리는 동안 멈추지 않고 아래 줄로 가요. 시간이 되면 넘겨 둔 함수를 불러요.", INK, size=28, w=620, weight=500, attrs=rise(6)))
-W("timeout", o, "setTimeout은 브라우저에 들어 있는 함수예요. 첫 번째 칸에 할 일 함수, 두 번째 칸에 기다릴 시간을 밀리초로 넣어요. 1000밀리초가 1초라서 2000은 2초예요. 중요한 점은 기다리는 동안 멈추지 않는다는 거예요. 1번 줄을 찍고, setTimeout에 함수를 맡기고, 바로 7번 줄을 찍어요. 2초가 지나면 그때 맡겨 둔 함수가 불려서 라떼 나왔어요가 맨 마지막에 찍혀요. 카페 진동벨과 같아요." + REAL)
+W("timeout", o, "setTimeout은 Node.js와 브라우저에 모두 들어 있는 함수예요. 첫 번째 칸에 할 일 함수, 두 번째 칸에 기다릴 시간을 밀리초로 넣어요. 1000밀리초가 1초라서 2000은 2초예요. 중요한 점은 기다리는 동안 멈추지 않는다는 거예요. 1번 줄을 찍고, setTimeout에 함수를 맡기고, 바로 7번 줄을 찍어요. 2초가 지나면 그때 맡겨 둔 함수가 불려서 라떼 나왔어요가 맨 마지막에 찍혀요. 카페 진동벨과 같아요." + REAL)
 
 # =====================================================================================
 # errors
-def errslide(sid, title, sname, notes, fix_lines=None, marks=None, side=None, con_fs=28):
+def errslide(sid, title, sname, notes, fix_lines=None, marks=None, side=None, con_fs=28, ed_fs=32):
     o = [sec(sid)] + head("오류와 함정", title)
     L = sample(sname)
-    ed = Ed(96, 200, 1000, L, fs=32, tid=f"ed-{sid}")
+    ed = Ed(96, 200, 1000, L, fs=ed_fs, tid=f"ed-{sid}")
     o.append(ed.html())
     con = Con(96, ed.top + ed.h + 40, 1000, None, CON[sname], fs=con_fs, tid=f"con-{sid}")
     o.append(con.html([1] * len(CON[sname])))
@@ -1016,32 +1049,33 @@ def errslide(sid, title, sname, notes, fix_lines=None, marks=None, side=None, co
     W(sid, o, notes)
 
 
-errslide("e-parens", "괄호를 빼면 결과 대신 함수 코드가 찍혀요", "e-parens",
-         "오늘의 메뉴를 찍으려다 괄호를 빼먹었어요. todayMenu는 함수 그 자체라서 콘솔에 함수 코드가 찍혀요. 오류 메시지가 없어서 놓치기 쉬워요. 출력에 ƒ와 함수 코드가 보이면 부르는 괄호가 빠졌는지 봐요. 6번 줄처럼 todayMenu()로 불러야 딸기라떼가 나와요." + REAL,
+errslide("e-parens", "괄호를 빼면 값 대신 [Function: 이름]이 찍혀요", "e-parens",
+         "오늘의 메뉴를 찍으려다 괄호를 빼먹었어요. todayMenu는 함수 그 자체라서 Node는 [Function: todayMenu]라고 찍어요. 함수라는 뜻이에요. 오류 메시지가 없어서 놓치기 쉬워요. 출력에 [Function:이 보이면 부르는 괄호가 빠졌는지 봐요. 6번 줄처럼 todayMenu()로 불러야 딸기라떼가 나와요." + REAL,
          marks=lambda ed, con: [underline(2, ed.cx(4, 'console.log("오늘의 메뉴:", '), ed.cx(4, 'console.log("오늘의 메뉴:", ') + tw("todayMenu", ed.fs), ed.ly(4) + ed.fs * 1.35, color=RED),
-                                box(2, con.left + 20 + tw("오늘의 메뉴: ", 28), con.ry(0) + 8, tw("ƒ todayMenu() {", 28) + 10, 42, color=RED, width=4),
-                                tag(con.left + con.w + 30, con.rcy(0), "ƒ가 보이면 괄호 확인", RED, order=2, size=28),
+                                box(2, con.left + 14 + tw("오늘의 메뉴: ", 28), con.ry(0) + 2, tw("[Function: todayMenu]", 28) + 20, con.rowh[0] - 4, color="#F14C4C", width=4),
+                                tag(con.left + con.w + 30, con.rcy(0), "[Function:이 보이면 괄호 확인", RED, order=2, size=28),
                                 tag(con.left + con.w + 30, con.rcy(1), "불러야 값이 나와요", GR, order=3, size=28)])
 
 errslide("e-braces", "화살표 함수에 { }를 쓰고 return을 빼면 undefined예요", "e-braces",
          "double1과 double2는 같아 보이지만 결과가 달라요. 중괄호가 없는 double1은 화살표 뒤 식의 값을 돌려줘서 20이에요. double2는 중괄호를 썼으니 본문이에요. 본문에서 n * 2를 계산만 하고 return이 없어서 undefined가 돌아와요. 중괄호를 쓰면 return을 꼭 적고, 한 줄이면 중괄호를 빼요." + REAL,
          fix_lines=["const double2 = (n) => {", "  return n * 2;", "};", "", "// 또는 한 줄로", "const double2 = (n) => n * 2;"],
-         marks=lambda ed, con: [hl(ed, 2, "err", order=1, word="계산만 해요"), box(2, con.left + 14, con.ry(1) + 10, tw("undefined", 28) + 20, con.rowh[1] - 20, color=RED, width=4)],
+         marks=lambda ed, con: [hl(ed, 2, "err", order=1, word="계산만 해요"), box(2, con.left + 14, con.ry(1) + 2, tw("undefined", 28) + 20, con.rowh[1] - 4, color="#F14C4C", width=4)],
          side=lambda fx: [tint(4, *fx.span(1, "  ", "return"), GR, 0.45)])
 
 errslide("e-nan", "인자를 빼먹으면 계산 결과가 NaN이 돼요", "e-nan",
          "total에 가격만 넣고 잔 수를 빼먹었어요. qty가 undefined라서 4500 곱하기 undefined가 되고, 숫자가 아니라는 뜻의 NaN이 나와요. Not a Number의 줄임말이에요. 오류 메시지 없이 계산만 틀려요. 자주 빼먹는 인자는 기본값을 줘서 막아요." + REAL,
          fix_lines=["function total(price, qty = 1) {", "  return price * qty;", "}", "", "console.log(total(4500));", "// 4500"],
-         marks=lambda ed, con: [box(1, con.left + 14, con.ry(0) + 10, tw("NaN", 28) + 20, con.rowh[0] - 20, color=RED, width=4),
-                                tag(con.left + 130, con.rcy(0), "Not a Number: 4500 * undefined", RED, order=2, size=26)],
+         marks=lambda ed, con: [box(1, con.left + 14, con.ry(0) + 2, tw("NaN", 28) + 20, con.rowh[0] - 4, color="#F14C4C", width=4),
+                                tag(con.left + 130, con.rcy(0), "Not a Number: 4500 * undefined", "#F2C94C", order=2, size=26)],
          side=lambda fx: [tint(4, *fx.span(0, "function total(price, ", "qty = 1"), GR, 0.45)])
 
-errslide("e-timeout", "setTimeout에 괄호를 붙여 넘기면 기다리지 않아요", "e-timeout",
-         "2초 뒤에 찍으려고 했는데 라떼 나왔어요가 바로 먼저 찍혔어요. sayDone()처럼 괄호를 붙이면 그 자리에서 함수를 불러 버려요. setTimeout에는 돌려받은 undefined가 넘어가서 2초 뒤에 할 일이 없어요. 오류 메시지도 없어요. 함수를 넘길 때는 괄호 없이 이름만 써요." + REAL,
+errslide("e-timeout", "setTimeout에 괄호를 붙이면 바로 불리고 오류가 나요", "e-timeout",
+         "2초 뒤에 찍으려고 했는데 라떼 나왔어요가 바로 찍혔어요. sayDone()처럼 괄호를 붙이면 그 자리에서 함수를 불러 버려요. sayDone은 return이 없어서 undefined를 돌려주고, setTimeout에는 함수 대신 undefined가 넘어가요. 그래서 Node는 callback 칸에는 함수를 넣어야 하는데 undefined를 받았다는 TypeError를 내고 멈춰요. 다음 손님 받을게요는 찍히지 않아요. 함수를 넘길 때는 괄호 없이 이름만 써요." + REAL + ERRCUT,
          fix_lines=["setTimeout(sayDone, 2000);", "", "// 또는 화살표 함수로 감싸기", "setTimeout(() => sayDone(), 2000);"],
          marks=lambda ed, con: [box(1, *[v for v in ed.span(4, "setTimeout(", "sayDone()")[:2]], ed.span(4, "setTimeout(", "sayDone()")[2], ed.span(4, "setTimeout(", "sayDone()")[3], color=RED, width=4),
-                                tag(con.left + con.w + 30, con.rcy(0), "2초를 안 기다리고 바로", RED, order=2, size=26)],
-         side=lambda fx: [tint(4, *fx.span(0, "setTimeout(", "sayDone"), GR, 0.45)])
+                                tag(con.left + con.w + 30, con.rcy(0), "2초를 안 기다리고 바로", RED, order=2, size=26),
+                                tag(con.left + con.w + 30, con.rcy(1), "함수 대신 undefined를 받았어요", RED, order=3, size=26)],
+         side=lambda fx: [tint(4, *fx.span(0, "setTimeout(", "sayDone"), GR, 0.45)], con_fs=22, ed_fs=28)
 
 # names: two errors on one slide
 o = [sec("e-names")] + head("오류와 함정", "함수 이름은 대소문자까지 같아야 하고, 변수와 겹치면 안 돼요")
@@ -1060,7 +1094,7 @@ o.append(box(1, x, y, w, h, color=RED, width=4))
 ed1 = Ed(990, 250, 834, sample("e-redeclare"), fs=28)
 x, y, w, h = ed1.span(4, "let ", "price")
 o.append(box(3, x, y, w, h, color=RED, width=4))
-W("e-names", o, "왼쪽은 total로 만들고 Total로 불렀어요. 자바스크립트는 대문자와 소문자를 다른 글자로 봐서 Total이 정의되지 않았다는 ReferenceError가 나요. 오른쪽은 함수 이름 price와 결과를 담을 변수 이름 price가 겹쳤어요. 같은 이름을 두 번 만들 수 없어서 SyntaxError가 나요. 이 오류는 파일 전체가 실행되지 않아서 위쪽 줄도 안 찍혀요. 결과 변수는 menuPrice처럼 다른 이름을 붙여요." + REAL)
+W("e-names", o, "왼쪽은 total로 만들고 Total로 불렀어요. 자바스크립트는 대문자와 소문자를 다른 글자로 봐서 Total이 정의되지 않았다는 ReferenceError가 나요. 오른쪽은 함수 이름 price와 결과를 담을 변수 이름 price가 겹쳤어요. 같은 이름을 두 번 만들 수 없어서 SyntaxError가 나요. 이 오류는 실행하기 전에 잡혀서 파일 전체가 실행되지 않아요. 경로 끝의 :5가 오류가 난 줄 번호예요. 결과 변수는 menuPrice처럼 다른 이름을 붙여요." + REAL + ERRCUT)
 
 # =====================================================================================
 # x-order
@@ -1071,7 +1105,7 @@ o.append(ed.html())
 x, y, w, h = ed.span(0, "function orderPrice(menu, ", 'qty = 1, size = "M"')
 o.append(tint(None, x, y, w, h, GR, 0.35))
 o.append(hl(ed, 10, "run", order=None, word="결과를 돌려줘요"))
-con = Con(1300, 190, 524, 390, CON["x-order"], fs=32, tid="con-xo")
+con = Con(1300, 190, 524, None, CON["x-order"], fs=32, tid="con-xo")
 o.append(con.html([1, 2, 3, 4]))
 for k in range(4):
     o.append(lsp(1 + k, ed, 13 + k, bar=OR))
@@ -1094,8 +1128,8 @@ o.append(f'<div data-build-in="fade order 1" style="position:absolute;left:{x:.0
 o.append(tag(ed.left + 640, ed.cy(5), "넘겨받은 할인 함수를 불러요", "#F2B45A", order=1, size=24))
 con = Con(96, under(ed, 20), 1160, None, CON["x-discount"], fs=26, tid="con-xd")
 o.append(con.html([2, 3, 4]))
-for k, (c, t) in enumerate([(GRAY, "할인 없음 (기본값)"), (BL, "회원 10%"), (MAG, "쿠폰 2000원")]):
-    o.append(tag(con.left + con.w - 20 - sw(t, 24) - 180, con.rcy(k), e(t), c, order=2 + k, size=24, lead=""))
+for k, (c, t) in enumerate([("#B0B6C0", "할인 없음 (기본값)"), ("#6EA8FF", "회원 10%"), ("#E879B4", "쿠폰 2000원")]):
+    o.append(tag(con.left + con.w - 20 - sw(t, 24) - 40, con.rcy(k), e(t), c, order=2 + k, size=24, lead=""))
 o.append(rect(1300, 420, 524, 480, CARD, border=(2, LINE), r=18, attrs=rise(5)))
 o.append(label(1340, 450, "새 할인이 생기면", INK, size=28, attrs=rise(5)))
 o.append(label(1340, 510, "checkout은 그대로 두고<br>할인 함수만 하나 더 만들어요.", SUB, size=26, w=460, weight=500, attrs=rise(5)))
@@ -1133,21 +1167,21 @@ W("x-bell", o, "callBell은 진동벨 번호와 기다릴 초를 받아서 setTi
 
 # =====================================================================================
 # trouble
-o = [sec("trouble")] + head("막힐 때", "콘솔에 이런 게 보이면 여기부터 봐요")
-TR = [("ƒ 함수 코드가 찍혀요", "부를 때 () 를 빼먹었어요", "이름 뒤에 () 붙이기"),
+o = [sec("trouble")] + head("막힐 때", "터미널에 이런 게 보이면 여기부터 봐요")
+TR = [("[Function: 이름]", "부를 때 () 를 빼먹었어요", "이름 뒤에 () 붙이기"),
       ("undefined, NaN", "인자를 빼먹었거나 return이 없어요", "인자 개수 세기, 기본값, return 확인"),
       ("x is not defined", "함수나 블록 밖에서 썼거나 오타예요", "만든 블록 안에서 쓰기, 대소문자 맞추기"),
       ("Cannot access 'x' before initialization", "const 함수를 만들기 전에 불렀어요", "부르는 줄보다 위로 옮기기"),
       ("Identifier 'x' has already been declared", "같은 이름을 두 번 만들었어요", "결과 변수에 다른 이름 붙이기"),
-      ("setTimeout이 기다리지 않아요", "함수에 () 를 붙여 넘겼어요", "이름만 넘기거나 () => 로 감싸기")]
-for k, row in enumerate([("콘솔에 보이는 것", "원인", "고치기")] + TR):
+      ("must be of type function", "setTimeout에 () 를 붙여 넘겼어요", "이름만 넘기거나 () => 로 감싸기")]
+for k, row in enumerate([("터미널에 보이는 것", "원인", "고치기")] + TR):
     y = 200 + k * 100
     hdr = k == 0
     o.append(f'<div{"" if hdr else STAGGER(1)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:100px;border-bottom:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:24px">'
              + p(f"width:660px;padding-left:16px;font-family:{SANS if hdr else MONO};font-size:{26 if hdr else 25}px;font-weight:700;color:{INK if hdr else RED};word-break:keep-all", e(row[0]))
              + p(f"width:520px;font-size:26px;font-weight:{700 if hdr else 500};color:{INK}", e(row[1]))
              + p(f"width:500px;font-size:26px;font-weight:{700 if hdr else 500};color:{INK if hdr else GR}", e(row[2])) + '</div>')
-W("trouble", o, "막히면 이 표를 봐요. 콘솔에 함수 코드가 찍히면 부르는 괄호가 빠진 거예요. undefined나 NaN이면 인자 개수와 return을 확인해요. is not defined는 블록 밖에서 썼거나 이름이 틀린 경우예요. before initialization은 const에 담은 함수를 만들기 전에 부른 거예요. already been declared는 같은 이름을 두 번 만든 거예요. setTimeout이 기다리지 않으면 넘길 때 괄호를 붙였는지 봐요.")
+W("trouble", o, "막히면 이 표를 봐요. 터미널에 [Function: 이름]이 찍히면 부르는 괄호가 빠진 거예요. undefined나 NaN이면 인자 개수와 return을 확인해요. is not defined는 블록 밖에서 썼거나 이름이 틀린 경우예요. before initialization은 const에 담은 함수를 만들기 전에 부른 거예요. already been declared는 같은 이름을 두 번 만든 거예요. must be of type function이 나오면 setTimeout에 함수를 넘길 때 괄호를 붙였는지 봐요. 오류 줄 위의 경로 끝 숫자가 오류가 난 줄 번호예요.")
 
 # =====================================================================================
 # recap
