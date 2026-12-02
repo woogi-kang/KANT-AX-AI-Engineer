@@ -184,6 +184,9 @@
     {"dir": "61-css-box-model", "title": "CSS 2: 박스 모델로 여백과 테두리 주기", "track": "웹",
      "goal": "모든 태그가 content, padding, border, margin 네 겹 상자라는 것을 이해하고 여백, 테두리, 가운데 놓기, box-sizing으로 프로필 페이지의 모양을 잡아요",
      "commands": "`padding: 24px;` `margin: 0 auto;` `border: 2px solid #c9ced8;` `border-radius: 12px;` `max-width: 720px;` `box-sizing: border-box;`", "slides": "css-box-model-slides.html"},
+    {"dir": "66-js-values", "title": "JS 1: 자바스크립트 시작과 값", "track": "웹",
+     "goal": "Node.js를 설치하고 node main.js로 값을 터미널에 찍어 보며 let과 const, 값의 종류와 typeof, 템플릿 문자열과 글자 메서드를 파이썬과 비교해 익혀요",
+     "commands": "`node -v` `node main.js` `console.log(값);` `const` `let` `typeof` `${변수}` `.length` `.includes()`", "slides": "js-values-slides.html"},
     {"dir": "70-js-arrays-objects", "title": "JS 5: 배열과 객체로 값 묶어 쓰기", "track": "웹",
      "goal": "메뉴 여러 개는 배열에, 메뉴 하나의 이름과 가격은 객체에 담고 map, filter와 객체 배열로 장바구니 영수증을 만들어요",
      "commands": "`menus[0]` `menus.length` `menus.push(\"녹차\")` `menus.includes(\"라떼\")` `prices.map((p) => p + 500)` `prices.filter((p) => p >= 5000)` `latte.price` `Object.entries(latte)` `console.table(cart)`", "slides": "js-arrays-objects-slides.html"}
