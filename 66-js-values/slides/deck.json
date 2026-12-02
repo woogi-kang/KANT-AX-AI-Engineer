@@ -1,0 +1,94 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-02T09:00:00Z"
+  },
+  "lists": "js",
+  "title": "자바스크립트 시작과 값 (JS 1)",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "big",
+    "where",
+    "install",
+    "setup",
+    "smallest",
+    "console",
+    "log",
+    "comments",
+    "semicolon",
+    "let",
+    "const",
+    "var",
+    "names",
+    "number",
+    "string",
+    "boolean",
+    "empty",
+    "typeof",
+    "template",
+    "length",
+    "index",
+    "upper",
+    "includes",
+    "split",
+    "compare",
+    "e-notdef",
+    "e-paren",
+    "e-template",
+    "e-module",
+    "trouble",
+    "x-receipt",
+    "x-memo",
+    "x-guest",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "실행해 보기",
+      "start": "install"
+    },
+    "p3": {
+      "description": "변수",
+      "start": "let"
+    },
+    "p4": {
+      "description": "값의 종류",
+      "start": "number"
+    },
+    "p5": {
+      "description": "문자열 다루기",
+      "start": "template"
+    },
+    "p6": {
+      "description": "오류와 실제 상황",
+      "start": "e-notdef"
+    },
+    "recap": {
+      "description": "정리",
+      "start": "recap"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

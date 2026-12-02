@@ -1,0 +1,335 @@
+
+$ prettier --version
+3.8.1
+
+$ prettier --check examples/js-basics/main.js
+Checking formatting...
+All matched files use Prettier code style!
+
+$ node --version
+v22.23.5
+
+$ (cd examples/js-basics && node main.js)
+[우리 카페] 주문 영수증
+아메리카노 L 한 잔, 4500원
+메모: 얼음 적게, 시럽 추가
+얼음 이야기가 있나요? true
+메뉴 이름 글자 수: 5
+전화번호: null 포인트: undefined
+string number object undefined
+
+$ cat tools/samples/messy.js
+const menu = '라떼'
+console.log(menu)
+
+$ prettier tools/samples/messy.js
+const menu = "라떼";
+console.log(menu);
+
+$ cat tools/steps/string/main.js
+const a = "라떼";
+const b = '라떼';
+const c = `라떼`;
+console.log(a, b, c);
+console.log(typeof a);
+
+$ prettier tools/steps/string/main.js
+const a = "라떼";
+const b = "라떼";
+const c = `라떼`;
+console.log(a, b, c);
+console.log(typeof a);
+
+$ python3 --version
+Python 3.13.18
+
+$ python3 tools/samples/compare.py
+메뉴: 라떼
+메뉴는 라떼 L예요
+2 라 떼
+L True
+['아메리카노', 'L', '2']
+<class 'int'> <class 'float'> <class 'str'> <class 'bool'> <class 'NoneType'>
+
+$ python3 tools/node_demo.py
+v22.23.5
+
+### boolean
+$ node main.js
+true false
+boolean
+
+### comments
+$ node main.js
+주문 시작
+주문 끝
+
+### const-err
+$ node main.js
+우리 카페
+/Users/haneul/js-basics/main.js:4
+shop = "남의 카페";
+     ^
+
+TypeError: Assignment to constant variable.
+    at Object.<anonymous> (/Users/haneul/js-basics/main.js:4:6)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+
+### empty
+$ node main.js
+undefined
+null
+
+### hello
+$ node main.js
+안녕하세요, 자바스크립트예요
+
+### includes
+$ node main.js
+true
+false
+
+### index
+$ node main.js
+아
+노
+undefined
+노
+
+### length
+$ node main.js
+5
+2
+
+### length-err
+$ node main.js
+/Users/haneul/js-basics/main.js:2
+console.log(menu.length());
+                 ^
+
+TypeError: menu.length is not a function
+    at Object.<anonymous> (/Users/haneul/js-basics/main.js:2:18)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+
+### let
+$ node main.js
+4500
+5000
+
+### let-twice
+$ node main.js
+/Users/haneul/js-basics/main.js:2
+let price = 5000;
+    ^
+
+SyntaxError: Identifier 'price' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1713:18)
+    at Module._compile (node:internal/modules/cjs/loader:1755:20)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+
+### log-multi
+$ node main.js
+메뉴: 아메리카노
+아메리카노 4500 true
+
+### method-noparen
+$ node main.js
+[Function: toUpperCase]
+
+### notdef
+$ node main.js
+/Users/haneul/js-basics/main.js:2
+console.log(prise);
+            ^
+
+ReferenceError: prise is not defined
+    at Object.<anonymous> (/Users/haneul/js-basics/main.js:2:13)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+
+### number
+$ node main.js
+4500 4.5
+number number
+
+### plus
+$ node main.js
+메뉴는 라떼 L예요
+
+### split
+$ node main.js
+[ '아메리카노', 'L', '2' ]
+
+### string
+$ node main.js
+라떼 라떼 라떼
+string
+
+### template
+$ node main.js
+메뉴는 라떼 L예요
+
+### template-err
+$ node main.js
+메뉴는 ${menu}예요
+메뉴는 라떼예요
+
+### true-err
+$ node main.js
+/Users/haneul/js-basics/main.js:1
+const isHot = True;
+              ^
+
+ReferenceError: True is not defined
+    at Object.<anonymous> (/Users/haneul/js-basics/main.js:1:15)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+
+### typeof
+$ node main.js
+number
+string
+boolean
+undefined
+object
+
+### upper
+$ node main.js
+L
+latte
+l
+
+### upper-err
+$ node main.js
+/Users/haneul/js-basics/main.js:2
+console.log(size.toUppercase());
+                 ^
+
+TypeError: size.toUppercase is not a function
+    at Object.<anonymous> (/Users/haneul/js-basics/main.js:2:18)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.23.5
+
+### x-guest
+$ node main.js
+김하늘 null undefined
+string object undefined
+
+### x-memo
+$ node main.js
+메모 글자 수: 12
+얼음 이야기가 있나요? true
+우유 이야기가 있나요? false
+AME-L
+[ 'AME', 'L' ]
+
+### x-receipt
+$ node main.js
+[우리 카페] 주문 영수증
+아메리카노 L 한 잔
+가격: 4500원
+
+$ node -v
+v22.23.5
+
+$ pwd
+/Users/haneul/js-basics
+
+$ ls
+main.js
+
+$ node mian.js
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module '/Users/haneul/js-basics/mian.js'
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.23.5
+
+### Node REPL
+Welcome to Node.js v22.23.5.
+Type ".help" for more information.
+> "안녕"
+'안녕'
+> 4500
+4500
+> console.log("안녕")
+안녕
+undefined
+> let menu = "라떼"
+undefined
+> menu
+'라떼'
+> typeof menu
+'string'
+> typeof 4500
+'number'
+> typeof true
+'boolean'
+> typeof undefined
+'undefined'
+> typeof null
+'object'
+> True
+Uncaught ReferenceError: True is not defined
+> "아메리카노"[0]
+'아'
+
+$ node tools/demo.js tools/out
+Chromium 158.0.8127.36
+버튼 세 번: JS 없음 0, JS 있음 3
