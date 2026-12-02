@@ -1,29 +1,30 @@
 """Generates every slide of the JS 1 deck (66: starting JavaScript, values and variables) and slides/deck.json.
 
 Story: after HTML (54-59) and CSS (60-61) the 우리 카페 page has a button that does nothing when pressed. JavaScript is
-the third file (main.js) that makes a page move. Part 1: why (the button, the big picture of three files, where Python
-and JavaScript run). Part 2: running it (~/js-basics with index.html and main.js, the script tag, the F12 Console,
+what makes it move, and it runs in two places: the browser (70) and Node.js on your own computer (from today). Part 1:
+why (the button, the big picture of main.js in a browser and in Node.js, uv run beside node). Part 2: running it
+(installing Node.js and node -v, ~/js-basics with main.js only, the VS Code terminal, node main.js, the Node REPL,
 console.log, comments, semicolons and what Prettier does). Part 3: variables (let, const, var only to read, names).
 Part 4: kinds of values (number, string, boolean, undefined and null, typeof). Part 5: strings (template literals beside
 Python f-strings, length, s[0] and at(-1), toUpperCase, includes, split) and the whole Python comparison. Part 6: four
 mistakes with their real messages, a trouble table, then three real situations at 우리 카페. Recap and cheat sheet.
 
-Every Console line in the deck is real: tools/demo.js runs each tools/steps/*/main.js in Chromium through the DevTools
-protocol and saves what the Console shows (values with their types, uncaught errors with file and line, failed loads)
-to tools/out/demo.json; the lines typed into the Console are evaluated in REPL mode the way DevTools does. The Console
-window itself is drawn (a real DevTools window cannot be captured here). The Prettier and Python output comes from
-tools/demo.sh.
+Every terminal line in the deck is real: tools/node_demo.py copies each tools/steps/*/main.js into
+/Users/haneul/js-basics and runs node main.js (Node.js 22) in a pseudo terminal, so the colours are the ones the VS Code
+terminal shows; the REPL lines run in node's own REPL with colours on. Output is in tools/out/node.json. The two browser
+pages on the "why" slide are real Chromium shots from tools/demo.js. The Prettier and Python output comes from
+tools/demo.sh. The VS Code terminal panel is drawn from those lines.
 
 Layout rules (Stageshow skill, github.com/benjitaylor/skills: SKILL.md, craft.md, framing.md, annotations.md,
 motion.md, teaching.md, verify.md, review.md read for this deck):
-1. one focal object per slide: the editor, the Console or one diagram; the rest small and quiet (framing.md 1)
+1. one focal object per slide: the editor, the terminal or one diagram; the rest small and quiet (framing.md 1)
 2. terms are labelled on the code with leader tags, not in cards (annotations.md: a leader explains one value)
 3. say it once: the speaker notes carry the explanation, the slide keeps one caption at most (craft.md, Restraint)
-4. real strings only where the eye lands; the Console holds only the lines the step prints (craft.md, Restraint)
+4. real strings only where the eye lands; the terminal holds only the lines the step prints (craft.md, Restraint)
 5. values move instead of swapping: the let box changes its value in place, + morphs into a template literal
 6. a comparison changes one thing (teaching.md): the same line in Python and in JavaScript, side by side
 7. one colour per meaning on every slide: Python blue-grey, JavaScript mustard, error red, the value box green
-8. real chrome only where it helps: VS Code dark editor (54's look), the light DevTools Console, a browser bar
+8. real chrome only where it helps: VS Code dark editor (54's look), the VS Code terminal panel, a browser bar
 Highlights come from tools/HIGHLIGHT.md, as many kinds as fit. No typing effect.
 Usage: bash tools/demo.sh > tools/demo.log 2>&1 && python3 tools/gen.py slides
 """
@@ -38,6 +39,7 @@ os.makedirs(OUT, exist_ok=True)
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHOTS = os.path.join(HERE, "out")
 D = json.load(open(os.path.join(SHOTS, "demo.json")))
+N = json.load(open(os.path.join(SHOTS, "node.json")))
 DEMOLOG = open(os.path.join(HERE, "demo.log")).read()
 SANS = "'Noto Sans KR', Arial, sans-serif"
 MONO = "'JetBrains Mono', 'Noto Sans KR', monospace"
@@ -48,7 +50,7 @@ JSC = "#A67C00"           # JavaScript chapters' eyebrow and JS colour (agreed w
 PYC = SLATE               # Python side of every comparison
 JSBG, PYBG = "#F6EED8", "#E6EBF1"
 K1, K2, K3, K4, K5, K6 = JSC, BL, TEAL, MAG, PUR, RED
-REAL = " 콘솔 줄은 Chromium에서 main.js를 실제로 실행해서 받은 값이고, Console 창은 그림으로 그렸어요."
+REAL = " 터미널 출력은 Node.js 22로 main.js를 실제로 실행한 결과예요. 파일 경로는 컴퓨터마다 달라요."
 REALB = " 브라우저 화면은 실제 Chromium으로 연 캡처예요. 리눅스에서 찍어서 맑은 고딕 대신 나눔고딕으로 보여요."
 
 
@@ -336,126 +338,124 @@ class Ed:
 
 
 def code_of(step):
-    return D["steps"][step]["code"].rstrip("\n").split("\n")
+    return N["steps"][step]["code"].rstrip("\n").split("\n")
 
 
-# ---------- the drawn DevTools Console (light theme) ----------
-CV = {"str": "#1D2330", "num": "#1A1AA6", "undef": "#80868B", "fn": "#1D2330", "arr": "#1D2330", "other": "#1D2330", "rstr": "#C41A16"}
-CON_TAB = 52
+# ---------- the VS Code terminal panel with real Node.js output ----------
+TC = {"": "#CCCCCC", "yellow": "#E5E510", "grey": "#8A8F98", "green": "#23D18B", "cyan": "#29B8DB", "red": "#F14C4C", "magenta": "#D670D6", "bold": "#FFFFFF"}
+CON_TAB = 48
 
 
-def rows_of(step):
-    """Console rows a step printed, as demo.json recorded them."""
-    out = []
-    for r in D["steps"][step]["rows"]:
-        if r["kind"] == "log":
-            out.append({"k": "log", "parts": r["parts"], "src": r["src"]})
-        else:
-            out.append({"k": "err", "text": r["text"], "src": r["src"]})
+def rows_of(step, elide=True, cmd=True):
+    """Terminal rows of `node main.js` for a step. elide folds Node's 'at ...' stack lines into one marked row."""
+    lines = N["steps"][step]["lines"]
+    return lines_rows(lines, elide, "node main.js" if cmd else None)
+
+
+def lines_rows(lines, elide=True, cmd=None):
+    out = [{"k": "cmd", "text": cmd}] if cmd else []
+    i = 0
+    while i < len(lines):
+        t = "".join(s["s"] for s in lines[i])
+        if elide and t.startswith("    at "):
+            j = i
+            while j < len(lines) and "".join(s["s"] for s in lines[j]).startswith("    at "):
+                j += 1
+            out.append({"k": "gap", "text": f"⋯ at 줄 {j - i}개 생략 (Node 안쪽 위치)"})
+            i = j
+            continue
+        out.append({"k": "line", "parts": lines[i]})
+        i += 1
     return out
 
 
 def R(expr):
-    """A line typed into the Console and what came back: rows for Con."""
-    x = next(r for r in D["repl"] if r["expr"] == expr)
-    out = [{"k": "in", "text": expr}]
-    for l in x["logs"]:
-        out.append({"k": "log", "parts": l, "src": "VM:1"})
-    if "error" in x:
-        out.append({"k": "err", "text": x["error"], "src": "VM:1"})
-    else:
-        res = dict(x["result"])
-        if res["t"] == "str":
-            res["t"] = "rstr"
-        out.append({"k": "out", "parts": [res]})
-    return out
+    """A line typed into the Node REPL and what came back."""
+    x = next(r for r in N["repl"] if r["expr"] == expr)
+    return [{"k": "in", "text": expr}] + [{"k": "line", "parts": l} for l in x["lines"]]
 
 
 def rres(expr):
-    x = next(r for r in D["repl"] if r["expr"] == expr)
-    return x.get("result", {}).get("s") or x.get("error")
+    x = next(r for r in N["repl"] if r["expr"] == expr)
+    return " ".join("".join(s["s"] for s in l) for l in x["lines"])
+
+
+def rtext(r):
+    if r["k"] == "line":
+        return "".join(s["s"] for s in r["parts"])
+    if r["k"] == "cmd":
+        return "$ " + r["text"]
+    if r["k"] == "in":
+        return "> " + r["text"]
+    return r["text"]
 
 
 class Con:
-    """A Chrome DevTools Console drawn in the light theme. rows: dicts made by rows_of() and R()."""
-    def __init__(self, left, top, w, rows, fs=26, tid=None, attrs="", h=None, prompt=True, row_attrs=None):
+    """The VS Code terminal panel (dark). rows: dicts made by rows_of(), lines_rows() and R().
+    ry(i), row_h(i) and part_x(i, k) count only the rows after the leading `$ node main.js` row, so row 0 is the
+    first printed line."""
+    def __init__(self, left, top, w, rows, fs=26, tid=None, attrs="", h=None, prompt=False, row_attrs=None, repl=False):
         self.left, self.top, self.w, self.rows, self.fs = left, top, w, rows, fs
-        self.tid, self.attrs, self.prompt = tid, attrs, prompt
+        self.tid, self.attrs, self.prompt, self.repl = tid, attrs, prompt, repl
         self.row_attrs = row_attrs or {}
-        self.rh = round(fs * 1.75)
-        self.pad = 18
-        self.mk = round(fs * 1.3)
-        self.n = []
-        for r in rows:
-            txt = r.get("text") or " ".join(q["s"] for q in r.get("parts", []))
-            avail = w - 2 * self.pad - self.mk - (tw(r.get("src", ""), fs * 0.8) + 24 if r.get("src") else 0)
-            lines, cur = 1, 0.0
-            for wd in txt.split(" "):
-                ww = tw(wd + " ", fs)
-                if cur and cur + tw(wd, fs) > avail:
-                    lines, cur = lines + 1, 0.0
-                while ww > avail:
-                    lines, ww = lines + 1, ww - avail
-                cur += ww
-            self.n.append(lines)
-        body = sum(self.row_h(i) for i in range(len(rows))) + (self.rh if prompt else 0)
-        self.h = h or int(CON_TAB + body + 8)
+        self.lh = round(fs * 1.45)
+        self.pad = 22
+        self.off = 1 if rows and rows[0]["k"] == "cmd" else 0
+        avail = w - 2 * self.pad - 4
+        self.n = [max(1, math.ceil((tw(rtext(r), fs) - 0.5) / avail)) if r["k"] != "gap" else 1 for r in rows]
+        body = sum(self.n) * self.lh + (self.lh if prompt else 0)
+        self.h = h or int(CON_TAB + 2 * 14 + body)
 
-    def row_h(self, i):
-        return self.rh + (self.n[i] - 1) * round(self.fs * 1.4)
+    def _ry(self, j):
+        return self.top + CON_TAB + 14 + sum(self.n[:j]) * self.lh
 
     def ry(self, i):
-        return self.top + CON_TAB + sum(self.row_h(j) for j in range(i))
+        return self._ry(i + self.off)
+
+    def row_h(self, i):
+        return self.n[i + self.off] * self.lh
 
     def rcy(self, i):
         return self.ry(i) + self.row_h(i) / 2
 
     def text_x(self):
-        return self.left + self.pad + self.mk
+        return self.left + self.pad
 
     def row_box(self, i):
         return (self.left, self.ry(i), self.w, self.row_h(i))
 
     def part_x(self, i, k):
-        """x where part k of row i starts."""
-        r = self.rows[i]
-        before = " ".join(q["s"] for q in r["parts"][:k]) + (" " if k else "")
+        """x where the k-th space-separated word of printed row i starts."""
+        words = rtext(self.rows[i + self.off]).split(" ")
+        before = " ".join(words[:k]) + (" " if k else "")
         return self.text_x() + tw(before, self.fs)
 
     def html(self):
         idt = f' id="{self.tid}"' if self.tid else ""
         fs = self.fs
-        out = [f'<div{idt}{self.attrs} style="position:absolute;left:{self.left}px;top:{self.top}px;width:{self.w}px;height:{self.h}px;background:#FFFFFF;border:2px solid #C9CED8;border-radius:14px;overflow:hidden">',
-               f'<div style="height:{CON_TAB}px;background:#F1F3F4;border-bottom:2px solid #D3D7DE;display:flex;flex-direction:row;align-items:center;gap:30px;padding:0 22px;font-family:{SANS};font-size:21px;color:#5F6368">'
-               f'<span>Elements</span><span style="color:#1A73E8;font-weight:700;border-bottom:4px solid #1A73E8;padding:8px 0">Console</span><span>Sources</span><span>Network</span></div>']
-        for i, r in enumerate(self.rows):
-            h = self.row_h(i)
+        out = [f'<div{idt}{self.attrs} style="position:absolute;left:{self.left}px;top:{self.top}px;width:{self.w}px;height:{self.h}px;background:#181818;border:2px solid #2B2B2B;border-radius:14px;overflow:hidden">',
+               f'<div style="height:{CON_TAB}px;background:#1F1F1F;border-bottom:1px solid #2B2B2B;display:flex;flex-direction:row;align-items:center;gap:30px;padding:0 22px;font-family:{SANS};font-size:19px;color:#9D9D9D;letter-spacing:0.5px">'
+               f'<span>PROBLEMS</span><span>OUTPUT</span><span style="color:#E7E7E7;border-bottom:2px solid #0078D4;padding:9px 0">TERMINAL</span>'
+               f'<span style="margin-left:auto">{"node" if self.repl else "zsh"}</span></div>']
+        for j, r in enumerate(self.rows):
             k = r["k"]
-            bg, col, border = "#FFFFFF", "#1D2330", "#E8EAED"
-            if k == "err":
-                bg, col, border = "#FCEBEB", "#C5221F", "#F5C6C6"
-            mark = ""
-            if k == "in":
-                mark = f'<span style="color:#1A73E8;font-weight:700">&gt;</span>'
-            elif k == "out":
-                mark = f'<span style="color:#80868B">&#8592;</span>'
-            elif k == "err":
-                mark = f'<span style="display:inline-block;width:{fs * 0.82:.0f}px;height:{fs * 0.82:.0f}px;border-radius:50%;background:#C5221F;color:#FFFFFF;font-family:{SANS};font-size:{fs * 0.62:.0f}px;font-weight:900;line-height:{fs * 0.82:.0f}px;text-align:center">×</span>'
-            if k == "in":
-                body = jsyn(r["text"]).replace("#CCCCCC", "#1D2330").replace("#9CDCFE", "#1D2330").replace("#569CD6", "#AA0D91").replace("#CE9178", "#C41A16").replace("#DCDCAA", "#1D2330").replace("#4EC9B0", "#1D2330").replace("#B5CEA8", "#1A1AA6")
-            elif k in ("log", "out"):
-                body = " ".join(f'<span style="color:{CV[q["t"]]}">{e(q["s"])}</span>' for q in r["parts"])
+            y = self._ry(j) - self.top
+            h = self.n[j] * self.lh
+            if k == "cmd":
+                body = f'<span style="color:#23D18B">$</span> ' + e(r["text"])
+            elif k == "in":
+                body = '&gt; ' + e(r["text"])
+            elif k == "gap":
+                body = f'<span style="font-family:{SANS};font-size:{fs * 0.78:.0f}px;color:#8A8F98;border:1px dashed #5A5F68;border-radius:8px;padding:1px 12px">{e(r["text"])}</span>'
             else:
-                body = e(r["text"])
-            src = f'<span style="flex:none;margin-left:auto;padding-left:24px;font-family:{SANS};font-size:{fs * 0.8:.0f}px;color:#5F6368;text-decoration:underline">{e(r["src"])}</span>' if r.get("src") else ""
-            ra = self.row_attrs.get(i, "")
-            out.append(f'<div{ra} style="position:absolute;left:0;top:{self.ry(i) - self.top}px;width:{self.w - 4}px;height:{h}px;background:{bg};border-bottom:1px solid {border};display:flex;flex-direction:row;align-items:flex-start;padding:{(self.rh - fs * 1.4) / 2:.0f}px {self.pad}px 0">'
-                       f'<span style="flex:none;width:{self.mk}px;font-family:{MONO};font-size:{fs}px;line-height:{fs * 1.4:.0f}px">{mark}</span>'
-                       f'<span style="flex:1;font-family:{MONO};font-size:{fs}px;line-height:{fs * 1.4:.0f}px;color:{col};white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere">{body}</span>{src}</div>')
+                body = "".join(f'<span style="color:{TC.get(s["c"], "#CCCCCC")};{"font-weight:700;" if s["c"] == "bold" else ""}">{e(s["s"])}</span>' for s in r["parts"]) or "&#160;"
+            ra = self.row_attrs.get(j - self.off, "")
+            out.append(f'<div{ra} style="position:absolute;left:{self.pad}px;top:{y}px;width:{self.w - 2 * self.pad - 4}px;height:{h}px;font-family:{MONO};font-size:{fs}px;line-height:{self.lh}px;color:#CCCCCC;white-space:pre-wrap;word-break:break-all">{body}</div>')
         if self.prompt:
-            y = self.ry(len(self.rows)) - self.top
-            out.append(f'<div style="position:absolute;left:0;top:{y}px;width:{self.w - 4}px;height:{self.rh}px;display:flex;flex-direction:row;align-items:center;padding:0 {self.pad}px">'
-                       f'<span style="width:{self.mk}px;font-family:{MONO};font-size:{fs}px;color:#1A73E8;font-weight:700">&gt;</span><span style="width:2px;height:{fs * 1.1:.0f}px;background:#1D2330"></span></div>')
+            y = self._ry(len(self.rows)) - self.top
+            mk = "&gt;&#160;" if self.repl else '<span style="color:#23D18B">$</span>&#160;'
+            out.append(f'<div style="position:absolute;left:{self.pad}px;top:{y}px;height:{self.lh}px;display:flex;flex-direction:row;align-items:center;font-family:{MONO};font-size:{fs}px;color:#CCCCCC;white-space:pre">'
+                       f'{mk}<span style="width:{fs * 0.55:.0f}px;height:{fs * 1.1:.0f}px;background:#CCCCCC"></span></div>')
         out.append('</div>')
         return "".join(out)
 
@@ -526,8 +526,7 @@ def side_head(x, y, text, color, w=300, attrs=""):
 
 
 def logline(step, i):
-    r = D["steps"][step]["rows"][i]
-    return " ".join(q["s"] for q in r["parts"]) if r["kind"] == "log" else r["text"]
+    return "".join(s["s"] for s in N["steps"][step]["lines"][i])
 
 
 # ======================================================================
@@ -537,13 +536,13 @@ cov_js = ['const menu = "라떼";', 'console.log(`${menu} 한 잔`);']
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
        f'<p style="font-size:28px;font-weight:700;color:#E8C15A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 66</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">자바스크립트를<br>시작해요</h1>',
-       '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">변수에 값을 담고<br>Console에 찍어 봐요</p>',
+       '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">변수에 값을 담고<br>터미널에 찍어 봐요</p>',
        f'<div id="cov-code" style="position:absolute;right:128px;top:300px;width:700px;border-radius:20px;overflow:hidden;background:#1F1F1F">'
        f'<p style="font-family:{MONO};font-size:34px;font-weight:700;line-height:1.6;color:#CCCCCC;white-space:pre;padding:30px 40px">{jsyn(cov_js[0])}<br>{jsyn(cov_js[1])}</p>'
-       f'<div style="background:#FFFFFF;padding:22px 40px;display:flex;flex-direction:row;align-items:center;gap:18px">'
-       f'<span style="font-family:{SANS};font-size:22px;font-weight:700;color:#1A73E8">Console</span>'
-       f'<span style="font-family:{MONO};font-size:34px;font-weight:700;color:#1D2330">라떼 한 잔</span></div></div>']
-W("cover", cov, "오늘부터 자바스크립트를 배워요. HTML로 뼈대를, CSS로 모양을 만들었으니 이제 페이지가 움직이게 할 차례예요. 첫 시간에는 화면을 바꾸지 않고 값만 다뤄요. 변수에 값을 담고, 그 값을 Console이라는 창에 찍어 봐요. 오른쪽 두 줄이 오늘 끝날 때 읽을 수 있는 코드예요. 파이썬 12에서 13까지 배운 변수, 문자열과 거의 같아서 나란히 놓고 비교하며 가요.", ("intro", "들어가기"))
+       f'<div style="background:#181818;border-top:2px solid #2B2B2B;padding:22px 40px;display:flex;flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap">'
+       f'<span style="font-family:{MONO};font-size:26px;font-weight:700;color:#23D18B">$</span><span style="font-family:{MONO};font-size:26px;color:#CCCCCC">node main.js</span>'
+       f'<span style="width:100%;font-family:{MONO};font-size:34px;font-weight:700;color:#CCCCCC">라떼 한 잔</span></div></div>']
+W("cover", cov, "오늘부터 자바스크립트를 배워요. HTML로 뼈대를, CSS로 모양을 만들었으니 이제 페이지가 움직이게 할 차례예요. 먼저 문법부터 익혀요. 변수에 값을 담고, Node.js로 실행해서 그 값을 VS Code 터미널에 찍어 봐요. 오른쪽 두 줄이 오늘 끝날 때 읽을 수 있는 코드예요. 파이썬 12에서 13까지 배운 변수, 문자열과 거의 같아서 나란히 놓고 비교하며 가요.", ("intro", "들어가기"))
 
 # ======================================================================
 # part 1: why
@@ -571,29 +570,28 @@ o.append(caption("누르면 바뀌는 일은 자바스크립트(JS)가 해요.",
 W("why", o, "60, 61에서 꾸민 것처럼 HTML과 CSS로 우리 카페 페이지를 만들었어요. 한 잔 담기 버튼도 있어요. 그런데 세 번 눌러도 담은 잔은 0 그대로예요. HTML은 무엇이 있는지, CSS는 어떻게 보이는지만 정해요. 누르면 무언가를 하는 일은 맡지 않아요. 오른쪽은 똑같은 페이지에 main.js 파일 하나를 더한 거예요. 세 번 누르니 3이 됐어요. 버튼을 누르면 숫자가 올라가는 코드는 70에서 직접 만들어요. 오늘은 그 코드를 읽을 수 있게 값과 변수부터 시작해요." + REALB, ("p1", "왜 필요한가"))
 
 # big picture
-o = [sec("big")] + head("큰 그림", "브라우저는 파일 세 개를 받아서 뼈대, 모양, 움직임을 합쳐요")
-FILES = [("index.html", "뼈대", "무엇이 있나요", "54~59", "#E8590C", "#FBE7DA"), ("style.css", "모양", "어떻게 보이나요", "60~61", BL, "#E5ECFA"), ("main.js", "움직임", "무엇을 하나요", "오늘", JSC, JSBG)]
-for k, (fn, role, q, when, c, bg) in enumerate(FILES):
-    y = 230 + k * 190
-    o.append(f'<div id="f-{k}"{rise(1 + (k == 2))}{DELAY(k * 120) if k < 2 else ""} style="position:absolute;left:96px;top:{y}px;width:620px;height:160px;border-radius:18px;background:{bg};display:flex;flex-direction:row;align-items:center;gap:26px;padding:0 32px">'
-             + f'<div style="display:flex;flex-direction:column;gap:6px;width:300px">' + p(f"font-family:{MONO};font-size:36px;font-weight:700;color:{c}", e(fn)) + p(f"font-size:24px;color:{SUB}", e(when)) + '</div>'
-             + f'<div style="display:flex;flex-direction:column;gap:6px">' + p(f"font-size:40px;font-weight:900;color:{c}", e(role)) + p(f"font-size:26px;color:{INK}", e(q)) + '</div></div>')
-o.append(f'<svg{WIPE(3)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#C9CED8" stroke-width="5">'
-         + "".join(f'<path d="M730,{310 + k * 190} C820,{310 + k * 190} 820,520 905,520"/>' for k in range(3)) + '<path d="M890,505 L908,520 L890,535" stroke-linejoin="round"/></g></svg>')
-o.append(card(920, 230, 904, 600, "", rise(3), extra="padding:0"))
-o.append(f'<div{rise(3)} style="position:absolute;left:920px;top:230px;width:904px;height:62px;background:#E9EBEF;border-radius:18px 18px 0 0;display:flex;align-items:center;padding:0 24px;gap:10px">'
-         + "".join(f'<div style="width:16px;height:16px;border-radius:50%;background:{c}"></div>' for c in ("#EC6A5E", "#F4BF4F", "#61C554"))
-         + p(f"margin-left:14px;font-size:24px;font-weight:700;color:{SUB}", "브라우저") + '</div>')
-LAY = [("화면", "뼈대에 모양을 입혀 그려요", "#E8590C", 330), ("JS 엔진", "main.js를 위에서부터 한 줄씩 실행해요", JSC, 500), ("Console", "console.log가 찍은 값이 나와요 (F12)", TEAL, 670)]
-for k, (nm, d, c, y) in enumerate(LAY):
-    o.append(f'<div{rise(4) if k else rise(3)}{DELAY(k * 120)} style="position:absolute;left:960px;top:{y}px;width:824px;height:130px;border-radius:14px;border:3px solid {c};background:#FFFFFF;display:flex;flex-direction:row;align-items:center;gap:26px;padding:0 28px">'
-             + p(f"width:200px;flex:none;font-size:34px;font-weight:900;color:{c}", e(nm)) + p(f"font-size:28px;color:{INK};word-break:keep-all", e(d)) + '</div>')
-o.append(note(96, 830, 760, "파일을 내주는 일은 54의 Live Preview 서버가 그대로 해요.", SUB, 26, fade(4)))
-o.append(caption("JS는 터미널이 아니라 페이지를 연 브라우저 안에서 돌아요.", 960, 5))
-W("big", o, "큰 그림이에요. 브라우저는 index.html, style.css, main.js 세 파일을 받아요. index.html은 뼈대, style.css는 모양, main.js는 움직임을 맡아요. 브라우저 안에는 화면을 그리는 부분 말고도 자바스크립트를 실행하는 엔진이 들어 있어요. 엔진은 main.js를 위에서부터 한 줄씩 실행해요. console.log로 찍은 값은 F12를 누르면 나오는 Console 창에 보여요. 파일을 내주는 일은 54에서 쓴 Live Preview 서버가 그대로 해요. 파이썬은 터미널에서 돌았는데, JS는 페이지를 연 브라우저 안에서 돌아요.")
+o = [sec("big")] + head("큰 그림", "자바스크립트는 브라우저에서도, 내 컴퓨터의 Node.js에서도 돌아요")
+o.append(card(96, 220, 520, 560, "", rise(1), extra="padding:0"))
+o.append(f'<div{rise(1)} style="position:absolute;left:96px;top:220px;width:520px;height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px">'
+         + f'<div style="width:300px;height:110px;border-radius:16px;background:{JSBG};display:flex;align-items:center;justify-content:center">' + p(f"font-family:{MONO};font-size:44px;font-weight:700;color:{JSC}", "main.js") + '</div>'
+         + p(f"font-size:28px;color:{SUB};word-break:keep-all;text-align:center", "const, let, typeof, 백틱 …<br>오늘 배우는 문법") + '</div>')
+o.append(f'<svg{WIPE(2)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#C9CED8" stroke-width="5" stroke-linejoin="round">'
+         '<path d="M630,450 C720,450 720,330 810,330"/><path d="M792,316 L812,330 L792,344"/>'
+         '<path d="M630,550 C720,550 720,690 810,690"/><path d="M792,676 L812,690 L792,704"/></g></svg>')
+PLACES = [("브라우저", "index.html과 함께 페이지를 연 브라우저", "버튼을 누르면 화면이 바뀌어요", "70에서", "#E8590C", "#FBE7DA", 220, 2, "Globe"),
+          ("Node.js", "VS Code 터미널에서 node main.js", "console.log가 터미널에 찍혀요", "오늘부터", JSC, JSBG, 580, 3, "Code")]
+for nm, a, b, when, c, bg, y, od, ic in PLACES:
+    o.append(f'<div{rise(od)} style="position:absolute;left:830px;top:{y}px;width:994px;height:300px;border-radius:20px;border:4px solid {c};background:#FFFFFF;display:flex;flex-direction:row;align-items:center;gap:36px;padding:0 44px">'
+             + f'<x-icon name="{ic}" style="width:72px;height:72px;flex:none;color:{c}"></x-icon>'
+             + f'<div style="display:flex;flex-direction:column;gap:12px;flex:1">' + p(f"font-size:44px;font-weight:900;color:{c}", e(nm))
+             + p(f"font-size:28px;color:{INK};word-break:keep-all", e(a)) + p(f"font-size:28px;color:{SUB};word-break:keep-all", e(b)) + '</div>'
+             + p(f"flex:none;font-size:26px;font-weight:700;color:#FFFFFF;background:{c};border-radius:999px;padding:6px 22px", e(when)) + '</div>')
+o.append(note(96, 810, 700, "둘 다 안에 같은 자바스크립트 엔진이 들어 있어서 문법이 똑같아요.", SUB, 26, fade(4)))
+o.append(caption("오늘은 Node.js로 터미널에서 실행하며 문법부터 익혀요.", 960, 5))
+W("big", o, "큰 그림이에요. 자바스크립트를 실행하는 곳은 두 군데예요. 하나는 브라우저예요. index.html과 함께 main.js를 받아서, 버튼을 누르면 화면을 바꾸는 일을 해요. 앞 장에서 본 카운터가 그 모습이고, 70에서 직접 만들어요. 다른 하나는 Node.js예요. 내 컴퓨터에 설치해서 터미널에서 node main.js로 파일을 실행해요. 둘 다 안에 같은 자바스크립트 엔진이 들어 있어서 문법이 똑같아요. 그래서 오늘은 화면 걱정 없이 Node.js로 실행하면서 값과 변수부터 익혀요.")
 
 # where it runs: python vs js
-o = [sec("where")] + head("큰 그림", "파이썬은 터미널에서, JS는 브라우저의 Console에서 결과를 봐요")
+o = [sec("where")] + head("큰 그림", "파이썬은 uv run, 자바스크립트는 node로 터미널에서 실행해요")
 o.append(side_head(96, 200, "파이썬 (09~28)", PYC))
 edp = Ed(96, 250, 840, ['print("안녕하세요")'], fname="main.py", fs=32, folder="practice")
 o.append(edp.html())
@@ -601,95 +599,90 @@ o.append(term(96, edp.top + edp.h + 40, 840, [("cmd", "uv run main.py"), ("out",
 o.append(side_head(1004, 200, "자바스크립트 (오늘부터)", JSC, attrs=rise(1)))
 edj = Ed(1004, 250, 820, ['console.log("안녕하세요");'], fname="main.js", fs=32, attrs=rise(1))
 o.append(edj.html())
-conw = Con(1004, edj.top + edj.h + 40, 820, [{"k": "log", "parts": [{"t": "str", "s": "안녕하세요"}], "src": "main.js:1"}], fs=30, tid="con-where", attrs=rise(1), prompt=False)
+conw = Con(1004, edj.top + edj.h + 40, 820, lines_rows([[{"c": "", "s": "안녕하세요"}]], cmd="node main.js"), fs=30, tid="con-where", attrs=rise(1))
 o.append(conw.html())
-t_y = edp.top + edp.h + 40 + 56 + 18 + 30 * 1.55 * 1.5
-o.append(ring(2, conw.text_x() - 10, conw.ry(0) + 4, tw("안녕하세요", 30) + 20, conw.row_h(0) - 8, JSC, 4))
-ROWS_W = [("찍는 함수", "print()", "console.log()"), ("실행", "uv run main.py", "페이지를 열면 저절로"), ("결과를 보는 곳", "터미널", "F12 → Console")]
+o.append(box(2, conw.text_x() + tw("$ ", 30) - 6, conw._ry(0) + 2, tw("node main.js", 30) + 12, conw.lh - 4, JSC, 4))
+ROWS_W = [("찍는 함수", "print()", "console.log()"), ("실행 명령", "uv run main.py", "node main.js"), ("결과를 보는 곳", "터미널", "터미널 (VS Code 아래 칸)")]
 for k, (a, b, c) in enumerate(ROWS_W):
     y = 700 + k * 62
     o.append(f'<div{rise(3)}{DELAY(k * 80)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:56px;display:flex;flex-direction:row;align-items:center;border-bottom:2px solid {LINE}">'
              + p(f"width:300px;font-size:26px;font-weight:700;color:{SUB}", e(a)) + p(f"width:608px;font-family:{MONO};font-size:26px;font-weight:700;color:{PYC}", e(b))
              + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{JSC}", e(c)) + '</div>')
-o.append(caption("print 자리에 console.log를 쓴다고 보면 돼요.", 975, 4))
-W("where", o, "파이썬과 나란히 놓아 봐요. 파이썬은 main.py에 print를 쓰고 터미널에서 uv run main.py를 쳐서 결과를 봤어요. 자바스크립트는 main.js에 console.log를 써요. 실행하는 명령은 따로 없어요. 브라우저가 페이지를 열 때 main.js를 저절로 실행해요. 결과는 브라우저의 개발자 도구, F12를 누르면 나오는 Console 탭에 나와요. 오른쪽 끝의 main.js:1은 이 줄이 main.js 1번 줄에서 찍혔다는 표시예요." + REAL)
+o.append(caption("print 자리에 console.log, uv run 자리에 node를 쓴다고 보면 돼요.", 975, 4))
+W("where", o, "파이썬과 나란히 놓아 봐요. 파이썬은 main.py에 print를 쓰고 터미널에서 uv run main.py를 쳐서 결과를 봤어요. 자바스크립트는 main.js에 console.log를 쓰고, 터미널에서 node main.js를 쳐요. 결과도 똑같이 터미널에 나와요. 찍는 함수와 실행 명령 이름만 바뀌고, 쓰고 저장하고 실행하는 순서는 같아요." + REAL)
 
 # ======================================================================
 # part 2: running it
 # ======================================================================
-o = [sec("setup")] + head("실행해 보기", "폴더 하나에 index.html과 main.js를 두고 script로 이어요", BL)
-o.append(card(96, 196, 520, 440, "", extra="background:#FFFFFF"))
+o = [sec("install")] + head("실행해 보기", "Node.js를 설치하고 node -v로 버전을 확인해요", BL)
+o.append(side_head(96, 200, "Mac (터미널)", GRAY))
+o.append(term(96, 250, 860, [("cmd", "brew install node")], fs=30, tid="t-mac"))
+o.append(side_head(96, 420, "Windows (Git Bash)", GRAY, attrs=rise(1)))
+o.append(term(96, 470, 860, [("cmd", "winget install -e --id OpenJS.NodeJS.LTS")], fs=30, tid="t-win", attrs=rise(1)))
+o.append(note(96, 640, 860, "uv(09)를 설치한 것과 같은 방법이에요. 설치가 끝나면 VS Code를 껐다 켜요.", SUB, 26, rise(1)))
+o.append(side_head(1004, 200, "설치됐는지 확인", BL, attrs=rise(2)))
+conv = Con(1004, 250, 820, lines_rows(N["cmds"]["node -v"], cmd="node -v"), fs=34, tid="con-ver", attrs=rise(2), prompt=True)
+o.append(conv.html())
+o.append(box(3, conv.text_x() - 6, conv.ry(0) + 2, tw(N["node"], 34) + 12, conv.row_h(0) - 4, BL, 5))
+o.append(tag(conv.text_x() + tw(N["node"], 34) + 40, conv.rcy(0), "v22 이상이면 돼요", "#7FB2FF", 3, 28))
+o.append(f'<div{rise(4)} style="position:absolute;left:1004px;top:{conv.top + conv.h + 40}px;width:820px;display:flex;flex-direction:column;gap:14px;word-break:keep-all">'
+         + p(f"font-size:28px;line-height:1.5;color:{INK}", "숫자는 설치한 날에 따라 달라요. v로 시작하는 버전이 나오면 성공이에요.")
+         + p(f"font-size:26px;line-height:1.5;color:{RED}", "command not found가 나오면 VS Code를 다시 켜고 한 번 더 쳐요.") + '</div>')
+o.append(caption("Node.js는 내 컴퓨터에서 자바스크립트를 실행해 주는 프로그램이에요.", 975, 5))
+W("install", o, "자바스크립트 파일을 내 컴퓨터에서 실행하려면 Node.js가 있어야 해요. 파이썬을 쓰려고 uv를 설치했던 것과 같아요. Mac은 터미널에서 brew install node, Windows는 Git Bash에서 winget install 명령으로 LTS 버전을 설치해요. LTS는 오래 고쳐 주는 안정판이라는 뜻이에요. 설치가 끝나면 VS Code를 껐다 켜요. 그래야 새로 설치한 node를 찾아요. 터미널에 node -v를 치고 v로 시작하는 버전이 나오면 성공이에요. 화면은 v22예요. 설치한 날에 따라 숫자가 더 클 수 있어요. 설치 명령의 출력은 컴퓨터마다 달라서 옮기지 않았어요." + REAL.replace(" 파일 경로는 컴퓨터마다 달라요.", ""), ("p2", "실행해 보기"))
+
+o = [sec("setup")] + head("실행해 보기", "폴더 하나에 main.js를 만들고 VS Code 터미널을 열어요", BL)
+o.append(card(96, 196, 520, 300, "", extra="background:#FFFFFF"))
 o.append(label(130, 222, "~/js-basics", GRAY, 30, mono=True))
-for k, (fn, d, c, bg) in enumerate([("index.html", "페이지 뼈대", "#E8590C", "#FBE7DA"), ("main.js", "자바스크립트, 오늘 쓸 파일", JSC, JSBG)]):
-    o.append(f'<div{rise(1)}{DELAY(k * 120)} style="position:absolute;left:130px;top:{300 + k * 150}px;width:452px;height:120px;border-radius:14px;background:{bg};display:flex;flex-direction:column;justify-content:center;padding:0 28px;gap:4px">'
-             + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{c}", e(fn)) + p(f"font-size:24px;color:{SUB}", e(d)) + '</div>')
-IDX = open(os.path.join(HERE, "..", "examples", "js-basics", "index.html")).read().rstrip("\n").split("\n")
-edi = Ed(680, 196, 1144, IDX, fname="index.html", fs=27, lh=1.45, tid="ed-setup")
-o.append(edi.html())
-sl = next(i for i, l in enumerate(IDX) if "<script" in l)
-o.append(lspot(2, edi.left, edi.top, edi.w, edi.h, edi.ly(sl), 27 * 1.45, bg=ED_BG, bar=JSC))
-o.append(tag(edi.cx(sl, IDX[sl]) + 24, edi.cy(sl), "main.js를 불러와요", JSC, 2, 28))
-STEPS_S = ["터미널에서 mkdir ~/js-basics", "VS Code: File > Open Folder로 그 폴더 열기", "index.html을 만들고 ! + Tab (54)", "main.js를 만들어 비워 두기", "index.html을 Show Preview로 열기"]
-o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:{edi.top + edi.h + 40}px;width:1728px;display:flex;flex-direction:row;flex-wrap:wrap;gap:16px 40px">'
-         + "".join(f'<div style="display:flex;flex-direction:row;align-items:center;gap:14px">{num(i + 1, BL, 26)}' + p(f"font-size:26px;color:{INK};white-space:nowrap", e(s)) + '</div>' for i, s in enumerate(STEPS_S)) + '</div>')
-o.append(caption("index.html의 body 맨 끝 한 줄이 main.js를 불러와요.", 975, 4))
-W("setup", o, "오늘 쓸 연습 폴더를 만들어요. 터미널에서 mkdir로 js-basics 폴더를 만들고 VS Code에서 그 폴더를 열어요. 54에서 한 것처럼 index.html을 만들고 느낌표와 Tab으로 뼈대를 채워요. 그리고 main.js 파일을 하나 더 만들어요. index.html의 body 맨 끝에 script 줄을 하나 적으면 브라우저가 main.js를 받아서 실행해요. 화면에 보이는 글자는 h1과 p 두 줄뿐이에요. 오늘은 결과를 화면이 아니라 Console에서 봐요. 도구는 54와 같아요. Live Preview와 저장할 때 정리하는 Prettier를 그대로 써요.", ("p2", "실행해 보기"))
+o.append(f'<div{rise(1)} style="position:absolute;left:130px;top:300px;width:452px;height:120px;border-radius:14px;background:{JSBG};display:flex;flex-direction:column;justify-content:center;padding:0 28px;gap:4px">'
+         + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{JSC}", "main.js") + p(f"font-size:24px;color:{SUB}", "오늘 쓸 파일 하나") + '</div>')
+STEPS_S = [("터미널에서 mkdir ~/js-basics", ""), ("VS Code: File > Open Folder로 그 폴더 열기", ""), ("main.js 파일 만들기", ""), ("Terminal > New Terminal로 아래 칸 열기", "control+`")]
+o.append(f'<div{rise(2)} style="position:absolute;left:680px;top:196px;width:1144px;display:flex;flex-direction:column;gap:22px">'
+         + "".join(f'<div style="display:flex;flex-direction:row;align-items:center;gap:18px">{num(i + 1, BL, 30)}' + p(f"font-size:30px;color:{INK};white-space:nowrap", e(s)) + '</div>' for i, (s, _) in enumerate(STEPS_S)) + '</div>')
+o.append(keys(3, 1500, 420, "control+`", 30))
+o.append(note(1500, 500, 324, "`는 숫자 1 왼쪽 키예요. Windows와 Mac이 같아요.", SUB, 24, fade(3)))
+cons_ = Con(96, 560, 1100, lines_rows(N["cmds"]["pwd"], cmd="pwd") + lines_rows(N["cmds"]["ls"], cmd="ls"), fs=32, tid="con-setup", attrs=rise(3), prompt=True)
+o.append(cons_.html())
+o.append(tag(cons_.left + cons_.w + 30, cons_.rcy(0), "열어 둔 폴더에서 시작해요", BL, 4, 28, w=560))
+o.append(caption("VS Code 아래 칸 터미널은 열어 둔 폴더 안에서 시작해요.", 975, 5))
+W("setup", o, "오늘 쓸 연습 폴더를 만들어요. 터미널에서 mkdir로 js-basics 폴더를 만들고 VS Code에서 File, Open Folder로 그 폴더를 열어요. 그 안에 main.js 파일을 하나 만들어요. 오늘은 이 파일 하나만 써요. 그다음 메뉴의 Terminal, New Terminal을 누르면 VS Code 아래에 터미널 칸이 열려요. 단축키는 control과 백틱이에요. 이 터미널은 열어 둔 폴더 안에서 시작해요. pwd를 치면 js-basics 폴더가 나오고, ls를 치면 main.js가 보여요. 01에서 배운 명령 그대로예요. 폴더 이름 앞 경로는 컴퓨터마다 달라요." + REAL)
 
-# script tag vs link
-o = [sec("script")] + head("실행해 보기", "script는 닫는 태그가 꼭 있어야 해요. 60의 link와 달라요", BL)
-o.append(side_head(96, 200, "60 · CSS 붙이기", GRAY))
-edl = Ed(96, 250, 1728, ['<link rel="stylesheet" href="style.css" />'], fname="index.html", fs=36, folder="profile")
-o.append(edl.html())
-o.append(side_head(96, 470, "66 · JS 붙이기", JSC, attrs=rise(1)))
-eds = Ed(96, 520, 1728, ['<script src="main.js"></script>'], fname="index.html", fs=36, attrs=rise(1))
-o.append(eds.html())
-x_, y_, w_, h_ = eds.rect(0, '<script src="main.js">', "</script>")
-o.append(box(2, x_, y_, w_, h_, RED, 5))
-o.append(tag(x_ + w_ + 30, eds.cy(0), "닫는 태그. 빼면 main.js를 안 읽어요", RED, 2, 30))
-x2, y2, w2, h2 = eds.rect(0, '<script ', 'src="main.js"')
-o.append(tint_x(3, x2, y2, w2, h2, JSC, 0.30))
-x3, y3, w3, h3 = edl.rect(0, '<link rel="stylesheet" ', 'href="style.css"')
-o.append(tint_x(3, x3, y3, w3, h3, JSC, 0.30))
-o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:740px;width:1728px;display:flex;flex-direction:row;gap:60px">'
-         + p(f"flex:1;font-size:30px;line-height:1.5;color:{INK};word-break:keep-all", "파일 위치를 적는 칸이 link는 <b style=\"color:#A67C00\">href</b>, script는 <b style=\"color:#A67C00\">src</b>예요. 56의 img와 같은 src예요.")
-         + p(f"flex:1;font-size:30px;line-height:1.5;color:{INK};word-break:keep-all", "link는 head 안에 두고, script는 body 맨 끝에 둬요. 화면 글자를 다 읽은 뒤에 JS를 실행해요.") + '</div>')
-o.append(caption("link는 빈 태그, script는 여는 태그와 닫는 태그가 한 쌍이에요.", 975, 4))
-W("script", o, "60에서 CSS 파일은 link 한 줄로 붙였어요. link는 닫는 태그가 없는 빈 태그예요. JS 파일은 script 태그로 붙여요. script는 안이 비어 있어도 닫는 태그를 꼭 적어야 해요. 닫는 태그를 빼면 브라우저가 뒤에 오는 글을 모두 script 안으로 읽어서 main.js가 실행되지 않아요. 파일 위치를 적는 칸 이름도 달라요. link는 href, script는 56의 img처럼 src예요. 그리고 link는 head 안에, script는 body 맨 끝에 둬요. 화면 글자를 먼저 다 읽게 한 뒤에 JS를 실행하려는 거예요. 그 이유는 화면을 JS로 바꾸는 70과 그다음 수업에서 자세히 봐요.")
-
-# smallest: main.js + console
-o = [sec("smallest")] + head("실행해 보기", "main.js에 한 줄 쓰고 F12의 Console에서 결과를 봐요", BL)
+# smallest: main.js + node main.js
+o = [sec("smallest")] + head("실행해 보기", "main.js에 한 줄 쓰고 node main.js로 실행해요", BL)
 HC = code_of("hello")
-edh = Ed(96, 196, 860, HC, fname="main.js", fs=32, tid="ed-hello")
+edh = Ed(96, 196, 1100, HC, fname="main.js", fs=34, tid="ed-hello")
 o.append(edh.html())
-brp = Br(96, edh.top + edh.h + 36, 860, 920 - (edh.top + edh.h + 36), "practice", tid="br-pr")
-o.append(brp.html())
-o.append(keys(1, 1004, 196, "F12", 34))
-o.append(note(1130, 206, 690, "Mac은 command + option + I예요. 탭에서 Console을 눌러요.", SUB, 26, fade(1)))
-conh = Con(1004, 320, 820, rows_of("hello"), fs=30, tid="con-hello", attrs=rise(2))
+o.append(keys(1, 1290, 210, "control+S", 34))
+o.append(note(1290, 300, 534, "Mac은 command+S예요. 저장한 파일만 실행돼요.", SUB, 26, fade(1)))
+conh = Con(96, edh.top + edh.h + 40, 1100, rows_of("hello"), fs=34, tid="con-hello", attrs=rise(2), prompt=True)
 o.append(conh.html())
-o.append(link(3, edh.left + edh.w - 40, edh.cy(0), conh.text_x() - 6, conh.rcy(0), JSC, 4))
-o.append(label(conh.left + conh.w - 230, conh.top + conh.h + 16, "↑ main.js의 1번 줄", GRAY, 26, fade(3)))
-o.append(note(1004, conh.top + conh.h + 120, 820, "화면에는 아무것도 안 바뀌어요. console.log는 개발자에게만 보이는 쪽지예요.", INK, 30, rise(4)))
-o.append(caption("저장하면 Live Preview가 페이지를 다시 열고, main.js가 다시 실행돼요.", 975, 5))
-W("smallest", o, "main.js에 console.log 한 줄을 쓰고 저장해요. Live Preview 화면에는 아무것도 바뀌지 않아요. F12를 누르고 Console 탭을 열면 안녕하세요, 자바스크립트예요 한 줄이 보여요. Mac은 command, option, I를 같이 눌러요. 오른쪽 끝의 main.js:1은 main.js 1번 줄이 찍었다는 뜻이에요. console.log는 손님이 아니라 만드는 사람에게만 보이는 쪽지예요. 값을 확인할 때 써요. 파일을 고치고 저장하면 Live Preview가 페이지를 다시 열고 main.js도 처음부터 다시 실행돼요." + REAL + REALB.replace(" 브라우저", " 아래 브라우저"))
+o.append(box(2, conh.text_x() + tw("$ ", 34) - 6, conh._ry(0) + 2, tw("node main.js", 34) + 12, conh.lh - 4, BL, 5))
+o.append(tag(conh.text_x() + tw("$ node main.js", 34) + 40, conh._ry(0) + conh.lh / 2, "node 뒤에 파일 이름", "#7FB2FF", 2, 28))
+o.append(lspot(3, conh.left, conh.top, conh.w, conh.h, conh.ry(0), conh.row_h(0), bg="#181818", bar=JSC))
+o.append(lspot_off(4))
+o.append(f'<div{rise(4)} style="position:absolute;left:1290px;top:420px;width:534px;display:flex;flex-direction:column;gap:22px;word-break:keep-all">'
+         + p(f"font-size:30px;font-weight:900;color:{BL}", "고치고 다시 보려면")
+         + "".join(f'<div style="display:flex;flex-direction:row;align-items:center;gap:16px">{num(i + 1, BL, 24)}' + p(f"font-size:28px;color:{INK}", e(s)) + '</div>' for i, s in enumerate(["main.js를 고치고 저장", "터미널에서 ↑ 키", "Enter로 다시 실행"])) + '</div>')
+o.append(caption("console.log가 찍은 글자가 node main.js 바로 아래에 나와요.", 975, 5))
+W("smallest", o, "main.js에 console.log 한 줄을 쓰고 저장해요. 아래 터미널에 node main.js를 치고 Enter를 누르면, 바로 아래 줄에 안녕하세요, 자바스크립트예요가 찍혀요. node 뒤에는 실행할 파일 이름을 써요. 다 끝나면 다시 달러 표시가 나와서 다음 명령을 기다려요. 코드를 고친 뒤에는 꼭 저장하고, 터미널에서 위쪽 화살표 키를 누르면 방금 친 명령이 다시 나와요. Enter를 누르면 다시 실행돼요." + REAL)
 
-# typing into the console
-o = [sec("console")] + head("실행해 보기", "Console에 바로 쳐도 돼요. 친 줄의 값이 ← 뒤에 나와요", BL)
-rows_c = R('"안녕"') + R("4500") + R('console.log("안녕")')
-conc = Con(96, 196, 1100, rows_c, fs=34, tid="con-type")
+# typing into the node REPL
+o = [sec("console")] + head("실행해 보기", "node만 치면 한 줄씩 바로 실행하는 칸이 열려요", BL)
+rows_c = [{"k": "cmd", "text": "node"}] + [{"k": "line", "parts": [{"c": "", "s": b}]} for b in N["banner"]] + R('"안녕"') + R("4500") + R('console.log("안녕")')
+conc = Con(96, 196, 1100, rows_c, fs=32, tid="con-type", prompt=True, repl=True)
 o.append(conc.html())
-o.append(f'<div id="c-und" style="position:absolute;left:{conc.text_x() - 4}px;top:{conc.ry(5) + 6}px;width:{tw("undefined", 34) + 8}px;height:{conc.row_h(5) - 12}px"></div>')
-o.append(spot(1, *conc.row_box(0)[:2], conc.w, conc.row_h(0) * 2, pad=6, r=10, dim=0.35))
-o.append(spot(2, *conc.row_box(2)[:2], conc.w, conc.row_h(2) * 2, pad=6, r=10, dim=0.35))
-o.append(spot(3, *conc.row_box(4)[:2], conc.w, conc.row_h(4) * 2, pad=6, r=10, dim=0.35))
+o.append(spot(1, conc.left, conc.ry(2), conc.w, conc.row_h(2) * 2, pad=6, r=10, dim=0.4))
+o.append(spot(2, conc.left, conc.ry(4), conc.w, conc.row_h(4) * 2, pad=6, r=10, dim=0.4))
+o.append(spot(3, conc.left, conc.ry(6), conc.w, conc.row_h(6) * 3, pad=6, r=10, dim=0.4))
 o.append(spot_off(4))
-o.append(ring(4, conc.text_x() - 4, conc.ry(5) + 6, tw("undefined", 34) + 8, conc.row_h(5) - 12, OR, 5))
-EXP = [("&gt;", "#1A73E8", "내가 친 줄이에요"), ("&#8592;", "#80868B", "그 줄이 돌려준 값이에요. 글자는 작은따옴표로 감싸서 보여 줘요"), ("undefined", "#80868B", "console.log는 찍기만 하고 돌려주는 값이 없다는 표시예요. 오류가 아니에요")]
+o.append(box(4, conc.text_x() - 6, conc.ry(8) + 2, tw("undefined", 32) + 12, conc.row_h(8) - 4, OR, 5))
+EXP = [("&gt;", "#1D2330", "내가 칠 자리예요. 치고 Enter를 누르면 그 값이 다음 줄에 나와요"), ("'안녕'", "#1F8A4C", "글자 값은 작은따옴표로 감싸서 보여 줘요"), ("undefined", "#6A7180", "console.log는 찍기만 하고 돌려주는 값이 없다는 표시예요. 오류가 아니에요")]
 for k, (m_, c, d) in enumerate(EXP):
-    o.append(f'<div{rise(1 + k * 2 if k < 2 else 4)} style="position:absolute;left:1260px;top:{220 + k * 200}px;width:564px;display:flex;flex-direction:column;gap:10px">'
+    o.append(f'<div{rise(1 + k * 2 if k < 2 else 4)} style="position:absolute;left:1260px;top:{220 + k * 210}px;width:564px;display:flex;flex-direction:column;gap:10px">'
              + p(f"font-family:{MONO};font-size:40px;font-weight:700;color:{c}", m_) + p(f"font-size:28px;line-height:1.5;color:{INK};word-break:keep-all", e(d)) + '</div>')
-o.append(caption("짧게 확인할 때는 Console, 남겨 둘 코드는 main.js에 써요.", 975, 5))
-W("console", o, "Console 창 맨 아래 파란 꺾쇠 옆에 직접 쳐도 돼요. 큰따옴표 안녕을 치고 Enter를 누르면 그 값이 왼쪽 화살표 뒤에 나와요. Console은 글자 값을 작은따옴표로 감싸서 보여 줘요. 숫자 4500을 치면 4500이 그대로 나와요. console.log를 Console에 치면 안녕이 찍히고, 그 아래에 회색 undefined가 하나 더 나와요. console.log는 찍기만 하고 돌려주는 값이 없어서 그래요. 오류가 아니니 신경 쓰지 않아도 돼요. Console에 친 줄은 새로 고침하면 사라져요. 남겨 둘 코드는 main.js에 써요." + REAL)
+o.append(note(1260, 860, 564, "나갈 때는 .exit를 치거나 control+C를 두 번 눌러요.", SUB, 26, rise(5)))
+o.append(caption("짧게 확인할 때는 node 칸, 남겨 둘 코드는 main.js에 써요.", 975, 5))
+W("console", o, "터미널에 파일 이름 없이 node만 치면 Welcome to Node.js가 나오고 꺾쇠 표시가 생겨요. 여기에 자바스크립트를 한 줄 치고 Enter를 누르면 바로 실행해서 결과를 다음 줄에 보여 줘요. 큰따옴표 안녕을 치면 작은따옴표로 감싼 안녕이 나와요. 글자 값이라는 표시예요. 4500을 치면 4500이 그대로 나와요. console.log를 치면 안녕이 찍히고, 그 아래에 회색 undefined가 하나 더 나와요. console.log는 찍기만 하고 돌려주는 값이 없어서 그래요. 오류가 아니니 신경 쓰지 않아도 돼요. 나갈 때는 점 exit를 치거나 control C를 두 번 눌러요. 여기서 친 줄은 나가면 사라지니, 남겨 둘 코드는 main.js에 써요." + REAL)
 
 # console.log with several values
 o = [sec("log")] + head("실행해 보기", "console.log에 값을 쉼표로 여러 개 넣으면 한 칸씩 띄워 찍어요", BL)
@@ -704,9 +697,9 @@ o.append(edpy.html())
 o.append(term(1180, edpy.top + edpy.h + 30, 644, [("out", "메뉴: 아메리카노")], fs=28, attrs=rise(3)))
 x_, y_, w_, h_ = conm.part_x(1, 1) - 4, conm.ry(1) + 8, tw("4500 true", 32) + 8, conm.row_h(1) - 16
 o.append(underline(4, x_, x_ + w_, y_ + h_ + 2, BL, 5))
-o.append(note(1180, 720, 644, "숫자와 true는 파랑, 글자는 검정으로 찍혀요. Console이 값의 종류를 색으로 알려 줘요.", INK, 28, rise(4)))
+o.append(note(1180, 720, 644, "숫자와 true는 노란색, 글자는 흰색 그대로 찍혀요. 터미널이 값의 종류를 색으로 알려 줘요.", INK, 28, rise(4)))
 o.append(caption("파이썬 print(\"설명\", 변수)와 똑같이 써요.", 975, 5))
-W("log", o, "console.log 괄호 안에 값을 쉼표로 여러 개 넣을 수 있어요. 찍을 때는 사이에 한 칸씩 띄워 줘요. 13에서 print에 설명과 변수를 같이 넣은 것과 똑같아요. 첫 줄의 const menu는 잠시 뒤 3파트에서 배울 변수 만들기예요. 두 번째 줄은 숫자 4500과 true를 같이 찍었어요. Console은 숫자와 true를 파란색으로, 글자를 검은색으로 보여 줘요. 같은 4500이라도 글자인지 숫자인지 색으로 구별할 수 있어요." + REAL)
+W("log", o, "console.log 괄호 안에 값을 쉼표로 여러 개 넣을 수 있어요. 찍을 때는 사이에 한 칸씩 띄워 줘요. 13에서 print에 설명과 변수를 같이 넣은 것과 똑같아요. 첫 줄의 const menu는 잠시 뒤 3파트에서 배울 변수 만들기예요. 두 번째 줄은 숫자 4500과 true를 같이 찍었어요. 터미널은 숫자와 true를 노란색으로, 글자를 흰색 그대로 보여 줘요. 같은 4500이라도 글자인지 숫자인지 색으로 구별할 수 있어요." + REAL)
 
 # comments
 CC = code_of("comments")
@@ -783,19 +776,19 @@ edpl = Ed(1240, 590, 584, ["price = 4500", "price = 5000"], fname="main.py", fs=
 o.append(edpl.html())
 o.append(note(1240, edpl.top + edpl.h + 24, 584, "파이썬은 처음과 나중의 모양이 같았어요. JS는 처음에만 let을 붙여요.", INK, 26, rise(4)))
 o.append(caption("let price = 4500;은 price 칸을 만들고 4500을 넣어요.", 975, 5))
-W("let", o, "변수는 값을 담는 이름 붙은 칸이에요. 12에서 배운 파이썬 변수와 같아요. 자바스크립트는 칸을 처음 만들 때 let을 앞에 붙여요. let price = 4500은 price라는 칸을 만들고 4500을 넣어요. 값을 바꿀 때는 let 없이 price = 5000이라고만 써요. 오른쪽 칸 안의 숫자가 4500에서 5000으로 바뀌어요. Console에도 4500과 5000이 차례로 찍혀요. 파이썬은 처음 넣을 때와 바꿀 때 모양이 같았는데, JS는 처음 만들 때만 let을 붙인다는 게 달라요." + REAL, ("p3", "변수"))
+W("let", o, "변수는 값을 담는 이름 붙은 칸이에요. 12에서 배운 파이썬 변수와 같아요. 자바스크립트는 칸을 처음 만들 때 let을 앞에 붙여요. let price = 4500은 price라는 칸을 만들고 4500을 넣어요. 값을 바꿀 때는 let 없이 price = 5000이라고만 써요. 오른쪽 칸 안의 숫자가 4500에서 5000으로 바뀌어요. 터미널에도 4500과 5000이 차례로 찍혀요. 파이썬은 처음 넣을 때와 바꿀 때 모양이 같았는데, JS는 처음 만들 때만 let을 붙인다는 게 달라요." + REAL, ("p3", "변수"))
 
 # const
 CO = code_of("const-err")
 o = [sec("const")] + head("변수", "const로 만든 칸은 값을 바꿀 수 없어요", TEAL)
-edco = Ed(96, 196, 1000, CO, fname="main.js", fs=34, tid="ed-const")
+edco = Ed(96, 196, 1000, CO, fname="main.js", fs=30, tid="ed-const")
 o.append(edco.html())
 x, y, w, h = edco.band(3)
 o.append(band(x, y, w, h, RED, 0.22, fade(2)))
 x, y, w, h = edco.band(4)
 o.append(band(x, y, w, h, GRAY, 0.22, fade(3)))
 o.append(tag(edco.cx(4, CO[4]) + 20, edco.cy(4), "실행 안 됨", GRAY, 3, 26))
-conco2 = Con(96, edco.top + edco.h + 40, 1000, rows_of("const-err"), fs=30, tid="con-const", attrs=rise(1), prompt=False)
+conco2 = Con(96, edco.top + edco.h + 40, 1000, rows_of("const-err"), fs=22, tid="con-const", attrs=rise(1), prompt=False)
 o.append(conco2.html())
 o.append(f'<div id="const-err" style="position:absolute;left:{conco2.left}px;top:{conco2.ry(1)}px;width:{conco2.w}px;height:{conco2.row_h(1)}px"></div>')
 o.append(shake(2, "con-const"))
@@ -806,8 +799,8 @@ o.append(f'<div{rise(4)} style="position:absolute;left:1180px;top:540px;width:64
          + p(f"font-size:30px;font-weight:900;color:{TEAL}", "언제 const를 쓰나요")
          + p(f"font-size:28px;line-height:1.5;color:{INK}", "가게 이름, 메뉴 이름처럼 한 번 정하면 그대로인 값이요.")
          + p(f"font-size:28px;line-height:1.5;color:{INK}", "먼저 const로 쓰고, 바꿔야 하는 값만 let으로 바꿔요.") + '</div>')
-o.append(caption("TypeError: Assignment to constant variable.은 const 칸에 다시 넣었다는 뜻이에요.", 975, 5))
-W("const", o, "const는 let처럼 칸을 만들지만, 한 번 넣은 값을 바꿀 수 없어요. 4번 줄에서 shop에 남의 카페를 넣으려고 하자 빨간 오류가 났어요. Uncaught TypeError, Assignment to constant variable. 상수 칸에 값을 넣으려 했다는 뜻이에요. 오른쪽 main.js:4가 오류가 난 줄이에요. 오류가 나면 그 아래 줄은 실행되지 않아서 5번 줄은 찍히지 않았어요. 파이썬에는 이런 칸이 없었어요. 가게 이름처럼 바뀌지 않는 값은 const로 쓰고, 바꿔야 할 값만 let으로 써요. 실수로 덮어쓰는 일을 오류로 막아 줘요." + REAL)
+o.append(caption("Assignment to constant variable.은 const 칸에 다시 넣었다는 뜻이에요.", 975, 5))
+W("const", o, "const는 let처럼 칸을 만들지만, 한 번 넣은 값을 바꿀 수 없어요. 4번 줄에서 shop에 남의 카페를 넣으려고 하자 오류가 났어요. TypeError, Assignment to constant variable. 상수 칸에 값을 넣으려 했다는 뜻이에요. 맨 위 main.js:4가 오류가 난 줄이에요. 오류가 나면 그 아래 줄은 실행되지 않아서 5번 줄은 찍히지 않았어요. 파이썬에는 이런 칸이 없었어요. 가게 이름처럼 바뀌지 않는 값은 const로 쓰고, 바꿔야 할 값만 let으로 써요. 실수로 덮어쓰는 일을 오류로 막아 줘요." + REAL)
 
 # let const var
 o = [sec("var")] + head("변수", "새 코드는 const와 let만 써요. var는 옛날 코드에서 읽기만 해요", TEAL)
@@ -820,12 +813,12 @@ for k, (kw, a, b, c, bg) in enumerate(VT):
 TW2 = code_of("let-twice")
 edtw = Ed(1260, 220, 564, TW2, fname="main.js", fs=28, tid="ed-twice", attrs=rise(4))
 o.append(edtw.html())
-contw = Con(1260, edtw.top + edtw.h + 24, 564, rows_of("let-twice"), fs=24, tid="con-twice", attrs=rise(4), prompt=False)
+contw = Con(1260, edtw.top + edtw.h + 24, 564, rows_of("let-twice"), fs=20, tid="con-twice", attrs=rise(4), prompt=False)
 o.append(contw.html())
 x_, y_, w_, h_ = edtw.rect(1, "", "let")
 o.append(box(5, x_ - 2, y_ + 2, w_ + 4, h_ - 4, RED, 4))
 o.append(note(1260, contw.top + contw.h + 24, 564, "let으로 같은 이름을 두 번 만들면 파일 전체가 실행되지 않아요. 4500도 찍히지 않았어요.", INK, 26, rise(5)))
-o.append(caption("const 먼저, 바꿔야 하면 let. 칸은 한 이름에 한 번만 만들어요.", 975, 6))
+o.append(caption("const 먼저, 바꿔야 하면 let. 칸은 한 이름에 한 번만 만들어요.", 975, 6, w=1100))
 W("var", o, "변수를 만드는 말은 세 가지예요. const는 바꿀 수 없는 칸, let은 바꿀 수 있는 칸이에요. var도 바꿀 수 있는 칸인데 옛날 방식이에요. 인터넷의 오래된 예제에서 var를 보면 let처럼 읽으면 돼요. 새로 쓰는 코드에는 const와 let만 써요. 오른쪽은 let으로 price를 두 번 만든 파일이에요. Identifier price has already been declared, 이미 만든 이름이라는 SyntaxError가 나요. 문법 오류는 실행하기 전에 걸려서, 1번 줄의 4500조차 찍히지 않았어요. 칸은 한 이름에 한 번만 만들고, 바꿀 때는 let 없이 넣어요." + REAL)
 
 # names
@@ -893,16 +886,16 @@ o.append(conbo.html())
 o.append(side_head(1004, 200, "파이썬 버릇대로 대문자로 쓰면", RED, attrs=rise(2)))
 edte = Ed(1004, 250, 820, TE, fname="main.js", fs=32, tid="ed-te", attrs=rise(2))
 o.append(edte.html())
-conte = Con(1004, edte.top + edte.h + 30, 820, rows_of("true-err"), fs=26, tid="con-te", attrs=rise(2), prompt=False)
+conte = Con(1004, edte.top + edte.h + 30, 820, rows_of("true-err"), fs=20, tid="con-te", attrs=rise(2), prompt=False)
 o.append(conte.html())
 x_, y_, w_, h_ = edte.rect(0, "const isHot = ", "True")
 o.append(box(3, x_, y_, w_, h_, RED, 5))
-o.append(f'<div{rise(4)} style="position:absolute;left:96px;top:740px;width:1728px;display:flex;flex-direction:row;gap:30px">'
+o.append(f'<div{rise(4)} style="position:absolute;left:96px;top:830px;width:1728px;display:flex;flex-direction:row;gap:30px">'
          + "".join(f'<div style="flex:1;height:120px;border-radius:16px;background:{bg};display:flex;flex-direction:row;align-items:center;justify-content:center;gap:30px">'
                    + p(f"font-size:26px;font-weight:700;color:{c}", e(who)) + p(f"font-family:{MONO};font-size:40px;font-weight:700;color:{INK}", e(v)) + '</div>'
                    for who, v, c, bg in [("파이썬", "True  False", PYC, PYBG), ("자바스크립트", "true  false", JSC, JSBG)]) + '</div>')
 o.append(caption("True는 JS에게 처음 보는 이름이라 ReferenceError가 나요.", 975, 5))
-W("boolean", o, "참과 거짓을 나타내는 값은 boolean이에요. 자바스크립트는 소문자 true와 false로 써요. 파이썬은 첫 글자가 대문자인 True와 False였어요. 파이썬 버릇대로 True라고 쓰면 Uncaught ReferenceError, True is not defined라는 오류가 나요. 자바스크립트는 True를 값이 아니라 아직 만들지 않은 변수 이름으로 읽어요. 그래서 그런 이름이 없다고 해요. true와 false는 67에서 비교하고 조건을 따질 때 많이 써요." + REAL)
+W("boolean", o, "참과 거짓을 나타내는 값은 boolean이에요. 자바스크립트는 소문자 true와 false로 써요. 파이썬은 첫 글자가 대문자인 True와 False였어요. 파이썬 버릇대로 True라고 쓰면 ReferenceError, True is not defined라는 오류가 나요. 자바스크립트는 True를 값이 아니라 아직 만들지 않은 변수 이름으로 읽어요. 그래서 그런 이름이 없다고 해요. true와 false는 67에서 비교하고 조건을 따질 때 많이 써요." + REAL)
 
 # undefined and null
 EM = code_of("empty")
@@ -921,27 +914,26 @@ for k, (nm, val, d, c, bg, od) in enumerate([("memo", "", "let memo;처럼 칸�
              + p(f"font-size:26px;line-height:1.5;color:{INK};word-break:keep-all", e(d)) + '</div></div>')
 o.append(note(96, 840, 1728, "파이썬은 둘 다 None 하나였어요. JS가 스스로 비워 두면 undefined, 내가 비우면 null이라고 기억해요.", INK, 30, rise(4)))
 o.append(caption("둘 다 비어 있다는 뜻이에요. 누가 비웠는지가 달라요.", 975, 5))
-W("empty", o, "비어 있다는 값이 둘이에요. let memo처럼 칸만 만들고 값을 넣지 않으면 자바스크립트가 undefined를 넣어 둬요. 아직 정해지지 않았다는 뜻이에요. null은 내가 직접 넣는 값이에요. 손님이 전화번호를 알려 주지 않았을 때처럼, 비어 있다는 것을 내가 정했다는 뜻이에요. 파이썬은 둘을 나누지 않고 None 하나만 썼어요. 자바스크립트가 비워 두면 undefined, 내가 비우면 null이라고 기억하면 돼요. Console은 둘 다 회색으로 보여 줘요." + REAL)
+W("empty", o, "비어 있다는 값이 둘이에요. let memo처럼 칸만 만들고 값을 넣지 않으면 자바스크립트가 undefined를 넣어 둬요. 아직 정해지지 않았다는 뜻이에요. null은 내가 직접 넣는 값이에요. 손님이 전화번호를 알려 주지 않았을 때처럼, 비어 있다는 것을 내가 정했다는 뜻이에요. 파이썬은 둘을 나누지 않고 None 하나만 썼어요. 자바스크립트가 비워 두면 undefined, 내가 비우면 null이라고 기억하면 돼요. 터미널은 undefined를 회색, null을 굵은 흰색으로 보여 줘요." + REAL)
 
 # typeof
 o = [sec("typeof")] + head("값의 종류", "typeof를 앞에 붙이면 값의 종류를 글자로 알려 줘요", MAG)
 TY = ["typeof menu", "typeof 4500", "typeof true", "typeof undefined", "typeof null"]
-rows_t = R('let menu = "라떼"')[:1]
-rows_t = []
+rows_t = [{"k": "cmd", "text": "node"}] + [{"k": "line", "parts": [{"c": "", "s": x}]} for x in N["banner"]] + R('let menu = "라떼"')
 for t in TY:
     rows_t += R(t)
-cont = Con(96, 196, 980, rows_t, fs=30, tid="con-typeof", h=740)
+cont = Con(96, 196, 980, rows_t, fs=27, tid="con-typeof", prompt=True, repl=True)
 o.append(cont.html())
-o.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:1160px;top:250px;width:664px;display:flex;flex-direction:column;gap:0">'
-         + "".join(f'<div style="height:{cont.row_h(2 * k) * 2}px;display:flex;flex-direction:row;align-items:center;gap:20px;border-bottom:2px solid {LINE}">'
+o.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:1160px;top:{cont.ry(4):.0f}px;width:664px;display:flex;flex-direction:column;gap:0">'
+         + "".join(f'<div style="height:{cont.row_h(4 + 2 * k) * 2}px;display:flex;flex-direction:row;align-items:center;gap:20px;border-bottom:2px solid {LINE}">'
                    + p(f"width:300px;font-family:{MONO};font-size:28px;font-weight:700;color:{MAG}", e(js_)) + p(f"font-family:{MONO};font-size:26px;color:{PYC}", e(py_)) + '</div>'
                    for k, (js_, py_) in enumerate([("'string'", "str"), ("'number'", "int, float"), ("'boolean'", "bool"), ("'undefined'", "None"), ("'object'", "None")])) + '</div>')
-o.append(f'<div style="position:absolute;left:1160px;top:196px;width:664px;height:52px;display:flex;flex-direction:row;align-items:center;gap:20px;border-bottom:2px solid {LINE}">' + p(f"width:300px;font-size:24px;font-weight:700;color:{SUB}", "JS typeof") + p(f"font-size:24px;font-weight:700;color:{SUB}", "파이썬 type()") + '</div>')
-o.append(box(2, cont.text_x() - 4, cont.ry(9) + 6, tw("'object'", 30) + 8, cont.row_h(9) - 12, RED, 5))
-o.append(tag(cont.text_x() + tw("'object'", 30) + 50, cont.rcy(9), "null만 이상해요", RED, 2, 28))
+o.append(f'<div style="position:absolute;left:1160px;top:{cont.ry(4) - 56:.0f}px;width:664px;height:52px;display:flex;flex-direction:row;align-items:center;gap:20px;border-bottom:2px solid {LINE}">' + p(f"width:300px;font-size:24px;font-weight:700;color:{SUB}", "JS typeof") + p(f"font-size:24px;font-weight:700;color:{SUB}", "파이썬 type()") + '</div>')
+o.append(box(2, cont.text_x() - 4, cont.ry(13) + 2, tw("'object'", 27) + 8, cont.row_h(13) - 4, RED, 5))
+o.append(tag(cont.text_x() + tw("'object'", 27) + 50, cont.rcy(13), "null만 이상해요", "#FF8A80", 2, 28))
 o.append(note(96, 960 - 20, 1728, "", INK, 1))
 o.append(caption("typeof null이 'object'인 것은 JS의 오래된 실수예요. 외우기만 해요.", 975, 3))
-W("typeof", o, "typeof 뒤에 값이나 변수를 쓰면 그 값의 종류를 글자로 돌려줘요. 파이썬의 type 함수와 같은 일이에요. 먼저 Console에 let menu = 라떼를 치고 typeof를 차례로 쳐 봤어요. 문자열은 string, 숫자는 number, 참거짓은 boolean, undefined는 undefined예요. 그런데 null을 물으면 object라고 해요. 자바스크립트가 처음 만들어질 때 생긴 실수가 그대로 남은 거예요. 고치면 옛날 사이트가 깨져서 못 고쳤어요. null은 typeof가 object라고만 외워 두면 돼요. object는 70에서 배워요." + REAL)
+W("typeof", o, "typeof 뒤에 값이나 변수를 쓰면 그 값의 종류를 글자로 돌려줘요. 파이썬의 type 함수와 같은 일이에요. 터미널에서 node를 치고, let menu = 라떼를 친 뒤 typeof를 차례로 쳐 봤어요. 문자열은 string, 숫자는 number, 참거짓은 boolean, undefined는 undefined예요. 그런데 null을 물으면 object라고 해요. 자바스크립트가 처음 만들어질 때 생긴 실수가 그대로 남은 거예요. 고치면 옛날 사이트가 깨져서 못 고쳤어요. null은 typeof가 object라고만 외워 두면 돼요. object는 70에서 배워요." + REAL)
 
 # ======================================================================
 # part 5: strings
@@ -974,7 +966,7 @@ for k, (a, b, c) in enumerate(CMPT):
              + p(f"width:300px;font-size:26px;font-weight:700;color:{SUB}", e(a)) + p(f"width:608px;font-family:{MONO};font-size:30px;font-weight:700;color:{PYC}", e(b))
              + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{JSC}", e(c)) + '</div>')
 o.append(caption("따옴표와 +를 하나하나 맞출 필요가 없어요.", 975, 5))
-W("template", o, "글자 사이에 변수 값을 넣고 싶을 때가 많아요. 첫 화면은 더하기로 이은 줄이에요. 글자 조각과 변수를 더하기로 붙였어요. 따옴표와 띄어쓰기를 하나하나 맞춰야 해서 틀리기 쉬워요. 이걸 백틱으로 바꾸면 한 덩어리가 돼요. 백틱 안에서 달러 중괄호 안에 변수 이름을 쓰면 그 자리에 값이 들어가요. 이걸 템플릿 문자열이라고 불러요. 13에서 배운 파이썬 f-string과 같아요. f 대신 백틱으로 감싸고, 중괄호 앞에 달러를 붙인다는 것만 달라요. 두 방법 모두 Console에는 메뉴는 라떼 L예요가 찍혀요." + REAL, ("p5", "문자열 다루기"))
+W("template", o, "글자 사이에 변수 값을 넣고 싶을 때가 많아요. 첫 화면은 더하기로 이은 줄이에요. 글자 조각과 변수를 더하기로 붙였어요. 따옴표와 띄어쓰기를 하나하나 맞춰야 해서 틀리기 쉬워요. 이걸 백틱으로 바꾸면 한 덩어리가 돼요. 백틱 안에서 달러 중괄호 안에 변수 이름을 쓰면 그 자리에 값이 들어가요. 이걸 템플릿 문자열이라고 불러요. 13에서 배운 파이썬 f-string과 같아요. f 대신 백틱으로 감싸고, 중괄호 앞에 달러를 붙인다는 것만 달라요. 두 방법 모두 터미널에는 메뉴는 라떼 L예요가 찍혀요." + REAL, ("p5", "문자열 다루기"))
 
 # length
 LE = code_of("length")
@@ -1004,7 +996,7 @@ o.append(edix.html())
 conix = Con(96, edix.top + edix.h + 30, 940, rows_of("index"), fs=32, tid="con-ix", attrs=rise(1), prompt=False)
 o.append(conix.html())
 o.append(box(3, conix.text_x() - 4, conix.ry(2) + 6, tw("undefined", 32) + 8, conix.row_h(2) - 12, RED, 5))
-o.append(tag(conix.text_x() + tw("undefined", 32) + 50, conix.rcy(2), "-1은 안 돼요", RED, 3, 28))
+o.append(tag(conix.text_x() + tw("undefined", 32) + 50, conix.rcy(2), "-1은 안 돼요", "#FF8A80", 3, 28))
 CH = "아메리카노"
 for k, ch in enumerate(CH):
     o.append(f'<div{STAGGER(2, 80) if k == 0 else ""} id="ixc{k}" style="position:absolute;left:{1120 + k * 140}px;top:240px;width:120px;height:120px;border-radius:16px;background:#EEEAF8;border:3px solid {PUR};display:flex;align-items:center;justify-content:center">'
@@ -1028,7 +1020,7 @@ o.append(conup.html())
 o.append(lspot(2, edup.left, edup.top, edup.w, edup.h, edup.ly(3), 36 * 1.5, bg=ED_BG, bar=PUR))
 o.append(f'<div id="up-l" style="position:absolute;left:{conup.text_x() - 6}px;top:{conup.ry(2) + 4}px;width:{tw("l", 34) + 12}px;height:{conup.row_h(2) - 8}px"></div>')
 o.append(box(2, conup.text_x() - 6, conup.ry(2) + 4, tw("l", 34) + 12, conup.row_h(2) - 8, OR, 5))
-o.append(tag(conup.text_x() + 60, conup.rcy(2), "size는 그대로 소문자예요", OR, 2, 28))
+o.append(tag(conup.text_x() + 60, conup.rcy(2), "size는 그대로 소문자예요", "#F5B463", 2, 28))
 o.append(lspot_off(3))
 o.append(side_head(1180, 200, "파이썬에서는", PYC, attrs=rise(3)))
 o.append(f'<div{rise(3)} style="position:absolute;left:1180px;top:250px;width:644px;display:flex;flex-direction:column;gap:14px">'
@@ -1074,20 +1066,20 @@ PIE = ["아메리카노", "L", "2"]
 xx = 96
 for k, pc in enumerate(PIE):
     wv = 80 + tw(pc, 44) + 20
-    o.append(f'<div{rise(1)}{DELAY(k * 120)} style="position:absolute;left:{xx}px;top:600px;width:{wv:.0f}px;height:110px;border-radius:16px;background:#EEEAF8;border:3px solid {PUR};display:flex;align-items:center;justify-content:center">'
+    o.append(f'<div{rise(1)}{DELAY(k * 120)} style="position:absolute;left:{xx}px;top:{consp.top + consp.h + 40:.0f}px;width:{wv:.0f}px;height:110px;border-radius:16px;background:#EEEAF8;border:3px solid {PUR};display:flex;align-items:center;justify-content:center">'
              + p(f"font-size:44px;font-weight:700;color:{INK}", e(pc)) + '</div>')
     xx += wv + 60
     if k < 2:
-        o.append(p(f"position:absolute;left:{xx - 44}px;top:620px;font-family:{MONO};font-size:44px;font-weight:700;color:{GRAY}", "✂", fade(1)))
+        o.append(p(f"position:absolute;left:{xx - 44}px;top:{consp.top + consp.h + 60:.0f}px;font-family:{MONO};font-size:44px;font-weight:700;color:{GRAY}", "✂", fade(1)))
 o.append(spot(3, consp.text_x() - 10, consp.ry(0) + 4, tw(logline("split", 0), 34) + 20, consp.row_h(0) - 8, pad=8, r=10, dim=0.35))
 o.append(spot_off(4))
 o.append(f'<div{rise(4)} style="position:absolute;left:1260px;top:220px;width:564px;display:flex;flex-direction:column;gap:18px;word-break:keep-all">'
-         + p(f"font-size:30px;font-weight:900;color:{PUR}", "(3) [ ... ] 읽기")
+         + p(f"font-size:30px;font-weight:900;color:{PUR}", "[ ... ] 읽기")
          + p(f"font-size:28px;line-height:1.5;color:{INK}", "조각이 3개 든 묶음이에요. 이 묶음을 배열이라고 불러요.")
          + p(f"font-size:28px;line-height:1.5;color:{SUB}", "파이썬 13의 split도 ['아메리카노', 'L', '2'] 리스트를 돌려줬어요.")
          + p(f"font-size:28px;line-height:1.5;color:{INK}", "배열을 다루는 법은 70에서 배워요.") + '</div>')
 o.append(caption("쉼표로 이은 주문 한 줄이 조각 세 개가 됐어요.", 975, 5))
-W("split", o, "split은 괄호 안의 글자를 기준으로 문자열을 잘라요. 아메리카노 쉼표 L 쉼표 2를 쉼표로 자르면 아메리카노, L, 2 세 조각이 돼요. Console에는 괄호 3과 대괄호가 찍혀요. 조각이 세 개 든 묶음이라는 뜻이고, 이런 묶음을 배열이라고 불러요. 파이썬 13에서 split이 리스트를 돌려준 것과 같아요. 조각 하나하나를 꺼내고 더하는 법은 70 배열에서 배워요. 오늘은 잘라서 찍어 보는 데까지만 해요." + REAL)
+W("split", o, "split은 괄호 안의 글자를 기준으로 문자열을 잘라요. 아메리카노 쉼표 L 쉼표 2를 쉼표로 자르면 아메리카노, L, 2 세 조각이 돼요. 터미널에는 대괄호 안에 작은따옴표로 감싼 조각 세 개가 찍혀요. 조각이 든 묶음이라는 뜻이고, 이런 묶음을 배열이라고 불러요. 파이썬 13에서 split이 리스트를 돌려준 것과 같아요. 조각 하나하나를 꺼내고 더하는 법은 70 배열에서 배워요. 오늘은 잘라서 찍어 보는 데까지만 해요." + REAL)
 
 # python vs js comparison table
 o = [sec("compare")] + head("파이썬과 비교", "오늘 배운 것을 파이썬 옆에 놓으면 이렇게 짝이 맞아요", PUR)
@@ -1112,22 +1104,24 @@ W("compare", o, "오늘 배운 것을 파이썬 옆에 모았어요. 찍기는 p
 # ======================================================================
 ND = code_of("notdef")
 o = [sec("e-notdef")] + head("오류와 함정", "없는 이름을 쓰면 ReferenceError: ... is not defined예요", RED)
-ednd = Ed(96, 196, 1000, ND, fname="main.js", fs=36, tid="ed-nd")
-o.append(ednd.html())
-connd = Con(96, ednd.top + ednd.h + 30, 1000, rows_of("notdef"), fs=30, tid="con-nd", attrs=rise(1), prompt=False)
+connd = Con(96, 196, 1240, rows_of("notdef", elide=False), fs=21, tid="con-nd")
 o.append(connd.html())
+NDL = [(0, "① 오류가 난 파일과 줄 번호", BL, 1), (2, "② ^가 문제 자리를 가리켜요", OR, 2), (4, "③ 오류 종류와 뜻", RED, 3)]
+for i, t_, c, od in NDL:
+    o.append(tint_x(od, connd.left + 8, connd.ry(i), tw(rtext(connd.rows[i + 1]), 21) + 30 if i != 2 else 200, connd.row_h(i), c, 0.30, 4))
+    o.append(label(connd.left + 660, connd.ry(i) - 4, t_, "#FFFFFF", 24, fade(od)))
+o.append(band(connd.left + 4, connd.ry(5), connd.w - 12, connd.row_h(5) * 8, GRAY, 0.20, fade(4)))
+o.append(label(connd.left + 660, connd.ry(13) - 4, "↑ ④ 회색 줄은 Node 안쪽이라 건너뛰어요", "#FFFFFF", 24, fade(4)))
+ednd = Ed(1390, 196, 434, ND, fname="main.js", fs=28, tid="ed-nd", attrs=rise(5))
+o.append(ednd.html())
 x_, y_, w_, h_ = ednd.rect(1, "console.log(", "prise")
-o.append(box(2, x_, y_, w_, h_, RED, 5))
-x2_, y2_, w2_, h2_ = ednd.rect(0, "const ", "price")
-o.append(box(3, x2_, y2_, w2_, h2_, GR, 5))
-o.append(f'<div{rise(4)} style="position:absolute;left:1180px;top:220px;width:644px;display:flex;flex-direction:column;gap:22px;word-break:keep-all">'
-         + p(f"font-size:30px;font-weight:900;color:{RED}", "읽는 법")
-         + p(f"font-size:28px;line-height:1.5;color:{INK}", "prise라는 이름은 만든 적이 없어요. main.js:2가 그 줄이에요.")
-         + p(f"font-size:30px;font-weight:900;color:{GR};margin-top:16px", "고치는 법")
-         + p(f"font-size:28px;line-height:1.5;color:{INK}", "만든 이름(price)과 철자, 대소문자를 맞춰요.")
-         + p(f"font-size:26px;line-height:1.5;color:{SUB};margin-top:16px", "파이썬의 NameError: name 'prise' is not defined와 같은 오류예요. True도 이 오류였어요.") + '</div>')
-o.append(caption("오류 줄 오른쪽 끝의 파일 이름과 번호부터 봐요.", 975, 5))
-W("e-notdef", o, "가장 자주 보는 오류예요. price를 만들어 놓고 2번 줄에서 prise라고 잘못 썼어요. Uncaught ReferenceError, prise is not defined. prise라는 이름은 정의된 적이 없다는 뜻이에요. 오른쪽 끝 main.js:2가 오류가 난 파일과 줄이에요. 그 줄로 가서 만든 이름과 철자, 대문자 소문자를 맞추면 돼요. 파이썬의 NameError와 같은 오류예요. 앞에서 본 대문자 True도 같은 이유로 이 오류가 났어요." + REAL, ("p6", "오류와 실제 상황"))
+o.append(box(5, x_, y_, w_, h_, RED, 4))
+o.append(f'<div{rise(5)} style="position:absolute;left:1390px;top:{ednd.top + ednd.h + 30}px;width:434px;display:flex;flex-direction:column;gap:16px;word-break:keep-all">'
+         + p(f"font-size:28px;font-weight:900;color:{GR}", "고치는 법")
+         + p(f"font-size:26px;line-height:1.5;color:{INK}", "2번 줄의 prise를 만든 이름 price와 똑같이 써요. 대소문자도 맞춰요.")
+         + p(f"font-size:24px;line-height:1.5;color:{SUB}", "파이썬의 NameError와 같은 오류예요. 대문자 True도 이 오류였어요.") + '</div>')
+o.append(caption("오류는 맨 위 파일:줄 번호와 ③ 줄의 첫 낱말부터 읽어요.", 975, 6))
+W("e-notdef", o, "가장 자주 보는 오류예요. price를 만들어 놓고 2번 줄에서 prise라고 잘못 썼어요. 오류가 나면 Node가 이렇게 긴 글을 찍지만, 읽을 곳은 정해져 있어요. 첫 줄은 오류가 난 파일과 줄 번호예요. main.js 2번 줄이에요. 그 아래에 그 줄의 코드와 문제 자리를 가리키는 꺾쇠가 나와요. 그다음 줄이 오류 종류와 뜻이에요. ReferenceError, prise is not defined. prise라는 이름을 만든 적이 없다는 뜻이에요. 그 아래 at으로 시작하는 회색 줄은 Node 안쪽에서 어디를 지나왔는지 적은 거라 건너뛰어도 돼요. 맨 끝 줄은 Node 버전이에요. 파이썬의 NameError와 같은 오류고, 앞에서 본 대문자 True도 같은 이유였어요. 다른 장에서는 회색 at 줄을 점선 칸 한 줄로 접어서 보여 줘요." + REAL, ("p6", "오류와 실제 상황"))
 
 # parentheses
 LE2 = code_of("length-err")
@@ -1135,31 +1129,33 @@ NP = code_of("method-noparen")
 UE = code_of("upper-err")
 o = [sec("e-paren")] + head("오류와 함정", "length에는 괄호를 안 붙이고, 메서드에는 꼭 붙여요", RED)
 COLS = [("length-err", LE2, "괄호를 붙인 length", 'console.log(menu', ".length()"), ("method-noparen", NP, "괄호를 뺀 메서드", "console.log(size", ".toUpperCase"), ("upper-err", UE, "철자가 틀린 메서드", "console.log(size", ".toUppercase()")]
-CON_H = max(Con(0, 0, 560, rows_of(st), fs=22, prompt=False).h for st, *_ in COLS)
+CON_H = max(Con(0, 0, 560, rows_of(st), fs=18).h for st, *_ in COLS)
 for k, (st, code, ttl, pre, hot) in enumerate(COLS):
     x0 = 96 + k * 584
-    o.append(side_head(x0, 200, ttl, RED if k != 1 else OR, attrs=rise(1 + k)))
-    ed_ = Ed(x0, 250, 560, code, fname="main.js", fs=23, tid=f"ed-pa{k}", attrs=rise(1 + k))
+    o.append(side_head(x0, 196, ttl, RED if k != 1 else OR, attrs=rise(1 + k)))
+    ed_ = Ed(x0, 244, 560, code, fname="main.js", fs=22, tid=f"ed-pa{k}", attrs=rise(1 + k))
     o.append(ed_.html())
-    con_ = Con(x0, ed_.top + ed_.h + 24, 560, rows_of(st), fs=22, tid=f"con-pa{k}", attrs=rise(1 + k), prompt=False, h=CON_H)
+    con_ = Con(x0, ed_.top + ed_.h + 20, 560, rows_of(st), fs=18, tid=f"con-pa{k}", attrs=rise(1 + k), h=CON_H)
     o.append(con_.html())
     x_, y_, w_, h_ = ed_.rect(1, pre, hot)
     o.append(underline(1 + k, x_, x_ + w_, y_ + h_, RED if k != 1 else OR, 5))
+    ei = next(i for i in range(len(con_.rows) - 1) if rtext(con_.rows[i + 1]).startswith(("TypeError", "[Function")))
+    o.append(tint_x(1 + k, con_.left + 10, con_.ry(ei), min(tw(rtext(con_.rows[ei + 1]), 18) + 24, con_.w - 20), con_.row_h(ei), RED if k != 1 else OR, 0.32, 4))
     fix = ["menu.length", "size.toUpperCase()", "toUpperCase (C 대문자)"][k]
-    o.append(f'<div{rise(1 + k)} style="position:absolute;left:{x0}px;top:{con_.top + con_.h + 30}px;width:560px;display:flex;flex-direction:column;gap:10px;word-break:keep-all">'
+    o.append(f'<div{rise(1 + k)} style="position:absolute;left:{x0}px;top:{con_.top + con_.h + 24}px;width:560px;display:flex;flex-direction:column;gap:8px;word-break:keep-all">'
              + p(f"font-size:24px;font-weight:700;color:{GR}", "이렇게 고쳐요") + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", e(fix))
-             + p(f"font-size:24px;line-height:1.5;color:{SUB}", ["length는 값이 가진 정보라 부르지 않아요", "오류는 없지만 메서드 자체가 찍혀요. 44의 bound method와 같은 실수예요", "is not a function은 그런 메서드가 없다는 뜻이에요"][k]) + '</div>')
+             + p(f"font-size:23px;line-height:1.45;color:{SUB}", ["length는 값이 가진 정보라 부르지 않아요", "오류는 없지만 메서드 자체가 찍혀요. 44의 bound method와 같은 실수예요", "is not a function은 그런 메서드가 없다는 뜻이에요"][k]) + '</div>')
 o.append(caption("is not a function이 보이면 괄호와 철자부터 봐요.", 975, 4))
-W("e-paren", o, "괄호 때문에 나는 실수 세 가지예요. 첫째, length에 괄호를 붙이면 TypeError, menu.length is not a function이 나요. length는 함수가 아니라 값이 가진 정보라서 괄호를 붙이면 안 돼요. 둘째, 메서드에 괄호를 빼면 오류는 안 나지만 메서드 자체가 찍혀요. 이상한 글자 f toUpperCase가 보이면 괄호를 빠뜨린 거예요. 44에서 fetchall 괄호를 빼서 bound method가 찍힌 것과 같은 실수예요. 셋째, toUpperCase의 C를 소문자로 쓰면 그런 메서드가 없어서 is not a function이 나요. JS는 대문자와 소문자를 구별해요." + REAL)
+W("e-paren", o, "괄호 때문에 나는 실수 세 가지예요. 첫째, length에 괄호를 붙이면 TypeError, menu.length is not a function이 나요. length는 함수가 아니라 값이 가진 정보라서 괄호를 붙이면 안 돼요. 둘째, 메서드에 괄호를 빼면 오류는 안 나지만 메서드 자체가 찍혀요. 대괄호 Function toUpperCase가 보이면 괄호를 빠뜨린 거예요. 44에서 fetchall 괄호를 빼서 bound method가 찍힌 것과 같은 실수예요. 셋째, toUpperCase의 C를 소문자로 쓰면 그런 메서드가 없어서 is not a function이 나요. JS는 대문자와 소문자를 구별해요. 회색 at 줄은 점선 칸 한 줄로 접었어요." + REAL)
 
 # template in double quotes
 TE2 = code_of("template-err")
 o = [sec("e-template")] + head("오류와 함정", "큰따옴표 안의 ${menu}는 값이 안 들어가고 글자 그대로 찍혀요", RED)
 edte2 = Ed(96, 196, 1200, TE2, fname="main.js", fs=36, tid="ed-te2")
 o.append(edte2.html())
-conte2 = Con(96, edte2.top + edte2.h + 30, 1200, rows_of("template-err"), fs=36, tid="con-te2", attrs=rise(1), prompt=False)
+conte2 = Con(96, edte2.top + edte2.h + 30, 1200, rows_of("template-err"), fs=36, tid="con-te2", attrs=rise(1))
 o.append(conte2.html())
-x_, y_, w_, h_ = conte2.text_x() + tw("메뉴는 ", 36) - 4, conte2.ry(0) + 6, tw("${menu}", 36) + 4, conte2.row_h(0) - 12
+x_, y_, w_, h_ = conte2.text_x() + tw("메뉴는 ", 36) - 4, conte2.ry(0) + 2, tw("${menu}", 36) + 8, conte2.row_h(0) - 4
 o.append(box(2, x_, y_, w_, h_, RED, 5))
 xq, yq, wq, hq = edte2.rect(1, "console.log(", '"')
 o.append(box(3, xq, yq, wq, hq, RED, 4))
@@ -1172,42 +1168,43 @@ o.append(f'<div{rise(4)} style="position:absolute;left:1360px;top:220px;width:46
 o.append(caption("${ }를 쓸 때는 따옴표가 백틱(`)인지 먼저 봐요.", 975, 5))
 W("e-template", o, "오류 메시지가 없는 함정이에요. 2번 줄은 큰따옴표 안에 달러 중괄호 menu를 썼어요. 그러면 값이 들어가지 않고 달러 중괄호 menu라는 글자가 그대로 찍혀요. 달러 중괄호는 백틱 안에서만 값 자리예요. 3번 줄처럼 백틱으로 감싸야 라떼가 들어가요. 파이썬에서 f를 빼먹었을 때 중괄호가 그대로 찍힌 것과 같은 실수예요. 큰따옴표와 백틱은 모양이 비슷해서 눈으로 잘 봐야 해요." + REAL)
 
-# 404
-o = [sec("e-404")] + head("오류와 함정", "src의 파일 이름이 틀리면 main.js가 아예 실행되지 않아요", RED)
-E4 = open(os.path.join(HERE, "steps", "e-404", "index.html")).read().rstrip("\n").split("\n")
-sl4 = next(i for i, l in enumerate(E4) if "<script" in l)
-ed4 = Ed(96, 196, 1000, E4[sl4 - 3:sl4 + 2], fname="index.html", fs=30, nums=list(range(sl4 - 2, sl4 + 3)), tid="ed-404")
-o.append(ed4.html())
-x_, y_, w_, h_ = ed4.rect(3, '    <script src="', "mian.js")
-o.append(box(1, x_, y_, w_, h_, RED, 5))
-r404 = [{"k": "err", "text": D["steps"]["e-404"]["rows"][0]["text"], "src": D["steps"]["e-404"]["rows"][0]["src"] + ":1"}]
-con4 = Con(96, ed4.top + ed4.h + 40, 1000, r404, fs=28, tid="con-404", attrs=rise(2))
-o.append(con4.html())
-o.append(card(1180, 196, 644, 300, p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{GRAY}", "~/js-basics") + p(f"font-family:{MONO};font-size:32px;color:#E8590C", "index.html")
-              + p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{JSC};background:{JSBG};border-radius:10px;padding:4px 14px", "main.js") + p(f"font-size:26px;color:{RED}", "mian.js는 이 폴더에 없어요"), rise(3), pad=30, gap=16))
-o.append(f'<div{rise(4)} style="position:absolute;left:1180px;top:540px;width:644px;display:flex;flex-direction:column;gap:18px;word-break:keep-all">'
-         + p(f"font-size:28px;line-height:1.5;color:{INK}", "404는 그런 파일이 없다는 서버의 대답이에요. 56에서 그림 이름을 틀렸을 때와 같아요.")
-         + p(f"font-size:28px;line-height:1.5;color:{INK}", "main.js의 console.log는 한 줄도 찍히지 않아요.") + '</div>')
-o.append(caption("console.log가 하나도 안 찍히면 script의 src와 파일 이름부터 맞춰 봐요.", 975, 5))
-W("e-404", o, "index.html의 script에 main.js를 mian.js로 잘못 썼어요. 브라우저가 mian.js를 달라고 했는데 폴더에 그런 파일이 없어서 서버가 404를 돌려줘요. Console에는 Failed to load resource, the server responded with a status of 404 Not Found가 빨갛게 찍혀요. 56에서 그림 경로를 틀렸을 때 본 메시지와 같아요. main.js를 아예 받지 못했으니 console.log도 하나도 안 찍혀요. Console이 텅 비어 있거나 이 메시지가 보이면 src와 실제 파일 이름이 같은지 봐요." + REAL)
+# wrong file name
+o = [sec("e-module")] + head("오류와 함정", "파일 이름을 틀리게 치면 Cannot find module이 나와요", RED)
+rows_m = lines_rows(N["cmds"]["ls"], cmd="ls") + lines_rows(N["cmds"]["node mian.js"], cmd="node mian.js")
+conm4 = Con(96, 196, 1240, rows_m, fs=23, tid="con-mod")
+o.append(conm4.html())
+xm = conm4.text_x() + tw("$ node ", 23) - 6
+o.append(box(1, xm, conm4.ry(1) + 1, tw("mian.js", 23) + 12, conm4.row_h(1) - 2, RED, 4))
+emi = next(i for i in range(len(rows_m) - 1) if rtext(rows_m[i + 1]).startswith("Error:"))
+o.append(tint_x(2, conm4.left + 10, conm4.ry(emi), tw(rtext(rows_m[emi + 1]), 23) + 24, conm4.row_h(emi), RED, 0.32, 4))
+o.append(card(1390, 196, 434, 260, p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{GRAY}", "~/js-basics")
+              + p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{JSC};background:{JSBG};border-radius:10px;padding:4px 14px", "main.js") + p(f"font-size:26px;color:{RED};word-break:keep-all", "mian.js는 이 폴더에 없어요"), rise(3), pad=28, gap=16))
+o.append(f'<div{rise(4)} style="position:absolute;left:1390px;top:500px;width:434px;display:flex;flex-direction:column;gap:16px;word-break:keep-all">'
+         + p(f"font-size:28px;font-weight:900;color:{GR}", "고치는 법")
+         + p(f"font-size:26px;line-height:1.5;color:{INK}", "ls로 파일 이름을 보고 똑같이 쳐요.")
+         + p(f"font-size:26px;line-height:1.5;color:{INK}", "다른 폴더에서 쳐도 같은 오류예요. pwd로 지금 폴더를 봐요.") + '</div>')
+o.append(caption("Cannot find module은 그 자리에 그 파일이 없다는 뜻이에요.", 975, 5))
+W("e-module", o, "node 뒤에 파일 이름을 mian.js로 잘못 쳤어요. Node가 mian.js를 찾았는데 폴더에 그런 파일이 없어서 Error, Cannot find module 오류가 나요. 따옴표 안이 Node가 찾아본 파일 자리예요. main.js의 console.log는 한 줄도 찍히지 않아요. ls로 폴더의 파일 이름을 보고 똑같이 치면 돼요. 이름이 맞는데도 이 오류가 나면 다른 폴더에서 친 거예요. pwd로 지금 폴더를 보고, VS Code에서 js-basics 폴더를 열고 터미널을 다시 열어요. 회색 at 줄은 점선 칸 한 줄로 접었어요." + REAL)
 
 # trouble table
 o = [sec("trouble")] + head("오류와 함정", "막힐 때 보는 표", RED)
-TR = [("Console에 아무것도 안 나와요", "저장 안 함(탭의 ●), src 이름 틀림(404)", "저장하고, src와 파일 이름을 맞춰요"),
+TR = [("node: command not found", "Node.js가 없거나, 설치 뒤 VS Code를 다시 켜지 않았어요", "설치하고 VS Code를 다시 켜요"),
+      ("Error: Cannot find module '…/mian.js'", "파일 이름이 틀렸거나 다른 폴더에서 쳤어요", "ls, pwd로 보고 맞춰요"),
+      ("고쳤는데 예전 결과가 나와요", "저장하지 않았어요(탭의 흰 점)", "저장하고 다시 node main.js"),
       ("ReferenceError: prise is not defined", "만든 적 없는 이름이에요. 철자, 대소문자, True", "만든 이름과 똑같이 써요"),
       ("TypeError: Assignment to constant variable.", "const 칸에 다시 넣었어요", "바꿀 값이면 let으로 만들어요"),
       ("SyntaxError: Identifier 'price' has already been declared", "let이나 const로 같은 이름을 두 번 만들었어요", "두 번째부터는 let 없이 넣어요"),
       ("TypeError: menu.length is not a function", "length에 괄호를 붙였거나 메서드 철자가 틀렸어요", "menu.length, toUpperCase()"),
       ("${menu}가 글자 그대로 찍혀요", "큰따옴표로 감쌌어요", "백틱(`)으로 감싸요"),
-      ("ƒ toUpperCase() { [native code] }", "메서드 뒤 괄호를 뺐어요", "toUpperCase()처럼 괄호를 붙여요")]
-o.append(f'<div style="position:absolute;left:96px;top:200px;width:1728px;height:54px;display:flex;flex-direction:row;align-items:center;border-bottom:3px solid {INK}">'
-         + p(f"width:780px;font-size:24px;font-weight:700;color:{SUB}", "보이는 것") + p(f"width:520px;font-size:24px;font-weight:700;color:{SUB}", "까닭") + p(f"font-size:24px;font-weight:700;color:{SUB}", "고치는 법") + '</div>')
-o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:258px;width:1728px;display:flex;flex-direction:column">'
-         + "".join(f'<div style="height:96px;display:flex;flex-direction:row;align-items:center;border-bottom:2px solid {LINE}">'
-                   + p(f"width:780px;padding-right:24px;font-family:{MONO};font-size:22px;font-weight:700;line-height:1.4;color:{RED};word-break:break-word", e(a))
-                   + p(f"width:520px;padding-right:24px;font-size:24px;line-height:1.4;color:{INK};word-break:keep-all", e(b)) + p(f"flex:1;font-size:24px;line-height:1.4;color:{GR};font-weight:700;word-break:keep-all", e(c)) + '</div>'
+      ("[Function: toUpperCase]", "메서드 뒤 괄호를 뺐어요", "toUpperCase()처럼 괄호를 붙여요")]
+o.append(f'<div style="position:absolute;left:96px;top:196px;width:1728px;height:50px;display:flex;flex-direction:row;align-items:center;border-bottom:3px solid {INK}">'
+         + p(f"width:780px;font-size:24px;font-weight:700;color:{SUB}", "보이는 것") + p(f"width:540px;font-size:24px;font-weight:700;color:{SUB}", "까닭") + p(f"font-size:24px;font-weight:700;color:{SUB}", "고치는 법") + '</div>')
+o.append(f'<div{STAGGER(1, 60)} style="position:absolute;left:96px;top:250px;width:1728px;display:flex;flex-direction:column">'
+         + "".join(f'<div style="height:78px;display:flex;flex-direction:row;align-items:center;border-bottom:2px solid {LINE}">'
+                   + p(f"width:780px;padding-right:24px;font-family:{MONO};font-size:21px;font-weight:700;line-height:1.35;color:{RED};word-break:break-word", e(a))
+                   + p(f"width:540px;padding-right:24px;font-size:23px;line-height:1.35;color:{INK};word-break:keep-all", e(b)) + p(f"flex:1;font-size:23px;line-height:1.35;color:{GR};font-weight:700;word-break:keep-all", e(c)) + '</div>'
                    for a, b, c in TR) + '</div>')
-W("trouble", o, "막혔을 때 보는 표예요. Console이 비어 있으면 먼저 저장했는지, script의 src가 맞는지 봐요. 빨간 오류가 있으면 첫 낱말로 종류를 알 수 있어요. ReferenceError는 없는 이름, TypeError는 값으로 할 수 없는 일을 시켰다는 뜻이에요. SyntaxError는 문법이 틀려서 파일 전체가 실행되지 않은 거예요. 오류 줄 오른쪽 끝의 파일 이름과 줄 번호를 눌러 그 줄로 가서 고쳐요. 마지막 두 줄은 오류 없이 결과만 이상한 경우예요." + REAL)
+W("trouble", o, "막혔을 때 보는 표예요. 위의 세 줄은 실행하기 전 단계예요. node를 못 찾으면 설치와 VS Code 다시 켜기, 파일을 못 찾으면 파일 이름과 폴더, 결과가 그대로면 저장부터 봐요. 그 아래는 코드 오류예요. 오류 줄의 첫 낱말로 종류를 알 수 있어요. ReferenceError는 없는 이름, TypeError는 값으로 할 수 없는 일을 시켰다는 뜻이에요. SyntaxError는 문법이 틀려서 파일 전체가 실행되지 않은 거예요. 맨 위 파일 이름과 줄 번호를 보고 그 줄로 가서 고쳐요. 마지막 두 줄은 오류 없이 결과만 이상한 경우예요. Mac 터미널은 node: command not found 대신 command not found: node라고 보여 줘요." + REAL)
 
 # real 1: receipt
 XR = code_of("x-receipt")
@@ -1230,7 +1227,7 @@ o.append(f'<div{rise(3)} style="position:absolute;left:1280px;top:220px;width:54
          + p(f"font-size:32px;font-weight:700;color:{INK}", "아메리카노 L 한 잔") + p(f"font-size:44px;font-weight:900;color:{OR}", "4500원") + '</div>')
 o.append(note(1280, 650, 544, "값만 바꾸면 같은 세 줄로 다른 주문을 찍어요. 화면에 그리는 법은 70에서 배워요.", INK, 26, rise(4)))
 o.append(caption("const 네 개와 템플릿 문자열 세 줄이에요.", 975, 5))
-W("x-receipt", o, "첫 번째 실제 상황이에요. 우리 카페 주문 한 건을 영수증 세 줄로 찍어요. 가게 이름, 메뉴, 크기, 가격을 const 네 개에 담았어요. 그리고 템플릿 문자열 세 줄로 값을 끼워 넣었어요. 초록으로 칠한 변수 이름과 달러 중괄호가 짝이에요. 메뉴가 라떼로 바뀌어도 const 한 줄만 고치면 돼요. 지금은 Console에만 찍지만, 70과 그다음 수업에서는 이 글자를 페이지 화면에 그려요." + REAL, ("p7", "실제 상황"))
+W("x-receipt", o, "첫 번째 실제 상황이에요. 우리 카페 주문 한 건을 영수증 세 줄로 찍어요. 가게 이름, 메뉴, 크기, 가격을 const 네 개에 담았어요. 그리고 템플릿 문자열 세 줄로 값을 끼워 넣었어요. 초록으로 칠한 변수 이름과 달러 중괄호가 짝이에요. 메뉴가 라떼로 바뀌어도 const 한 줄만 고치면 돼요. 지금은 터미널에만 찍지만, 70에서는 브라우저 페이지 화면에 그리는 맛보기도 해요." + REAL, ("p7", "실제 상황"))
 
 # real 2: memo and code
 XM = code_of("x-memo")
@@ -1265,7 +1262,7 @@ W("x-guest", o, "세 번째 실제 상황이에요. 손님 김하늘의 정보�
 # closing
 # ======================================================================
 o = [sec("recap")] + head("정리", "오늘 배운 값과 변수, 언제 쓰나요")
-RC = [("console.log(값, 값)", "값을 Console에 찍어 확인할 때"), ("const 이름 = 값;", "바뀌지 않는 값을 담을 때 (먼저 고르기)"), ("let 이름 = 값;", "나중에 바꿀 값을 담을 때"),
+RC = [("console.log(값, 값)", "값을 터미널에 찍어 확인할 때"), ("const 이름 = 값;", "바뀌지 않는 값을 담을 때 (먼저 고르기)"), ("let 이름 = 값;", "나중에 바꿀 값을 담을 때"),
       ("null / undefined", "내가 비운 칸 / 아직 안 넣은 칸"), ("typeof 값", "값의 종류가 궁금할 때"), ("`${이름}`", "글자 사이에 값을 끼울 때"),
       ("s.length  s[0]  s.at(-1)", "글자 수, 한 글자를 볼 때"), ("toUpperCase()  includes()  split()", "바꾸기, 찾기, 자르기")]
 for i, (code, d) in enumerate(RC):
@@ -1273,7 +1270,7 @@ for i, (code, d) in enumerate(RC):
              + p(f"width:560px;flex:none;font-family:{MONO};font-size:27px;font-weight:700;color:{JSC};white-space:pre", e(code)) + p(f"font-size:27px;color:{INK};word-break:keep-all", e(d)) + '</div>')
 o.append(f'<div{rise(3)} style="position:absolute;left:1330px;top:200px;width:494px;display:flex;flex-direction:column;gap:20px;word-break:keep-all">'
          + p(f"font-size:30px;font-weight:900;color:{JSC}", "코드를 쓰는 순서")
-         + "".join(f'<div style="display:flex;flex-direction:row;gap:16px;align-items:center">{num(i + 1, JSC, 26)}' + p(f"font-size:27px;line-height:1.4;color:{INK}", e(s_)) + '</div>' for i, s_ in enumerate(["main.js에 쓰고 저장해요", "F12 Console을 열어요", "찍힌 값과 오류 줄을 읽어요", "오류면 파일:줄로 가서 고쳐요"]))
+         + "".join(f'<div style="display:flex;flex-direction:row;gap:16px;align-items:center">{num(i + 1, JSC, 26)}' + p(f"font-size:27px;line-height:1.4;color:{INK}", e(s_)) + '</div>' for i, s_ in enumerate(["main.js에 쓰고 저장해요", "터미널에서 node main.js", "찍힌 값과 오류 줄을 읽어요", "오류면 파일:줄로 가서 고쳐요"]))
          + p(f"font-size:30px;font-weight:900;color:{GR};margin-top:26px", "다음 챕터")
          + p(f"font-size:27px;line-height:1.45;color:{INK}", "67 연산과 조건. 값을 더하고 비교해서 if로 갈림길을 만들어요.") + '</div>')
 o.append(caption("값을 담고, 찍고, 읽는 데까지 왔어요. 다음은 값으로 계산하고 판단해요.", 975, 4))
@@ -1284,9 +1281,9 @@ o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1
 MAIN = open(os.path.join(HERE, "..", "examples", "js-basics", "main.js")).read().rstrip("\n").split("\n")
 edch = Ed(96, 180, 1100, MAIN, fname="main.js", fs=21, lh=1.42, tid="ed-cheat")
 o.append(edch.html())
-CSH = [("붙이기", '<script src="main.js"></script>\nbody 맨 끝, 닫는 태그까지'), ("보기", "F12 → Console (Mac command+option+I)\n> 친 줄   ← 돌려준 값"),
+CSH = [("실행", "node main.js  (저장 먼저)\n↑ 키로 방금 명령 다시"), ("한 줄씩", "node  →  > 뒤에 치기\n.exit로 나가기"),
        ("값의 종류", "number  string  boolean\nnull(내가 비움)  undefined(아직 없음)"),
-       ("파이썬과 다른 곳", "true/false 소문자, menu.length,\nmenu[-1]은 undefined → at(-1)"), ("막히면", "저장(●), src 404, 파일:줄 번호\nReferenceError  TypeError  SyntaxError")]
+       ("파이썬과 다른 곳", "true/false 소문자, menu.length,\nmenu[-1]은 undefined → at(-1)"), ("막히면", "저장(●), 파일 이름, 맨 위 파일:줄\nReferenceError  TypeError  SyntaxError")]
 y = 180
 for k, d in CSH:
     n_ = d.count("\n") + 1
@@ -1294,21 +1291,21 @@ for k, d in CSH:
     o.append(f'<div style="position:absolute;left:1240px;top:{y}px;width:584px;height:{h}px;display:flex;flex-direction:column;gap:6px;border-bottom:2px solid {LINE}">'
              + p(f"font-size:26px;font-weight:700;color:{JSC}", e(k)) + p(f"font-family:{MONO};font-size:21px;line-height:1.75;color:{INK};white-space:pre", e(d)) + '</div>')
     y += h + 22
-W("cheatsheet", o, "오늘 배운 것을 한 장에 모았어요. 왼쪽은 실습 폴더 examples/js-basics의 main.js 전체예요. 주문 한 건을 const와 let에 담고, toUpperCase로 크기를 바꿔 다시 넣고, 템플릿 문자열로 영수증을 찍고, includes와 length와 typeof까지 써 봤어요. 오른쪽은 붙이는 법, Console 보는 법, 값의 종류, 파이썬과 다른 곳, 막혔을 때 볼 곳이에요.")
+W("cheatsheet", o, "오늘 배운 것을 한 장에 모았어요. 왼쪽은 실습 폴더 examples/js-basics의 main.js 전체예요. 주문 한 건을 const와 let에 담고, toUpperCase로 크기를 바꿔 다시 넣고, 템플릿 문자열로 영수증을 찍고, includes와 length와 typeof까지 써 봤어요. 오른쪽은 실행하는 법, node 칸에서 한 줄씩 치는 법, 값의 종류, 파이썬과 다른 곳, 막혔을 때 볼 곳이에요.")
 
 # ---------- order and toc ----------
-want = ["cover", "toc", "why", "big", "where", "setup", "script", "smallest", "console", "log", "comments", "semicolon",
+want = ["cover", "toc", "why", "big", "where", "install", "setup", "smallest", "console", "log", "comments", "semicolon",
         "let", "const", "var", "names", "number", "string", "boolean", "empty", "typeof",
         "template", "length", "index", "upper", "includes", "split", "compare",
-        "e-notdef", "e-paren", "e-template", "e-404", "trouble", "x-receipt", "x-memo", "x-guest", "recap", "cheatsheet"]
+        "e-notdef", "e-paren", "e-template", "e-module", "trouble", "x-receipt", "x-memo", "x-guest", "recap", "cheatsheet"]
 assert sorted(want) == sorted(ORDER + ["toc"]), (set(want) ^ set(ORDER + ["toc"]))
 ORDER[:] = want
 SECTIONS.clear()
-SECTIONS.update({"intro": {"description": "들어가기", "start": "cover"}, "p1": {"description": "왜 필요한가", "start": "why"}, "p2": {"description": "실행해 보기", "start": "setup"},
+SECTIONS.update({"intro": {"description": "들어가기", "start": "cover"}, "p1": {"description": "왜 필요한가", "start": "why"}, "p2": {"description": "실행해 보기", "start": "install"},
                  "p3": {"description": "변수", "start": "let"}, "p4": {"description": "값의 종류", "start": "number"}, "p5": {"description": "문자열 다루기", "start": "template"},
                  "p6": {"description": "오류와 실제 상황", "start": "e-notdef"}, "recap": {"description": "정리", "start": "recap"}})
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
-parts_ = [("Lightbulb", K1, "왜 필요한가", "why", "where"), ("Play", K2, "실행해 보기", "setup", "semicolon"), ("Archive", K3, "변수", "let", "names"),
+parts_ = [("Lightbulb", K1, "왜 필요한가", "why", "where"), ("Play", K2, "실행해 보기", "install", "semicolon"), ("Archive", K3, "변수", "let", "names"),
           ("Star", K4, "값의 종류", "number", "typeof"), ("Code", K5, "문자열 다루기", "template", "compare"), ("Warning", K6, "오류와 실제 상황", "e-notdef", "x-guest")]
 t = [f'<section id="toc" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
@@ -1319,7 +1316,7 @@ for i, (ic, c, h, a, b) in enumerate(parts_):
              f'<p style="flex:1;font-size:42px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{page[a]}–{page[b]}쪽</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:760px;width:1728px;font-size:30px;line-height:1.5;color:{SUB}">{page["trouble"]}쪽은 막힐 때, {page["recap"]}–{page["cheatsheet"]}쪽은 정리와 한 장 요약이에요. 실습 폴더는 ~/js-basics예요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 버튼이 왜 반응하지 않는지, JS가 브라우저 어디에서 도는지 봐요. 2파트는 연습 폴더를 만들고 script로 main.js를 붙인 뒤 Console에 찍어 봐요. 3파트는 const와 let으로 변수를 만들어요. 4파트는 숫자, 문자열, 참거짓, 빈 값과 typeof예요. 5파트는 문자열에 값을 끼우고 길이를 재고 바꾸고 찾고 잘라 봐요. 마지막 파트는 자주 나는 오류와 우리 카페 예제 세 개예요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 버튼이 왜 반응하지 않는지, JS가 어디에서 도는지 봐요. 2파트는 Node.js를 설치하고 연습 폴더의 main.js를 node로 실행해 터미널에 찍어 봐요. 3파트는 const와 let으로 변수를 만들어요. 4파트는 숫자, 문자열, 참거짓, 빈 값과 typeof예요. 5파트는 문자열에 값을 끼우고 길이를 재고 바꾸고 찾고 잘라 봐요. 마지막 파트는 자주 나는 오류와 우리 카페 예제 세 개예요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-02T09:00:00Z"}, "lists": "js", "title": "자바스크립트 시작과 값 (JS 1)", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

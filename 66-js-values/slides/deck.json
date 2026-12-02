@@ -12,8 +12,8 @@
     "why",
     "big",
     "where",
+    "install",
     "setup",
-    "script",
     "smallest",
     "console",
     "log",
@@ -38,7 +38,7 @@
     "e-notdef",
     "e-paren",
     "e-template",
-    "e-404",
+    "e-module",
     "trouble",
     "x-receipt",
     "x-memo",
@@ -57,7 +57,7 @@
     },
     "p2": {
       "description": "실행해 보기",
-      "start": "setup"
+      "start": "install"
     },
     "p3": {
       "description": "변수",
