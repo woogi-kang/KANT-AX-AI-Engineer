@@ -1,0 +1,85 @@
+{
+  "files": {
+    "why12": "const price = 4500;\nconst qty = 12;\nlet total = price * qty;\ntotal = total * 0.9; // 단체 할인\nconsole.log(\"합계\", total);",
+    "why1": "const price = 4500;\nconst qty = 1;\nlet total = price * qty;\ntotal = total * 0.9; // 단체 할인\nconsole.log(\"합계\", total);",
+    "small12": "const qty = 12;\nif (qty >= 10) {\n  console.log(\"단체 주문이에요\");\n}\nconsole.log(\"주문 끝\");",
+    "small3": "const qty = 3;\nif (qty >= 10) {\n  console.log(\"단체 주문이에요\");\n}\nconsole.log(\"주문 끝\");",
+    "assign": "let stamp = 0;\nstamp += 1;\nconsole.log(stamp);\nstamp++;\nconsole.log(stamp);\nstamp *= 10;\nconsole.log(stamp);\nstamp--;\nconsole.log(stamp);",
+    "logic": "const qty = 12;\nconst member = true;\nconsole.log(qty >= 10 && member);\nconsole.log(qty >= 20 && member);\nconsole.log(qty >= 20 || member);\nconsole.log(!member);",
+    "truthy": "console.log(Boolean(false), Boolean(0), Boolean(\"\"));\nconsole.log(Boolean(null), Boolean(undefined), Boolean(NaN));\nconsole.log(Boolean(\"0\"), Boolean(\" \"), Boolean([]));",
+    "coupon": "const coupon = \"\";\nif (coupon) {\n  console.log(\"쿠폰 할인 1000원\");\n} else {\n  console.log(\"쿠폰이 없어요\");\n}",
+    "ifelse": "const qty = 3;\nif (qty >= 10) {\n  console.log(\"단체 주문이에요\");\n} else {\n  console.log(\"일반 주문이에요\");\n}",
+    "elseif": "const stamp = 7;\nif (stamp >= 10) {\n  console.log(\"음료 한 잔 무료\");\n} else if (stamp >= 5) {\n  console.log(\"사이즈 업 무료\");\n} else {\n  console.log(\"도장을 더 모아요\");\n}",
+    "elseif12": "const stamp = 12;\nif (stamp >= 5) {\n  console.log(\"사이즈 업 무료\");\n} else if (stamp >= 10) {\n  console.log(\"음료 한 잔 무료\");\n} else {\n  console.log(\"도장을 더 모아요\");\n}",
+    "ternary": "const member = true;\nconst discount = member ? 500 : 0;\nconsole.log(\"할인\", discount);",
+    "ternary2": "const member = false;\nconst discount = member ? 500 : 0;\nconsole.log(\"할인\", discount);",
+    "switch": "const size = \"M\";\nswitch (size) {\n  case \"S\":\n    console.log(\"추가 요금 0원\");\n    break;\n  case \"M\":\n    console.log(\"추가 요금 500원\");\n    break;\n  case \"L\":\n    console.log(\"추가 요금 1000원\");\n    break;\n  default:\n    console.log(\"없는 사이즈예요\");\n}",
+    "switchX": "const size = \"XL\";\nswitch (size) {\n  case \"S\":\n    console.log(\"추가 요금 0원\");\n    break;\n  case \"M\":\n    console.log(\"추가 요금 500원\");\n    break;\n  case \"L\":\n    console.log(\"추가 요금 1000원\");\n    break;\n  default:\n    console.log(\"없는 사이즈예요\");\n}",
+    "switchif": "const size = \"M\";\nif (size === \"S\") {\n  console.log(\"추가 요금 0원\");\n} else if (size === \"M\") {\n  console.log(\"추가 요금 500원\");\n} else if (size === \"L\") {\n  console.log(\"추가 요금 1000원\");\n} else {\n  console.log(\"없는 사이즈예요\");\n}",
+    "nobreak": "const size = \"M\";\nswitch (size) {\n  case \"S\":\n    console.log(\"추가 요금 0원\");\n  case \"M\":\n    console.log(\"추가 요금 500원\");\n  case \"L\":\n    console.log(\"추가 요금 1000원\");\n  default:\n    console.log(\"없는 사이즈예요\");\n}",
+    "group": "const day = \"일\";\nswitch (day) {\n  case \"토\":\n  case \"일\":\n    console.log(\"주말은 10시에 열어요\");\n    break;\n  default:\n    console.log(\"평일은 8시에 열어요\");\n}",
+    "switchnum": "const size = 2;\nswitch (size) {\n  case \"2\":\n    console.log(\"두 잔\");\n    break;\n  default:\n    console.log(\"맞는 case가 없어요\");\n}",
+    "eassign": "let qty = 3;\nif (qty = 10) {\n  console.log(\"단체 주문이에요\");\n}\nconsole.log(\"qty\", qty);",
+    "echain": "const hour = 20;\nconsole.log(9 <= hour < 18);\nconsole.log(hour >= 9 && hour < 18);",
+    "epy1": "const qty = 12;\nif qty > 3 {\n  console.log(\"많이 주문했어요\");\n}",
+    "epy2": "const qty = 3;\nif (qty > 10) {\n  console.log(\"단체 주문이에요\");\n} elif (qty > 2) {\n  console.log(\"여러 잔 주문이에요\");\n}",
+    "epy3": "const member = True;\nconsole.log(member);",
+    "xorder": "const price = 4500;\nconst qty = 12;\nconst size = \"L\";\nconst coupon = \"WELCOME\";\nlet total = price * qty;\nswitch (size) {\n  case \"M\":\n    total += 500 * qty;\n    break;\n  case \"L\":\n    total += 1000 * qty;\n    break;\n}\nif (qty >= 10) {\n  total *= 0.9;\n}\nif (coupon) {\n  total -= 1000;\n}\nconsole.log(\"합계\", total);",
+    "xhours": "const day = \"토\";\nconst hour = 9;\nconst weekend = day === \"토\" || day === \"일\";\nconst open = weekend ? 10 : 8;\nif (hour >= open && hour < 22) {\n  console.log(\"지금 주문할 수 있어요\");\n} else {\n  console.log(\"지금은 문을 닫았어요\", open + \"시에 열어요\");\n}",
+    "xform_3": "const qtyText = \"3\";\nconst qty = Number(qtyText);\nif (!qtyText) {\n  console.log(\"수량을 적어 주세요\");\n} else if (qty > 0) {\n  console.log(\"주문 수량\", qty);\n} else {\n  console.log(\"숫자로 적어 주세요\");\n}",
+    "xform_empty": "const qtyText = \"\";\nconst qty = Number(qtyText);\nif (!qtyText) {\n  console.log(\"수량을 적어 주세요\");\n} else if (qty > 0) {\n  console.log(\"주문 수량\", qty);\n} else {\n  console.log(\"숫자로 적어 주세요\");\n}",
+    "xform_bad": "const qtyText = \"3잔\";\nconst qty = Number(qtyText);\nif (!qtyText) {\n  console.log(\"수량을 적어 주세요\");\n} else if (qty > 0) {\n  console.log(\"주문 수량\", qty);\n} else {\n  console.log(\"숫자로 적어 주세요\");\n}",
+    "xform_plus": "const qtyText = \"3\";\nconsole.log(qtyText + 1);\nconsole.log(Number(qtyText) + 1);"
+  },
+  "repl": {
+    "arith": [
+      "7 + 2",
+      "7 - 2",
+      "7 * 2",
+      "7 / 2",
+      "7 % 2",
+      "7 ** 2",
+      "7 // 2"
+    ],
+    "plus": [
+      "1 + 1",
+      "\"1\" + 1",
+      "\"3\" * 2",
+      "\"3\" - 1",
+      "\"카페\" * 2"
+    ],
+    "convert": [
+      "Number(\"3\") + 1",
+      "String(3) + 1",
+      "Number(\"3잔\")",
+      "typeof NaN",
+      "Number(\"\")"
+    ],
+    "compare": [
+      "5 > 3",
+      "5 <= 3",
+      "4500 === 4500",
+      "4500 !== 5000",
+      "typeof true"
+    ],
+    "eq": [
+      "1 === \"1\"",
+      "1 == \"1\"",
+      "0 == \"\"",
+      "0 === \"\"",
+      "null == undefined"
+    ],
+    "strcmp": [
+      "\"10\" > \"9\"",
+      "10 > 9",
+      "Number(\"10\") > Number(\"9\")",
+      "\"apple\" < \"banana\""
+    ],
+    "bool": [
+      "Boolean(0)",
+      "Boolean(\"\")",
+      "Boolean(\"0\")",
+      "Boolean([])"
+    ]
+  }
+}

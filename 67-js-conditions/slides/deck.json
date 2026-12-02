@@ -1,0 +1,89 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-02T09:00:00Z"
+  },
+  "lists": "js",
+  "title": "JS 2: 연산과 조건",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why",
+    "bigpic",
+    "smallest",
+    "arith",
+    "assign",
+    "plus",
+    "convert",
+    "compare",
+    "eq",
+    "logic",
+    "truthy",
+    "ifelse",
+    "elseif",
+    "ternary",
+    "switch",
+    "switchif",
+    "nobreak",
+    "group",
+    "pyjs",
+    "e-assign",
+    "e-chain",
+    "e-strcmp",
+    "e-python",
+    "e-switchnum",
+    "x-order",
+    "x-hours",
+    "x-form",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가와 큰 그림",
+      "start": "why"
+    },
+    "p2": {
+      "description": "연산과 형 변환",
+      "start": "arith"
+    },
+    "p3": {
+      "description": "비교와 논리",
+      "start": "compare"
+    },
+    "p4": {
+      "description": "if와 switch",
+      "start": "ifelse"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e-assign"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-order"
+    },
+    "end": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

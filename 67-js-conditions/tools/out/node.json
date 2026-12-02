@@ -1,0 +1,1130 @@
+{
+ "node": "v22.23.5",
+ "files": {
+  "why12": {
+   "code": "const price = 4500;\nconst qty = 12;\nlet total = price * qty;\ntotal = total * 0.9; // 단체 할인\nconsole.log(\"합계\", total);",
+   "lines": [
+    [
+     [
+      "합계 ",
+      null
+     ],
+     [
+      "48600",
+      "yellow"
+     ]
+    ]
+   ]
+  },
+  "why1": {
+   "code": "const price = 4500;\nconst qty = 1;\nlet total = price * qty;\ntotal = total * 0.9; // 단체 할인\nconsole.log(\"합계\", total);",
+   "lines": [
+    [
+     [
+      "합계 ",
+      null
+     ],
+     [
+      "4050",
+      "yellow"
+     ]
+    ]
+   ]
+  },
+  "small12": {
+   "code": "const qty = 12;\nif (qty >= 10) {\n  console.log(\"단체 주문이에요\");\n}\nconsole.log(\"주문 끝\");",
+   "lines": [
+    [
+     [
+      "단체 주문이에요",
+      null
+     ]
+    ],
+    [
+     [
+      "주문 끝",
+      null
+     ]
+    ]
+   ]
+  },
+  "small3": {
+   "code": "const qty = 3;\nif (qty >= 10) {\n  console.log(\"단체 주문이에요\");\n}\nconsole.log(\"주문 끝\");",
+   "lines": [
+    [
+     [
+      "주문 끝",
+      null
+     ]
+    ]
+   ]
+  },
+  "assign": {
+   "code": "let stamp = 0;\nstamp += 1;\nconsole.log(stamp);\nstamp++;\nconsole.log(stamp);\nstamp *= 10;\nconsole.log(stamp);\nstamp--;\nconsole.log(stamp);",
+   "lines": [
+    [
+     [
+      "1",
+      "yellow"
+     ]
+    ],
+    [
+     [
+      "2",
+      "yellow"
+     ]
+    ],
+    [
+     [
+      "20",
+      "yellow"
+     ]
+    ],
+    [
+     [
+      "19",
+      "yellow"
+     ]
+    ]
+   ]
+  },
+  "logic": {
+   "code": "const qty = 12;\nconst member = true;\nconsole.log(qty >= 10 && member);\nconsole.log(qty >= 20 && member);\nconsole.log(qty >= 20 || member);\nconsole.log(!member);",
+   "lines": [
+    [
+     [
+      "true",
+      "yellow"
+     ]
+    ],
+    [
+     [
+      "false",
+      "yellow"
+     ]
+    ],
+    [
+     [
+      "true",
+      "yellow"
+     ]
+    ],
+    [
+     [
+      "false",
+      "yellow"
+     ]
+    ]
+   ]
+  },
+  "truthy": {
+   "code": "console.log(Boolean(false), Boolean(0), Boolean(\"\"));\nconsole.log(Boolean(null), Boolean(undefined), Boolean(NaN));\nconsole.log(Boolean(\"0\"), Boolean(\" \"), Boolean([]));",
+   "lines": [
+    [
+     [
+      "false",
+      "yellow"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "false",
+      "yellow"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "false",
+      "yellow"
+     ]
+    ],
+    [
+     [
+      "false",
+      "yellow"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "false",
+      "yellow"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "false",
+      "yellow"
+     ]
+    ],
+    [
+     [
+      "true",
+      "yellow"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "true",
+      "yellow"
+     ],
+     [
+      " ",
+      null
+     ],
+     [
+      "true",
+      "yellow"
+     ]
+    ]
+   ]
+  },
+  "coupon": {
+   "code": "const coupon = \"\";\nif (coupon) {\n  console.log(\"쿠폰 할인 1000원\");\n} else {\n  console.log(\"쿠폰이 없어요\");\n}",
+   "lines": [
+    [
+     [
+      "쿠폰이 없어요",
+      null
+     ]
+    ]
+   ]
+  },
+  "ifelse": {
+   "code": "const qty = 3;\nif (qty >= 10) {\n  console.log(\"단체 주문이에요\");\n} else {\n  console.log(\"일반 주문이에요\");\n}",
+   "lines": [
+    [
+     [
+      "일반 주문이에요",
+      null
+     ]
+    ]
+   ]
+  },
+  "elseif": {
+   "code": "const stamp = 7;\nif (stamp >= 10) {\n  console.log(\"음료 한 잔 무료\");\n} else if (stamp >= 5) {\n  console.log(\"사이즈 업 무료\");\n} else {\n  console.log(\"도장을 더 모아요\");\n}",
+   "lines": [
+    [
+     [
+      "사이즈 업 무료",
+      null
+     ]
+    ]
+   ]
+  },
+  "elseif12": {
+   "code": "const stamp = 12;\nif (stamp >= 5) {\n  console.log(\"사이즈 업 무료\");\n} else if (stamp >= 10) {\n  console.log(\"음료 한 잔 무료\");\n} else {\n  console.log(\"도장을 더 모아요\");\n}",
+   "lines": [
+    [
+     [
+      "사이즈 업 무료",
+      null
+     ]
+    ]
+   ]
+  },
+  "ternary": {
+   "code": "const member = true;\nconst discount = member ? 500 : 0;\nconsole.log(\"할인\", discount);",
+   "lines": [
+    [
+     [
+      "할인 ",
+      null
+     ],
+     [
+      "500",
+      "yellow"
+     ]
+    ]
+   ]
+  },
+  "ternary2": {
+   "code": "const member = false;\nconst discount = member ? 500 : 0;\nconsole.log(\"할인\", discount);",
+   "lines": [
+    [
+     [
+      "할인 ",
+      null
+     ],
+     [
+      "0",
+      "yellow"
+     ]
+    ]
+   ]
+  },
+  "switch": {
+   "code": "const size = \"M\";\nswitch (size) {\n  case \"S\":\n    console.log(\"추가 요금 0원\");\n    break;\n  case \"M\":\n    console.log(\"추가 요금 500원\");\n    break;\n  case \"L\":\n    console.log(\"추가 요금 1000원\");\n    break;\n  default:\n    console.log(\"없는 사이즈예요\");\n}",
+   "lines": [
+    [
+     [
+      "추가 요금 500원",
+      null
+     ]
+    ]
+   ]
+  },
+  "switchX": {
+   "code": "const size = \"XL\";\nswitch (size) {\n  case \"S\":\n    console.log(\"추가 요금 0원\");\n    break;\n  case \"M\":\n    console.log(\"추가 요금 500원\");\n    break;\n  case \"L\":\n    console.log(\"추가 요금 1000원\");\n    break;\n  default:\n    console.log(\"없는 사이즈예요\");\n}",
+   "lines": [
+    [
+     [
+      "없는 사이즈예요",
+      null
+     ]
+    ]
+   ]
+  },
+  "switchif": {
+   "code": "const size = \"M\";\nif (size === \"S\") {\n  console.log(\"추가 요금 0원\");\n} else if (size === \"M\") {\n  console.log(\"추가 요금 500원\");\n} else if (size === \"L\") {\n  console.log(\"추가 요금 1000원\");\n} else {\n  console.log(\"없는 사이즈예요\");\n}",
+   "lines": [
+    [
+     [
+      "추가 요금 500원",
+      null
+     ]
+    ]
+   ]
+  },
+  "nobreak": {
+   "code": "const size = \"M\";\nswitch (size) {\n  case \"S\":\n    console.log(\"추가 요금 0원\");\n  case \"M\":\n    console.log(\"추가 요금 500원\");\n  case \"L\":\n    console.log(\"추가 요금 1000원\");\n  default:\n    console.log(\"없는 사이즈예요\");\n}",
+   "lines": [
+    [
+     [
+      "추가 요금 500원",
+      null
+     ]
+    ],
+    [
+     [
+      "추가 요금 1000원",
+      null
+     ]
+    ],
+    [
+     [
+      "없는 사이즈예요",
+      null
+     ]
+    ]
+   ]
+  },
+  "group": {
+   "code": "const day = \"일\";\nswitch (day) {\n  case \"토\":\n  case \"일\":\n    console.log(\"주말은 10시에 열어요\");\n    break;\n  default:\n    console.log(\"평일은 8시에 열어요\");\n}",
+   "lines": [
+    [
+     [
+      "주말은 10시에 열어요",
+      null
+     ]
+    ]
+   ]
+  },
+  "switchnum": {
+   "code": "const size = 2;\nswitch (size) {\n  case \"2\":\n    console.log(\"두 잔\");\n    break;\n  default:\n    console.log(\"맞는 case가 없어요\");\n}",
+   "lines": [
+    [
+     [
+      "맞는 case가 없어요",
+      null
+     ]
+    ]
+   ]
+  },
+  "eassign": {
+   "code": "let qty = 3;\nif (qty = 10) {\n  console.log(\"단체 주문이에요\");\n}\nconsole.log(\"qty\", qty);",
+   "lines": [
+    [
+     [
+      "단체 주문이에요",
+      null
+     ]
+    ],
+    [
+     [
+      "qty ",
+      null
+     ],
+     [
+      "10",
+      "yellow"
+     ]
+    ]
+   ]
+  },
+  "echain": {
+   "code": "const hour = 20;\nconsole.log(9 <= hour < 18);\nconsole.log(hour >= 9 && hour < 18);",
+   "lines": [
+    [
+     [
+      "true",
+      "yellow"
+     ]
+    ],
+    [
+     [
+      "false",
+      "yellow"
+     ]
+    ]
+   ]
+  },
+  "epy1": {
+   "code": "const qty = 12;\nif qty > 3 {\n  console.log(\"많이 주문했어요\");\n}",
+   "lines": [
+    [
+     [
+      "/Users/haneul/js-basics/main.js:2",
+      null
+     ]
+    ],
+    [
+     [
+      "if qty > 3 {",
+      null
+     ]
+    ],
+    [
+     [
+      "   ^^^",
+      null
+     ]
+    ],
+    [],
+    [
+     [
+      "SyntaxError: Unexpected identifier 'qty'",
+      null
+     ]
+    ],
+    [
+     [
+      "    at wrapSafe (node:internal/modules/cjs/loader:1713:18)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at Module._compile (node:internal/modules/cjs/loader:1755:20)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at Object..js (node:internal/modules/cjs/loader:1913:10)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at Module.load (node:internal/modules/cjs/loader:1505:32)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at Function._load (node:internal/modules/cjs/loader:1309:12)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at node:internal/main/run_main_module:36:49",
+      "gray"
+     ]
+    ],
+    [],
+    [
+     [
+      "Node.js v22.23.5",
+      null
+     ]
+    ]
+   ]
+  },
+  "epy2": {
+   "code": "const qty = 3;\nif (qty > 10) {\n  console.log(\"단체 주문이에요\");\n} elif (qty > 2) {\n  console.log(\"여러 잔 주문이에요\");\n}",
+   "lines": [
+    [
+     [
+      "/Users/haneul/js-basics/main.js:4",
+      null
+     ]
+    ],
+    [
+     [
+      "} elif (qty > 2) {",
+      null
+     ]
+    ],
+    [
+     [
+      "                 ^",
+      null
+     ]
+    ],
+    [],
+    [
+     [
+      "SyntaxError: Unexpected token '{'",
+      null
+     ]
+    ],
+    [
+     [
+      "    at wrapSafe (node:internal/modules/cjs/loader:1713:18)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at Module._compile (node:internal/modules/cjs/loader:1755:20)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at Object..js (node:internal/modules/cjs/loader:1913:10)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at Module.load (node:internal/modules/cjs/loader:1505:32)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at Function._load (node:internal/modules/cjs/loader:1309:12)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at node:internal/main/run_main_module:36:49",
+      "gray"
+     ]
+    ],
+    [],
+    [
+     [
+      "Node.js v22.23.5",
+      null
+     ]
+    ]
+   ]
+  },
+  "epy3": {
+   "code": "const member = True;\nconsole.log(member);",
+   "lines": [
+    [
+     [
+      "/Users/haneul/js-basics/main.js:1",
+      null
+     ]
+    ],
+    [
+     [
+      "const member = True;",
+      null
+     ]
+    ],
+    [
+     [
+      "               ^",
+      null
+     ]
+    ],
+    [],
+    [
+     [
+      "ReferenceError: True is not defined",
+      null
+     ]
+    ],
+    [
+     [
+      "    at Object.<anonymous> ",
+      null
+     ],
+     [
+      "(/Users/haneul/js-basics/",
+      "gray"
+     ],
+     [
+      "main.js:1:16",
+      null
+     ],
+     [
+      ")",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at Module._compile (node:internal/modules/cjs/loader:1781:14)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at Object..js (node:internal/modules/cjs/loader:1913:10)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at Module.load (node:internal/modules/cjs/loader:1505:32)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at Function._load (node:internal/modules/cjs/loader:1309:12)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)",
+      "gray"
+     ]
+    ],
+    [
+     [
+      "    at node:internal/main/run_main_module:36:49",
+      "gray"
+     ]
+    ],
+    [],
+    [
+     [
+      "Node.js v22.23.5",
+      null
+     ]
+    ]
+   ]
+  },
+  "xorder": {
+   "code": "const price = 4500;\nconst qty = 12;\nconst size = \"L\";\nconst coupon = \"WELCOME\";\nlet total = price * qty;\nswitch (size) {\n  case \"M\":\n    total += 500 * qty;\n    break;\n  case \"L\":\n    total += 1000 * qty;\n    break;\n}\nif (qty >= 10) {\n  total *= 0.9;\n}\nif (coupon) {\n  total -= 1000;\n}\nconsole.log(\"합계\", total);",
+   "lines": [
+    [
+     [
+      "합계 ",
+      null
+     ],
+     [
+      "58400",
+      "yellow"
+     ]
+    ]
+   ]
+  },
+  "xhours": {
+   "code": "const day = \"토\";\nconst hour = 9;\nconst weekend = day === \"토\" || day === \"일\";\nconst open = weekend ? 10 : 8;\nif (hour >= open && hour < 22) {\n  console.log(\"지금 주문할 수 있어요\");\n} else {\n  console.log(\"지금은 문을 닫았어요\", open + \"시에 열어요\");\n}",
+   "lines": [
+    [
+     [
+      "지금은 문을 닫았어요 10시에 열어요",
+      null
+     ]
+    ]
+   ]
+  },
+  "xform_3": {
+   "code": "const qtyText = \"3\";\nconst qty = Number(qtyText);\nif (!qtyText) {\n  console.log(\"수량을 적어 주세요\");\n} else if (qty > 0) {\n  console.log(\"주문 수량\", qty);\n} else {\n  console.log(\"숫자로 적어 주세요\");\n}",
+   "lines": [
+    [
+     [
+      "주문 수량 ",
+      null
+     ],
+     [
+      "3",
+      "yellow"
+     ]
+    ]
+   ]
+  },
+  "xform_empty": {
+   "code": "const qtyText = \"\";\nconst qty = Number(qtyText);\nif (!qtyText) {\n  console.log(\"수량을 적어 주세요\");\n} else if (qty > 0) {\n  console.log(\"주문 수량\", qty);\n} else {\n  console.log(\"숫자로 적어 주세요\");\n}",
+   "lines": [
+    [
+     [
+      "수량을 적어 주세요",
+      null
+     ]
+    ]
+   ]
+  },
+  "xform_bad": {
+   "code": "const qtyText = \"3잔\";\nconst qty = Number(qtyText);\nif (!qtyText) {\n  console.log(\"수량을 적어 주세요\");\n} else if (qty > 0) {\n  console.log(\"주문 수량\", qty);\n} else {\n  console.log(\"숫자로 적어 주세요\");\n}",
+   "lines": [
+    [
+     [
+      "숫자로 적어 주세요",
+      null
+     ]
+    ]
+   ]
+  },
+  "xform_plus": {
+   "code": "const qtyText = \"3\";\nconsole.log(qtyText + 1);\nconsole.log(Number(qtyText) + 1);",
+   "lines": [
+    [
+     [
+      "31",
+      null
+     ]
+    ],
+    [
+     [
+      "4",
+      "yellow"
+     ]
+    ]
+   ]
+  }
+ },
+ "repl": {
+  "arith": [
+   {
+    "expr": "7 + 2",
+    "out": [
+     [
+      [
+       "9",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "7 - 2",
+    "out": [
+     [
+      [
+       "5",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "7 * 2",
+    "out": [
+     [
+      [
+       "14",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "7 / 2",
+    "out": [
+     [
+      [
+       "3.5",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "7 % 2",
+    "out": [
+     [
+      [
+       "1",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "7 ** 2",
+    "out": [
+     [
+      [
+       "49",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "7 // 2",
+    "out": [
+     [
+      [
+       "7",
+       "yellow"
+      ]
+     ]
+    ]
+   }
+  ],
+  "plus": [
+   {
+    "expr": "1 + 1",
+    "out": [
+     [
+      [
+       "2",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "\"1\" + 1",
+    "out": [
+     [
+      [
+       "'11'",
+       "green"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "\"3\" * 2",
+    "out": [
+     [
+      [
+       "6",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "\"3\" - 1",
+    "out": [
+     [
+      [
+       "2",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "\"카페\" * 2",
+    "out": [
+     [
+      [
+       "NaN",
+       "yellow"
+      ]
+     ]
+    ]
+   }
+  ],
+  "convert": [
+   {
+    "expr": "Number(\"3\") + 1",
+    "out": [
+     [
+      [
+       "4",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "String(3) + 1",
+    "out": [
+     [
+      [
+       "'31'",
+       "green"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "Number(\"3잔\")",
+    "out": [
+     [
+      [
+       "NaN",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "typeof NaN",
+    "out": [
+     [
+      [
+       "'number'",
+       "green"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "Number(\"\")",
+    "out": [
+     [
+      [
+       "0",
+       "yellow"
+      ]
+     ]
+    ]
+   }
+  ],
+  "compare": [
+   {
+    "expr": "5 > 3",
+    "out": [
+     [
+      [
+       "true",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "5 <= 3",
+    "out": [
+     [
+      [
+       "false",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "4500 === 4500",
+    "out": [
+     [
+      [
+       "true",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "4500 !== 5000",
+    "out": [
+     [
+      [
+       "true",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "typeof true",
+    "out": [
+     [
+      [
+       "'boolean'",
+       "green"
+      ]
+     ]
+    ]
+   }
+  ],
+  "eq": [
+   {
+    "expr": "1 === \"1\"",
+    "out": [
+     [
+      [
+       "false",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "1 == \"1\"",
+    "out": [
+     [
+      [
+       "true",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "0 == \"\"",
+    "out": [
+     [
+      [
+       "true",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "0 === \"\"",
+    "out": [
+     [
+      [
+       "false",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "null == undefined",
+    "out": [
+     [
+      [
+       "true",
+       "yellow"
+      ]
+     ]
+    ]
+   }
+  ],
+  "strcmp": [
+   {
+    "expr": "\"10\" > \"9\"",
+    "out": [
+     [
+      [
+       "false",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "10 > 9",
+    "out": [
+     [
+      [
+       "true",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "Number(\"10\") > Number(\"9\")",
+    "out": [
+     [
+      [
+       "true",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "\"apple\" < \"banana\"",
+    "out": [
+     [
+      [
+       "true",
+       "yellow"
+      ]
+     ]
+    ]
+   }
+  ],
+  "bool": [
+   {
+    "expr": "Boolean(0)",
+    "out": [
+     [
+      [
+       "false",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "Boolean(\"\")",
+    "out": [
+     [
+      [
+       "false",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "Boolean(\"0\")",
+    "out": [
+     [
+      [
+       "true",
+       "yellow"
+      ]
+     ]
+    ]
+   },
+   {
+    "expr": "Boolean([])",
+    "out": [
+     [
+      [
+       "true",
+       "yellow"
+      ]
+     ]
+    ]
+   }
+  ]
+ }
+}
