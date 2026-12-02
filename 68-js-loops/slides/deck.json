@@ -1,0 +1,90 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-02T09:00:00Z"
+  },
+  "lists": "js",
+  "title": "JS 3: 반복문 (for, while, break, continue)",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why",
+    "big",
+    "smallest",
+    "order",
+    "head3",
+    "range",
+    "braces",
+    "sum",
+    "count",
+    "while",
+    "money",
+    "dowhile",
+    "infinite",
+    "stop",
+    "forwhile",
+    "break",
+    "continue",
+    "jump",
+    "whiletrue",
+    "nested",
+    "innerbreak",
+    "pyjs",
+    "e-comma",
+    "e-const",
+    "e-off",
+    "e-wrong",
+    "x-hours",
+    "x-price",
+    "x-week",
+    "trouble",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가와 큰 그림",
+      "start": "why"
+    },
+    "p2": {
+      "description": "for 자세히",
+      "start": "head3"
+    },
+    "p3": {
+      "description": "while과 무한 반복",
+      "start": "while"
+    },
+    "p4": {
+      "description": "멈추기, 건너뛰기, 겹치기",
+      "start": "break"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e-comma"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-hours"
+    },
+    "end": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

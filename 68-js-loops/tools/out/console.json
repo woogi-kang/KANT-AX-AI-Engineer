@@ -1,0 +1,2310 @@
+{
+ "chromium": "158.0.8127.36",
+ "samples": {
+  "brace": {
+   "code": "for (let i = 1; i <= 3; i++) {\n  console.log(`${i}번 손님`);\n  console.log(\"주문 받기\");\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "1번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번 손님"
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "주문 받기",
+     "args": [
+      {
+       "type": "string",
+       "value": "주문 받기"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "2번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "2번 손님"
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "주문 받기",
+     "args": [
+      {
+       "type": "string",
+       "value": "주문 받기"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "3번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "3번 손님"
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "주문 받기",
+     "args": [
+      {
+       "type": "string",
+       "value": "주문 받기"
+      }
+     ],
+     "line": 3
+    }
+   ],
+   "total": 6,
+   "hung": false,
+   "ms": 352
+  },
+  "break": {
+   "code": "for (let cups = 1; cups <= 10; cups++) {\n  if (cups * 4500 > 20000) {\n    console.log(`${cups}잔이면 2만 원을 넘어요`);\n    break;\n  }\n  console.log(`${cups}잔: ${cups * 4500}원`);\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "1잔: 4500원",
+     "args": [
+      {
+       "type": "string",
+       "value": "1잔: 4500원"
+      }
+     ],
+     "line": 6
+    },
+    {
+     "kind": "log",
+     "text": "2잔: 9000원",
+     "args": [
+      {
+       "type": "string",
+       "value": "2잔: 9000원"
+      }
+     ],
+     "line": 6
+    },
+    {
+     "kind": "log",
+     "text": "3잔: 13500원",
+     "args": [
+      {
+       "type": "string",
+       "value": "3잔: 13500원"
+      }
+     ],
+     "line": 6
+    },
+    {
+     "kind": "log",
+     "text": "4잔: 18000원",
+     "args": [
+      {
+       "type": "string",
+       "value": "4잔: 18000원"
+      }
+     ],
+     "line": 6
+    },
+    {
+     "kind": "log",
+     "text": "5잔이면 2만 원을 넘어요",
+     "args": [
+      {
+       "type": "string",
+       "value": "5잔이면 2만 원을 넘어요"
+      }
+     ],
+     "line": 3
+    }
+   ],
+   "total": 5,
+   "hung": false,
+   "ms": 320
+  },
+  "cmp-break": {
+   "code": "for (let i = 1; i <= 5; i++) {\n  if (i === 3) {\n    break;\n  }\n  console.log(i);\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "1",
+     "args": [
+      {
+       "type": "number",
+       "value": 1
+      }
+     ],
+     "line": 5
+    },
+    {
+     "kind": "log",
+     "text": "2",
+     "args": [
+      {
+       "type": "number",
+       "value": 2
+      }
+     ],
+     "line": 5
+    }
+   ],
+   "total": 2,
+   "hung": false,
+   "ms": 315
+  },
+  "cmp-continue": {
+   "code": "for (let i = 1; i <= 5; i++) {\n  if (i === 3) {\n    continue;\n  }\n  console.log(i);\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "1",
+     "args": [
+      {
+       "type": "number",
+       "value": 1
+      }
+     ],
+     "line": 5
+    },
+    {
+     "kind": "log",
+     "text": "2",
+     "args": [
+      {
+       "type": "number",
+       "value": 2
+      }
+     ],
+     "line": 5
+    },
+    {
+     "kind": "log",
+     "text": "4",
+     "args": [
+      {
+       "type": "number",
+       "value": 4
+      }
+     ],
+     "line": 5
+    },
+    {
+     "kind": "log",
+     "text": "5",
+     "args": [
+      {
+       "type": "number",
+       "value": 5
+      }
+     ],
+     "line": 5
+    }
+   ],
+   "total": 4,
+   "hung": false,
+   "ms": 316
+  },
+  "continue": {
+   "code": "for (let table = 1; table <= 6; table++) {\n  if (table === 4) {\n    continue;\n  }\n  console.log(`${table}번 테이블 안내`);\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "1번 테이블 안내",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번 테이블 안내"
+      }
+     ],
+     "line": 5
+    },
+    {
+     "kind": "log",
+     "text": "2번 테이블 안내",
+     "args": [
+      {
+       "type": "string",
+       "value": "2번 테이블 안내"
+      }
+     ],
+     "line": 5
+    },
+    {
+     "kind": "log",
+     "text": "3번 테이블 안내",
+     "args": [
+      {
+       "type": "string",
+       "value": "3번 테이블 안내"
+      }
+     ],
+     "line": 5
+    },
+    {
+     "kind": "log",
+     "text": "5번 테이블 안내",
+     "args": [
+      {
+       "type": "string",
+       "value": "5번 테이블 안내"
+      }
+     ],
+     "line": 5
+    },
+    {
+     "kind": "log",
+     "text": "6번 테이블 안내",
+     "args": [
+      {
+       "type": "string",
+       "value": "6번 테이블 안내"
+      }
+     ],
+     "line": 5
+    }
+   ],
+   "total": 5,
+   "hung": false,
+   "ms": 316
+  },
+  "count": {
+   "code": "let count = 0;\nfor (let n = 1; n <= 30; n++) {\n  if (n % 3 === 0) {\n    count++;\n  }\n}\nconsole.log(`3의 배수는 ${count}개`);\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "3의 배수는 10개",
+     "args": [
+      {
+       "type": "string",
+       "value": "3의 배수는 10개"
+      }
+     ],
+     "line": 7
+    }
+   ],
+   "total": 1,
+   "hung": false,
+   "ms": 315
+  },
+  "e-comma": {
+   "code": "for (let i = 0, i < 3, i++) {\n  console.log(i);\n}\n",
+   "lines": [
+    {
+     "kind": "error",
+     "text": "Uncaught SyntaxError: Identifier 'i' has already been declared",
+     "full": "SyntaxError: Identifier 'i' has already been declared",
+     "line": 1
+    }
+   ],
+   "total": 0,
+   "hung": false,
+   "ms": 315
+  },
+  "e-const": {
+   "code": "for (const i = 0; i < 3; i++) {\n  console.log(i);\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "0",
+     "args": [
+      {
+       "type": "number",
+       "value": 0
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "error",
+     "text": "Uncaught TypeError: Assignment to constant variable.",
+     "full": "TypeError: Assignment to constant variable.\n    at http://127.0.0.1:3000/main.js:1:27",
+     "line": 1
+    }
+   ],
+   "total": 1,
+   "hung": false,
+   "ms": 317
+  },
+  "e-off": {
+   "code": "for (let i = 1; i < 5; i++) {\n  console.log(`${i}번 손님`);\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "1번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번 손님"
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "2번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "2번 손님"
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "3번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "3번 손님"
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "4번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "4번 손님"
+      }
+     ],
+     "line": 2
+    }
+   ],
+   "total": 4,
+   "hung": false,
+   "ms": 314
+  },
+  "e-wrong": {
+   "code": "for (let i = 5; i > 0; i++) {\n  console.log(i);\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "5",
+     "args": [
+      {
+       "type": "number",
+       "value": 5
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "6",
+     "args": [
+      {
+       "type": "number",
+       "value": 6
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "7",
+     "args": [
+      {
+       "type": "number",
+       "value": 7
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "8",
+     "args": [
+      {
+       "type": "number",
+       "value": 8
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "9",
+     "args": [
+      {
+       "type": "number",
+       "value": 9
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "10",
+     "args": [
+      {
+       "type": "number",
+       "value": 10
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "11",
+     "args": [
+      {
+       "type": "number",
+       "value": 11
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "12",
+     "args": [
+      {
+       "type": "number",
+       "value": 12
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "13",
+     "args": [
+      {
+       "type": "number",
+       "value": 13
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "14",
+     "args": [
+      {
+       "type": "number",
+       "value": 14
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "15",
+     "args": [
+      {
+       "type": "number",
+       "value": 15
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "16",
+     "args": [
+      {
+       "type": "number",
+       "value": 16
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "17",
+     "args": [
+      {
+       "type": "number",
+       "value": 17
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "18",
+     "args": [
+      {
+       "type": "number",
+       "value": 18
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "19",
+     "args": [
+      {
+       "type": "number",
+       "value": 19
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "20",
+     "args": [
+      {
+       "type": "number",
+       "value": 20
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "21",
+     "args": [
+      {
+       "type": "number",
+       "value": 21
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "22",
+     "args": [
+      {
+       "type": "number",
+       "value": 22
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "23",
+     "args": [
+      {
+       "type": "number",
+       "value": 23
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "24",
+     "args": [
+      {
+       "type": "number",
+       "value": 24
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "25",
+     "args": [
+      {
+       "type": "number",
+       "value": 25
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "26",
+     "args": [
+      {
+       "type": "number",
+       "value": 26
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "27",
+     "args": [
+      {
+       "type": "number",
+       "value": 27
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "28",
+     "args": [
+      {
+       "type": "number",
+       "value": 28
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "29",
+     "args": [
+      {
+       "type": "number",
+       "value": 29
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "30",
+     "args": [
+      {
+       "type": "number",
+       "value": 30
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "31",
+     "args": [
+      {
+       "type": "number",
+       "value": 31
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "32",
+     "args": [
+      {
+       "type": "number",
+       "value": 32
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "33",
+     "args": [
+      {
+       "type": "number",
+       "value": 33
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "34",
+     "args": [
+      {
+       "type": "number",
+       "value": 34
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "35",
+     "args": [
+      {
+       "type": "number",
+       "value": 35
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "36",
+     "args": [
+      {
+       "type": "number",
+       "value": 36
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "37",
+     "args": [
+      {
+       "type": "number",
+       "value": 37
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "38",
+     "args": [
+      {
+       "type": "number",
+       "value": 38
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "39",
+     "args": [
+      {
+       "type": "number",
+       "value": 39
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "40",
+     "args": [
+      {
+       "type": "number",
+       "value": 40
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "41",
+     "args": [
+      {
+       "type": "number",
+       "value": 41
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "42",
+     "args": [
+      {
+       "type": "number",
+       "value": 42
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "43",
+     "args": [
+      {
+       "type": "number",
+       "value": 43
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "44",
+     "args": [
+      {
+       "type": "number",
+       "value": 44
+      }
+     ],
+     "line": 2
+    }
+   ],
+   "total": 114111,
+   "hung": true,
+   "ms": 5001
+  },
+  "infinite": {
+   "code": "let count = 1;\nwhile (count <= 3) {\n  console.log(`${count}번째`);\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    }
+   ],
+   "total": 104231,
+   "hung": true,
+   "ms": 5000
+  },
+  "nested": {
+   "code": "for (let dan = 2; dan <= 3; dan++) {\n  for (let i = 1; i <= 3; i++) {\n    console.log(`${dan} x ${i} = ${dan * i}`);\n  }\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "2 x 1 = 2",
+     "args": [
+      {
+       "type": "string",
+       "value": "2 x 1 = 2"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "2 x 2 = 4",
+     "args": [
+      {
+       "type": "string",
+       "value": "2 x 2 = 4"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "2 x 3 = 6",
+     "args": [
+      {
+       "type": "string",
+       "value": "2 x 3 = 6"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "3 x 1 = 3",
+     "args": [
+      {
+       "type": "string",
+       "value": "3 x 1 = 3"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "3 x 2 = 6",
+     "args": [
+      {
+       "type": "string",
+       "value": "3 x 2 = 6"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "3 x 3 = 9",
+     "args": [
+      {
+       "type": "string",
+       "value": "3 x 3 = 9"
+      }
+     ],
+     "line": 3
+    }
+   ],
+   "total": 6,
+   "hung": false,
+   "ms": 318
+  },
+  "nested-break": {
+   "code": "for (let row = 1; row <= 4; row++) {\n  let line = \"\";\n  for (let i = 1; i <= 5; i++) {\n    if (i > row) {\n      break;\n    }\n    line += \"☕\";\n  }\n  console.log(`${row}줄: ${line}`);\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "1줄: ☕",
+     "args": [
+      {
+       "type": "string",
+       "value": "1줄: ☕"
+      }
+     ],
+     "line": 9
+    },
+    {
+     "kind": "log",
+     "text": "2줄: ☕☕",
+     "args": [
+      {
+       "type": "string",
+       "value": "2줄: ☕☕"
+      }
+     ],
+     "line": 9
+    },
+    {
+     "kind": "log",
+     "text": "3줄: ☕☕☕",
+     "args": [
+      {
+       "type": "string",
+       "value": "3줄: ☕☕☕"
+      }
+     ],
+     "line": 9
+    },
+    {
+     "kind": "log",
+     "text": "4줄: ☕☕☕☕",
+     "args": [
+      {
+       "type": "string",
+       "value": "4줄: ☕☕☕☕"
+      }
+     ],
+     "line": 9
+    }
+   ],
+   "total": 4,
+   "hung": false,
+   "ms": 316
+  },
+  "nobrace": {
+   "code": "for (let i = 1; i <= 3; i++)\n  console.log(`${i}번 손님`);\n  console.log(\"주문 받기\");\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "1번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번 손님"
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "2번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "2번 손님"
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "3번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "3번 손님"
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "주문 받기",
+     "args": [
+      {
+       "type": "string",
+       "value": "주문 받기"
+      }
+     ],
+     "line": 3
+    }
+   ],
+   "total": 4,
+   "hung": false,
+   "ms": 316
+  },
+  "range1": {
+   "code": "for (let i = 0; i < 5; i++) {\n  console.log(i);\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "0",
+     "args": [
+      {
+       "type": "number",
+       "value": 0
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "1",
+     "args": [
+      {
+       "type": "number",
+       "value": 1
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "2",
+     "args": [
+      {
+       "type": "number",
+       "value": 2
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "3",
+     "args": [
+      {
+       "type": "number",
+       "value": 3
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "4",
+     "args": [
+      {
+       "type": "number",
+       "value": 4
+      }
+     ],
+     "line": 2
+    }
+   ],
+   "total": 5,
+   "hung": false,
+   "ms": 317
+  },
+  "range2": {
+   "code": "for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "1",
+     "args": [
+      {
+       "type": "number",
+       "value": 1
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "2",
+     "args": [
+      {
+       "type": "number",
+       "value": 2
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "3",
+     "args": [
+      {
+       "type": "number",
+       "value": 3
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "4",
+     "args": [
+      {
+       "type": "number",
+       "value": 4
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "5",
+     "args": [
+      {
+       "type": "number",
+       "value": 5
+      }
+     ],
+     "line": 2
+    }
+   ],
+   "total": 5,
+   "hung": false,
+   "ms": 317
+  },
+  "range3": {
+   "code": "for (let i = 0; i < 10; i += 2) {\n  console.log(i);\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "0",
+     "args": [
+      {
+       "type": "number",
+       "value": 0
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "2",
+     "args": [
+      {
+       "type": "number",
+       "value": 2
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "4",
+     "args": [
+      {
+       "type": "number",
+       "value": 4
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "6",
+     "args": [
+      {
+       "type": "number",
+       "value": 6
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "8",
+     "args": [
+      {
+       "type": "number",
+       "value": 8
+      }
+     ],
+     "line": 2
+    }
+   ],
+   "total": 5,
+   "hung": false,
+   "ms": 317
+  },
+  "range4": {
+   "code": "for (let i = 5; i > 0; i--) {\n  console.log(i);\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "5",
+     "args": [
+      {
+       "type": "number",
+       "value": 5
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "4",
+     "args": [
+      {
+       "type": "number",
+       "value": 4
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "3",
+     "args": [
+      {
+       "type": "number",
+       "value": 3
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "2",
+     "args": [
+      {
+       "type": "number",
+       "value": 2
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "1",
+     "args": [
+      {
+       "type": "number",
+       "value": 1
+      }
+     ],
+     "line": 2
+    }
+   ],
+   "total": 5,
+   "hung": false,
+   "ms": 317
+  },
+  "smallest": {
+   "code": "for (let i = 1; i <= 5; i++) {\n  console.log(`${i}번 손님`);\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "1번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번 손님"
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "2번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "2번 손님"
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "3번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "3번 손님"
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "4번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "4번 손님"
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "5번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "5번 손님"
+      }
+     ],
+     "line": 2
+    }
+   ],
+   "total": 5,
+   "hung": false,
+   "ms": 315
+  },
+  "sum": {
+   "code": "let total = 0;\nfor (let i = 1; i <= 10; i++) {\n  total += i;\n}\nconsole.log(`1부터 10까지 더하면 ${total}`);\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "1부터 10까지 더하면 55",
+     "args": [
+      {
+       "type": "string",
+       "value": "1부터 10까지 더하면 55"
+      }
+     ],
+     "line": 5
+    }
+   ],
+   "total": 1,
+   "hung": false,
+   "ms": 322
+  },
+  "trace": {
+   "code": "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}\nconsole.log(\"끝\");\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "0",
+     "args": [
+      {
+       "type": "number",
+       "value": 0
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "1",
+     "args": [
+      {
+       "type": "number",
+       "value": 1
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "2",
+     "args": [
+      {
+       "type": "number",
+       "value": 2
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "끝",
+     "args": [
+      {
+       "type": "string",
+       "value": "끝"
+      }
+     ],
+     "line": 4
+    }
+   ],
+   "total": 4,
+   "hung": false,
+   "ms": 322
+  },
+  "while-basic": {
+   "code": "let count = 1;\nwhile (count <= 3) {\n  console.log(`${count}번째`);\n  count++;\n}\nconsole.log(\"끝, count는\", count);\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "1번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "2번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "2번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "3번째",
+     "args": [
+      {
+       "type": "string",
+       "value": "3번째"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "끝, count는 4",
+     "args": [
+      {
+       "type": "string",
+       "value": "끝, count는"
+      },
+      {
+       "type": "number",
+       "value": 4
+      }
+     ],
+     "line": 6
+    }
+   ],
+   "total": 4,
+   "hung": false,
+   "ms": 317
+  },
+  "while-money": {
+   "code": "let money = 10000;\nlet cups = 0;\nwhile (money >= 4500) {\n  money -= 4500;\n  cups++;\n}\nconsole.log(`${cups}잔, 남은 돈 ${money}원`);\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "2잔, 남은 돈 1000원",
+     "args": [
+      {
+       "type": "string",
+       "value": "2잔, 남은 돈 1000원"
+      }
+     ],
+     "line": 7
+    }
+   ],
+   "total": 1,
+   "hung": false,
+   "ms": 320
+  },
+  "while-true": {
+   "code": "let stamps = 0;\nlet day = 0;\nwhile (true) {\n  day++;\n  stamps += 3;\n  if (stamps >= 10) {\n    break;\n  }\n}\nconsole.log(`${day}일째에 도장 ${stamps}개`);\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "4일째에 도장 12개",
+     "args": [
+      {
+       "type": "string",
+       "value": "4일째에 도장 12개"
+      }
+     ],
+     "line": 10
+    }
+   ],
+   "total": 1,
+   "hung": false,
+   "ms": 315
+  },
+  "while-zero": {
+   "code": "let money = 3000;\nwhile (money >= 4500) {\n  console.log(\"while: 한 잔 샀어요\");\n  money -= 4500;\n}\ndo {\n  console.log(\"do...while: 한 잔 샀어요\");\n  money -= 4500;\n} while (money >= 4500);\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "do...while: 한 잔 샀어요",
+     "args": [
+      {
+       "type": "string",
+       "value": "do...while: 한 잔 샀어요"
+      }
+     ],
+     "line": 7
+    }
+   ],
+   "total": 1,
+   "hung": false,
+   "ms": 317
+  },
+  "why": {
+   "code": "console.log(\"1번 손님\");\nconsole.log(\"2번 손님\");\nconsole.log(\"3번 손님\");\nconsole.log(\"4번 손님\");\nconsole.log(\"5번 손님\");\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "1번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "1번 손님"
+      }
+     ],
+     "line": 1
+    },
+    {
+     "kind": "log",
+     "text": "2번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "2번 손님"
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "text": "3번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "3번 손님"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "4번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "4번 손님"
+      }
+     ],
+     "line": 4
+    },
+    {
+     "kind": "log",
+     "text": "5번 손님",
+     "args": [
+      {
+       "type": "string",
+       "value": "5번 손님"
+      }
+     ],
+     "line": 5
+    }
+   ],
+   "total": 5,
+   "hung": false,
+   "ms": 321
+  },
+  "x-hours": {
+   "code": "for (let hour = 9; hour < 18; hour++) {\n  if (hour === 12) {\n    console.log(`${hour}시 점심시간`);\n    continue;\n  }\n  if (hour >= 14 && hour < 16) {\n    console.log(`${hour}시 예약 마감`);\n  } else {\n    console.log(`${hour}시 예약 가능`);\n  }\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "9시 예약 가능",
+     "args": [
+      {
+       "type": "string",
+       "value": "9시 예약 가능"
+      }
+     ],
+     "line": 9
+    },
+    {
+     "kind": "log",
+     "text": "10시 예약 가능",
+     "args": [
+      {
+       "type": "string",
+       "value": "10시 예약 가능"
+      }
+     ],
+     "line": 9
+    },
+    {
+     "kind": "log",
+     "text": "11시 예약 가능",
+     "args": [
+      {
+       "type": "string",
+       "value": "11시 예약 가능"
+      }
+     ],
+     "line": 9
+    },
+    {
+     "kind": "log",
+     "text": "12시 점심시간",
+     "args": [
+      {
+       "type": "string",
+       "value": "12시 점심시간"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "text": "13시 예약 가능",
+     "args": [
+      {
+       "type": "string",
+       "value": "13시 예약 가능"
+      }
+     ],
+     "line": 9
+    },
+    {
+     "kind": "log",
+     "text": "14시 예약 마감",
+     "args": [
+      {
+       "type": "string",
+       "value": "14시 예약 마감"
+      }
+     ],
+     "line": 7
+    },
+    {
+     "kind": "log",
+     "text": "15시 예약 마감",
+     "args": [
+      {
+       "type": "string",
+       "value": "15시 예약 마감"
+      }
+     ],
+     "line": 7
+    },
+    {
+     "kind": "log",
+     "text": "16시 예약 가능",
+     "args": [
+      {
+       "type": "string",
+       "value": "16시 예약 가능"
+      }
+     ],
+     "line": 9
+    },
+    {
+     "kind": "log",
+     "text": "17시 예약 가능",
+     "args": [
+      {
+       "type": "string",
+       "value": "17시 예약 가능"
+      }
+     ],
+     "line": 9
+    }
+   ],
+   "total": 9,
+   "hung": false,
+   "ms": 317
+  },
+  "x-price": {
+   "code": "const price = 4500;\nfor (let cups = 1; cups <= 6; cups++) {\n  let total = price * cups;\n  if (cups >= 4) {\n    total = total * 0.9;\n  }\n  console.log(`${cups}잔: ${total}원`);\n}\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "1잔: 4500원",
+     "args": [
+      {
+       "type": "string",
+       "value": "1잔: 4500원"
+      }
+     ],
+     "line": 7
+    },
+    {
+     "kind": "log",
+     "text": "2잔: 9000원",
+     "args": [
+      {
+       "type": "string",
+       "value": "2잔: 9000원"
+      }
+     ],
+     "line": 7
+    },
+    {
+     "kind": "log",
+     "text": "3잔: 13500원",
+     "args": [
+      {
+       "type": "string",
+       "value": "3잔: 13500원"
+      }
+     ],
+     "line": 7
+    },
+    {
+     "kind": "log",
+     "text": "4잔: 16200원",
+     "args": [
+      {
+       "type": "string",
+       "value": "4잔: 16200원"
+      }
+     ],
+     "line": 7
+    },
+    {
+     "kind": "log",
+     "text": "5잔: 20250원",
+     "args": [
+      {
+       "type": "string",
+       "value": "5잔: 20250원"
+      }
+     ],
+     "line": 7
+    },
+    {
+     "kind": "log",
+     "text": "6잔: 24300원",
+     "args": [
+      {
+       "type": "string",
+       "value": "6잔: 24300원"
+      }
+     ],
+     "line": 7
+    }
+   ],
+   "total": 6,
+   "hung": false,
+   "ms": 323
+  },
+  "x-week": {
+   "code": "for (let day = 1; day <= 7; day++) {\n  switch (day) {\n    case 1:\n      console.log(`${day}일 월요일: 쉬어요`);\n      break;\n    case 6:\n    case 7:\n      console.log(`${day}일 주말: 10시~20시`);\n      break;\n    default:\n      console.log(`${day}일 평일: 8시~18시`);\n  }\n}\nconsole.log(\"이번 주 안내 끝\");\n",
+   "lines": [
+    {
+     "kind": "log",
+     "text": "1일 월요일: 쉬어요",
+     "args": [
+      {
+       "type": "string",
+       "value": "1일 월요일: 쉬어요"
+      }
+     ],
+     "line": 4
+    },
+    {
+     "kind": "log",
+     "text": "2일 평일: 8시~18시",
+     "args": [
+      {
+       "type": "string",
+       "value": "2일 평일: 8시~18시"
+      }
+     ],
+     "line": 11
+    },
+    {
+     "kind": "log",
+     "text": "3일 평일: 8시~18시",
+     "args": [
+      {
+       "type": "string",
+       "value": "3일 평일: 8시~18시"
+      }
+     ],
+     "line": 11
+    },
+    {
+     "kind": "log",
+     "text": "4일 평일: 8시~18시",
+     "args": [
+      {
+       "type": "string",
+       "value": "4일 평일: 8시~18시"
+      }
+     ],
+     "line": 11
+    },
+    {
+     "kind": "log",
+     "text": "5일 평일: 8시~18시",
+     "args": [
+      {
+       "type": "string",
+       "value": "5일 평일: 8시~18시"
+      }
+     ],
+     "line": 11
+    },
+    {
+     "kind": "log",
+     "text": "6일 주말: 10시~20시",
+     "args": [
+      {
+       "type": "string",
+       "value": "6일 주말: 10시~20시"
+      }
+     ],
+     "line": 8
+    },
+    {
+     "kind": "log",
+     "text": "7일 주말: 10시~20시",
+     "args": [
+      {
+       "type": "string",
+       "value": "7일 주말: 10시~20시"
+      }
+     ],
+     "line": 8
+    },
+    {
+     "kind": "log",
+     "text": "이번 주 안내 끝",
+     "args": [
+      {
+       "type": "string",
+       "value": "이번 주 안내 끝"
+      }
+     ],
+     "line": 14
+    }
+   ],
+   "total": 8,
+   "hung": false,
+   "ms": 322
+  }
+ }
+}
