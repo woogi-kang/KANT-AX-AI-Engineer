@@ -1,0 +1,285 @@
+{
+ "node": "v22.23.5",
+ "cwd": "~/js-basics",
+ "snippets": {
+  "cart": {
+   "logs": [
+    "[\n  { name: \u001b[32m'아메리카노'\u001b[39m, price: \u001b[33m4500\u001b[39m, qty: \u001b[33m2\u001b[39m },\n  { name: \u001b[32m'라떼'\u001b[39m, price: \u001b[33m5000\u001b[39m, qty: \u001b[33m1\u001b[39m },\n  { name: \u001b[32m'모카'\u001b[39m, price: \u001b[33m5500\u001b[39m, qty: \u001b[33m1\u001b[39m }\n]\n",
+    "{ name: \u001b[32m'라떼'\u001b[39m, price: \u001b[33m5000\u001b[39m, qty: \u001b[33m1\u001b[39m }\n",
+    "라떼\n",
+    "\u001b[33m3\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "cartmap": {
+   "logs": [
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n",
+    "[ { name: \u001b[32m'아메리카노'\u001b[39m, price: \u001b[33m4500\u001b[39m, qty: \u001b[33m2\u001b[39m } ]\n",
+    "아메리카노\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "carttable": {
+   "logs": [
+    "┌─────────┬──────────────┬───────┬─────┐\n│ (index) │ name         │ price │ qty │\n├─────────┼──────────────┼───────┼─────┤\n│ 0       │ \u001b[32m'아메리카노'\u001b[39m │ \u001b[33m4500\u001b[39m  │ \u001b[33m2\u001b[39m   │\n│ 1       │ \u001b[32m'라떼'\u001b[39m       │ \u001b[33m5000\u001b[39m  │ \u001b[33m1\u001b[39m   │\n│ 2       │ \u001b[32m'모카'\u001b[39m       │ \u001b[33m5500\u001b[39m  │ \u001b[33m1\u001b[39m   │\n└─────────┴──────────────┴───────┴─────┘\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "chain": {
+   "logs": [
+    "[ \u001b[33m5500\u001b[39m, \u001b[33m7000\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "change": {
+   "logs": [
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'바닐라라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n"
+   ],
+   "stderr": "/Users/haneul/js-basics/main.js:4\nmenus = [\"녹차\"];\n      ^\n\nTypeError: Assignment to constant variable.\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:4:7\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+   "status": 1
+  },
+  "eindex": {
+   "logs": [
+    "\u001b[90mundefined\u001b[39m\n",
+    "\u001b[90mundefined\u001b[39m\n",
+    "모카\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "enoreturn": {
+   "logs": [
+    "[ \u001b[90mundefined\u001b[39m, \u001b[90mundefined\u001b[39m, \u001b[90mundefined\u001b[39m, \u001b[90mundefined\u001b[39m ]\n",
+    "[ \u001b[33m5000\u001b[39m, \u001b[33m5500\u001b[39m, \u001b[33m7000\u001b[39m, \u001b[33m3500\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "eobjarrow": {
+   "logs": [
+    "[ \u001b[90mundefined\u001b[39m, \u001b[90mundefined\u001b[39m ]\n",
+    "[ { price: \u001b[33m4500\u001b[39m }, { price: \u001b[33m5000\u001b[39m } ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "etypo": {
+   "logs": [
+    "\u001b[90mundefined\u001b[39m\n"
+   ],
+   "stderr": "/Users/haneul/js-basics/main.js:3\nconsole.log(latte.nmae.length);\n                       ^\n\nTypeError: Cannot read properties of undefined (reading 'length')\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:3:24\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+   "status": 1
+  },
+  "filter": {
+   "logs": [
+    "[ \u001b[33m5000\u001b[39m, \u001b[33m6500\u001b[39m ]\n",
+    "\u001b[33m2\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "find": {
+   "logs": [
+    "\u001b[33mtrue\u001b[39m\n",
+    "\u001b[33mfalse\u001b[39m\n",
+    "\u001b[33m2\u001b[39m\n",
+    "\u001b[33m-1\u001b[39m\n",
+    "아메리카노, 라떼, 모카\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "foreach": {
+   "logs": [
+    "\u001b[33m0\u001b[39m 아메리카노\n",
+    "\u001b[33m1\u001b[39m 라떼\n",
+    "\u001b[33m2\u001b[39m 모카\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "fori": {
+   "logs": [
+    "아메리카노\n",
+    "라떼\n",
+    "모카\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "forof": {
+   "logs": [
+    "아메리카노\n",
+    "라떼\n",
+    "모카\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "index": {
+   "logs": [
+    "아메리카노\n",
+    "모카\n",
+    "\u001b[33m3\u001b[39m\n",
+    "모카\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "map": {
+   "logs": [
+    "[ \u001b[33m5000\u001b[39m, \u001b[33m5500\u001b[39m, \u001b[33m7000\u001b[39m, \u001b[33m3500\u001b[39m ]\n",
+    "[ \u001b[33m4500\u001b[39m, \u001b[33m5000\u001b[39m, \u001b[33m6500\u001b[39m, \u001b[33m3000\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "maploop": {
+   "logs": [
+    "[ \u001b[33m5000\u001b[39m, \u001b[33m5500\u001b[39m, \u001b[33m7000\u001b[39m, \u001b[33m3500\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "obj": {
+   "logs": [
+    "{ name: \u001b[32m'라떼'\u001b[39m, price: \u001b[33m5000\u001b[39m, hot: \u001b[33mtrue\u001b[39m }\n",
+    "라떼\n",
+    "\u001b[33m5000\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "objedit": {
+   "logs": [
+    "{ price: \u001b[33m5500\u001b[39m, size: \u001b[32m'L'\u001b[39m }\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "objin": {
+   "logs": [
+    "\u001b[33mtrue\u001b[39m\n",
+    "\u001b[33mfalse\u001b[39m\n",
+    "[ \u001b[32m'name'\u001b[39m, \u001b[32m'price'\u001b[39m ]\n",
+    "[ \u001b[32m'라떼'\u001b[39m, \u001b[33m5000\u001b[39m ]\n",
+    "[ [ \u001b[32m'name'\u001b[39m, \u001b[32m'라떼'\u001b[39m ], [ \u001b[32m'price'\u001b[39m, \u001b[33m5000\u001b[39m ] ]\n",
+    "[ \u001b[32m'name'\u001b[39m, \u001b[32m'라떼'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "objkey": {
+   "logs": [
+    "\u001b[33m5000\u001b[39m\n",
+    "\u001b[90mundefined\u001b[39m\n",
+    "\u001b[90mundefined\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "objloop": {
+   "logs": [
+    "americano \u001b[33m4500\u001b[39m\n",
+    "latte \u001b[33m5000\u001b[39m\n",
+    "mocha \u001b[33m5500\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "objwhy": {
+   "logs": [
+    "녹차 \u001b[90mundefined\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "push": {
+   "logs": [
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n",
+    "모카\n",
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "readme2": {
+   "logs": [
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n",
+    "모카\n",
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m ]\n",
+    "\u001b[33mtrue\u001b[39m\n",
+    "\u001b[33m-1\u001b[39m\n",
+    "아메리카노, 라떼\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "readme3": {
+   "logs": [
+    "\u001b[33m4500\u001b[39m\n",
+    "\u001b[33m5000\u001b[39m\n",
+    "\u001b[33m6500\u001b[39m\n",
+    "\u001b[33m3000\u001b[39m\n",
+    "[ \u001b[33m5000\u001b[39m, \u001b[33m5500\u001b[39m, \u001b[33m7000\u001b[39m, \u001b[33m3500\u001b[39m ]\n",
+    "[ \u001b[33m5000\u001b[39m, \u001b[33m6500\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "readme4": {
+   "logs": [
+    "라떼\n",
+    "\u001b[33m5000\u001b[39m\n",
+    "{ price: \u001b[33m5500\u001b[39m, size: \u001b[32m'L'\u001b[39m }\n",
+    "\u001b[33mtrue\u001b[39m\n",
+    "[ \u001b[32m'price'\u001b[39m, \u001b[32m'size'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "small": {
+   "logs": [
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "why": {
+   "logs": [
+    "아메리카노 라떼 모카\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "xcount": {
+   "logs": [
+    "{ \u001b[32m'라떼'\u001b[39m: \u001b[33m3\u001b[39m, \u001b[32m'아메리카노'\u001b[39m: \u001b[33m1\u001b[39m, \u001b[32m'모카'\u001b[39m: \u001b[33m1\u001b[39m }\n",
+    "\u001b[33m3\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "xreceipt": {
+   "logs": [
+    "아메리카노 2잔 9000원\n라떼 1잔 5000원\n모카 1잔 5500원\n",
+    "합계 \u001b[33m19500\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "xsoldout": {
+   "logs": [
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'모카'\u001b[39m, \u001b[32m'녹차'\u001b[39m ]\n",
+    "주문 가능 3개\n"
+   ],
+   "stderr": "",
+   "status": 0
+  }
+ },
+ "nodeV": "v22.23.5\n"
+}

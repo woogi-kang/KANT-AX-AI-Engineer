@@ -1,0 +1,93 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-02T09:00:00Z"
+  },
+  "lists": "js",
+  "title": "JS 5: 배열과 객체로 값 묶어 쓰기",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why",
+    "big",
+    "smallest",
+    "index",
+    "change",
+    "push",
+    "find",
+    "forof",
+    "foreach",
+    "map",
+    "filter",
+    "chain",
+    "py-list",
+    "obj-why",
+    "obj",
+    "obj-key",
+    "obj-edit",
+    "obj-in",
+    "obj-loop",
+    "py-dict",
+    "cart",
+    "cart-table",
+    "cart-map",
+    "e-index",
+    "e-typo",
+    "e-noreturn",
+    "e-objarrow",
+    "x-receipt",
+    "x-soldout",
+    "x-count",
+    "x-button",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "배열 만들고 꺼내기",
+      "start": "why"
+    },
+    "p2": {
+      "description": "배열 돌기와 map, filter",
+      "start": "forof"
+    },
+    "p3": {
+      "description": "객체",
+      "start": "obj-why"
+    },
+    "p4": {
+      "description": "객체가 담긴 배열",
+      "start": "cart"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e-index"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-receipt"
+    },
+    "end": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
