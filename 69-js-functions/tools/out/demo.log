@@ -1,0 +1,218 @@
+
+== anatomy.js  (exit 0)
+9000
+
+== arrow.js  (exit 0)
+9000
+9000
+
+== arrow1.js  (exit 0)
+9000
+어서 오세요
+
+== block.js  (exit 1)
+6
+! /Users/haneul/js-basics/main.js:8
+! console.log(i);
+!             ^
+! 
+! ReferenceError: i is not defined
+!     at Object.<anonymous> (/Users/haneul/js-basics/main.js:8:13)
+!     at Module._compile (node:internal/modules/cjs/loader:1781:14)
+!     at Object..js (node:internal/modules/cjs/loader:1913:10)
+!     at Module.load (node:internal/modules/cjs/loader:1505:32)
+!     at Function._load (node:internal/modules/cjs/loader:1309:12)
+!     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+!     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+!     at node:internal/main/run_main_module:36:49
+! 
+! Node.js v22.23.5
+
+== callback.js  (exit 0)
+1번 손님 주문 받았어요
+2번 손님 주문 받았어요
+3번 손님 주문 받았어요
+
+== count.js  (exit 0)
+라떼 undefined잔 주문
+라떼 2잔 주문
+
+== default.js  (exit 0)
+라떼 1잔 주문
+라떼 3잔 주문
+
+== e-braces.js  (exit 0)
+20
+undefined
+
+== e-case.js  (exit 1)
+! /Users/haneul/js-basics/main.js:5
+! console.log(Total(4500, 2));
+!         ^
+! 
+! ReferenceError: Total is not defined
+!     at Object.<anonymous> (/Users/haneul/js-basics/main.js:5:9)
+!     at Module._compile (node:internal/modules/cjs/loader:1781:14)
+!     at Object..js (node:internal/modules/cjs/loader:1913:10)
+!     at Module.load (node:internal/modules/cjs/loader:1505:32)
+!     at Function._load (node:internal/modules/cjs/loader:1309:12)
+!     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+!     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+!     at node:internal/main/run_main_module:36:49
+! 
+! Node.js v22.23.5
+
+== e-nan.js  (exit 0)
+NaN
+
+== e-parens.js  (exit 0)
+오늘의 메뉴: [Function: todayMenu]
+오늘의 메뉴: 딸기라떼
+
+== e-redeclare.js  (exit 1)
+! /Users/haneul/js-basics/main.js:5
+! let price = price("아메리카노");
+!     ^
+! 
+! SyntaxError: Identifier 'price' has already been declared
+!     at wrapSafe (node:internal/modules/cjs/loader:1713:18)
+!     at Module._compile (node:internal/modules/cjs/loader:1755:20)
+!     at Object..js (node:internal/modules/cjs/loader:1913:10)
+!     at Module.load (node:internal/modules/cjs/loader:1505:32)
+!     at Function._load (node:internal/modules/cjs/loader:1309:12)
+!     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+!     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+!     at node:internal/main/run_main_module:36:49
+! 
+! Node.js v22.23.5
+
+== e-timeout.js  (exit 1)
+라떼 나왔어요
+! node:internal/errors:540
+!       throw error;
+!       ^
+! 
+! TypeError [ERR_INVALID_ARG_TYPE]: The "callback" argument must be of type function. Received undefined
+!     at setTimeout (node:timers:134:3)
+!     at Object.<anonymous> (/Users/haneul/js-basics/main.js:5:1)
+!     at Module._compile (node:internal/modules/cjs/loader:1781:14)
+!     at Object..js (node:internal/modules/cjs/loader:1913:10)
+!     at Module.load (node:internal/modules/cjs/loader:1505:32)
+!     at Function._load (node:internal/modules/cjs/loader:1309:12)
+!     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+!     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+!     at node:internal/main/run_main_module:36:49 {
+!   code: 'ERR_INVALID_ARG_TYPE'
+! }
+! 
+! Node.js v22.23.5
+
+== expr.js  (exit 0)
+9000
+
+== flow.js  (exit 0)
+1. 주문을 받아요
+2. 커피를 내려요
+3. 커피를 드려요
+
+== hoist.js  (exit 1)
+3
+! /Users/haneul/js-basics/main.js:2
+! console.log(add2(1, 2));
+!             ^
+! 
+! ReferenceError: Cannot access 'add2' before initialization
+!     at Object.<anonymous> (/Users/haneul/js-basics/main.js:2:13)
+!     at Module._compile (node:internal/modules/cjs/loader:1781:14)
+!     at Object..js (node:internal/modules/cjs/loader:1913:10)
+!     at Module.load (node:internal/modules/cjs/loader:1505:32)
+!     at Function._load (node:internal/modules/cjs/loader:1309:12)
+!     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+!     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+!     at node:internal/main/run_main_module:36:49
+! 
+! Node.js v22.23.5
+
+== local.js  (exit 1)
+감사합니다
+! /Users/haneul/js-basics/main.js:7
+! console.log(message);
+!             ^
+! 
+! ReferenceError: message is not defined
+!     at Object.<anonymous> (/Users/haneul/js-basics/main.js:7:13)
+!     at Module._compile (node:internal/modules/cjs/loader:1781:14)
+!     at Object..js (node:internal/modules/cjs/loader:1913:10)
+!     at Module.load (node:internal/modules/cjs/loader:1505:32)
+!     at Function._load (node:internal/modules/cjs/loader:1309:12)
+!     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+!     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+!     at node:internal/main/run_main_module:36:49
+! 
+! Node.js v22.23.5
+
+== logret.js  (exit 0)
+9000
+a: undefined
+b: 9000
+
+== min.js  (exit 0)
+어서 오세요
+우리 카페예요
+어서 오세요
+우리 카페예요
+
+== outer.js  (exit 0)
+2
+
+== outer2.js  (exit 0)
+2
+
+== params.js  (exit 0)
+아메리카노 2잔 주문
+라떼 1잔 주문
+
+== pass.js  (exit 0)
+14
+6
+
+== return.js  (exit 0)
+24000
+
+== stop.js  (exit 0)
+품절
+주문 가능
+
+== timeout.js  (exit 0)
+주문 받았어요
+다음 손님 받을게요
+라떼 나왔어요    (2.0초 뒤)
+
+== value.js  (exit 0)
+어서 오세요
+[Function: hello]
+function
+어서 오세요
+
+== why.js  (exit 0)
+결제할 돈: 9000
+결제할 돈: 15000
+결제할 돈: 5500
+
+== x-bell.js  (exit 0)
+주문을 다 받았어요
+13번 진동벨이 울려요    (1.0초 뒤)
+12번 진동벨이 울려요    (3.0초 뒤)
+
+== x-discount.js  (exit 0)
+10000원을 10000원으로
+10000원을 9000원으로
+10000원을 8000원으로
+
+== x-order.js  (exit 0)
+4500
+10000
+11000
+15500
+
+Node.js v22.23.5
