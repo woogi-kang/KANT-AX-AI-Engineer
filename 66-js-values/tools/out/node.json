@@ -1,0 +1,1324 @@
+{
+ "steps": {
+  "boolean": {
+   "code": "const isHot = true;\nconst soldOut = false;\nconsole.log(isHot, soldOut);\nconsole.log(typeof isHot);\n",
+   "lines": [
+    [
+     {
+      "c": "yellow",
+      "s": "true"
+     },
+     {
+      "c": "",
+      "s": " "
+     },
+     {
+      "c": "yellow",
+      "s": "false"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "boolean"
+     }
+    ]
+   ]
+  },
+  "comments": {
+   "code": "// 한 줄 주석: 이 줄은 실행되지 않아요\nconsole.log(\"주문 시작\"); // 줄 끝에도 쓸 수 있어요\n\n/*\n  여러 줄 주석\n  console.log(\"이 줄도 실행되지 않아요\");\n*/\nconsole.log(\"주문 끝\");\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "주문 시작"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "주문 끝"
+     }
+    ]
+   ]
+  },
+  "const-err": {
+   "code": "const shop = \"우리 카페\";\nconsole.log(shop);\n\nshop = \"남의 카페\";\nconsole.log(\"여기까지 오지 못해요\");\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "우리 카페"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "/Users/haneul/js-basics/main.js:4"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "shop = \"남의 카페\";"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "     ^"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "",
+      "s": "TypeError: Assignment to constant variable."
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "    at Object.<anonymous> "
+     },
+     {
+      "c": "grey",
+      "s": "(/Users/haneul/js-basics/"
+     },
+     {
+      "c": "",
+      "s": "main.js:4:6"
+     },
+     {
+      "c": "grey",
+      "s": ")"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Module._compile (node:internal/modules/cjs/loader:1781:14)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Object..js (node:internal/modules/cjs/loader:1913:10)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Module.load (node:internal/modules/cjs/loader:1505:32)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Function._load (node:internal/modules/cjs/loader:1309:12)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at node:internal/main/run_main_module:36:49"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "",
+      "s": "Node.js v22.23.5"
+     }
+    ]
+   ]
+  },
+  "empty": {
+   "code": "let memo;\nconsole.log(memo);\n\nconst phone = null;\nconsole.log(phone);\n",
+   "lines": [
+    [
+     {
+      "c": "grey",
+      "s": "undefined"
+     }
+    ],
+    [
+     {
+      "c": "bold",
+      "s": "null"
+     }
+    ]
+   ]
+  },
+  "hello": {
+   "code": "console.log(\"안녕하세요, 자바스크립트예요\");\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "안녕하세요, 자바스크립트예요"
+     }
+    ]
+   ]
+  },
+  "includes": {
+   "code": "const memo = \"얼음 많이, 시럽 빼고\";\nconsole.log(memo.includes(\"얼음\"));\nconsole.log(memo.includes(\"우유\"));\n",
+   "lines": [
+    [
+     {
+      "c": "yellow",
+      "s": "true"
+     }
+    ],
+    [
+     {
+      "c": "yellow",
+      "s": "false"
+     }
+    ]
+   ]
+  },
+  "index": {
+   "code": "const menu = \"아메리카노\";\nconsole.log(menu[0]);\nconsole.log(menu[4]);\nconsole.log(menu[-1]);\nconsole.log(menu.at(-1));\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "아"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "노"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "undefined"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "노"
+     }
+    ]
+   ]
+  },
+  "length": {
+   "code": "const menu = \"아메리카노\";\nconsole.log(menu.length);\nconsole.log(\"라떼\".length);\n",
+   "lines": [
+    [
+     {
+      "c": "yellow",
+      "s": "5"
+     }
+    ],
+    [
+     {
+      "c": "yellow",
+      "s": "2"
+     }
+    ]
+   ]
+  },
+  "length-err": {
+   "code": "const menu = \"아메리카노\";\nconsole.log(menu.length());\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "/Users/haneul/js-basics/main.js:2"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "console.log(menu.length());"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "                 ^"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "",
+      "s": "TypeError: menu.length is not a function"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "    at Object.<anonymous> "
+     },
+     {
+      "c": "grey",
+      "s": "(/Users/haneul/js-basics/"
+     },
+     {
+      "c": "",
+      "s": "main.js:2:18"
+     },
+     {
+      "c": "grey",
+      "s": ")"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Module._compile (node:internal/modules/cjs/loader:1781:14)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Object..js (node:internal/modules/cjs/loader:1913:10)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Module.load (node:internal/modules/cjs/loader:1505:32)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Function._load (node:internal/modules/cjs/loader:1309:12)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at node:internal/main/run_main_module:36:49"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "",
+      "s": "Node.js v22.23.5"
+     }
+    ]
+   ]
+  },
+  "let": {
+   "code": "let price = 4500;\nconsole.log(price);\n\nprice = 5000;\nconsole.log(price);\n",
+   "lines": [
+    [
+     {
+      "c": "yellow",
+      "s": "4500"
+     }
+    ],
+    [
+     {
+      "c": "yellow",
+      "s": "5000"
+     }
+    ]
+   ]
+  },
+  "let-twice": {
+   "code": "let price = 4500;\nlet price = 5000;\nconsole.log(price);\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "/Users/haneul/js-basics/main.js:2"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "let price = 5000;"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "    ^"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "",
+      "s": "SyntaxError: Identifier 'price' has already been declared"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at wrapSafe (node:internal/modules/cjs/loader:1713:18)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Module._compile (node:internal/modules/cjs/loader:1755:20)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Object..js (node:internal/modules/cjs/loader:1913:10)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Module.load (node:internal/modules/cjs/loader:1505:32)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Function._load (node:internal/modules/cjs/loader:1309:12)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at node:internal/main/run_main_module:36:49"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "",
+      "s": "Node.js v22.23.5"
+     }
+    ]
+   ]
+  },
+  "log-multi": {
+   "code": "const menu = \"아메리카노\";\nconsole.log(\"메뉴:\", menu);\nconsole.log(menu, 4500, true);\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "메뉴: 아메리카노"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "아메리카노 "
+     },
+     {
+      "c": "yellow",
+      "s": "4500"
+     },
+     {
+      "c": "",
+      "s": " "
+     },
+     {
+      "c": "yellow",
+      "s": "true"
+     }
+    ]
+   ]
+  },
+  "method-noparen": {
+   "code": "const size = \"l\";\nconsole.log(size.toUpperCase);\n",
+   "lines": [
+    [
+     {
+      "c": "cyan",
+      "s": "[Function: toUpperCase]"
+     }
+    ]
+   ]
+  },
+  "notdef": {
+   "code": "const price = 4500;\nconsole.log(prise);\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "/Users/haneul/js-basics/main.js:2"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "console.log(prise);"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "            ^"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "",
+      "s": "ReferenceError: prise is not defined"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "    at Object.<anonymous> "
+     },
+     {
+      "c": "grey",
+      "s": "(/Users/haneul/js-basics/"
+     },
+     {
+      "c": "",
+      "s": "main.js:2:13"
+     },
+     {
+      "c": "grey",
+      "s": ")"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Module._compile (node:internal/modules/cjs/loader:1781:14)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Object..js (node:internal/modules/cjs/loader:1913:10)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Module.load (node:internal/modules/cjs/loader:1505:32)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Function._load (node:internal/modules/cjs/loader:1309:12)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at node:internal/main/run_main_module:36:49"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "",
+      "s": "Node.js v22.23.5"
+     }
+    ]
+   ]
+  },
+  "number": {
+   "code": "const price = 4500;\nconst rate = 4.5;\nconsole.log(price, rate);\nconsole.log(typeof price, typeof rate);\n",
+   "lines": [
+    [
+     {
+      "c": "yellow",
+      "s": "4500"
+     },
+     {
+      "c": "",
+      "s": " "
+     },
+     {
+      "c": "yellow",
+      "s": "4.5"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "number number"
+     }
+    ]
+   ]
+  },
+  "plus": {
+   "code": "const menu = \"라떼\";\nconst size = \"L\";\nconsole.log(\"메뉴는 \" + menu + \" \" + size + \"예요\");\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "메뉴는 라떼 L예요"
+     }
+    ]
+   ]
+  },
+  "split": {
+   "code": "const order = \"아메리카노,L,2\";\nconsole.log(order.split(\",\"));\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "[ "
+     },
+     {
+      "c": "green",
+      "s": "'아메리카노'"
+     },
+     {
+      "c": "",
+      "s": ", "
+     },
+     {
+      "c": "green",
+      "s": "'L'"
+     },
+     {
+      "c": "",
+      "s": ", "
+     },
+     {
+      "c": "green",
+      "s": "'2'"
+     },
+     {
+      "c": "",
+      "s": " ]"
+     }
+    ]
+   ]
+  },
+  "string": {
+   "code": "const a = \"라떼\";\nconst b = '라떼';\nconst c = `라떼`;\nconsole.log(a, b, c);\nconsole.log(typeof a);\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "라떼 라떼 라떼"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "string"
+     }
+    ]
+   ]
+  },
+  "template": {
+   "code": "const menu = \"라떼\";\nconst size = \"L\";\nconsole.log(`메뉴는 ${menu} ${size}예요`);\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "메뉴는 라떼 L예요"
+     }
+    ]
+   ]
+  },
+  "template-err": {
+   "code": "const menu = \"라떼\";\nconsole.log(\"메뉴는 ${menu}예요\");\nconsole.log(`메뉴는 ${menu}예요`);\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "메뉴는 ${menu}예요"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "메뉴는 라떼예요"
+     }
+    ]
+   ]
+  },
+  "true-err": {
+   "code": "const isHot = True;\nconsole.log(isHot);\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "/Users/haneul/js-basics/main.js:1"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "const isHot = True;"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "              ^"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "",
+      "s": "ReferenceError: True is not defined"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "    at Object.<anonymous> "
+     },
+     {
+      "c": "grey",
+      "s": "(/Users/haneul/js-basics/"
+     },
+     {
+      "c": "",
+      "s": "main.js:1:15"
+     },
+     {
+      "c": "grey",
+      "s": ")"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Module._compile (node:internal/modules/cjs/loader:1781:14)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Object..js (node:internal/modules/cjs/loader:1913:10)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Module.load (node:internal/modules/cjs/loader:1505:32)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Function._load (node:internal/modules/cjs/loader:1309:12)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at node:internal/main/run_main_module:36:49"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "",
+      "s": "Node.js v22.23.5"
+     }
+    ]
+   ]
+  },
+  "typeof": {
+   "code": "console.log(typeof 4500);\nconsole.log(typeof \"라떼\");\nconsole.log(typeof true);\nconsole.log(typeof undefined);\nconsole.log(typeof null);\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "number"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "string"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "boolean"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "undefined"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "object"
+     }
+    ]
+   ]
+  },
+  "upper": {
+   "code": "const size = \"l\";\nconsole.log(size.toUpperCase());\nconsole.log(\"LATTE\".toLowerCase());\nconsole.log(size);\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "L"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "latte"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "l"
+     }
+    ]
+   ]
+  },
+  "upper-err": {
+   "code": "const size = \"l\";\nconsole.log(size.toUppercase());\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "/Users/haneul/js-basics/main.js:2"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "console.log(size.toUppercase());"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "                 ^"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "",
+      "s": "TypeError: size.toUppercase is not a function"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "    at Object.<anonymous> "
+     },
+     {
+      "c": "grey",
+      "s": "(/Users/haneul/js-basics/"
+     },
+     {
+      "c": "",
+      "s": "main.js:2:18"
+     },
+     {
+      "c": "grey",
+      "s": ")"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Module._compile (node:internal/modules/cjs/loader:1781:14)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Object..js (node:internal/modules/cjs/loader:1913:10)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Module.load (node:internal/modules/cjs/loader:1505:32)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Function._load (node:internal/modules/cjs/loader:1309:12)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "    at node:internal/main/run_main_module:36:49"
+     }
+    ],
+    [],
+    [
+     {
+      "c": "",
+      "s": "Node.js v22.23.5"
+     }
+    ]
+   ]
+  },
+  "x-guest": {
+   "code": "const name = \"김하늘\";\nconst phone = null; // 번호를 알려 주지 않았어요\nlet point; // 아직 정하지 않았어요\n\nconsole.log(name, phone, point);\nconsole.log(typeof name, typeof phone, typeof point);\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "김하늘 "
+     },
+     {
+      "c": "bold",
+      "s": "null"
+     },
+     {
+      "c": "",
+      "s": " "
+     },
+     {
+      "c": "grey",
+      "s": "undefined"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "string object undefined"
+     }
+    ]
+   ]
+  },
+  "x-memo": {
+   "code": "const memo = \"얼음 적게, 시럽 추가\";\nconst code = \"ame-l\";\n\nconsole.log(`메모 글자 수: ${memo.length}`);\nconsole.log(`얼음 이야기가 있나요? ${memo.includes(\"얼음\")}`);\nconsole.log(`우유 이야기가 있나요? ${memo.includes(\"우유\")}`);\n\nconst upper = code.toUpperCase();\nconsole.log(upper);\nconsole.log(upper.split(\"-\"));\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "메모 글자 수: 12"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "얼음 이야기가 있나요? true"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "우유 이야기가 있나요? false"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "AME-L"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "[ "
+     },
+     {
+      "c": "green",
+      "s": "'AME'"
+     },
+     {
+      "c": "",
+      "s": ", "
+     },
+     {
+      "c": "green",
+      "s": "'L'"
+     },
+     {
+      "c": "",
+      "s": " ]"
+     }
+    ]
+   ]
+  },
+  "x-receipt": {
+   "code": "const shop = \"우리 카페\";\nconst menu = \"아메리카노\";\nconst size = \"L\";\nconst price = 4500;\n\nconsole.log(`[${shop}] 주문 영수증`);\nconsole.log(`${menu} ${size} 한 잔`);\nconsole.log(`가격: ${price}원`);\n",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "[우리 카페] 주문 영수증"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "아메리카노 L 한 잔"
+     }
+    ],
+    [
+     {
+      "c": "",
+      "s": "가격: 4500원"
+     }
+    ]
+   ]
+  }
+ },
+ "cmds": {
+  "node -v": [
+   [
+    {
+     "c": "",
+     "s": "v22.23.5"
+    }
+   ]
+  ],
+  "pwd": [
+   [
+    {
+     "c": "",
+     "s": "/Users/haneul/js-basics"
+    }
+   ]
+  ],
+  "ls": [
+   [
+    {
+     "c": "",
+     "s": "main.js"
+    }
+   ]
+  ],
+  "node mian.js": [
+   [
+    {
+     "c": "",
+     "s": "node:internal/modules/cjs/loader:1433"
+    }
+   ],
+   [
+    {
+     "c": "",
+     "s": "  throw err;"
+    }
+   ],
+   [
+    {
+     "c": "",
+     "s": "  ^"
+    }
+   ],
+   [],
+   [
+    {
+     "c": "",
+     "s": "Error: Cannot find module '/Users/haneul/js-basics/mian.js'"
+    }
+   ],
+   [
+    {
+     "c": "grey",
+     "s": "    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)"
+    }
+   ],
+   [
+    {
+     "c": "grey",
+     "s": "    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)"
+    }
+   ],
+   [
+    {
+     "c": "grey",
+     "s": "    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)"
+    }
+   ],
+   [
+    {
+     "c": "grey",
+     "s": "    at Function._load (node:internal/modules/cjs/loader:1216:25)"
+    }
+   ],
+   [
+    {
+     "c": "grey",
+     "s": "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)"
+    }
+   ],
+   [
+    {
+     "c": "grey",
+     "s": "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)"
+    }
+   ],
+   [
+    {
+     "c": "grey",
+     "s": "    at node:internal/main/run_main_module:36:49"
+    },
+    {
+     "c": "",
+     "s": " {"
+    }
+   ],
+   [
+    {
+     "c": "",
+     "s": "  code: "
+    },
+    {
+     "c": "green",
+     "s": "'MODULE_NOT_FOUND'"
+    },
+    {
+     "c": "",
+     "s": ","
+    }
+   ],
+   [
+    {
+     "c": "",
+     "s": "  requireStack: []"
+    }
+   ],
+   [
+    {
+     "c": "",
+     "s": "}"
+    }
+   ],
+   [],
+   [
+    {
+     "c": "",
+     "s": "Node.js v22.23.5"
+    }
+   ]
+  ]
+ },
+ "repl": [
+  {
+   "expr": "\"안녕\"",
+   "lines": [
+    [
+     {
+      "c": "green",
+      "s": "'안녕'"
+     }
+    ]
+   ]
+  },
+  {
+   "expr": "4500",
+   "lines": [
+    [
+     {
+      "c": "yellow",
+      "s": "4500"
+     }
+    ]
+   ]
+  },
+  {
+   "expr": "console.log(\"안녕\")",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "안녕"
+     }
+    ],
+    [
+     {
+      "c": "grey",
+      "s": "undefined"
+     }
+    ]
+   ]
+  },
+  {
+   "expr": "let menu = \"라떼\"",
+   "lines": [
+    [
+     {
+      "c": "grey",
+      "s": "undefined"
+     }
+    ]
+   ]
+  },
+  {
+   "expr": "menu",
+   "lines": [
+    [
+     {
+      "c": "green",
+      "s": "'라떼'"
+     }
+    ]
+   ]
+  },
+  {
+   "expr": "typeof menu",
+   "lines": [
+    [
+     {
+      "c": "green",
+      "s": "'string'"
+     }
+    ]
+   ]
+  },
+  {
+   "expr": "typeof 4500",
+   "lines": [
+    [
+     {
+      "c": "green",
+      "s": "'number'"
+     }
+    ]
+   ]
+  },
+  {
+   "expr": "typeof true",
+   "lines": [
+    [
+     {
+      "c": "green",
+      "s": "'boolean'"
+     }
+    ]
+   ]
+  },
+  {
+   "expr": "typeof undefined",
+   "lines": [
+    [
+     {
+      "c": "green",
+      "s": "'undefined'"
+     }
+    ]
+   ]
+  },
+  {
+   "expr": "typeof null",
+   "lines": [
+    [
+     {
+      "c": "green",
+      "s": "'object'"
+     }
+    ]
+   ]
+  },
+  {
+   "expr": "True",
+   "lines": [
+    [
+     {
+      "c": "",
+      "s": "Uncaught ReferenceError: True is not defined"
+     }
+    ]
+   ]
+  },
+  {
+   "expr": "\"아메리카노\"[0]",
+   "lines": [
+    [
+     {
+      "c": "green",
+      "s": "'아'"
+     }
+    ]
+   ]
+  }
+ ],
+ "banner": [
+  "Welcome to Node.js v22.23.5.",
+  "Type \".help\" for more information."
+ ],
+ "node": "v22.23.5"
+}
