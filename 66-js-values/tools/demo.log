@@ -1,0 +1,194 @@
+
+$ prettier --version
+3.8.1
+
+$ prettier --check examples/js-basics/index.html examples/js-basics/main.js
+Checking formatting...
+All matched files use Prettier code style!
+
+$ cat tools/samples/messy.js
+const menu = '라떼'
+console.log(menu)
+
+$ prettier tools/samples/messy.js
+const menu = "라떼";
+console.log(menu);
+
+$ cat tools/steps/string/main.js
+const a = "라떼";
+const b = '라떼';
+const c = `라떼`;
+console.log(a, b, c);
+console.log(typeof a);
+
+$ prettier tools/steps/string/main.js
+const a = "라떼";
+const b = "라떼";
+const c = `라떼`;
+console.log(a, b, c);
+console.log(typeof a);
+
+$ python3 --version
+Python 3.13.18
+
+$ python3 tools/samples/compare.py
+메뉴: 라떼
+메뉴는 라떼 L예요
+2 라 떼
+L True
+['아메리카노', 'L', '2']
+<class 'int'> <class 'float'> <class 'str'> <class 'bool'> <class 'NoneType'>
+
+$ node tools/demo.js tools/out
+Chromium 158.0.8127.36
+
+### boolean
+true false    (main.js:3)
+boolean    (main.js:4)
+
+### comments
+주문 시작    (main.js:2)
+주문 끝    (main.js:8)
+
+### const-err
+우리 카페    (main.js:2)
+Uncaught TypeError: Assignment to constant variable.    (main.js:4)
+
+### e-404
+Failed to load resource: the server responded with a status of 404 (Not Found)    (mian.js)
+GET 127.0.0.1:3000/mian.js 404 (Not Found)
+
+### empty
+undefined    (main.js:2)
+null    (main.js:5)
+
+### hello
+안녕하세요, 자바스크립트예요    (main.js:1)
+
+### includes
+true    (main.js:2)
+false    (main.js:3)
+
+### index
+아    (main.js:2)
+노    (main.js:3)
+undefined    (main.js:4)
+노    (main.js:5)
+
+### length
+5    (main.js:2)
+2    (main.js:3)
+
+### length-err
+Uncaught TypeError: menu.length is not a function    (main.js:2)
+
+### let
+4500    (main.js:2)
+5000    (main.js:5)
+
+### let-twice
+Uncaught SyntaxError: Identifier 'price' has already been declared    (main.js:2)
+
+### log-multi
+메뉴: 아메리카노    (main.js:2)
+아메리카노 4500 true    (main.js:3)
+
+### method-noparen
+ƒ toUpperCase() { [native code] }    (main.js:2)
+
+### notdef
+Uncaught ReferenceError: prise is not defined    (main.js:2)
+
+### number
+4500 4.5    (main.js:3)
+number number    (main.js:4)
+
+### plus
+메뉴는 라떼 L예요    (main.js:3)
+
+### split
+(3) ['아메리카노', 'L', '2']    (main.js:2)
+
+### string
+라떼 라떼 라떼    (main.js:4)
+string    (main.js:5)
+
+### template
+메뉴는 라떼 L예요    (main.js:3)
+
+### template-err
+메뉴는 ${menu}예요    (main.js:2)
+메뉴는 라떼예요    (main.js:3)
+
+### true-err
+Uncaught ReferenceError: True is not defined    (main.js:1)
+
+### typeof
+number    (main.js:1)
+string    (main.js:2)
+boolean    (main.js:3)
+undefined    (main.js:4)
+object    (main.js:5)
+
+### upper
+L    (main.js:2)
+latte    (main.js:3)
+l    (main.js:4)
+
+### upper-err
+Uncaught TypeError: size.toUppercase is not a function    (main.js:2)
+
+### x-guest
+김하늘 null undefined    (main.js:5)
+string object undefined    (main.js:6)
+
+### x-memo
+메모 글자 수: 12    (main.js:4)
+얼음 이야기가 있나요? true    (main.js:5)
+우유 이야기가 있나요? false    (main.js:6)
+AME-L    (main.js:9)
+(2) ['AME', 'L']    (main.js:10)
+
+### x-receipt
+[우리 카페] 주문 영수증    (main.js:6)
+아메리카노 L 한 잔    (main.js:7)
+가격: 4500원    (main.js:8)
+
+### Console에 직접 친 줄
+> "안녕"
+← '안녕'
+> 4500
+← 4500
+> console.log("안녕")
+  안녕
+← undefined
+> let menu = "라떼"
+← undefined
+> menu
+← '라떼'
+> typeof menu
+← 'string'
+> typeof 4500
+← 'number'
+> typeof true
+← 'boolean'
+> typeof undefined
+← 'undefined'
+> typeof null
+← 'object'
+> "라떼".length
+← 2
+> True
+  Uncaught ReferenceError: True is not defined
+> "latte".toUpperCase()
+← 'LATTE'
+> menu = "모카"
+← '모카'
+> menu
+← '모카'
+> "LATTE".toLowerCase()
+← 'latte'
+> "아메리카노"[0]
+← '아'
+
+### 버튼 세 번: JS 없음 0, JS 있음 3

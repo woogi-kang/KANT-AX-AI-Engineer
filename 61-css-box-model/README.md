@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/61-css-box-model/css-box-model-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/61-css-box-model/css-box-model-slides.pdf) | [60 · CSS 1: 글자와 색](../60-css-basics) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/61-css-box-model/css-box-model-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/61-css-box-model/css-box-model-slides.pdf) | [60 · CSS 1: 글자와 색](../60-css-basics) | [66 · JS 1: 자바스크립트 시작과 값](../66-js-values) |
 
 <!-- /curriculum:top -->
 
@@ -205,6 +205,6 @@ node ../tools/export.js slides css-box-model-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 60 · CSS 1: 글자와 색](../60-css-basics) · [커리큘럼](../README.md)
+[← 이전: 60 · CSS 1: 글자와 색](../60-css-basics) · [커리큘럼](../README.md) · [다음: 66 · JS 1: 자바스크립트 시작과 값 →](../66-js-values)
 
 <!-- /curriculum:nav -->
