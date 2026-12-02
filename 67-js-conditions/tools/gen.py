@@ -1,32 +1,35 @@
 """Generates every slide of the JS operators and conditions deck (67) and slides/deck.json.
 
-Story: chapter 66 set up ~/js-basics (index.html loads main.js at the end of body, Live Preview, F12 Console) and the
-values of JS. The cafe's order total gets the group discount even for one cup: the code has no condition. Part 1: the
-problem, where operators and conditions sit (value, comparison, true or false, a fork), the smallest if. Part 2:
-arithmetic and the Console, += and ++, "1" + 1 against Python's TypeError, Number() and String(). Part 3: comparisons with
-lowercase true and false, === against ==, && || ! next to and or not, truthy and falsy (an empty array is true).
-Part 4: if and else beside Python 17, else if, the ternary beside Python's one-line if, switch with break and default,
-the same switch as else if, a missing break, two cases on one block, the Python and JS table. Part 5: = inside if,
-Python's 9 <= hour < 18, "10" > "9", three Python habits, switch comparing with ===. Part 6: an order total, opening
-hours, form text to a number. Then trouble, recap and a cheat sheet.
+Story: chapter 66 set up ~/js-basics (main.js, opened in VS Code, run with `node main.js` in the VS Code terminal; short
+expressions typed after the > of Node's REPL) and the values of JS. The cafe's order total gets the group discount even
+for one cup: the code has no condition. Part 1: the problem, where operators and conditions sit (value, comparison, true
+or false, a fork), the smallest if. Part 2: arithmetic in the REPL, += and ++, "1" + 1 against Python's TypeError,
+Number() and String(). Part 3: comparisons with lowercase true and false, === against ==, && || ! next to and or not,
+truthy and falsy (an empty array is true). Part 4: if and else beside Python 17, else if, the ternary beside Python's
+one-line if, switch with break and default, the same switch as else if, a missing break, two cases on one block, the
+Python and JS table. Part 5: = inside if, Python's 9 <= hour < 18, "10" > "9", three Python habits and how to read a Node
+error, switch comparing with ===. Part 6: an order total, opening hours, form text to a number. Then trouble, recap and
+a cheat sheet.
 
-Every Console line is real: tools/demo.js runs each main.js (served on 127.0.0.1:3000 like Live Preview) and each Console
-expression in Chromium and keeps what DevTools receives (tools/out/console.json). The Console panel itself is drawn in
-the light DevTools theme (66's look), and the notes say so. Python lines were run with python3 3.13.
+Every terminal line is real: tools/demo_node.js runs each main.js as `node main.js` (Node.js 22.23.5) in a pseudo
+terminal so the colors are Node's own (numbers and true yellow, REPL strings green, undefined gray), and feeds each REPL
+expression to Node's REPL (tools/out/node.json). The VS Code terminal panel is drawn (Dark Modern), and the notes say so.
+A Node error's `at ...` stack lines are folded into one gray row, and the notes say so. Python lines were run with
+python3 3.13.
 
 Layout rules (Stageshow skill, github.com/benjitaylor/skills, SKILL.md and references/craft, framing, annotations,
 motion, teaching, verify, review read for this deck):
-1. one focal object per slide: the editor, the Console or the Python table; the rest small (framing.md 1)
+1. one focal object per slide: the editor, the terminal or the Python table; the rest small (framing.md 1)
 2. terms are labelled beside the code line with leader tags, not in cards (annotations.md, a leader explains one value)
 3. say it once: the notes carry the explanation, the slide keeps one caption at most (craft.md, Restraint)
-4. no empty bands: the editor and the Console run down to the caption line (craft.md, Restraint; framing.md 4)
+4. no empty bands: the editor and the terminal run down to the caption line (craft.md, Restraint; framing.md 4)
 5. values move instead of swapping: the quantity 12 becomes 1 and the total follows; the order total counts up
    (motion.md, Changing text and values)
 6. a comparison changes one thing (teaching.md, Making a comparison): the same switch with and without break, the
    same if in Python and JS
-7. one color per meaning on every slide: true green, false red, strings dark red, numbers blue like DevTools
+7. one color per meaning on every slide: true green, false red, terminal values in Node's colors
    (craft.md, Color and looks)
-8. real chrome only where it helps: VS Code dark editor (54's look) and the DevTools Console tab (craft.md, Chrome)
+8. real chrome only where it helps: VS Code dark editor (54's look) and its TERMINAL panel (craft.md, Chrome)
 Highlights come from tools/HIGHLIGHT.md, as many kinds as fit. No typing effect.
 Usage: python3 tools/gen.py slides
 """
@@ -38,7 +41,7 @@ from highlight import *
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 HERE = os.path.dirname(os.path.abspath(__file__))
-CON = json.load(open(os.path.join(HERE, "out", "console.json")))
+NODE = json.load(open(os.path.join(HERE, "out", "node.json")))
 SANS = "'Noto Sans KR', Arial, sans-serif"
 MONO = "'JetBrains Mono', 'Noto Sans KR', monospace"
 INK, SUB, LINE, CARD = "#1D2330", "#4A5262", "#E1DED6", "#FFFFFF"
@@ -47,8 +50,8 @@ MAG = "#A23B72"
 JSC = "#A67C00"   # JS chapters' eyebrow color (same as 66 and 70)
 TRUE_C, FALSE_C = GR, RED
 TRUE_BG, FALSE_BG = "#E6F4EC", "#F8E6E6"
-CONN = " Console 줄은 실제 Chromium에서 main.js를 실행해서 받은 그대로이고, Console 창은 그 값을 옮겨 그린 그림이에요."
-CONR = " Console 결과는 실제 Chromium의 Console에 같은 식을 넣어 받은 값이고, 창은 옮겨 그린 그림이에요."
+CONN = " 터미널 줄은 main.js를 실제 Node.js 22로 실행한 출력 그대로이고, VS Code 터미널 창은 그 출력을 옮겨 그린 그림이에요."
+CONR = " 꺾쇠 뒤의 결과는 실제 Node.js 22 REPL에 같은 식을 넣어 받은 값이고, 터미널 창은 옮겨 그린 그림이에요."
 PYN = " 파이썬 결과는 python3로 실제로 실행한 출력이에요."
 
 
@@ -282,132 +285,123 @@ def htmlsyn(line):
 
 
 def code(cid):
-    return CON["files"][cid]["code"].split("\n")
+    return NODE["files"][cid]["code"].split("\n")
 
 
-# ---------- DevTools Console (light theme, 66's look) ----------
-DT = {"str": "#C41A16", "num": "#1A1AA6", "gray": "#80868B", "blue": "#1A73E8", "errbg": "#FCEBEB", "err": "#C5221F", "line": "#ECEDEF", "ink": "#1F1F1F"}
+# light-slide value colors (tables outside the terminal)
+DT = {"str": "#A33131", "num": "#2459C9", "ink": "#1F1F1F"}
 
 
-def cval(a, quoted=False):
-    t, v = a["t"], a["v"]
-    if t == "string":
-        return f'<span style="color:{DT["str"] if quoted else DT["ink"]}">{e(v)}</span>'
-    if t in ("number", "boolean"):
-        return f'<span style="color:{DT["num"]}">{e(v)}</span>'
-    if t == "error":
-        return f'<span style="color:{DT["err"]}">{e(v)}</span>'
-    return f'<span style="color:{DT["gray"]}">{e(v)}</span>'
+# ---------- VS Code terminal panel (Dark Modern, 54's editor look) ----------
+TM = {"bg": "#181818", "fg": "#CCCCCC", "yellow": "#E5E510", "green": "#23D18B", "gray": "#8C8C8C", "red": "#F14C4C",
+      "cyan": "#29B8DB", "magenta": "#D670D6", "line": "#2B2B2B", "tab": "#9D9D9D", "accent": "#0078D4", "prompt": "#4FC1FF"}
+NODEV = NODE["node"]
 
 
-def exsyn(s):
-    """A Console input line: strings dark red, numbers blue, the rest ink (DevTools' light theme)."""
+def segline(sg):
     out = []
-    for t in JS_TOK.findall(s):
-        if t[0] in "\"'":
-            c = DT["str"]
-        elif re.match(r"\d", t) or t in ("true", "false"):
-            c = DT["num"]
-        elif t.startswith("//"):
-            c = "#008000"
-        elif t.isspace():
-            out.append(t.replace(" ", "&#160;"))
-            continue
-        else:
-            c = DT["ink"]
-        out.append(f'<span style="color:{c}">{e(t)}</span>')
-    return "".join(out)
+    for t, c in sg:
+        col = TM.get(c, TM["fg"]) if c else TM["fg"]
+        out.append(f'<span style="color:{col}">{e(t).replace(" ", "&#160;")}</span>')
+    return "".join(out) or "&#160;"
 
 
 class Con:
-    """A Console panel. rows: ('log', args, line) | ('in', expr) | ('out', arg) | ('err', text, line) | ('note', text)."""
-    def __init__(self, left, top, w, rows, fs=26, h=None, tid=None, attrs="", prompt=True, row_attrs=None, tabs=True, rh=None):
+    """A VS Code TERMINAL panel. rows: ('seg', segments) | ('in', expr) | ('fold', text).
+    cmd: the command typed first (`node main.js`), drawn as an extra row before row 0, so row numbers stay the same.
+    repl: the panel shows Node's REPL (`node` with no file), prompt `>`."""
+    def __init__(self, left, top, w, rows, fs=26, h=None, tid=None, attrs="", prompt=True, row_attrs=None, tabs=True, rh=None, cmd=None, repl=False):
         self.left, self.top, self.w, self.rows, self.fs = left, top, w, rows, fs
         self.rh = rh or int(fs * 1.3 + 14)
-        self.hb = 50 if tabs else 0
-        self.tabs = tabs
-        self.prompt = prompt
-        n = len(rows) + (1 if prompt else 0)
-        self.h = h or (self.hb + 8 + n * self.rh + 8)
+        self.hb = 48 if tabs else 0
+        self.tabs, self.prompt, self.cmd, self.repl = tabs, prompt, cmd, repl
+        self.pre = 1 if cmd else 0
+        n = len(rows) + self.pre + (1 if prompt else 0)
+        self.h = h or (self.hb + 10 + n * self.rh + 10)
         self.tid, self.attrs, self.row_attrs = tid, attrs, row_attrs or {}
 
     def ry(self, i):
-        return self.top + self.hb + 8 + i * self.rh
+        return self.top + self.hb + 10 + (i + self.pre) * self.rh
 
     def rcy(self, i):
         return self.ry(i) + self.rh / 2
 
     def tx(self):
-        return self.left + 20 + 44
+        return self.left + 24
+
+    def txi(self):
+        return self.left + 24 + tw("> ", self.fs)
+
+    def _ps(self):
+        return f'<span style="color:{TM["prompt"]}">~/js-basics</span><span style="color:{TM["fg"]}">&#160;$&#160;</span>'
 
     def html(self):
         idt = f' id="{self.tid}"' if self.tid else ""
         fs = self.fs
         out = []
-        rows = list(self.rows) + ([("prompt",)] if self.prompt else [])
+        rows = ([("cmd",)] if self.cmd else []) + list(self.rows) + ([("prompt",)] if self.prompt else [])
+        cur = f'<span style="display:inline-block;width:{fs * 0.55:.0f}px;height:{fs * 1.1:.0f}px;background:{TM["fg"]};vertical-align:middle"></span>'
         for i, r in enumerate(rows):
-            ra = self.row_attrs.get(i, "")
+            ra = self.row_attrs.get(i - self.pre, "") if r[0] not in ("cmd",) else ""
             kind = r[0]
-            bg = DT["errbg"] if kind == "err" else "transparent"
-            mark, body, src = "", "", ""
-            if kind == "log":
-                body = " ".join(cval(a) for a in r[1])
-                src = f"main.js:{r[2]}" if r[2] else ""
+            if kind == "cmd":
+                body = self._ps() + f'<span style="color:{TM["fg"]}">{e(self.cmd)}</span>'
+            elif kind == "seg":
+                body = segline(r[1])
             elif kind == "in":
-                mark = f'<span style="color:{DT["blue"]};font-weight:700">&gt;</span>'
-                body = exsyn(r[1])
-            elif kind == "out":
-                mark = f'<span style="color:{DT["gray"]}">←</span>'
-                body = cval(r[1], quoted=True)
-            elif kind == "err":
-                mark = f'<span style="display:inline-block;width:{fs * 0.8:.0f}px;height:{fs * 0.8:.0f}px;border-radius:50%;background:{DT["err"]};color:#FFFFFF;font-family:{SANS};font-size:{fs * 0.6:.0f}px;font-weight:900;line-height:{fs * 0.8:.0f}px;text-align:center">×</span>'
-                body = f'<span style="color:{DT["err"]}">{e(r[1])}</span>'
-                src = f"main.js:{r[2]}" if len(r) > 2 and r[2] else ""
+                body = f'<span style="color:{TM["fg"]}">&gt;&#160;{e(r[1]).replace(" ", "&#160;")}</span>'
+            elif kind == "fold":
+                body = f'<span style="color:{TM["gray"]};font-family:{SANS};font-size:{fs * 0.8:.0f}px">{e(r[1])}</span>'
             elif kind == "prompt":
-                mark = f'<span style="color:{DT["blue"]};font-weight:700">&gt;</span>'
-                body = f'<span style="display:inline-block;width:3px;height:{fs}px;background:{DT["ink"]};vertical-align:middle"></span>'
-            bline = "none" if kind == "prompt" else f"1px solid {DT['line']}"
-            out.append(f'<div{ra} style="height:{self.rh}px;display:flex;flex-direction:row;align-items:center;padding:0 20px;background:{bg};border-bottom:{bline}">'
-                       + p(f"width:44px;flex:none;font-family:{MONO};font-size:{fs}px;line-height:1", mark)
-                       + p(f"flex:1;font-family:{MONO};font-size:{fs}px;line-height:1.3;white-space:pre;color:{DT['ink']};overflow:hidden", body)
-                       + (p(f"flex:none;margin-left:16px;font-family:{SANS};font-size:{max(16, fs * 0.72):.0f}px;color:{DT['gray']};text-decoration:underline", src) if src else "") + '</div>')
+                body = (f'<span style="color:{TM["fg"]}">&gt;&#160;</span>' if self.repl else self._ps()) + cur
+            out.append(f'<div{ra} style="height:{self.rh}px;display:flex;flex-direction:row;align-items:center;padding:0 24px">'
+                       + p(f"flex:1;font-family:{MONO};font-size:{fs}px;line-height:1.3;white-space:pre;color:{TM['fg']};overflow:hidden", body) + '</div>')
         tabs = ""
         if self.tabs:
-            tabs = (f'<div style="height:{self.hb}px;flex:none;display:flex;flex-direction:row;align-items:flex-end;gap:30px;padding:0 24px;background:#F1F3F4;border-bottom:1px solid #D5D8DE">'
-                    + p(f"font-family:{SANS};font-size:20px;color:{DT['gray']};line-height:44px", "Elements")
-                    + p(f"font-family:{SANS};font-size:20px;color:{DT['ink']};font-weight:700;line-height:41px;border-bottom:3px solid {DT['blue']}", "Console")
-                    + p(f"font-family:{SANS};font-size:20px;color:{DT['gray']};line-height:44px", "Sources")
-                    + p(f"font-family:{SANS};font-size:20px;color:{DT['gray']};line-height:44px", "Network") + '</div>')
-        return (f'<div{idt}{self.attrs} style="position:absolute;left:{self.left}px;top:{self.top}px;width:{self.w}px;height:{self.h}px;background:#FFFFFF;border:1px solid #D5D8DE;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(29,35,48,0.08)">'
-                + tabs + '<div style="padding:8px 0;display:flex;flex-direction:column">' + "".join(out) + '</div></div>')
+            t = lambda s, on=False: p(f"font-family:{SANS};font-size:18px;letter-spacing:0.5px;color:{'#FFFFFF' if on else TM['tab']};line-height:{39 if on else 44}px;{'border-bottom:2px solid ' + TM['accent'] + ';' if on else ''}white-space:nowrap", s)
+            right = p(f"margin-left:auto;font-family:{SANS};font-size:18px;color:{TM['tab']};line-height:44px;white-space:nowrap", "node" if self.repl else "bash")
+            tabs = (f'<div style="height:{self.hb}px;flex:none;display:flex;flex-direction:row;align-items:flex-end;gap:26px;padding:0 22px;border-bottom:1px solid {TM["line"]}">'
+                    + t("PROBLEMS") + t("OUTPUT") + t("DEBUG CONSOLE") + t("TERMINAL", True) + right + '</div>')
+        return (f'<div{idt}{self.attrs} style="position:absolute;left:{self.left}px;top:{self.top}px;width:{self.w}px;height:{self.h}px;background:{TM["bg"]};border:1px solid #2B2B2B;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px rgba(29,35,48,0.12)">'
+                + tabs + '<div style="padding:10px 0;display:flex;flex-direction:column">' + "".join(out) + '</div></div>')
 
 
-def runrows(cid):
-    rows = []
-    for l in CON["files"][cid]["lines"]:
-        if l["kind"] == "log":
-            rows.append(("log", l["args"], l["line"]))
-        else:
-            rows.append(("err", l["text"], l["line"]))
+def runrows(cid, fold=True):
+    """Terminal lines of `node main.js`. A Node error's stack lines (`    at ...`) fold into one gray row."""
+    rows, lines = [], NODE["files"][cid]["lines"]
+    i = 0
+    while i < len(lines):
+        txt = "".join(t for t, _ in lines[i])
+        if fold and txt.startswith("    at "):
+            j = i
+            while j < len(lines) and "".join(t for t, _ in lines[j]).startswith("    at "):
+                j += 1
+            rows.append(("fold", f"(at으로 시작하는 줄 {j - i}개 생략)"))
+            i = j
+            continue
+        rows.append(("seg", lines[i]))
+        i += 1
     return rows
 
 
 def replrows(rid, idx=None):
     rows = []
-    for k, r in enumerate(CON["repl"][rid]):
+    for k, r in enumerate(NODE["repl"][rid]):
         if idx is not None and k not in idx:
             continue
         rows.append(("in", r["expr"]))
-        rows.append(("out", r["result"]))
+        for l in r["out"]:
+            rows.append(("seg", l))
     return rows
 
 
 def rv(rid, expr):
-    return next(r["result"]["v"] for r in CON["repl"][rid] if r["expr"] == expr)
+    r = next(r for r in NODE["repl"][rid] if r["expr"] == expr)
+    return "".join(t for t, _ in r["out"][0])
 
 
 def logv(cid, i=0):
-    return " ".join(a["v"] for a in CON["files"][cid]["lines"][i]["args"])
+    return "".join(t for t, _ in NODE["files"][cid]["lines"][i])
 
 
 # ---------- Python cell (light, like the notebook of 10) ----------
@@ -460,25 +454,28 @@ W("cover", o, "조건은 값을 비교해서 true와 false를 얻고, 그 결과
 # =====================================================================
 # setup
 # =====================================================================
-o = [sec("setup")] + head("준비", "66의 js-basics 폴더를 그대로 열어요")
-IDX = ["<!doctype html>", '<html lang="ko">', "  <head>", '    <meta charset="UTF-8" />', "    <title>JS 연습</title>", "  </head>", "  <body>", "    <h1>JS 연습</h1>", '    <script src="main.js"></script>', "  </body>", "</html>"]
-ed = Ed(96, 210, 960, IDX, fname="index.html", fs=28, tid="ed-idx")
+o = [sec("setup")] + head("준비", "main.js를 저장하고 터미널에서 node로 실행해요")
+L = code("small12")
+ed = Ed(96, 200, 960, L, fs=28, tid="ed-setup")
 o.append(ed.html())
-bx, by, bw, bh = ed.band(8)
-o.append(tint(1, bx, by, bw, bh, "#E8C33F", 0.22))
-o.append(tag(ed.end(8) + 20, ed.cy(8), "main.js를 불러요", "#E8C33F", 1, 24))
-STEPS = [("VS Code에서 js-basics 폴더 열기", "File > Open Folder"), ("index.html에서 Show Preview", "Live Preview 127.0.0.1:3000"),
-         ("브라우저 창에서 F12, Console 칸", "Mac은 cmd+option+I"), ("main.js를 고치고 저장", "새로 고침하면 Console에 결과")]
-y0 = 230
+c = Con(96, ed.top + ed.h + 24, 960, runrows("small12"), fs=28, tid="con-setup", cmd="node main.js")
+o.append(c.html())
+o.append(box(3, c.tx() + tw("~/js-basics $ ", 28) - 8, c.ry(-1) + 5, tw("node main.js", 28) + 16, c.rh - 10, "#E8C33F", 4))
+o.append(tint(4, c.left + 8, c.ry(0), c.w - 16, 2 * c.rh, GR, 0.25))
+STEPS = [("VS Code에서 js-basics 폴더 열기", "File > Open Folder"), ("main.js를 고치고 저장", "Windows Ctrl+S, Mac cmd+S"),
+         ("터미널 열기", "Terminal > New Terminal"), ("node main.js 치기", "console.log 결과가 아래에 찍혀요")]
 for i, (a, b) in enumerate(STEPS):
-    y = y0 + i * 150
-    o.append(f'<div{rise(2)}{DELAY(i * 90)} style="position:absolute;left:1060px;top:{y}px;width:764px;display:flex;flex-direction:row;gap:24px;align-items:flex-start">'
-             + num(i + 1, JSC, 40) + '<div style="display:flex;flex-direction:column;gap:6px">'
-             + p(f"font-size:32px;font-weight:700;color:{INK};word-break:keep-all", e(a)) + p(f"font-size:26px;color:{SUB}", e(b)) + '</div></div>')
-o.append(keys(3, 1140, 840, "F12"))
-o.append(label(1300, 856, "개발자 도구를 열어요", SUB, 28, fade(3)))
-o.append(caption("오늘 고치는 파일은 main.js 하나예요. 짧은 식은 Console에 바로 쳐 봐요.", 962, 4))
-W("setup", o, "66에서 만든 js-basics 폴더를 그대로 써요. index.html의 body 맨 끝에 있는 script 태그가 main.js를 불러요. Live Preview로 index.html을 열고, 브라우저 창에서 F12를 눌러 Console 칸을 골라요. main.js를 고쳐서 저장하면 페이지가 새로 고쳐지고 Console에 console.log 결과가 찍혀요. 7+2처럼 짧은 식은 Console의 파란 꺾쇠 옆에 바로 쳐서 결과를 봐요.")
+    y = 210 + i * 112
+    o.append(f'<div{rise(2)}{DELAY(i * 90)} style="position:absolute;left:1110px;top:{y}px;width:714px;display:flex;flex-direction:row;gap:24px;align-items:flex-start">'
+             + num(i + 1, JSC, 40) + '<div style="display:flex;flex-direction:column;gap:4px">'
+             + p(f"font-size:30px;font-weight:700;color:{INK};word-break:keep-all", e(a)) + p(f"font-size:24px;color:{SUB}", e(b)) + '</div></div>')
+o.append(keys(3, 1182, 650, "Ctrl+`", 26))
+o.append(label(1182 + 210, 660, "Mac은 control+`", SUB, 24, fade(3)))
+o.append(label(1110, 740, "짧은 식은 node만 치고 > 뒤에 쳐요 (66)", SUB, 26, rise(5)))
+rp = Con(1110, 790, 714, replrows("arith", [0]), fs=26, tid="con-setup-r", repl=True, prompt=False)
+o.append(f'<div{rise(5)}>' + rp.html() + '</div>')
+o.append(caption("고칠 때마다 저장하고 node main.js를 다시 쳐요.", 962, 4))
+W("setup", o, "66에서 만든 js-basics 폴더와 main.js를 그대로 써요. VS Code에서 폴더를 열고 main.js를 고쳐 저장해요. Terminal 메뉴의 New Terminal을 누르면 아래쪽에 터미널이 열려요. 단축키는 Windows가 Ctrl과 백틱, Mac이 control과 백틱이에요. 터미널에 node main.js를 치면 console.log 결과가 그 아래에 찍혀요. 파일을 고치면 저장한 뒤 node main.js를 다시 쳐요. 7 + 2처럼 짧은 식은 터미널에 node만 쳐서 꺾쇠가 나오면 바로 쳐요. 66에서 본 것처럼 .exit를 치면 나와요." + CONN + CONR)
 
 # =====================================================================
 # why
@@ -491,14 +488,14 @@ o.append(ed.html())
 bx, by, bw, bh = ed.band(3)
 o.append(tint(None, bx, by, bw, bh, OR, 0.18))
 o.append(label(ed.left + 24, ed.top + ed.h + 18, "4번 줄: 수량과 상관없이 모든 주문에 0.9를 곱해요", OR, 28))
-c = Con(1160, 210, 664, [("log", [{"t": "string", "v": "합계"}, {"t": "number", "v": "4050"}], 5)], fs=30, tid="con-why")
+c = Con(1160, 210, 664, runrows("why1"), fs=30, tid="con-why", cmd="node main.js", prompt=False)
 o.append(c.html().replace(">4050</span>", f' id="why-total" data-start="48600">4050</span>', 1))
 o.append(text(2, "why-qty", "1"))
 o.append(text(2, "why-total", "4050"))
 o.append(box(3, c.tx() + tw("합계 ", 30) - 6, c.ry(0) + 6, tw("4050", 30) + 12, c.rh - 12, RED, 4))
 TY = 640
 o.append(f'<div style="position:absolute;left:96px;top:{TY}px;width:1728px;height:56px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:3px solid {INK}">'
-         + p(f"width:300px;font-size:28px;font-weight:700;color:{SUB}", "qty") + p(f"width:500px;font-size:28px;font-weight:700;color:{SUB}", "Console 합계") + p(f"flex:1;font-size:28px;font-weight:700;color:{SUB}", "맞나요?") + '</div>')
+         + p(f"width:300px;font-size:28px;font-weight:700;color:{SUB}", "qty") + p(f"width:500px;font-size:28px;font-weight:700;color:{SUB}", "터미널 합계") + p(f"flex:1;font-size:28px;font-weight:700;color:{SUB}", "맞나요?") + '</div>')
 for k, (q, tot, ok, col, od) in enumerate((("12", logv("why12"), "12잔이라 10% 빼는 게 맞아요", GR, 1), ("1", logv("why1"), "한 잔은 4500원이어야 해요", RED, 3))):
     o.append(f'<div{rise(od)} style="position:absolute;left:96px;top:{TY + 62 + k * 104}px;width:1728px;height:98px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
              + p(f"width:300px;font-family:{MONO};font-size:32px;font-weight:700;color:{DT['num']}", q) + p(f"width:500px;font-family:{MONO};font-size:32px;color:{DT['ink']}", e(tot))
@@ -545,7 +542,7 @@ for k, (cid, x) in enumerate((("small12", 96), ("small3", 980))):
             o.append(tint(1 + k, bx, by, bw, bh, GR, 0.22))
         elif i == 2:
             o.append(tint(1 + k, bx, by, bw, bh, "#8B949E", 0.25))
-    c = Con(x, ed.top + ed.h + 30, 844, runrows(cid), fs=30, tid=f"con-s{k}", attrs=rise(1 + k))
+    c = Con(x, ed.top + ed.h + 30, 844, runrows(cid), fs=30, tid=f"con-s{k}", attrs=rise(1 + k), cmd="node main.js", prompt=False)
     o.append(c.html())
     v = "true" if cid == "small12" else "false"
     o.append(f'<div{fade(1 + k)} style="position:absolute;left:{ed.end(1) + 30:.0f}px;top:{ed.cy(1) - 24:.0f}px">' + tf_chip(v, 28) + '</div>')
@@ -558,12 +555,12 @@ W("smallest", o, "if 뒤 괄호 안의 조건이 true면 중괄호 안의 줄을
 # =====================================================================
 o = [sec("arith")] + head("산술 연산", "더하기부터 거듭제곱까지 파이썬과 같아요")
 rows = replrows("arith", [0, 3, 4, 5, 6])
-c = Con(96, 210, 900, rows, fs=30, tid="con-ar")
+c = Con(96, 210, 900, rows, fs=30, tid="con-ar", repl=True)
 o.append(c.html())
 NAMES = ["더하기", "나누기, 소수까지 나와요", "나머지", "거듭제곱"]
 for k, nm in enumerate(NAMES):
     o.append(tag(1030, c.rcy(2 * k + 1), nm, SUB, 2, 28, delay=k * 70))
-o.append(box(3, c.tx() - 8, c.ry(8) + 6, tw("7 // 2", 30) + 16, c.rh - 12, RED, 4))
+o.append(box(3, c.txi() - 8, c.ry(8) + 6, tw("7 // 2", 30) + 16, c.rh - 12, RED, 4))
 o.append(box(3, c.tx() - 8, c.ry(9) + 6, tw("7", 30) + 16, c.rh - 12, RED, 4))
 o.append(tag(1030, c.rcy(9), "// 뒤는 주석이라 7만 남아요", RED, 3, 28))
 o.append(label(96, c.top + c.h + 20, "빼기 - 와 곱하기 * 도 파이썬과 같아요", SUB, 28, fade(2)))
@@ -579,7 +576,7 @@ o = [sec("assign")] + head("값 바꾸기", "+= 는 더해서 다시 담고, ++ 
 L = code("assign")
 ed = Ed(96, 210, 820, L, fs=30, tid="ed-as")
 o.append(ed.html())
-c = Con(1180, 210, 644, runrows("assign"), fs=30, tid="con-as", prompt=False)
+c = Con(1180, 210, 644, runrows("assign"), fs=30, tid="con-as", prompt=False, cmd="node main.js")
 o.append(c.html())
 for k, li in enumerate((2, 4, 6, 8)):
     o.append(link(k + 1, ed.end(li) + 16, ed.cy(li), c.left - 8, c.rcy(k), [BL, TEAL, PUR, OR][k], 4))
@@ -595,7 +592,7 @@ W("assign", o, "변수에 계산한 값을 다시 담는 줄임 표기예요. st
 # =====================================================================
 o = [sec("plus")] + head("자동 형 변환", '글자 "1"과 숫자 1을 더하면 글자 "11"이 돼요')
 rows = replrows("plus")
-c = Con(96, 210, 900, rows, fs=30, tid="con-pl")
+c = Con(96, 210, 900, rows, fs=30, tid="con-pl", repl=True)
 o.append(c.html())
 o.append(underline(1, c.tx(), c.tx() + tw("'11'", 30), c.ry(3) + c.rh - 10, RED, 5))
 o.append(tag(1030, c.rcy(3), "+ 에 글자가 끼면 이어 붙여요", RED, 1, 28))
@@ -605,14 +602,14 @@ o.append(note(1030, c.ry(9) + c.rh + 10, 790, "NaN은 Not a Number, 숫자가 �
 o.append(pycell(96, 880 - 0, 900, ['"1" + 1'], ['TypeError: can only concatenate str (not "int") to str'], err=True, title="파이썬 (12)", fs=24, attrs=fade(4), h=0) if False else "")
 o.append(pycell(1030, 210, 794, ['print("1" + 1)'], ['TypeError: can only concatenate str (not "int") to str'], err=True, title="파이썬은 오류로 멈춰요", fs=22, attrs=fade(4)))
 o.append(caption("JS는 오류 없이 알아서 바꿔요. 그래서 글자로 온 숫자는 먼저 숫자로 바꿔야 해요.", 962, 5))
-W("plus", o, "JS는 서로 다른 타입끼리 계산하면 한쪽을 알아서 바꿔요. 이걸 자동 형 변환이라고 해요. 더하기에 글자가 하나라도 끼면 숫자를 글자로 바꿔서 이어 붙여요. 그래서 글자 1 더하기 숫자 1은 글자 11이에요. 빼기, 곱하기, 나누기는 반대로 글자를 숫자로 바꿔서 계산해요. 카페 곱하기 2처럼 숫자로 못 바꾸면 NaN이 나와요. 파이썬은 같은 코드에서 TypeError로 멈춰요. JS는 오류 없이 엉뚱한 값을 내니까 더 조심해야 해요. Console은 글자를 작은따옴표와 빨간색으로, 숫자를 파란색으로 보여 줘요." + CONR + PYN)
+W("plus", o, "JS는 서로 다른 타입끼리 계산하면 한쪽을 알아서 바꿔요. 이걸 자동 형 변환이라고 해요. 더하기에 글자가 하나라도 끼면 숫자를 글자로 바꿔서 이어 붙여요. 그래서 글자 1 더하기 숫자 1은 글자 11이에요. 빼기, 곱하기, 나누기는 반대로 글자를 숫자로 바꿔서 계산해요. 카페 곱하기 2처럼 숫자로 못 바꾸면 NaN이 나와요. 파이썬은 같은 코드에서 TypeError로 멈춰요. JS는 오류 없이 엉뚱한 값을 내니까 더 조심해야 해요. REPL은 글자를 작은따옴표와 초록색으로, 숫자를 노란색으로 보여 줘요." + CONR + PYN)
 
 # =====================================================================
 # Number() String()
 # =====================================================================
 o = [sec("convert")] + head("직접 바꾸기", "Number()는 숫자로, String()은 글자로 바꿔요")
 rows = replrows("convert")
-c = Con(96, 210, 900, rows, fs=30, tid="con-cv")
+c = Con(96, 210, 900, rows, fs=30, tid="con-cv", repl=True)
 o.append(c.html())
 MEAN = [(1, "숫자 3이 돼서 4", BL), (3, '글자 "3"이 돼서 "31"', RED), (5, '"3잔"은 숫자가 아니라 NaN', PUR), (7, "NaN도 타입은 number예요", PUR), (9, "빈 글자는 0이 돼요", OR)]
 for k, (ri, t, col) in enumerate(MEAN):
@@ -628,7 +625,7 @@ W("convert", o, "자동 형 변환에 맡기지 말고 직접 바꾸면 결과�
 # =====================================================================
 o = [sec("compare")] + head("비교 연산", "비교한 결과는 true 아니면 false예요")
 rows = replrows("compare")
-c = Con(96, 210, 900, rows, fs=30, tid="con-cmp")
+c = Con(96, 210, 900, rows, fs=30, tid="con-cmp", repl=True)
 o.append(c.html())
 CM = [(1, "크다", None), (3, "작거나 같다", None), (5, "같다 (= 세 개)", BL), (7, "다르다", BL), (9, "결과의 타입은 boolean", None)]
 for k, (ri, t, col) in enumerate(CM):
@@ -648,10 +645,10 @@ W("compare", o, "비교 연산자는 두 값을 견주고 true나 false를 돌�
 # =====================================================================
 o = [sec("eq")] + head("=== 와 ==", "== 는 타입을 바꿔서 비교해서 1과 \"1\"도 같다고 해요")
 rows = replrows("eq")
-c = Con(96, 210, 900, rows, fs=30, tid="con-eq")
+c = Con(96, 210, 900, rows, fs=30, tid="con-eq", repl=True)
 o.append(c.html())
 o.append(tag(1030, c.rcy(1), "타입이 달라서 false. 우리가 원하는 답", GR, 1, 28))
-o.append(box(2, c.tx() - 8, c.ry(2) + 6, tw('1 == "1"', 30) + 16, c.rh - 12, RED, 4))
+o.append(box(2, c.txi() - 8, c.ry(2) + 6, tw('1 == "1"', 30) + 16, c.rh - 12, RED, 4))
 o.append(tag(1030, c.rcy(3), "글자를 숫자로 바꾼 뒤 비교해서 true", RED, 2, 28))
 o.append(tag(1030, c.rcy(5), "빈 글자 → 0 이라 true", RED, 3, 28))
 o.append(tag(1030, c.rcy(9), "null과 undefined도 같다고 해요", RED, 3, 28, delay=120))
@@ -667,7 +664,7 @@ o = [sec("logic")] + head("논리 연산", "&& 는 and, || 는 or, ! 는 not이�
 L = code("logic")
 ed = Ed(96, 210, 1000, L, fs=30, tid="ed-lg")
 o.append(ed.html())
-c = Con(1160, 210, 664, runrows("logic"), fs=30, tid="con-lg", prompt=False)
+c = Con(1160, 210, 664, runrows("logic"), fs=30, tid="con-lg", prompt=False, cmd="node main.js")
 o.append(c.html())
 for k, li in enumerate((2, 3, 4, 5)):
     o.append(f'<div{fade(1 + k if k < 3 else 3)} style="position:absolute;left:{ed.end(li) + 24:.0f}px;top:{ed.cy(li) - 22:.0f}px">' + tf_chip(logv("logic", k), 24) + '</div>')
@@ -700,7 +697,7 @@ for k, v in enumerate(TRUTHY):
              + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{TRUE_C}", e(v)) + '</div>')
 o.append(pulse(3, "tv-2"))
 o.append(pycell(96, 640, 1000, ["bool([]), bool(\"\"), bool(0), bool(\"0\")"], ["False False False True"], title="파이썬 (17)에서는 [ ] 가 False", fs=26, attrs=fade(3)))
-c = Con(1180, 204, 644, replrows("bool"), fs=26, tid="con-tr", prompt=False)
+c = Con(1180, 204, 644, replrows("bool"), fs=26, tid="con-tr", prompt=False, repl=True)
 o.append(c.html())
 L = code("truthy")
 o.append(note(1180, c.top + c.h + 20, 644, "Boolean(값)으로 true인지 false인지 확인해요. 파이썬의 bool()과 같아요.", SUB, 26, fade(1)))
@@ -717,7 +714,7 @@ sp = {1: f'<span style="color:{JS["ctl"]}">if</span>&#160;<span data-build-in="m
       5: f'<span data-build-in="mark order 2" style="color:{JS["op"]};background:rgba(178,106,0,0.6);border-radius:4px">}}</span>'}
 ed = Ed(96, 210, 900, L, fs=30, tid="ed-ie", spans=sp)
 o.append(ed.html())
-c = Con(96, ed.top + ed.h + 30, 900, runrows("ifelse"), fs=30, tid="con-ie", prompt=False)
+c = Con(96, ed.top + ed.h + 30, 900, runrows("ifelse"), fs=30, tid="con-ie", prompt=False, cmd="node main.js")
 o.append(c.html())
 PY = ["qty = 3", "if qty >= 10:", '    print("단체 주문이에요")', "else:", '    print("일반 주문이에요")']
 o.append(pycell(1060, 210, 764, PY, ["일반 주문이에요"], title="같은 코드를 파이썬(17)으로", fs=30))
@@ -743,7 +740,7 @@ o.append(lspot(3, EX, EY, EW, EH, ed.ly(4) - 2, ed.fs * ed.lh + 4, bg=ED_BG))
 o.append(label(1090, ed.ly(4) + 2, "실행", TRUE_C, 28, fade(3)))
 o.append(label(1090, ed.ly(5) + 2, "나머지는 건너뛰어요", GRAY, 28, fade(3)))
 o.append(lspot_off(4))
-c = Con(96, ed.top + ed.h + 30, 960, runrows("elseif"), fs=30, tid="con-ei", prompt=False)
+c = Con(96, ed.top + ed.h + 30, 960, runrows("elseif"), fs=30, tid="con-ei", prompt=False, cmd="node main.js")
 o.append(c.html())
 o.append(f'<div{rise(4)} style="position:absolute;left:1090px;top:{ed.top + ed.h + 30}px;display:flex;flex-direction:row;gap:16px;align-items:center">'
          + chip("else if", PUR, "#ECE7F8", 32) + p(f"font-size:30px;color:{SUB}", "=") + chip("elif", "#AF00DB", "#F3E5F7", 32) + p(f"font-size:28px;color:{SUB}", "파이썬 17") + '</div>')
@@ -764,9 +761,11 @@ SHORT = f'{tok("l0", jsyn("const member = true;"))}<br>' + jsyn("const ") + tok(
 o.append(f'<div id="tn-b"{MORPH(1, "tn-a")} style="position:absolute;left:96px;top:210px;width:1000px;height:330px;background:{ED_BG};border-radius:16px;padding:24px 36px;display:flex;flex-direction:column;justify-content:center">'
          + p(f"font-family:{MONO};font-size:36px;line-height:64px;white-space:pre", SHORT) + '</div>')
 o.append(label(110, 560, "if와 else 여섯 줄이 한 줄이 돼요", SUB, 28, fade(1)))
-c = Con(1160, 210, 664, runrows("ternary") + runrows("ternary2"), fs=30, tid="con-tn", prompt=False)
+c = Con(1160, 210, 664, runrows("ternary"), fs=30, tid="con-tn", prompt=False, cmd="node main.js")
 o.append(c.html())
-o.append(label(1160, c.top + c.h + 14, "member가 true일 때와 false일 때", SUB, 26))
+c2 = Con(1160, c.top + c.h + 16, 664, runrows("ternary2"), fs=30, tid="con-tn2", prompt=False, tabs=False, cmd="node main.js")
+o.append(c2.html())
+o.append(label(1160, c2.top + c2.h + 12, "위는 member가 true, 아래는 false로 바꿔 실행했어요", SUB, 26))
 # order comparison
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:660px;width:1728px;height:120px;display:flex;flex-direction:row;align-items:center;gap:26px;border-top:2px solid {LINE};padding-top:20px">'
          + p(f"width:190px;font-size:30px;font-weight:700;color:{INK}", "JS")
@@ -792,9 +791,9 @@ o.append(tag(ed.end(7) + 30, ed.cy(7), "break로 switch를 빠져나가요", "#E
 o.append(spot(3, ed.left, ed.ly(11) - 4, ed.w, ed.fs * ed.lh * 2 + 8, pad=4))
 o.append(tag(ed.end(11) + 30, ed.cy(11), "맞는 case가 없을 때", "#E8C33F", 3, 26))
 o.append(spot_off(4))
-c = Con(1060, 200, 764, runrows("switch"), fs=28, tid="con-sw", prompt=False)
+c = Con(1060, 200, 764, runrows("switch"), fs=28, tid="con-sw", prompt=False, cmd="node main.js")
 o.append(c.html())
-c2 = Con(1060, c.top + c.h + 20, 764, runrows("switchX"), fs=28, tid="con-sw2", prompt=False, tabs=False)
+c2 = Con(1060, c.top + c.h + 20, 764, runrows("switchX"), fs=28, tid="con-sw2", prompt=False, tabs=False, cmd="node main.js")
 o.append(c2.html())
 o.append(label(1060, c2.top + c2.h + 12, 'size가 "XL"이면 default로 가요', SUB, 26, fade(4)))
 o.append(note(1060, 620, 764, "case 뒤에는 값과 쌍점(:)을 써요. 블록 중괄호는 switch 전체에 한 쌍만 있어요.", SUB, 28, fade(4)))
@@ -820,7 +819,7 @@ for k, ((ai, at), (bi, bt)) in enumerate(PAIR):
     xb = edb.cx(bi, lb[:lb.index(bt)])
     o.append(box(1 + k, xa - 3, eda.ly(ai) + 2, tw(at, 26) + 6, eda.fs * eda.lh - 4, COLS[k], 4))
     o.append(box(1 + k, xb - 3, edb.ly(bi) + 2, tw(bt, 26) + 6, edb.fs * edb.lh - 4, COLS[k], 4))
-o.append(label(990, edb.top + edb.h + 24, "Console 결과는 둘 다 '추가 요금 500원'", SUB, 28, fade(4)))
+o.append(label(990, edb.top + edb.h + 24, "터미널 결과는 둘 다 '추가 요금 500원'", SUB, 28, fade(4)))
 o.append(caption("한 값을 같은지로만 견주면 switch가 읽기 쉽고, 범위나 여러 값을 섞으면 else if를 써요.", 962, 4))
 W("switchif", o, "왼쪽 switch와 오른쪽 else if는 같은 결과를 내요. 파랑은 견줄 값, 주황은 M과 같은지 묻는 곳, 보라는 아무것도 안 맞을 때예요. switch는 size를 한 번만 쓰고 case에 값만 늘어놓아서 읽기 쉬워요. 대신 switch는 같은지만 물어요. 10잔 이상처럼 범위를 묻거나 회원이면서 단체인지처럼 조건을 섞으면 else if를 써요." + CONN)
 
@@ -838,12 +837,12 @@ o.append(run_off(4))
 for li in (4, 6, 8):
     bx, by, bw, bh = ed.band(li)
     o.append(tint(4, bx, by, bw, bh, RED, 0.22))
-c = Con(1060, 200, 764, runrows("nobreak"), fs=28, tid="con-nb", prompt=False)
+c = Con(1060, 200, 764, runrows("nobreak"), fs=28, tid="con-nb", prompt=False, cmd="node main.js")
 o.append(c.html())
 o.append(shake(4, "con-nb"))
 o.append(tag(1060 + 20, c.top + c.h + 34, "M 하나를 골랐는데 세 줄이 찍혀요", RED, 4, 28, lead=False))
 o.append(fix(1060, 620, "console.log(...);", "console.log(...);\nbreak;", 5, 28))
-o.append(caption("case마다 끝에 break를 붙여요. 오류 메시지가 없어서 Console 결과로만 알 수 있어요.", 962, 5))
+o.append(caption("case마다 끝에 break를 붙여요. 오류 메시지가 없어서 터미널 결과로만 알 수 있어요.", 962, 5))
 W("nobreak", o, "break가 없으면 맞는 case에서 시작해 switch 끝까지 아래로 계속 실행해요. size가 M이라 4번째 case M부터 시작했는데, 멈추라는 break가 없어서 L과 default 아래 줄까지 모두 실행됐어요. 그래서 세 줄이 찍혔어요. 오류 메시지가 없어서 결과를 보고 나서야 알아요. case마다 마지막 줄 뒤에 break를 붙여요." + CONN)
 
 # =====================================================================
@@ -855,7 +854,7 @@ ed = Ed(96, 210, 1000, L, fs=30, tid="ed-gr")
 o.append(ed.html())
 o.append(f'<div{fade(1)} style="position:absolute;left:{ed.end(3) + 40:.0f}px;top:{ed.ly(2) + 6:.0f}px;width:28px;height:{ed.fs * ed.lh * 2 - 12:.0f}px;border:4px solid {TEAL};border-left:none;border-radius:0 14px 14px 0"></div>')
 o.append(tag(ed.end(3) + 84, ed.ly(3), "둘 다 이 블록을 써요", TEAL, 1, 28))
-c = Con(1160, 210, 664, runrows("group"), fs=30, tid="con-gr", prompt=False)
+c = Con(1160, 210, 664, runrows("group"), fs=30, tid="con-gr", prompt=False, cmd="node main.js")
 o.append(c.html())
 o.append(note(1160, c.top + c.h + 24, 664, 'day가 "일"이면 case "일"에서 시작해 바로 아래 줄을 실행하고 break에서 멈춰요.', SUB, 28, fade(2)))
 o.append(note(96, ed.top + ed.h + 40, 1000, "case \"토\": 아래에 아무 줄도 없으니 다음 case로 이어져요. 앞 장의 이어서 실행되는 성질을 일부러 쓰는 거예요.", INK, 30, fade(3)))
@@ -891,7 +890,7 @@ o.append(ed.html())
 xq = ed.cx(1, "if (qty ")
 o.append(box(1, xq - 8, ed.ly(1) + 6, tw("=", 30) + 16, ed.fs * ed.lh - 12, RED, 4))
 o.append(tag(ed.end(1) + 30, ed.cy(1), "qty에 10을 넣어요", RED, 1, 28))
-c = Con(96, ed.top + ed.h + 30, 900, runrows("eassign"), fs=30, tid="con-ea", prompt=False)
+c = Con(96, ed.top + ed.h + 30, 900, runrows("eassign"), fs=30, tid="con-ea", prompt=False, cmd="node main.js")
 o.append(c.html())
 o.append(tag(1010, c.rcy(1), "3이었던 qty가 10으로 바뀌었어요", RED, 2, 28))
 o.append(pycell(1060, 210, 764, ["qty = 3", "if qty = 10:", '    print("단체 주문이에요")'], ["SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?"], err=True, title="파이썬은 바로 알려 줘요", fs=24, attrs=fade(3)))
@@ -903,7 +902,7 @@ o = [sec("e-chain")] + head("오류와 함정 2", "9 <= hour < 18 은 JS에서 �
 L = code("echain")
 ed = Ed(96, 210, 900, L, fs=32, tid="ed-ec")
 o.append(ed.html())
-c = Con(1060, 210, 764, runrows("echain"), fs=32, tid="con-ec", prompt=False)
+c = Con(1060, 210, 764, runrows("echain"), fs=32, tid="con-ec", prompt=False, cmd="node main.js")
 o.append(c.html())
 o.append(box(1, c.tx() - 8, c.ry(0) + 6, tw("true", 32) + 16, c.rh - 12, RED, 4))
 o.append(tag(c.tx() + tw("true", 32) + 30, c.rcy(0), "20시인데 true", RED, 1, 28))
@@ -923,7 +922,7 @@ W("e-chain", o, "파이썬 17에서 9 <= hour < 18로 범위를 썼어요. JS에
 
 o = [sec("e-strcmp")] + head("오류와 함정 3", '글자 "10"과 "9"를 비교하면 "10"이 더 작아요')
 rows = replrows("strcmp")
-c = Con(96, 210, 980, rows, fs=30, tid="con-sc", h=600)
+c = Con(96, 210, 980, rows, fs=30, tid="con-sc", repl=True)
 o.append(c.html())
 o.append(box(1, c.tx() - 10, c.ry(1) + 2, tw("false", 30) + 24, c.rh - 4, RED, 4))
 o.append(tag(1110, c.rcy(1), "글자끼리는 첫 글자부터 견줘요", RED, 1, 28))
@@ -936,23 +935,25 @@ o.append(f'<div{rise(4)} style="position:absolute;left:96px;top:850px;display:fl
 o.append(caption("폼에서 온 숫자 글자는 Number()로 바꾼 뒤 비교해요.", 962, 5))
 W("e-strcmp", o, "글자끼리 비교하면 사전처럼 첫 글자부터 견줘요. 10의 첫 글자 1이 9보다 작아서 거기서 끝나고 false가 나와요. 숫자 10과 9는 당연히 10이 커요. 폼이나 주소에서 온 수량은 글자라서, 비교하기 전에 Number로 바꿔야 해요. apple과 banana처럼 영어 단어의 순서를 볼 때는 이 성질이 쓸모 있어요." + CONR)
 
-o = [sec("e-python")] + head("오류와 함정 4", "파이썬 습관 세 가지가 Console에 빨간 줄로 나와요")
-ITEMS = [("epy1", "괄호 없는 조건", "if (qty > 3) {"), ("epy2", "elif", "} else if (qty > 2) {"), ("epy3", "대문자 True", "const member = true;")]
-for k, (cid, h, good) in enumerate(ITEMS):
-    y = 200 + k * 250
-    L = code(cid)
-    bad_i = {"epy1": 1, "epy2": 3, "epy3": 0}[cid]
-    ed = Ed(96, y, 760, [L[bad_i]], fs=26, tid=f"ed-py{k}", h=130, ln0=bad_i)
-    o.append(f'<div{rise(1 + k)}>' + ed.html() + '</div>')
-    o.append(label(96, y + 140, h, SUB, 24, rise(1 + k)))
-    c = Con(900, y, 924, runrows(cid), fs=24, tid=f"con-py{k}", prompt=False, tabs=False, attrs=rise(1 + k), rh=52)
-    o.append(c.html())
-    o.append(f'<div{rise(1 + k)} style="position:absolute;left:900px;top:{y + c.h + 16}px;display:flex;flex-direction:row;gap:14px;align-items:center">'
-             + p(f"font-size:24px;font-weight:700;color:{GR}", "고치면") + chip(good, GR, TRUE_BG, 24) + '</div>')
-o.append(zoom(4, 900, 200, 924, 70, pad=60, max_scale=2))
-o.append(zoom_off(5))
-o.append(caption("오른쪽 끝 main.js:줄 번호를 누르면 그 줄로 가요.", 962, 5))
-W("e-python", o, "파이썬 습관이 섞이면 Console에 빨간 오류가 떠요. 첫째, if 뒤 조건에 괄호를 빼면 qty가 뜻밖의 이름이라는 SyntaxError가 나요. 둘째, elif를 쓰면 JS는 elif를 모르는 이름으로 읽고 뒤의 중괄호에서 SyntaxError를 내요. 셋째, 대문자 True는 정의되지 않은 이름이라 ReferenceError예요. 오른쪽 끝의 main.js와 줄 번호를 누르면 그 줄로 가요. 문법 오류가 있으면 파일 전체가 실행되지 않으니 위쪽 줄의 결과도 안 찍혀요." + CONN)
+o = [sec("e-python")] + head("오류와 함정 4", "파이썬 습관 세 가지가 터미널에 오류로 나와요")
+c = Con(96, 196, 820, runrows("epy1"), fs=22, tid="con-py", prompt=False, rh=40, cmd="node main.js")
+o.append(c.html())
+for k, (ri, t, col) in enumerate(((0, "어느 파일의 몇째 줄인지", BL), (2, "^ 표시가 문제 자리를 가리켜요", OR), (4, "오류 이름과 설명", RED), (5, "Node가 거친 길이라 지금은 건너뛰어요", GRAY))):
+    o.append(tag(950, c.rcy(ri), t, col, 1 + min(k, 2), 26, delay=120 if k == 3 else None))
+o.append(box(3, c.tx() - 8, c.ry(4) + 4, tw(logv("epy1", 4), 22) + 16, c.rh - 8, RED, 4))
+def errmsg(cid):
+    return next(logv(cid, i) for i in range(len(NODE["files"][cid]["lines"])) if re.match(r"\w+Error: ", logv(cid, i)))
+TY = 652
+o.append(f'<div{rise(4)} style="position:absolute;left:96px;top:{TY}px;width:1728px;height:50px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:3px solid {INK}">'
+         + p(f"width:470px;font-size:26px;font-weight:700;color:{SUB}", "파이썬 습관") + p(f"width:640px;font-size:26px;font-weight:700;color:{SUB}", "터미널에 나오는 오류") + p(f"flex:1;font-size:26px;font-weight:700;color:{SUB}", "고치면") + '</div>')
+ITEMS = [("epy1", 1, "if (qty > 3) {"), ("epy2", 3, "} else if (qty > 2) {"), ("epy3", 0, "const member = true;")]
+for k, (cid, bi, good) in enumerate(ITEMS):
+    o.append(f'<div{rise(4)}{DELAY(k * 100)} style="position:absolute;left:96px;top:{TY + 54 + k * 76}px;width:1728px;height:72px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
+             + p(f"width:470px;font-family:{MONO};font-size:24px;font-weight:700;color:{RED};white-space:pre", e(code(cid)[bi]))
+             + p(f"width:640px;font-family:{MONO};font-size:22px;color:{INK};white-space:pre", e(errmsg(cid)))
+             + p(f"flex:1;font-family:{MONO};font-size:24px;font-weight:700;color:{GR};white-space:pre", e(good)) + '</div>')
+o.append(caption("문법 오류가 있으면 파일 전체가 실행되지 않아서 위쪽 줄의 결과도 안 찍혀요.", 962, 5))
+W("e-python", o, "파이썬 습관이 섞이면 node main.js를 쳤을 때 터미널에 오류가 나와요. 위 터미널은 첫째 경우예요. 맨 윗줄이 파일과 줄 번호, 그다음 줄이 그 줄의 코드, 꺾쇠 표시가 문제 자리예요. 빈 줄 아래가 오류 이름과 설명이에요. at으로 시작하는 줄은 Node가 파일을 읽어 들인 길이라 지금은 건너뛰어요. 첫째, if 뒤 조건에 괄호를 빼면 qty가 뜻밖의 이름이라는 SyntaxError가 나요. 둘째, elif를 쓰면 JS는 elif를 모르는 이름으로 읽고 뒤의 중괄호에서 SyntaxError를 내요. 셋째, 대문자 True는 정의되지 않은 이름이라 ReferenceError예요. 문법 오류가 있으면 파일 전체가 실행되지 않으니 위쪽 줄의 결과도 안 찍혀요." + CONN + " at으로 시작하는 줄 8개는 회색 한 줄로 줄여 그렸어요.")
 
 o = [sec("e-switchnum")] + head("오류와 함정 5", 'switch는 === 로 견줘서 숫자 2와 글자 "2"가 안 맞아요')
 L = code("switchnum")
@@ -962,7 +963,7 @@ o.append(underline(1, ed.cx(0, "const size = "), ed.cx(0, "const size = 2"), ed.
 o.append(underline(1, ed.cx(2, "  case "), ed.cx(2, '  case "2"'), ed.ly(3) - 4, RED, 5))
 o.append(tag(ed.end(0) + 30, ed.cy(0), "숫자", BL, 1, 28))
 o.append(tag(ed.end(2) + 30, ed.cy(2), "글자", RED, 1, 28))
-c = Con(1120, 210, 704, runrows("switchnum"), fs=30, tid="con-sn", prompt=False)
+c = Con(1120, 210, 704, runrows("switchnum"), fs=30, tid="con-sn", prompt=False, cmd="node main.js")
 o.append(c.html())
 o.append(tag(1140, c.top + c.h + 34, "2 === \"2\" 는 false", RED, 2, 28, lead=False, mono=True))
 o.append(fix(1120, c.top + c.h + 100, 'case "2":', "case 2:", 3, 30))
@@ -983,7 +984,7 @@ for k, (li, v, why) in enumerate(TRAIL):
              + p(f"font-family:{MONO};font-size:38px;font-weight:700;color:{INK}", f"total = {v}") + p(f"font-size:26px;color:{SUB}", e(why)) + '</div>')
     bx, by, bw, bh = ed.band(li)
     o.append(tint(1 + k, bx, by, bw, bh, [BL, PUR, TEAL, OR][k], 0.25))
-c = Con(1040, 810, 784, runrows("xorder"), fs=30, tid="con-xo", prompt=False, tabs=False)
+c = Con(1040, 810, 784, runrows("xorder"), fs=30, tid="con-xo", prompt=False, tabs=False, cmd="node main.js")
 o.append(c.html().replace(">58400</span>", f'{COUNT(5)}>58400</span>', 1))
 o.append(caption("switch로 사이즈, if로 할인, 참 같은 값으로 쿠폰을 봤어요.", 962, 5))
 W("x-order", o, "오늘 배운 것을 섞어서 주문 금액을 계산해요. 먼저 가격과 수량을 곱해 54000원이에요. switch로 사이즈를 봐서 L이면 잔마다 1000원을 더해 66000원이 돼요. 12잔이라 단체 할인 조건이 true여서 0.9를 곱해 59400원이에요. 쿠폰 글자가 비어 있지 않으니 참으로 보고 1000원을 빼서 58400원이에요. 쿠폰이 빈 글자였다면 거짓으로 보고 건너뛰었을 거예요." + CONN, ("p6", "실제 상황"))
@@ -992,7 +993,7 @@ o = [sec("x-hours")] + head("실제 상황 2", "요일과 시간으로 지금 �
 L = code("xhours")
 ed = Ed(96, 200, 1060, L, fs=26, tid="ed-xh")
 o.append(ed.html())
-c = Con(96, ed.top + ed.h + 24, 1060, runrows("xhours"), fs=28, tid="con-xh", prompt=False)
+c = Con(96, ed.top + ed.h + 24, 1060, runrows("xhours"), fs=28, tid="con-xh", prompt=False, cmd="node main.js")
 o.append(c.html())
 # timeline
 TX, TW_ = 1220, 600
@@ -1019,18 +1020,18 @@ ed = Ed(96, 200, 900, L, fs=28, tid="ed-xf", spans=spans)
 o.append(ed.html())
 RUNS = [("xform_3", '"3"'), ("xform_empty", '""'), ("xform_bad", '"3잔"')]
 o.append(f'<div style="position:absolute;left:1040px;top:200px;width:784px;height:56px;display:flex;flex-direction:row;align-items:center;border-bottom:3px solid {INK}">'
-         + p(f"width:220px;font-size:28px;font-weight:700;color:{SUB}", "qtyText") + p(f"flex:1;font-size:28px;font-weight:700;color:{SUB}", "Console") + '</div>')
+         + p(f"width:220px;font-size:28px;font-weight:700;color:{SUB}", "qtyText") + p(f"flex:1;font-size:28px;font-weight:700;color:{SUB}", "터미널") + '</div>')
 for k, (cid, v) in enumerate(RUNS):
     y = 262 + k * 110
     o.append(f'<div{rise(1 + k)} style="position:absolute;left:1040px;top:{y}px;width:784px;height:104px;display:flex;flex-direction:row;align-items:center;border-bottom:2px solid {LINE}">'
              + p(f"width:220px;font-family:{MONO};font-size:32px;font-weight:700;color:{DT['str']}", e(v))
-             + p(f"flex:1;font-family:{MONO};font-size:30px;color:{DT['ink']}", " ".join(cval(a) for a in CON["files"][cid]["lines"][0]["args"])) + '</div>')
+             + p(f"flex:1;font-family:{MONO};font-size:30px;color:{DT['ink']}", e(logv(cid))) + '</div>')
 ROW_LINE = {0: 2, 1: 4, 2: 6}
 for k, li in ROW_LINE.items():
     o.append(tag(ed.end(li) + 24, ed.cy(li), ["빈 글자는 거짓", "숫자면 0보다 커요", "NaN > 0 은 false"][k], [OR, GR, PUR][k], 1 + k, 24))
-c = Con(1040, 640, 784, runrows("xform_plus"), fs=28, tid="con-xf", prompt=False, tabs=False)
+c = Con(1040, 656, 784, runrows("xform_plus"), fs=28, tid="con-xf", prompt=False, tabs=False, cmd="node main.js")
 o.append(f'<div{rise(4)}>' + c.html() + '</div>')
-o.append(label(1040, 590, 'qtyText + 1 과 Number(qtyText) + 1', SUB, 26, rise(4), mono=True))
+o.append(label(1040, 604, 'qtyText + 1 과 Number(qtyText) + 1', SUB, 26, rise(4), mono=True))
 o.append(caption("58의 폼 값은 글자로 와요. 비었는지 먼저 보고, Number()로 바꾼 뒤 계산해요.", 962, 5))
 W("x-form", o, "58에서 폼을 보내면 값이 주소에 글자로 실렸어요. JS로 그 값을 받아도 글자예요. 그래서 먼저 비었는지 보고, Number로 바꾼 뒤 0보다 큰지 확인해요. 빈 글자는 거짓으로 보니 느낌표를 붙이면 true가 되어 첫 블록이 실행돼요. 3잔은 NaN이 되고, NaN은 어떤 비교도 false라서 마지막 else로 가요. 바꾸지 않고 1을 더하면 31이 되니 계산 전에는 꼭 바꿔요. 폼에서 값을 꺼내는 코드는 이후 DOM 수업에서 배워요." + CONN)
 
@@ -1040,7 +1041,7 @@ W("x-form", o, "58에서 폼을 보내면 값이 주소에 글자로 실렸어�
 o = [sec("trouble")] + head("막힐 때", "결과가 이상하면 이 표부터 봐요")
 TR = [("1 더했는데 31이 나와요", "글자 + 숫자는 이어 붙여요", "Number(값) + 1"), ("같은 값인데 다르다고 나와요", "=== 는 타입까지 견줘요", "Number()로 타입을 맞춰요"),
       ("if가 늘 실행돼요", "조건에 = 하나를 썼어요", "=== 로 고쳐요"), ("저녁인데 영업 중이래요", "9 <= hour < 18 을 썼어요", "hour >= 9 && hour < 18"),
-      ("switch가 여러 줄을 찍어요", "break를 빼먹었어요", "case마다 break;"), ("빨간 SyntaxError", "괄호, 중괄호, elif", "if (조건) { } else if")]
+      ("switch가 여러 줄을 찍어요", "break를 빼먹었어요", "case마다 break;"), ("SyntaxError가 나요", "괄호, 중괄호, elif", "if (조건) { } else if")]
 o.append(f'<div style="position:absolute;left:96px;top:196px;width:1728px;height:56px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:3px solid {INK}">'
          + p(f"width:560px;font-size:28px;font-weight:700;color:{SUB}", "이럴 때") + p(f"width:540px;font-size:28px;font-weight:700;color:{SUB}", "이유") + p(f"flex:1;font-size:28px;font-weight:700;color:{SUB}", "이렇게") + '</div>')
 for i, (a, b, cc) in enumerate(TR):
@@ -1048,7 +1049,7 @@ for i, (a, b, cc) in enumerate(TR):
     o.append(f'<div{rise(1)}{DELAY(i * 80)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:110px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
              + p(f"width:560px;font-size:30px;font-weight:700;color:{RED};word-break:keep-all", e(a)) + p(f"width:540px;font-size:28px;color:{INK};word-break:keep-all", e(b))
              + p(f"flex:1;font-family:{MONO};font-size:28px;font-weight:700;color:{GR}", e(cc)) + '</div>')
-W("trouble", o, "막히면 이 표를 봐요. 1을 더했는데 31이 나오면 글자에 더한 거예요. 같은 값인데 다르다고 하면 타입이 달라요. if가 늘 실행되면 등호 하나를 썼는지 봐요. 범위 비교는 && 로 이어요. switch가 여러 줄을 찍으면 break를 확인해요. 빨간 SyntaxError는 파이썬 습관에서 자주 나와요.", ("end", "정리"))
+W("trouble", o, "막히면 이 표를 봐요. 1을 더했는데 31이 나오면 글자에 더한 거예요. 같은 값인데 다르다고 하면 타입이 달라요. if가 늘 실행되면 등호 하나를 썼는지 봐요. 범위 비교는 && 로 이어요. switch가 여러 줄을 찍으면 break를 확인해요. SyntaxError는 파이썬 습관에서 자주 나와요.", ("end", "정리"))
 
 o = [sec("recap")] + head("정리", "언제 무엇을 쓰는지 한 장에 모았어요")
 RC = [("+ - * / % **", BL, "계산해요. 글자가 끼면 Number()부터", "price * qty"), ("+=  ++", BL, "변수 값을 더해서 다시 담아요", "total += 1000;"),
@@ -1073,8 +1074,9 @@ o.append(eda.html())
 o.append(edb.html())
 o.append(f'<div style="position:absolute;left:96px;top:{eda.top + eda.h + 36}px;width:1728px;display:flex;flex-direction:column;gap:14px">'
          + '<div style="display:flex;flex-direction:row;gap:14px;align-items:center">' + p(f"width:200px;font-size:26px;font-weight:700;color:{FALSE_C}", "거짓으로 봐요") + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{FALSE_C}", e('false 0 "" null undefined NaN')) + '</div>'
-         + '<div style="display:flex;flex-direction:row;gap:14px;align-items:center">' + p(f"width:200px;font-size:26px;font-weight:700;color:{SUB}", "글자 → 숫자") + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{BL}", e('Number("3") → 3')) + '</div></div>')
-W("cheatsheet", o, "오늘 쓴 모양을 한 장에 모았어요. 비교는 늘 등호 세 개, 범위와 섞인 조건은 if와 else if, 둘 중 하나는 삼항, 정해진 값은 switch와 break예요. 아래에는 거짓으로 보는 값 여섯 개와 글자를 숫자로 바꾸는 법을 적었어요. 68에서 반복문을 배워요.")
+         + '<div style="display:flex;flex-direction:row;gap:14px;align-items:center">' + p(f"width:200px;font-size:26px;font-weight:700;color:{SUB}", "글자 → 숫자") + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{BL}", e('Number("3") → 3')) + '</div>'
+         + '<div style="display:flex;flex-direction:row;gap:14px;align-items:center">' + p(f"width:200px;font-size:26px;font-weight:700;color:{SUB}", "실행하기") + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", e('node main.js')) + p(f"font-size:26px;color:{SUB}", "짧은 식은 node만 치고 &gt; 뒤에") + '</div></div>')
+W("cheatsheet", o, "오늘 쓴 모양을 한 장에 모았어요. 비교는 늘 등호 세 개, 범위와 섞인 조건은 if와 else if, 둘 중 하나는 삼항, 정해진 값은 switch와 break예요. 아래에는 거짓으로 보는 값 여섯 개, 글자를 숫자로 바꾸는 법, 실행하는 명령을 적었어요. 68에서 반복문을 배워요.")
 
 # ---------- order and toc ----------
 want = ["cover", "toc", "setup", "why", "bigpic", "smallest",

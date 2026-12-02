@@ -1,6 +1,6 @@
 # 67 · JS 2: 연산과 조건
 
-> 66에서 만든 `~/js-basics`의 `main.js`로 계산하고 비교해요. 비교 결과(true, false)에 따라 카페 주문마다 다른 금액을 내는 `if`, `else if`, 삼항 연산자, `switch`를 파이썬 17과 나란히 봐요. 결과는 F12 Console에서 확인해요.
+> 66에서 만든 `~/js-basics`의 `main.js`로 계산하고 비교해요. 비교 결과(true, false)에 따라 카페 주문마다 다른 금액을 내는 `if`, `else if`, 삼항 연산자, `switch`를 파이썬 17과 나란히 봐요. 결과는 VS Code 터미널에서 `node main.js`로 확인해요.
 
 <!-- curriculum:top -->
 
@@ -22,16 +22,17 @@
 
 ## 시작하기 전에
 
-- 66의 `~/js-basics` 폴더를 VS Code로 열어요. `index.html`의 `body` 맨 끝에서 `main.js`를 불러요. 파일 모양은 [examples/js-basics/index.html](examples/js-basics/index.html)과 같아요.
-- `index.html`에서 Live Preview(`http://127.0.0.1:3000`)를 열고, 브라우저 창에서 F12(Mac `cmd+option+I`)를 눌러 Console 칸을 골라요.
-- `main.js`를 고쳐 저장하면 페이지가 새로 고쳐지고 Console에 `console.log` 결과가 찍혀요. `7 + 2` 같은 짧은 식은 Console의 `>` 옆에 바로 쳐요.
+- 66에서 Node.js를 설치하고 만든 `~/js-basics` 폴더를 VS Code로 열어요(File > Open Folder). 고칠 파일은 `main.js` 하나예요.
+- Terminal > New Terminal(Windows `Ctrl+``, Mac `control+``)로 VS Code 아래쪽에 터미널을 열어요.
+- `main.js`를 고쳐 저장한 뒤 터미널에 `node main.js`를 치면 `console.log` 결과가 찍혀요. 고칠 때마다 저장하고 다시 쳐요.
+- `7 + 2` 같은 짧은 식은 터미널에 `node`만 쳐서 `>`가 나오면 바로 쳐요. 나올 때는 `.exit`를 쳐요(66).
 - 파이썬 17(`if` `elif` `else`, 한 줄 `if else`, `and` `or` `not`)과 비교하면서 봐요.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
-| 들어가기 | 1~3 | 표지, 순서, `js-basics` 폴더와 Console 열기 |
+| 들어가기 | 1~3 | 표지, 순서, `js-basics` 폴더와 터미널에서 `node main.js` 치기 |
 | 1 · 왜 필요한가와 큰 그림 | 4~6 | 한 잔에도 붙는 단체 할인, 계산·비교·갈림길 그림, 가장 작은 `if` |
 | 2 · 연산과 형 변환 | 7~10 | 산술 연산과 없는 `//`, `+=` `++`, `"1" + 1`과 파이썬의 `TypeError`, `Number()` `String()`과 `NaN` |
 | 3 · 비교와 논리 | 11~14 | 비교 연산과 소문자 `true`, `===`와 `==`, `&&` `||` `!`, 참 같은 값과 거짓 같은 값 |
@@ -59,9 +60,9 @@
 
 ## 실습
 
-과제: `main.js`에 카페 주문 금액을 계산하는 코드를 써요. 단계마다 저장하고 Console 결과를 확인해요. 출력은 실제 Chromium에서 실행한 결과예요.
+과제: `main.js`에 카페 주문 금액을 계산하는 코드를 써요. 단계마다 저장하고 터미널에서 `node main.js`를 쳐서 결과를 확인해요. 출력은 실제 Node.js 22(v22.23.5)로 실행한 결과예요.
 
-1. 조건 없이 계산하면 한 잔에도 할인이 붙는 것을 봐요. `qty`를 12와 1로 바꿔 저장해 봐요.
+1. 조건 없이 계산하면 한 잔에도 할인이 붙는 것을 봐요. `qty`를 12와 1로 바꿔 저장하고 실행해 봐요.
 
    ```javascript
    const price = 4500;
@@ -71,13 +72,17 @@
    console.log("합계", total);
    ```
 
+   ```bash
+   node main.js
+   ```
+
    ```
    합계 48600
    ```
 
    `qty`가 1이면 `합계 4050`이 찍혀요. 한 잔은 4500원이어야 해요.
 
-2. Console에 아래 식을 하나씩 쳐서 결과를 봐요.
+2. 터미널에 `node`를 쳐서 `>`가 나오면 아래 식을 하나씩 쳐서 결과를 봐요. 다 보면 `.exit`로 나와요.
 
    ```javascript
    "1" + 1
@@ -184,27 +189,28 @@
 
 ```
 examples/
-  js-basics/     index.html과 실제 상황 세 가지(order.js, hours.js, form.js), main.js는 order.js와 같아요
+  js-basics/     실제 상황 세 가지(order.js, hours.js, form.js), main.js는 order.js와 같아요
 slides/
   deck.json      슬라이드 순서와 파트 구분
   *.html         한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
-  cases.json     슬라이드에 나오는 main.js와 Console 식
-  demo.js        cases.json을 실제 Chromium에서 실행해 Console 결과를 모아요
+  cases.json     슬라이드에 나오는 main.js와 REPL 식
+  demo_node.js   cases.json을 실제 Node.js로 실행해 터미널 출력을 색까지 모아요
   gen.py         이 챕터의 장 생성
-  out/           console.json (Chromium 버전 포함)
+  out/           node.json (Node.js 버전 포함)
 js-conditions-slides.html   배포용 HTML
 js-conditions-slides.pdf    슬라이드 PDF
 ```
 
-- Console 줄은 `tools/demo.js`가 `main.js`를 `127.0.0.1:3000`에 띄우고 실제 Chromium에서 실행해 DevTools 프로토콜로 받은 값이에요. Console 식은 Console 칸과 같은 방식(REPL 모드)으로 실행했어요. Console 창과 VS Code 창은 그 값을 옮겨 그린 그림이에요.
+- 터미널 줄은 `tools/demo_node.js`가 `main.js`를 `/Users/haneul/js-basics`에 두고 가상 터미널(`script`)에서 `node main.js`로 실행한 출력이에요. 그래서 숫자와 `true`가 노랗게 찍히는 Node의 색이 그대로예요. `>` 뒤의 식은 Node의 REPL에 하나씩 넣어 받은 결과예요. 실행은 리눅스의 Node.js 22.23.5로 했고, VS Code 창과 터미널 창은 그 출력을 옮겨 그린 그림이에요.
+- Node 오류 아래의 `at ...` 스택 줄(8개)은 슬라이드에서 회색 한 줄로 줄였어요.
 - 파이썬 비교 칸은 python3 3.13으로 실제로 실행한 출력이에요.
 - 이 챕터는 `++`와 `--`를 `count++;`처럼 한 줄에 혼자 쓰는 모양만 보여 줘요. 68 반복문에서 `i++`를 이어서 써요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `boxcheck.js`, `playshots.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 
 ```bash
-node tools/demo.js
+node tools/demo_node.js
 python3 tools/gen.py slides
 node ../tools/check.js slides shots
 node ../tools/boxcheck.js slides
