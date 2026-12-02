@@ -1,0 +1,1636 @@
+{
+ "anatomy": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "9000",
+     "num"
+    ]
+   ],
+   "ms": 24
+  }
+ ],
+ "arrow": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "9000",
+     "num"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "9000",
+     "num"
+    ]
+   ],
+   "ms": 19
+  }
+ ],
+ "arrow1": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "9000",
+     "num"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "어서 오세요",
+     "txt"
+    ]
+   ],
+   "ms": 20
+  }
+ ],
+ "block": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "6",
+     "num"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "/Users/haneul/js-basics/main.js:8",
+     "txt"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "console.log(i);",
+     "txt"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "            ^",
+     "txt"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "ReferenceError: i is not defined",
+     "txt"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Object.<anonymous> ",
+     "txt"
+    ],
+    [
+     "(/Users/haneul/js-basics/",
+     "dim"
+    ],
+    [
+     "main.js:8:13",
+     "txt"
+    ],
+    [
+     ")",
+     "dim"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Module._compile (node:internal/modules/cjs/loader:1781:14)",
+     "dim"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Object..js (node:internal/modules/cjs/loader:1913:10)",
+     "dim"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Module.load (node:internal/modules/cjs/loader:1505:32)",
+     "dim"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Function._load (node:internal/modules/cjs/loader:1309:12)",
+     "dim"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)",
+     "dim"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)",
+     "dim"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at node:internal/main/run_main_module:36:49",
+     "dim"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "Node.js v22.23.5",
+     "txt"
+    ]
+   ],
+   "ms": 20
+  }
+ ],
+ "callback": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "1번 손님 주문 받았어요",
+     "txt"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "2번 손님 주문 받았어요",
+     "txt"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "3번 손님 주문 받았어요",
+     "txt"
+    ]
+   ],
+   "ms": 19
+  }
+ ],
+ "count": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "라떼 undefined잔 주문",
+     "txt"
+    ]
+   ],
+   "ms": 18
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "라떼 2잔 주문",
+     "txt"
+    ]
+   ],
+   "ms": 18
+  }
+ ],
+ "default": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "라떼 1잔 주문",
+     "txt"
+    ]
+   ],
+   "ms": 17
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "라떼 3잔 주문",
+     "txt"
+    ]
+   ],
+   "ms": 17
+  }
+ ],
+ "e-braces": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "20",
+     "num"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "undefined",
+     "dim"
+    ]
+   ],
+   "ms": 20
+  }
+ ],
+ "e-case": [
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "/Users/haneul/js-basics/main.js:5",
+     "txt"
+    ]
+   ],
+   "ms": 18
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "console.log(Total(4500, 2));",
+     "txt"
+    ]
+   ],
+   "ms": 18
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "        ^",
+     "txt"
+    ]
+   ],
+   "ms": 18
+  },
+  {
+   "stream": "err",
+   "segs": [],
+   "ms": 18
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "ReferenceError: Total is not defined",
+     "txt"
+    ]
+   ],
+   "ms": 18
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Object.<anonymous> ",
+     "txt"
+    ],
+    [
+     "(/Users/haneul/js-basics/",
+     "dim"
+    ],
+    [
+     "main.js:5:9",
+     "txt"
+    ],
+    [
+     ")",
+     "dim"
+    ]
+   ],
+   "ms": 18
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Module._compile (node:internal/modules/cjs/loader:1781:14)",
+     "dim"
+    ]
+   ],
+   "ms": 18
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Object..js (node:internal/modules/cjs/loader:1913:10)",
+     "dim"
+    ]
+   ],
+   "ms": 18
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Module.load (node:internal/modules/cjs/loader:1505:32)",
+     "dim"
+    ]
+   ],
+   "ms": 18
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Function._load (node:internal/modules/cjs/loader:1309:12)",
+     "dim"
+    ]
+   ],
+   "ms": 18
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)",
+     "dim"
+    ]
+   ],
+   "ms": 18
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)",
+     "dim"
+    ]
+   ],
+   "ms": 18
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at node:internal/main/run_main_module:36:49",
+     "dim"
+    ]
+   ],
+   "ms": 18
+  },
+  {
+   "stream": "err",
+   "segs": [],
+   "ms": 18
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "Node.js v22.23.5",
+     "txt"
+    ]
+   ],
+   "ms": 18
+  }
+ ],
+ "e-nan": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "NaN",
+     "num"
+    ]
+   ],
+   "ms": 20
+  }
+ ],
+ "e-parens": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "오늘의 메뉴: ",
+     "txt"
+    ],
+    [
+     "[Function: todayMenu]",
+     "fn"
+    ]
+   ],
+   "ms": 17
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "오늘의 메뉴: 딸기라떼",
+     "txt"
+    ]
+   ],
+   "ms": 17
+  }
+ ],
+ "e-redeclare": [
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "/Users/haneul/js-basics/main.js:5",
+     "txt"
+    ]
+   ],
+   "ms": 24
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "let price = price(\"아메리카노\");",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    ^",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "SyntaxError: Identifier 'price' has already been declared",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at wrapSafe (node:internal/modules/cjs/loader:1713:18)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Module._compile (node:internal/modules/cjs/loader:1755:20)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Object..js (node:internal/modules/cjs/loader:1913:10)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Module.load (node:internal/modules/cjs/loader:1505:32)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Function._load (node:internal/modules/cjs/loader:1309:12)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at node:internal/main/run_main_module:36:49",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "Node.js v22.23.5",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  }
+ ],
+ "e-timeout": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "라떼 나왔어요",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "node:internal/errors:540",
+     "txt"
+    ]
+   ],
+   "ms": 26
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "      throw error;",
+     "txt"
+    ]
+   ],
+   "ms": 26
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "      ^",
+     "txt"
+    ]
+   ],
+   "ms": 26
+  },
+  {
+   "stream": "err",
+   "segs": [],
+   "ms": 26
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "TypeError [ERR_INVALID_ARG_TYPE]: The \"callback\" argument must be of type function. Received undefined",
+     "txt"
+    ]
+   ],
+   "ms": 26
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at setTimeout (node:timers:134:3)",
+     "dim"
+    ]
+   ],
+   "ms": 26
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Object.<anonymous> ",
+     "txt"
+    ],
+    [
+     "(/Users/haneul/js-basics/",
+     "dim"
+    ],
+    [
+     "main.js:5:1",
+     "txt"
+    ],
+    [
+     ")",
+     "dim"
+    ]
+   ],
+   "ms": 26
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Module._compile (node:internal/modules/cjs/loader:1781:14)",
+     "dim"
+    ]
+   ],
+   "ms": 26
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Object..js (node:internal/modules/cjs/loader:1913:10)",
+     "dim"
+    ]
+   ],
+   "ms": 26
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Module.load (node:internal/modules/cjs/loader:1505:32)",
+     "dim"
+    ]
+   ],
+   "ms": 26
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Function._load (node:internal/modules/cjs/loader:1309:12)",
+     "dim"
+    ]
+   ],
+   "ms": 26
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)",
+     "dim"
+    ]
+   ],
+   "ms": 26
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)",
+     "dim"
+    ]
+   ],
+   "ms": 26
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at node:internal/main/run_main_module:36:49",
+     "dim"
+    ],
+    [
+     " {",
+     "txt"
+    ]
+   ],
+   "ms": 26
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "  code: ",
+     "txt"
+    ],
+    [
+     "'ERR_INVALID_ARG_TYPE'",
+     "str"
+    ]
+   ],
+   "ms": 26
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "}",
+     "txt"
+    ]
+   ],
+   "ms": 26
+  },
+  {
+   "stream": "err",
+   "segs": [],
+   "ms": 26
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "Node.js v22.23.5",
+     "txt"
+    ]
+   ],
+   "ms": 26
+  }
+ ],
+ "expr": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "9000",
+     "num"
+    ]
+   ],
+   "ms": 20
+  }
+ ],
+ "flow": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "1. 주문을 받아요",
+     "txt"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "2. 커피를 내려요",
+     "txt"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "3. 커피를 드려요",
+     "txt"
+    ]
+   ],
+   "ms": 19
+  }
+ ],
+ "hoist": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "3",
+     "num"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "/Users/haneul/js-basics/main.js:2",
+     "txt"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "console.log(add2(1, 2));",
+     "txt"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "            ^",
+     "txt"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "ReferenceError: Cannot access 'add2' before initialization",
+     "txt"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Object.<anonymous> ",
+     "txt"
+    ],
+    [
+     "(/Users/haneul/js-basics/",
+     "dim"
+    ],
+    [
+     "main.js:2:13",
+     "txt"
+    ],
+    [
+     ")",
+     "dim"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Module._compile (node:internal/modules/cjs/loader:1781:14)",
+     "dim"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Object..js (node:internal/modules/cjs/loader:1913:10)",
+     "dim"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Module.load (node:internal/modules/cjs/loader:1505:32)",
+     "dim"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Function._load (node:internal/modules/cjs/loader:1309:12)",
+     "dim"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)",
+     "dim"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)",
+     "dim"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at node:internal/main/run_main_module:36:49",
+     "dim"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [],
+   "ms": 20
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "Node.js v22.23.5",
+     "txt"
+    ]
+   ],
+   "ms": 20
+  }
+ ],
+ "local": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "감사합니다",
+     "txt"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "/Users/haneul/js-basics/main.js:7",
+     "txt"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "console.log(message);",
+     "txt"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "            ^",
+     "txt"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "err",
+   "segs": [],
+   "ms": 19
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "ReferenceError: message is not defined",
+     "txt"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Object.<anonymous> ",
+     "txt"
+    ],
+    [
+     "(/Users/haneul/js-basics/",
+     "dim"
+    ],
+    [
+     "main.js:7:13",
+     "txt"
+    ],
+    [
+     ")",
+     "dim"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Module._compile (node:internal/modules/cjs/loader:1781:14)",
+     "dim"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Object..js (node:internal/modules/cjs/loader:1913:10)",
+     "dim"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Module.load (node:internal/modules/cjs/loader:1505:32)",
+     "dim"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Function._load (node:internal/modules/cjs/loader:1309:12)",
+     "dim"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)",
+     "dim"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)",
+     "dim"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at node:internal/main/run_main_module:36:49",
+     "dim"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "err",
+   "segs": [],
+   "ms": 19
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "Node.js v22.23.5",
+     "txt"
+    ]
+   ],
+   "ms": 19
+  }
+ ],
+ "logret": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "9000",
+     "num"
+    ]
+   ],
+   "ms": 21
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "a: ",
+     "txt"
+    ],
+    [
+     "undefined",
+     "dim"
+    ]
+   ],
+   "ms": 21
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "b: ",
+     "txt"
+    ],
+    [
+     "9000",
+     "num"
+    ]
+   ],
+   "ms": 21
+  }
+ ],
+ "min": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "어서 오세요",
+     "txt"
+    ]
+   ],
+   "ms": 21
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "우리 카페예요",
+     "txt"
+    ]
+   ],
+   "ms": 21
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "어서 오세요",
+     "txt"
+    ]
+   ],
+   "ms": 22
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "우리 카페예요",
+     "txt"
+    ]
+   ],
+   "ms": 22
+  }
+ ],
+ "outer": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "2",
+     "num"
+    ]
+   ],
+   "ms": 27
+  }
+ ],
+ "outer2": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "2",
+     "num"
+    ]
+   ],
+   "ms": 24
+  }
+ ],
+ "params": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "아메리카노 2잔 주문",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "라떼 1잔 주문",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  }
+ ],
+ "pass": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "14",
+     "num"
+    ]
+   ],
+   "ms": 22
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "6",
+     "num"
+    ]
+   ],
+   "ms": 23
+  }
+ ],
+ "return": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "24000",
+     "num"
+    ]
+   ],
+   "ms": 23
+  }
+ ],
+ "stop": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "품절",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "주문 가능",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  }
+ ],
+ "timeout": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "주문 받았어요",
+     "txt"
+    ]
+   ],
+   "ms": 22
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "다음 손님 받을게요",
+     "txt"
+    ]
+   ],
+   "ms": 22
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "라떼 나왔어요",
+     "txt"
+    ]
+   ],
+   "ms": 2024
+  }
+ ],
+ "value": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "어서 오세요",
+     "txt"
+    ]
+   ],
+   "ms": 21
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "[Function: hello]",
+     "fn"
+    ]
+   ],
+   "ms": 21
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "function",
+     "txt"
+    ]
+   ],
+   "ms": 21
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "어서 오세요",
+     "txt"
+    ]
+   ],
+   "ms": 21
+  }
+ ],
+ "why": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "결제할 돈: ",
+     "txt"
+    ],
+    [
+     "9000",
+     "num"
+    ]
+   ],
+   "ms": 18
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "결제할 돈: ",
+     "txt"
+    ],
+    [
+     "15000",
+     "num"
+    ]
+   ],
+   "ms": 18
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "결제할 돈: ",
+     "txt"
+    ],
+    [
+     "5500",
+     "num"
+    ]
+   ],
+   "ms": 18
+  }
+ ],
+ "x-bell": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "주문을 다 받았어요",
+     "txt"
+    ]
+   ],
+   "ms": 19
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "13번 진동벨이 울려요",
+     "txt"
+    ]
+   ],
+   "ms": 1018
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "12번 진동벨이 울려요",
+     "txt"
+    ]
+   ],
+   "ms": 3018
+  }
+ ],
+ "x-discount": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "10000원을 10000원으로",
+     "txt"
+    ]
+   ],
+   "ms": 23
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "10000원을 9000원으로",
+     "txt"
+    ]
+   ],
+   "ms": 23
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "10000원을 8000원으로",
+     "txt"
+    ]
+   ],
+   "ms": 23
+  }
+ ],
+ "x-order": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "4500",
+     "num"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "10000",
+     "num"
+    ]
+   ],
+   "ms": 20
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "11000",
+     "num"
+    ]
+   ],
+   "ms": 21
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "15500",
+     "num"
+    ]
+   ],
+   "ms": 21
+  }
+ ]
+}
