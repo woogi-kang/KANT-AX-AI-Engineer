@@ -1,0 +1,897 @@
+{
+ "files": {
+  "why12": {
+   "code": "const price = 4500;\nconst qty = 12;\nlet total = price * qty;\ntotal = total * 0.9; // 단체 할인\nconsole.log(\"합계\", total);",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "합계"
+      },
+      {
+       "t": "number",
+       "v": "48600"
+      }
+     ],
+     "line": 5
+    }
+   ]
+  },
+  "why1": {
+   "code": "const price = 4500;\nconst qty = 1;\nlet total = price * qty;\ntotal = total * 0.9; // 단체 할인\nconsole.log(\"합계\", total);",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "합계"
+      },
+      {
+       "t": "number",
+       "v": "4050"
+      }
+     ],
+     "line": 5
+    }
+   ]
+  },
+  "small12": {
+   "code": "const qty = 12;\nif (qty >= 10) {\n  console.log(\"단체 주문이에요\");\n}\nconsole.log(\"주문 끝\");",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "단체 주문이에요"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "주문 끝"
+      }
+     ],
+     "line": 5
+    }
+   ]
+  },
+  "small3": {
+   "code": "const qty = 3;\nif (qty >= 10) {\n  console.log(\"단체 주문이에요\");\n}\nconsole.log(\"주문 끝\");",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "주문 끝"
+      }
+     ],
+     "line": 5
+    }
+   ]
+  },
+  "assign": {
+   "code": "let stamp = 0;\nstamp += 1;\nconsole.log(stamp);\nstamp++;\nconsole.log(stamp);\nstamp *= 10;\nconsole.log(stamp);\nstamp--;\nconsole.log(stamp);",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "number",
+       "v": "1"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "number",
+       "v": "2"
+      }
+     ],
+     "line": 5
+    },
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "number",
+       "v": "20"
+      }
+     ],
+     "line": 7
+    },
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "number",
+       "v": "19"
+      }
+     ],
+     "line": 9
+    }
+   ]
+  },
+  "logic": {
+   "code": "const qty = 12;\nconst member = true;\nconsole.log(qty >= 10 && member);\nconsole.log(qty >= 20 && member);\nconsole.log(qty >= 20 || member);\nconsole.log(!member);",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "boolean",
+       "v": "true"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "boolean",
+       "v": "false"
+      }
+     ],
+     "line": 4
+    },
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "boolean",
+       "v": "true"
+      }
+     ],
+     "line": 5
+    },
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "boolean",
+       "v": "false"
+      }
+     ],
+     "line": 6
+    }
+   ]
+  },
+  "truthy": {
+   "code": "console.log(Boolean(false), Boolean(0), Boolean(\"\"));\nconsole.log(Boolean(null), Boolean(undefined), Boolean(NaN));\nconsole.log(Boolean(\"0\"), Boolean(\" \"), Boolean([]));",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "boolean",
+       "v": "false"
+      },
+      {
+       "t": "boolean",
+       "v": "false"
+      },
+      {
+       "t": "boolean",
+       "v": "false"
+      }
+     ],
+     "line": 1
+    },
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "boolean",
+       "v": "false"
+      },
+      {
+       "t": "boolean",
+       "v": "false"
+      },
+      {
+       "t": "boolean",
+       "v": "false"
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "boolean",
+       "v": "true"
+      },
+      {
+       "t": "boolean",
+       "v": "true"
+      },
+      {
+       "t": "boolean",
+       "v": "true"
+      }
+     ],
+     "line": 3
+    }
+   ]
+  },
+  "coupon": {
+   "code": "const coupon = \"\";\nif (coupon) {\n  console.log(\"쿠폰 할인 1000원\");\n} else {\n  console.log(\"쿠폰이 없어요\");\n}",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "쿠폰이 없어요"
+      }
+     ],
+     "line": 5
+    }
+   ]
+  },
+  "ifelse": {
+   "code": "const qty = 3;\nif (qty >= 10) {\n  console.log(\"단체 주문이에요\");\n} else {\n  console.log(\"일반 주문이에요\");\n}",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "일반 주문이에요"
+      }
+     ],
+     "line": 5
+    }
+   ]
+  },
+  "elseif": {
+   "code": "const stamp = 7;\nif (stamp >= 10) {\n  console.log(\"음료 한 잔 무료\");\n} else if (stamp >= 5) {\n  console.log(\"사이즈 업 무료\");\n} else {\n  console.log(\"도장을 더 모아요\");\n}",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "사이즈 업 무료"
+      }
+     ],
+     "line": 5
+    }
+   ]
+  },
+  "elseif12": {
+   "code": "const stamp = 12;\nif (stamp >= 5) {\n  console.log(\"사이즈 업 무료\");\n} else if (stamp >= 10) {\n  console.log(\"음료 한 잔 무료\");\n} else {\n  console.log(\"도장을 더 모아요\");\n}",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "사이즈 업 무료"
+      }
+     ],
+     "line": 3
+    }
+   ]
+  },
+  "ternary": {
+   "code": "const member = true;\nconst discount = member ? 500 : 0;\nconsole.log(\"할인\", discount);",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "할인"
+      },
+      {
+       "t": "number",
+       "v": "500"
+      }
+     ],
+     "line": 3
+    }
+   ]
+  },
+  "ternary2": {
+   "code": "const member = false;\nconst discount = member ? 500 : 0;\nconsole.log(\"할인\", discount);",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "할인"
+      },
+      {
+       "t": "number",
+       "v": "0"
+      }
+     ],
+     "line": 3
+    }
+   ]
+  },
+  "switch": {
+   "code": "const size = \"M\";\nswitch (size) {\n  case \"S\":\n    console.log(\"추가 요금 0원\");\n    break;\n  case \"M\":\n    console.log(\"추가 요금 500원\");\n    break;\n  case \"L\":\n    console.log(\"추가 요금 1000원\");\n    break;\n  default:\n    console.log(\"없는 사이즈예요\");\n}",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "추가 요금 500원"
+      }
+     ],
+     "line": 7
+    }
+   ]
+  },
+  "switchX": {
+   "code": "const size = \"XL\";\nswitch (size) {\n  case \"S\":\n    console.log(\"추가 요금 0원\");\n    break;\n  case \"M\":\n    console.log(\"추가 요금 500원\");\n    break;\n  case \"L\":\n    console.log(\"추가 요금 1000원\");\n    break;\n  default:\n    console.log(\"없는 사이즈예요\");\n}",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "없는 사이즈예요"
+      }
+     ],
+     "line": 13
+    }
+   ]
+  },
+  "switchif": {
+   "code": "const size = \"M\";\nif (size === \"S\") {\n  console.log(\"추가 요금 0원\");\n} else if (size === \"M\") {\n  console.log(\"추가 요금 500원\");\n} else if (size === \"L\") {\n  console.log(\"추가 요금 1000원\");\n} else {\n  console.log(\"없는 사이즈예요\");\n}",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "추가 요금 500원"
+      }
+     ],
+     "line": 5
+    }
+   ]
+  },
+  "nobreak": {
+   "code": "const size = \"M\";\nswitch (size) {\n  case \"S\":\n    console.log(\"추가 요금 0원\");\n  case \"M\":\n    console.log(\"추가 요금 500원\");\n  case \"L\":\n    console.log(\"추가 요금 1000원\");\n  default:\n    console.log(\"없는 사이즈예요\");\n}",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "추가 요금 500원"
+      }
+     ],
+     "line": 6
+    },
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "추가 요금 1000원"
+      }
+     ],
+     "line": 8
+    },
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "없는 사이즈예요"
+      }
+     ],
+     "line": 10
+    }
+   ]
+  },
+  "group": {
+   "code": "const day = \"일\";\nswitch (day) {\n  case \"토\":\n  case \"일\":\n    console.log(\"주말은 10시에 열어요\");\n    break;\n  default:\n    console.log(\"평일은 8시에 열어요\");\n}",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "주말은 10시에 열어요"
+      }
+     ],
+     "line": 5
+    }
+   ]
+  },
+  "switchnum": {
+   "code": "const size = 2;\nswitch (size) {\n  case \"2\":\n    console.log(\"두 잔\");\n    break;\n  default:\n    console.log(\"맞는 case가 없어요\");\n}",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "맞는 case가 없어요"
+      }
+     ],
+     "line": 7
+    }
+   ]
+  },
+  "eassign": {
+   "code": "let qty = 3;\nif (qty = 10) {\n  console.log(\"단체 주문이에요\");\n}\nconsole.log(\"qty\", qty);",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "단체 주문이에요"
+      }
+     ],
+     "line": 3
+    },
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "qty"
+      },
+      {
+       "t": "number",
+       "v": "10"
+      }
+     ],
+     "line": 5
+    }
+   ]
+  },
+  "echain": {
+   "code": "const hour = 20;\nconsole.log(9 <= hour < 18);\nconsole.log(hour >= 9 && hour < 18);",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "boolean",
+       "v": "true"
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "boolean",
+       "v": "false"
+      }
+     ],
+     "line": 3
+    }
+   ]
+  },
+  "epy1": {
+   "code": "const qty = 12;\nif qty > 3 {\n  console.log(\"많이 주문했어요\");\n}",
+   "lines": [
+    {
+     "kind": "error",
+     "text": "Uncaught SyntaxError: Unexpected identifier 'qty'",
+     "line": 2
+    }
+   ]
+  },
+  "epy2": {
+   "code": "const qty = 3;\nif (qty > 10) {\n  console.log(\"단체 주문이에요\");\n} elif (qty > 2) {\n  console.log(\"여러 잔 주문이에요\");\n}",
+   "lines": [
+    {
+     "kind": "error",
+     "text": "Uncaught SyntaxError: Unexpected token '{'",
+     "line": 4
+    }
+   ]
+  },
+  "epy3": {
+   "code": "const member = True;\nconsole.log(member);",
+   "lines": [
+    {
+     "kind": "error",
+     "text": "Uncaught ReferenceError: True is not defined",
+     "line": 1
+    }
+   ]
+  },
+  "xorder": {
+   "code": "const price = 4500;\nconst qty = 12;\nconst size = \"L\";\nconst coupon = \"WELCOME\";\nlet total = price * qty;\nswitch (size) {\n  case \"M\":\n    total += 500 * qty;\n    break;\n  case \"L\":\n    total += 1000 * qty;\n    break;\n}\nif (qty >= 10) {\n  total *= 0.9;\n}\nif (coupon) {\n  total -= 1000;\n}\nconsole.log(\"합계\", total);",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "합계"
+      },
+      {
+       "t": "number",
+       "v": "58400"
+      }
+     ],
+     "line": 20
+    }
+   ]
+  },
+  "xhours": {
+   "code": "const day = \"토\";\nconst hour = 9;\nconst weekend = day === \"토\" || day === \"일\";\nconst open = weekend ? 10 : 8;\nif (hour >= open && hour < 22) {\n  console.log(\"지금 주문할 수 있어요\");\n} else {\n  console.log(\"지금은 문을 닫았어요\", open + \"시에 열어요\");\n}",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "지금은 문을 닫았어요"
+      },
+      {
+       "t": "string",
+       "v": "10시에 열어요"
+      }
+     ],
+     "line": 8
+    }
+   ]
+  },
+  "xform_3": {
+   "code": "const qtyText = \"3\";\nconst qty = Number(qtyText);\nif (!qtyText) {\n  console.log(\"수량을 적어 주세요\");\n} else if (qty > 0) {\n  console.log(\"주문 수량\", qty);\n} else {\n  console.log(\"숫자로 적어 주세요\");\n}",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "주문 수량"
+      },
+      {
+       "t": "number",
+       "v": "3"
+      }
+     ],
+     "line": 6
+    }
+   ]
+  },
+  "xform_empty": {
+   "code": "const qtyText = \"\";\nconst qty = Number(qtyText);\nif (!qtyText) {\n  console.log(\"수량을 적어 주세요\");\n} else if (qty > 0) {\n  console.log(\"주문 수량\", qty);\n} else {\n  console.log(\"숫자로 적어 주세요\");\n}",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "수량을 적어 주세요"
+      }
+     ],
+     "line": 4
+    }
+   ]
+  },
+  "xform_bad": {
+   "code": "const qtyText = \"3잔\";\nconst qty = Number(qtyText);\nif (!qtyText) {\n  console.log(\"수량을 적어 주세요\");\n} else if (qty > 0) {\n  console.log(\"주문 수량\", qty);\n} else {\n  console.log(\"숫자로 적어 주세요\");\n}",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "숫자로 적어 주세요"
+      }
+     ],
+     "line": 8
+    }
+   ]
+  },
+  "xform_plus": {
+   "code": "const qtyText = \"3\";\nconsole.log(qtyText + 1);\nconsole.log(Number(qtyText) + 1);",
+   "lines": [
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "string",
+       "v": "31"
+      }
+     ],
+     "line": 2
+    },
+    {
+     "kind": "log",
+     "args": [
+      {
+       "t": "number",
+       "v": "4"
+      }
+     ],
+     "line": 3
+    }
+   ]
+  }
+ },
+ "repl": {
+  "arith": [
+   {
+    "expr": "7 + 2",
+    "result": {
+     "t": "number",
+     "v": "9"
+    }
+   },
+   {
+    "expr": "7 - 2",
+    "result": {
+     "t": "number",
+     "v": "5"
+    }
+   },
+   {
+    "expr": "7 * 2",
+    "result": {
+     "t": "number",
+     "v": "14"
+    }
+   },
+   {
+    "expr": "7 / 2",
+    "result": {
+     "t": "number",
+     "v": "3.5"
+    }
+   },
+   {
+    "expr": "7 % 2",
+    "result": {
+     "t": "number",
+     "v": "1"
+    }
+   },
+   {
+    "expr": "7 ** 2",
+    "result": {
+     "t": "number",
+     "v": "49"
+    }
+   },
+   {
+    "expr": "7 // 2",
+    "result": {
+     "t": "number",
+     "v": "7"
+    }
+   }
+  ],
+  "plus": [
+   {
+    "expr": "1 + 1",
+    "result": {
+     "t": "number",
+     "v": "2"
+    }
+   },
+   {
+    "expr": "\"1\" + 1",
+    "result": {
+     "t": "string",
+     "v": "'11'"
+    }
+   },
+   {
+    "expr": "\"3\" * 2",
+    "result": {
+     "t": "number",
+     "v": "6"
+    }
+   },
+   {
+    "expr": "\"3\" - 1",
+    "result": {
+     "t": "number",
+     "v": "2"
+    }
+   },
+   {
+    "expr": "\"카페\" * 2",
+    "result": {
+     "t": "number",
+     "v": "NaN"
+    }
+   }
+  ],
+  "convert": [
+   {
+    "expr": "Number(\"3\") + 1",
+    "result": {
+     "t": "number",
+     "v": "4"
+    }
+   },
+   {
+    "expr": "String(3) + 1",
+    "result": {
+     "t": "string",
+     "v": "'31'"
+    }
+   },
+   {
+    "expr": "Number(\"3잔\")",
+    "result": {
+     "t": "number",
+     "v": "NaN"
+    }
+   },
+   {
+    "expr": "typeof NaN",
+    "result": {
+     "t": "string",
+     "v": "'number'"
+    }
+   },
+   {
+    "expr": "Number(\"\")",
+    "result": {
+     "t": "number",
+     "v": "0"
+    }
+   }
+  ],
+  "compare": [
+   {
+    "expr": "5 > 3",
+    "result": {
+     "t": "boolean",
+     "v": "true"
+    }
+   },
+   {
+    "expr": "5 <= 3",
+    "result": {
+     "t": "boolean",
+     "v": "false"
+    }
+   },
+   {
+    "expr": "4500 === 4500",
+    "result": {
+     "t": "boolean",
+     "v": "true"
+    }
+   },
+   {
+    "expr": "4500 !== 5000",
+    "result": {
+     "t": "boolean",
+     "v": "true"
+    }
+   },
+   {
+    "expr": "typeof true",
+    "result": {
+     "t": "string",
+     "v": "'boolean'"
+    }
+   }
+  ],
+  "eq": [
+   {
+    "expr": "1 === \"1\"",
+    "result": {
+     "t": "boolean",
+     "v": "false"
+    }
+   },
+   {
+    "expr": "1 == \"1\"",
+    "result": {
+     "t": "boolean",
+     "v": "true"
+    }
+   },
+   {
+    "expr": "0 == \"\"",
+    "result": {
+     "t": "boolean",
+     "v": "true"
+    }
+   },
+   {
+    "expr": "0 === \"\"",
+    "result": {
+     "t": "boolean",
+     "v": "false"
+    }
+   },
+   {
+    "expr": "null == undefined",
+    "result": {
+     "t": "boolean",
+     "v": "true"
+    }
+   }
+  ],
+  "strcmp": [
+   {
+    "expr": "\"10\" > \"9\"",
+    "result": {
+     "t": "boolean",
+     "v": "false"
+    }
+   },
+   {
+    "expr": "10 > 9",
+    "result": {
+     "t": "boolean",
+     "v": "true"
+    }
+   },
+   {
+    "expr": "Number(\"10\") > Number(\"9\")",
+    "result": {
+     "t": "boolean",
+     "v": "true"
+    }
+   },
+   {
+    "expr": "\"apple\" < \"banana\"",
+    "result": {
+     "t": "boolean",
+     "v": "true"
+    }
+   }
+  ],
+  "bool": [
+   {
+    "expr": "Boolean(0)",
+    "result": {
+     "t": "boolean",
+     "v": "false"
+    }
+   },
+   {
+    "expr": "Boolean(\"\")",
+    "result": {
+     "t": "boolean",
+     "v": "false"
+    }
+   },
+   {
+    "expr": "Boolean(\"0\")",
+    "result": {
+     "t": "boolean",
+     "v": "true"
+    }
+   },
+   {
+    "expr": "Boolean([])",
+    "result": {
+     "t": "boolean",
+     "v": "true"
+    }
+   }
+  ]
+ },
+ "chromium": "158.0.8127.36"
+}
