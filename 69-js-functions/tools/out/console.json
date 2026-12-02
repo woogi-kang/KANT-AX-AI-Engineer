@@ -1,0 +1,804 @@
+{
+ "anatomy": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "9000"
+    }
+   ],
+   "line": 5,
+   "ms": 32
+  }
+ ],
+ "arrow": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "9000"
+    }
+   ],
+   "line": 7,
+   "ms": 26
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "9000"
+    }
+   ],
+   "line": 8,
+   "ms": 26
+  }
+ ],
+ "arrow1": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "9000"
+    }
+   ],
+   "line": 4,
+   "ms": 20
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "어서 오세요"
+    }
+   ],
+   "line": 5,
+   "ms": 20
+  }
+ ],
+ "block": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "6"
+    }
+   ],
+   "line": 7,
+   "ms": 17
+  },
+  {
+   "type": "error",
+   "text": "Uncaught ReferenceError: i is not defined",
+   "line": 8,
+   "ms": 19
+  }
+ ],
+ "callback": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "1번 손님 주문 받았어요"
+    }
+   ],
+   "line": 7,
+   "ms": 21
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "2번 손님 주문 받았어요"
+    }
+   ],
+   "line": 7,
+   "ms": 21
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "3번 손님 주문 받았어요"
+    }
+   ],
+   "line": 7,
+   "ms": 22
+  }
+ ],
+ "count": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "라떼 undefined잔 주문"
+    }
+   ],
+   "line": 2,
+   "ms": 18
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "라떼 2잔 주문"
+    }
+   ],
+   "line": 2,
+   "ms": 18
+  }
+ ],
+ "default": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "라떼 1잔 주문"
+    }
+   ],
+   "line": 2,
+   "ms": 21
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "라떼 3잔 주문"
+    }
+   ],
+   "line": 2,
+   "ms": 22
+  }
+ ],
+ "e-braces": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "20"
+    }
+   ],
+   "line": 6,
+   "ms": 19
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "undef",
+     "text": "undefined"
+    }
+   ],
+   "line": 7,
+   "ms": 19
+  }
+ ],
+ "e-case": [
+  {
+   "type": "error",
+   "text": "Uncaught ReferenceError: Total is not defined",
+   "line": 5,
+   "ms": 17
+  }
+ ],
+ "e-nan": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "NaN"
+    }
+   ],
+   "line": 5,
+   "ms": 18
+  }
+ ],
+ "e-parens": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "오늘의 메뉴:"
+    },
+    {
+     "kind": "fn",
+     "text": "ƒ todayMenu() {\n  return \"딸기라떼\";\n}"
+    }
+   ],
+   "line": 5,
+   "ms": 19
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "오늘의 메뉴:"
+    },
+    {
+     "kind": "str",
+     "text": "딸기라떼"
+    }
+   ],
+   "line": 6,
+   "ms": 19
+  }
+ ],
+ "e-redeclare": [
+  {
+   "type": "error",
+   "text": "Uncaught SyntaxError: Identifier 'price' has already been declared",
+   "line": 5,
+   "ms": 17
+  }
+ ],
+ "e-timeout": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "라떼 나왔어요"
+    }
+   ],
+   "line": 2,
+   "ms": 13
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "다음 손님 받을게요"
+    }
+   ],
+   "line": 6,
+   "ms": 14
+  }
+ ],
+ "expr": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "9000"
+    }
+   ],
+   "line": 5,
+   "ms": 15
+  }
+ ],
+ "flow": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "1. 주문을 받아요"
+    }
+   ],
+   "line": 1,
+   "ms": 16
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "2. 커피를 내려요"
+    }
+   ],
+   "line": 4,
+   "ms": 16
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "3. 커피를 드려요"
+    }
+   ],
+   "line": 8,
+   "ms": 16
+  }
+ ],
+ "hoist": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "3"
+    }
+   ],
+   "line": 1,
+   "ms": 16
+  },
+  {
+   "type": "error",
+   "text": "Uncaught ReferenceError: Cannot access 'add2' before initialization",
+   "line": 2,
+   "ms": 16
+  }
+ ],
+ "local": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "감사합니다"
+    }
+   ],
+   "line": 3,
+   "ms": 16
+  },
+  {
+   "type": "error",
+   "text": "Uncaught ReferenceError: message is not defined",
+   "line": 7,
+   "ms": 17
+  }
+ ],
+ "logret": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "9000"
+    }
+   ],
+   "line": 2,
+   "ms": 15
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "a:"
+    },
+    {
+     "kind": "undef",
+     "text": "undefined"
+    }
+   ],
+   "line": 11,
+   "ms": 15
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "b:"
+    },
+    {
+     "kind": "num",
+     "text": "9000"
+    }
+   ],
+   "line": 12,
+   "ms": 15
+  }
+ ],
+ "min": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "어서 오세요"
+    }
+   ],
+   "line": 2,
+   "ms": 17
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "우리 카페예요"
+    }
+   ],
+   "line": 3,
+   "ms": 17
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "어서 오세요"
+    }
+   ],
+   "line": 2,
+   "ms": 17
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "우리 카페예요"
+    }
+   ],
+   "line": 3,
+   "ms": 17
+  }
+ ],
+ "outer": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "2"
+    }
+   ],
+   "line": 9,
+   "ms": 18
+  }
+ ],
+ "outer2": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "2"
+    }
+   ],
+   "line": 8,
+   "ms": 16
+  }
+ ],
+ "params": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "아메리카노 2잔 주문"
+    }
+   ],
+   "line": 2,
+   "ms": 15
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "라떼 1잔 주문"
+    }
+   ],
+   "line": 2,
+   "ms": 15
+  }
+ ],
+ "pass": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "14"
+    }
+   ],
+   "line": 8,
+   "ms": 16
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "6"
+    }
+   ],
+   "line": 9,
+   "ms": 17
+  }
+ ],
+ "return": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "24000"
+    }
+   ],
+   "line": 7,
+   "ms": 20
+  }
+ ],
+ "stop": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "품절"
+    }
+   ],
+   "line": 9,
+   "ms": 16
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "주문 가능"
+    }
+   ],
+   "line": 10,
+   "ms": 16
+  }
+ ],
+ "timeout": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "주문 받았어요"
+    }
+   ],
+   "line": 1,
+   "ms": 16
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "다음 손님 받을게요"
+    }
+   ],
+   "line": 7,
+   "ms": 16
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "라떼 나왔어요"
+    }
+   ],
+   "line": 4,
+   "ms": 2017
+  }
+ ],
+ "value": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "어서 오세요"
+    }
+   ],
+   "line": 5,
+   "ms": 19
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "fn",
+     "text": "ƒ hello() {\n  return \"어서 오세요\";\n}"
+    }
+   ],
+   "line": 6,
+   "ms": 19
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "function"
+    }
+   ],
+   "line": 7,
+   "ms": 20
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "어서 오세요"
+    }
+   ],
+   "line": 10,
+   "ms": 20
+  }
+ ],
+ "why": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "결제할 돈:"
+    },
+    {
+     "kind": "num",
+     "text": "9000"
+    }
+   ],
+   "line": 3,
+   "ms": 17
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "결제할 돈:"
+    },
+    {
+     "kind": "num",
+     "text": "15000"
+    }
+   ],
+   "line": 7,
+   "ms": 17
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "결제할 돈:"
+    },
+    {
+     "kind": "num",
+     "text": "5500"
+    }
+   ],
+   "line": 11,
+   "ms": 17
+  }
+ ],
+ "x-bell": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "주문을 다 받았어요"
+    }
+   ],
+   "line": 9,
+   "ms": 19
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "13번 진동벨이 울려요"
+    }
+   ],
+   "line": 3,
+   "ms": 1019
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "12번 진동벨이 울려요"
+    }
+   ],
+   "line": 3,
+   "ms": 3019
+  }
+ ],
+ "x-discount": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "10000원을 10000원으로"
+    }
+   ],
+   "line": 7,
+   "ms": 19
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "10000원을 9000원으로"
+    }
+   ],
+   "line": 7,
+   "ms": 19
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "str",
+     "text": "10000원을 8000원으로"
+    }
+   ],
+   "line": 7,
+   "ms": 20
+  }
+ ],
+ "x-order": [
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "4500"
+    }
+   ],
+   "line": 14,
+   "ms": 15
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "10000"
+    }
+   ],
+   "line": 15,
+   "ms": 15
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "11000"
+    }
+   ],
+   "line": 16,
+   "ms": 15
+  },
+  {
+   "type": "log",
+   "args": [
+    {
+     "kind": "num",
+     "text": "15500"
+    }
+   ],
+   "line": 17,
+   "ms": 15
+  }
+ ]
+}

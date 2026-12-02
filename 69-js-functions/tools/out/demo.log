@@ -1,0 +1,135 @@
+
+== anatomy.js
+9000    main.js:5
+
+== arrow.js
+9000    main.js:7
+9000    main.js:8
+
+== arrow1.js
+9000    main.js:4
+어서 오세요    main.js:5
+
+== block.js
+6    main.js:7
+✖ Uncaught ReferenceError: i is not defined    main.js:8
+
+== callback.js
+1번 손님 주문 받았어요    main.js:7
+2번 손님 주문 받았어요    main.js:7
+3번 손님 주문 받았어요    main.js:7
+
+== count.js
+라떼 undefined잔 주문    main.js:2
+라떼 2잔 주문    main.js:2
+
+== default.js
+라떼 1잔 주문    main.js:2
+라떼 3잔 주문    main.js:2
+
+== e-braces.js
+20    main.js:6
+undefined    main.js:7
+
+== e-case.js
+✖ Uncaught ReferenceError: Total is not defined    main.js:5
+
+== e-nan.js
+NaN    main.js:5
+
+== e-parens.js
+오늘의 메뉴: ƒ todayMenu() {
+  return "딸기라떼";
+}    main.js:5
+오늘의 메뉴: 딸기라떼    main.js:6
+
+== e-redeclare.js
+✖ Uncaught SyntaxError: Identifier 'price' has already been declared    main.js:5
+
+== e-timeout.js
+라떼 나왔어요    main.js:2
+다음 손님 받을게요    main.js:6
+
+== expr.js
+9000    main.js:5
+
+== flow.js
+1. 주문을 받아요    main.js:1
+2. 커피를 내려요    main.js:4
+3. 커피를 드려요    main.js:8
+
+== hoist.js
+3    main.js:1
+✖ Uncaught ReferenceError: Cannot access 'add2' before initialization    main.js:2
+
+== local.js
+감사합니다    main.js:3
+✖ Uncaught ReferenceError: message is not defined    main.js:7
+
+== logret.js
+9000    main.js:2
+a: undefined    main.js:11
+b: 9000    main.js:12
+
+== min.js
+어서 오세요    main.js:2
+우리 카페예요    main.js:3
+어서 오세요    main.js:2
+우리 카페예요    main.js:3
+
+== outer.js
+2    main.js:9
+
+== outer2.js
+2    main.js:8
+
+== params.js
+아메리카노 2잔 주문    main.js:2
+라떼 1잔 주문    main.js:2
+
+== pass.js
+14    main.js:8
+6    main.js:9
+
+== return.js
+24000    main.js:7
+
+== stop.js
+품절    main.js:9
+주문 가능    main.js:10
+
+== timeout.js
+주문 받았어요    main.js:1
+다음 손님 받을게요    main.js:7
+라떼 나왔어요    main.js:4  (2.0초 뒤)
+
+== value.js
+어서 오세요    main.js:5
+ƒ hello() {
+  return "어서 오세요";
+}    main.js:6
+function    main.js:7
+어서 오세요    main.js:10
+
+== why.js
+결제할 돈: 9000    main.js:3
+결제할 돈: 15000    main.js:7
+결제할 돈: 5500    main.js:11
+
+== x-bell.js
+주문을 다 받았어요    main.js:9
+13번 진동벨이 울려요    main.js:3  (1.0초 뒤)
+12번 진동벨이 울려요    main.js:3  (3.0초 뒤)
+
+== x-discount.js
+10000원을 10000원으로    main.js:7
+10000원을 9000원으로    main.js:7
+10000원을 8000원으로    main.js:7
+
+== x-order.js
+4500    main.js:14
+10000    main.js:15
+11000    main.js:16
+15500    main.js:17
+
+Chromium 158.0.8127.36

@@ -1,0 +1,94 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-02T09:00:00Z"
+  },
+  "lists": "js",
+  "title": "JS 4: 함수",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why",
+    "big",
+    "smallest",
+    "anatomy",
+    "flow",
+    "params",
+    "count",
+    "default",
+    "return",
+    "logret",
+    "stop",
+    "expr",
+    "arrow",
+    "shorten",
+    "arrow1",
+    "hoist",
+    "pycomp",
+    "local",
+    "block",
+    "outer",
+    "value",
+    "pass",
+    "callback",
+    "timeout",
+    "e-parens",
+    "e-braces",
+    "e-nan",
+    "e-timeout",
+    "e-names",
+    "x-order",
+    "x-discount",
+    "x-bell",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가와 첫 함수",
+      "start": "why"
+    },
+    "p2": {
+      "description": "매개변수와 return",
+      "start": "flow"
+    },
+    "p3": {
+      "description": "함수를 만드는 세 가지 모양",
+      "start": "expr"
+    },
+    "p4": {
+      "description": "변수가 보이는 범위",
+      "start": "local"
+    },
+    "p5": {
+      "description": "함수를 값으로 넘기기",
+      "start": "value"
+    },
+    "p6": {
+      "description": "오류와 함정",
+      "start": "e-parens"
+    },
+    "end": {
+      "description": "실제 상황과 정리",
+      "start": "x-order"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
