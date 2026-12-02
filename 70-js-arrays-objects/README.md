@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/70-js-arrays-objects/js-arrays-objects-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/70-js-arrays-objects/js-arrays-objects-slides.pdf) | [66 · JS 1: 자바스크립트 시작과 값](../66-js-values) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/70-js-arrays-objects/js-arrays-objects-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/70-js-arrays-objects/js-arrays-objects-slides.pdf) | [69 · JS 4: 함수](../69-js-functions) | 준비 중 |
 
 <!-- /curriculum:top -->
 
@@ -322,6 +322,6 @@ node ../tools/export.js slides js-arrays-objects-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 66 · JS 1: 자바스크립트 시작과 값](../66-js-values) · [커리큘럼](../README.md)
+[← 이전: 69 · JS 4: 함수](../69-js-functions) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->
