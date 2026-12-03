@@ -675,7 +675,7 @@ o.append(ed.html())
 o.append(ed.under(1, 1, "const text = ", "JSON.stringify(latte)", TXT, 6))
 con = Term(96, ed.top + ed.h + 40, 1100, term_rows("small"), 36)
 o.append(con.html())
-o.append(box(2, con.left + 10, con.ry(0) + 2, ttw('{"name":"라떼","price":5000}', 34) + 30, con.ys[0][1] - 4, TXT, 4, 8))
+o.append(box(2, con.left + 10, con.ry(0) + 2, ttw('{"name":"라떼","price":5000}', 36) + 30, con.ys[0][1] - 4, TXT, 4, 8))
 o.append(tag(1240, con.cy(0), "키에도 큰따옴표가 붙은 한 줄 글자", TXT, 2, 32))
 o.append(tag(1240, con.cy(1), "typeof로 물으면 string(글자)이에요", TXT, 3, 32))
 W("smallest", o, "가장 짧은 예제예요. 라떼 객체를 JSON.stringify에 넣으면 JSON 글자가 돌아와요. 돌려받은 값을 text에 담아 찍으면 키와 값이 모두 담긴 한 줄이 나와요. 키에도 큰따옴표가 붙어 있어요. typeof로 물어보면 string이에요. 66에서 배운 글자와 같은 종류라서 파일에 쓰거나 서버로 보낼 수 있어요." + REAL + PRET)
@@ -782,7 +782,8 @@ o.append(tag(con.left, 548, "① 객체: size와 order 칸이 통째로 빠졌�
 o.append(ed.lsp(3, 8))
 o.append(box(3, con.left + 10, con.ry(2) + 2, ttw("[1,null,null]", 26) + 30, con.ys[2][1] - 4, TXT, 4, 8))
 o.append(tag(con.left, 608, "② 배열: 자리를 지키려고 null이 돼요 (NaN도 null)", RED, 3, 28, lead=False, w=con.w))
-o.append(caption("함수는 코드라서 글자로 못 보내요. 받는 쪽에서 다시 만들어 써요.", 940, 4))
+o.append(lspot_off(4))
+o.append(caption("함수는 코드라서 글자로 못 보내요. 받는 쪽에서 다시 만들어 써요.", 760, 4))
 W("dropped", o, "JSON에 담을 수 있는 여섯 가지에 undefined와 함수는 없어요. 그래서 stringify는 객체에서 값이 undefined인 칸과 함수가 담긴 칸을 통째로 빼요. 오류는 나지 않아서 빠진 걸 모르고 넘어가기 쉬워요. 배열에서는 칸을 빼면 번호가 밀리니까 그 자리에 null을 넣어요. 67에서 본 NaN도 null이 돼요. 함수는 코드라서 글자로 보낼 수 없어요. 받는 쪽 프로그램에서 함수를 다시 만들어 써요." + REAL + PRET)
 
 # Python
