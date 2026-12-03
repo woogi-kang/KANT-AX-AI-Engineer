@@ -33,28 +33,6 @@
    "ms": 19
   }
  ],
- "arrow1": [
-  {
-   "stream": "out",
-   "segs": [
-    [
-     "9000",
-     "num"
-    ]
-   ],
-   "ms": 20
-  },
-  {
-   "stream": "out",
-   "segs": [
-    [
-     "어서 오세요",
-     "txt"
-    ]
-   ],
-   "ms": 20
-  }
- ],
  "block": [
   {
    "stream": "out",
@@ -1059,6 +1037,392 @@
     ]
    ],
    "ms": 20
+  }
+ ],
+ "hoist-how": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "아메리카노",
+     "txt"
+    ]
+   ],
+   "ms": 44
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "undefined",
+     "dim"
+    ]
+   ],
+   "ms": 45
+  }
+ ],
+ "hoist-late": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "5000",
+     "num"
+    ]
+   ],
+   "ms": 23
+  }
+ ],
+ "hoist-late-err": [
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "/Users/haneul/js-basics/main.js:2",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "  console.log(getPrice());",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "              ^",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "ReferenceError: Cannot access 'getPrice' before initialization",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at showMenu ",
+     "txt"
+    ],
+    [
+     "(/Users/haneul/js-basics/",
+     "dim"
+    ],
+    [
+     "main.js:2:15",
+     "txt"
+    ],
+    [
+     ")",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Object.<anonymous> ",
+     "txt"
+    ],
+    [
+     "(/Users/haneul/js-basics/",
+     "dim"
+    ],
+    [
+     "main.js:4:1",
+     "txt"
+    ],
+    [
+     ")",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Module._compile (node:internal/modules/cjs/loader:1781:14)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Object..js (node:internal/modules/cjs/loader:1913:10)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Module.load (node:internal/modules/cjs/loader:1505:32)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Function._load (node:internal/modules/cjs/loader:1309:12)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at node:internal/main/run_main_module:36:49",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "Node.js v22.23.5",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  }
+ ],
+ "hoist-let": [
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "/Users/haneul/js-basics/main.js:1",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "console.log(coffee);",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "            ^",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "ReferenceError: Cannot access 'coffee' before initialization",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Object.<anonymous> ",
+     "txt"
+    ],
+    [
+     "(/Users/haneul/js-basics/",
+     "dim"
+    ],
+    [
+     "main.js:1:13",
+     "txt"
+    ],
+    [
+     ")",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Module._compile (node:internal/modules/cjs/loader:1781:14)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Object..js (node:internal/modules/cjs/loader:1913:10)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Module.load (node:internal/modules/cjs/loader:1505:32)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Function._load (node:internal/modules/cjs/loader:1309:12)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "    at node:internal/main/run_main_module:36:49",
+     "dim"
+    ]
+   ],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [],
+   "ms": 25
+  },
+  {
+   "stream": "err",
+   "segs": [
+    [
+     "Node.js v22.23.5",
+     "txt"
+    ]
+   ],
+   "ms": 25
+  }
+ ],
+ "hoist-var": [
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "undefined",
+     "dim"
+    ]
+   ],
+   "ms": 29
+  },
+  {
+   "stream": "out",
+   "segs": [
+    [
+     "라떼",
+     "txt"
+    ]
+   ],
+   "ms": 29
   }
  ],
  "local": [

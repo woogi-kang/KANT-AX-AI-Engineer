@@ -24,9 +24,11 @@
     "expr",
     "arrow",
     "shorten",
-    "arrow1",
-    "hoist",
     "pycomp",
+    "hoist",
+    "hoist-how",
+    "hoist-var",
+    "hoist-late",
     "local",
     "block",
     "outer",
@@ -60,7 +62,7 @@
       "start": "flow"
     },
     "p3": {
-      "description": "함수를 만드는 세 가지 모양",
+      "description": "함수를 만드는 모양과 호이스팅",
       "start": "expr"
     },
     "p4": {
