@@ -1,4 +1,4 @@
-# 73 · JS 8: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기)
+# 71 · JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기)
 
 > 70에서는 배열에 값을 넣고, 돌고, `map`과 `filter`로 새 배열을 만들었어요. 이번에는 배열의 일부를 잘라 내고, 줄을 세우고, 조건에 맞는 칸을 찾고, 값 하나로 합치고, 점 세 개와 구조 분해로 배열을 풀어서 써요. 파이썬의 슬라이싱(13), `sorted`(22), `sum`(13), `copy`(20)와 나란히 놓고 봐요. 실습은 66에서 만든 `~/js-basics` 폴더의 `main.js`를 이어서 고쳐요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/73-js-arrays-2/js-arrays-2-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/73-js-arrays-2/js-arrays-2-slides.pdf) | [70 · JS 5: 배열과 객체로 값 묶어 쓰기](../70-js-arrays-objects) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/71-js-arrays-2/js-arrays-2-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/71-js-arrays-2/js-arrays-2-slides.pdf) | [70 · JS 5: 배열과 객체로 값 묶어 쓰기](../70-js-arrays-objects) | 준비 중 |
 
 <!-- /curriculum:top -->
 

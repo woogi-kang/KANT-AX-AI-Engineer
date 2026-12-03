@@ -29,7 +29,7 @@ for i, (ic, c, h, a, b) in enumerate(PARTS):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("setup", 0)}쪽은 준비, {page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트에서 배열의 일부를 잘라 내는 slice와 원래 배열에서 빼고 끼우는 splice를 봐요. 2파트는 sort로 줄 세우기와 숫자 정렬 함정, 조건에 맞는 첫 칸을 찾는 find, 하나라도 또는 모두 맞는지 묻는 some과 every예요. 3파트는 칸을 하나의 값으로 합치는 reduce예요. 4파트는 배열을 펼치는 점 세 개와 배열과 객체를 풀어서 변수에 담는 구조 분해예요. 5파트는 헷갈리기 쉬운 오류를 보고, 6파트는 인기 메뉴 순위, 장바구니 합계, 메뉴판 쪽 나누기로 연습해요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-03T06:00:00Z"}, "lists": "js", "title": "JS 8: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기)", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-03T06:00:00Z"}, "lists": "js", "title": "JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기)", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}
