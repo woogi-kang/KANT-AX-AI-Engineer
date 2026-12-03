@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/72-js-json/js-json-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/72-js-json/js-json-slides.pdf) | [70 · JS 5: 배열과 객체로 값 묶어 쓰기](../70-js-arrays-objects) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/72-js-json/js-json-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/72-js-json/js-json-slides.pdf) | [71 · JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기)](../71-js-arrays-2) | 준비 중 |
 
 <!-- /curriculum:top -->
 
@@ -302,6 +302,6 @@ node ../tools/export.js slides js-json-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 70 · JS 5: 배열과 객체로 값 묶어 쓰기](../70-js-arrays-objects) · [커리큘럼](../README.md)
+[← 이전: 71 · JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기)](../71-js-arrays-2) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->

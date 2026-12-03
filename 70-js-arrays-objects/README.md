@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/70-js-arrays-objects/js-arrays-objects-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/70-js-arrays-objects/js-arrays-objects-slides.pdf) | [69 · JS 4: 함수](../69-js-functions) | [72 · JS 7: JSON으로 데이터 저장하고 주고받기](../72-js-json) |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/70-js-arrays-objects/js-arrays-objects-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/70-js-arrays-objects/js-arrays-objects-slides.pdf) | [69 · JS 4: 함수](../69-js-functions) | [71 · JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기)](../71-js-arrays-2) |
 
 <!-- /curriculum:top -->
 
@@ -322,6 +322,6 @@ node ../tools/export.js slides js-arrays-objects-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 69 · JS 4: 함수](../69-js-functions) · [커리큘럼](../README.md) · [다음: 72 · JS 7: JSON으로 데이터 저장하고 주고받기 →](../72-js-json)
+[← 이전: 69 · JS 4: 함수](../69-js-functions) · [커리큘럼](../README.md) · [다음: 71 · JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기) →](../71-js-arrays-2)
 
 <!-- /curriculum:nav -->

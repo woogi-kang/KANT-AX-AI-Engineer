@@ -1,0 +1,88 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-03T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기)",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why",
+    "slice1",
+    "slice2",
+    "splice1",
+    "splice2",
+    "cmp1",
+    "sort1",
+    "sort2",
+    "sort3",
+    "sort4",
+    "sort5",
+    "find",
+    "some",
+    "reducewhy",
+    "reduce",
+    "reducecart",
+    "spread1",
+    "spread2",
+    "spread3",
+    "destr1",
+    "destr2",
+    "destr3",
+    "py",
+    "e-splice",
+    "e-reduce",
+    "e-find",
+    "e-sortfn",
+    "x-top3",
+    "x-total",
+    "x-page",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "자르고 끼우기",
+      "start": "why"
+    },
+    "p3": {
+      "description": "하나로 합치기",
+      "start": "reducewhy"
+    },
+    "p4": {
+      "description": "펼치기와 구조 분해",
+      "start": "spread1"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e-splice"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-top3"
+    },
+    "end": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

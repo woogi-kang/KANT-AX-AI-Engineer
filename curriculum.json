@@ -199,6 +199,9 @@
     {"dir": "70-js-arrays-objects", "title": "JS 5: 배열과 객체로 값 묶어 쓰기", "track": "웹",
      "goal": "메뉴 여러 개는 배열에, 메뉴 하나의 이름과 가격은 객체에 담고 map, filter와 객체 배열로 장바구니 영수증을 만들어요",
      "commands": "`menus[0]` `menus.length` `menus.push(\"녹차\")` `menus.includes(\"라떼\")` `prices.map((p) => p + 500)` `prices.filter((p) => p >= 5000)` `latte.price` `Object.entries(latte)` `console.table(cart)`", "slides": "js-arrays-objects-slides.html"},
+    {"dir": "71-js-arrays-2", "title": "JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기)", "track": "웹",
+     "goal": "slice, splice, sort, find, reduce로 배열을 자르고 세우고 합치고 점 세 개와 구조 분해로 풀어 써서 인기 메뉴 순위와 장바구니 합계를 만들어요",
+     "commands": "`menus.slice(1, 3)` `menus.splice(1, 2)` `prices.sort((a, b) => a - b)` `cart.find((m) => m.price >= 5000)` `prices.reduce((s, p) => s + p, 0)` `[...a, ...b]` `const [x, y] = xs;`", "slides": "js-arrays-2-slides.html"},
     {"dir": "72-js-json", "title": "JS 7: JSON으로 데이터 저장하고 주고받기", "track": "웹",
      "goal": "객체를 JSON.stringify로 글자로 바꿔 파일에 저장하고, 읽은 글자를 JSON.parse로 되살려 껐다 켜도 남는 장바구니를 만들어요",
      "commands": "`JSON.stringify(latte)` `JSON.stringify(latte, null, 2)` `JSON.parse(text)` `fs.writeFileSync(\"menu.json\", text)` `fs.readFileSync(\"menu.json\", \"utf8\")`", "slides": "js-json-slides.html"}
