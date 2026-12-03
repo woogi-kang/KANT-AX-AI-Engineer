@@ -1,0 +1,380 @@
+{
+ "node": "v22.23.5",
+ "nodeV": "v22.23.5\n",
+ "prettier": "3.8.1",
+ "snippets": {
+  "array": {
+   "raw": "const cart = [\n  { name: \"아메리카노\", qty: 2 },\n  { name: \"라떼\", qty: 1 },\n];\nconst text = JSON.stringify(cart);\nconsole.log(text);\nconsole.log(typeof text);\n",
+   "code": "const cart = [\n  { name: \"아메리카노\", qty: 2 },\n  { name: \"라떼\", qty: 1 },\n];\nconst text = JSON.stringify(cart);\nconsole.log(text);\nconsole.log(typeof text);\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [
+      "[{\"name\":\"아메리카노\",\"qty\":2},{\"name\":\"라떼\",\"qty\":1}]\n",
+      "string\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "dropped": {
+   "raw": "const menu = {\n  name: \"라떼\",\n  price: 5000,\n  size: undefined,\n  order: () => \"주문했어요\",\n};\nconsole.log(menu.order());\nconsole.log(JSON.stringify(menu));\nconsole.log(JSON.stringify([1, undefined, NaN]));\n",
+   "code": "const menu = {\n  name: \"라떼\",\n  price: 5000,\n  size: undefined,\n  order: () => \"주문했어요\",\n};\nconsole.log(menu.order());\nconsole.log(JSON.stringify(menu));\nconsole.log(JSON.stringify([1, undefined, NaN]));\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [
+      "주문했어요\n",
+      "{\"name\":\"라떼\",\"price\":5000}\n",
+      "[1,null,null]\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "ecomma": {
+   "raw": "const text = '{\"name\":\"라떼\",\"price\":5000,}';\nconst latte = JSON.parse(text);\nconsole.log(latte);\n",
+   "code": "const text = '{\"name\":\"라떼\",\"price\":5000,}';\nconst latte = JSON.parse(text);\nconsole.log(latte);\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [],
+     "stderr": "<anonymous_script>:1\n{\"name\":\"라떼\",\"price\":5000,}\n                          ^\n\nSyntaxError: Expected double-quoted property name in JSON at position 26 (line 1 column 27)\n    at JSON.parse (<anonymous>)\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:2:20\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+     "status": 1
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "enofile": {
+   "raw": "const fs = require(\"fs\");\nconst text = fs.readFileSync(\"menus.json\", \"utf8\");\nconsole.log(text);\n",
+   "code": "const fs = require(\"fs\");\nconst text = fs.readFileSync(\"menus.json\", \"utf8\");\nconsole.log(text);\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [],
+     "stderr": "node:fs:440\n    return binding.readFileUtf8(path, stringToFlags(options.flag));\n                   ^\n\nError: ENOENT: no such file or directory, open 'menus.json'\n\u001b[90m    at Object.readFileSync (node:fs:440:20)\u001b[39m\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:2:17\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m {\n  errno: \u001b[33m-2\u001b[39m,\n  code: \u001b[32m'ENOENT'\u001b[39m,\n  syscall: \u001b[32m'open'\u001b[39m,\n  path: \u001b[32m'menus.json'\u001b[39m\n}\n\nNode.js v22.23.5\n",
+     "status": 1
+    }
+   ],
+   "before": {
+    "menu.json": "{\n  \"name\": \"라떼\",\n  \"price\": 5000,\n  \"hot\": true\n}\n"
+   },
+   "after": {
+    "menu.json": "{\n  \"name\": \"라떼\",\n  \"price\": 5000,\n  \"hot\": true\n}\n"
+   }
+  },
+  "enoparse": {
+   "raw": "const text = '{\"name\":\"라떼\",\"price\":5000}';\nconsole.log(text.price);\nconsole.log(text.price + 500);\nconsole.log(JSON.parse(text).price + 500);\n",
+   "code": "const text = '{\"name\":\"라떼\",\"price\":5000}';\nconsole.log(text.price);\nconsole.log(text.price + 500);\nconsole.log(JSON.parse(text).price + 500);\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [
+      "\u001b[90mundefined\u001b[39m\n",
+      "\u001b[33mNaN\u001b[39m\n",
+      "\u001b[33m5500\u001b[39m\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "eobject": {
+   "raw": "const latte = { name: \"라떼\", price: 5000 };\nconst copy = JSON.parse(latte);\nconsole.log(copy);\n",
+   "code": "const latte = { name: \"라떼\", price: 5000 };\nconst copy = JSON.parse(latte);\nconsole.log(copy);\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [],
+     "stderr": "<anonymous_script>:1\n[object Object]\n ^\n\nSyntaxError: \"[object Object]\" is not valid JSON\n    at JSON.parse (<anonymous>)\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:2:19\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+     "status": 1
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "equote": {
+   "raw": "const text = \"{'name': '라떼'}\";\nconst latte = JSON.parse(text);\nconsole.log(latte);\n",
+   "code": "const text = \"{'name': '라떼'}\";\nconst latte = JSON.parse(text);\nconsole.log(latte);\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [],
+     "stderr": "<anonymous_script>:1\n{'name': '라떼'}\n ^\n\nSyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)\n    at JSON.parse (<anonymous>)\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:2:20\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+     "status": 1
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "fsread": {
+   "raw": "const fs = require(\"fs\");\nconst text = fs.readFileSync(\"menu.json\", \"utf8\");\nconsole.log(typeof text);\nconst menu = JSON.parse(text);\nconsole.log(menu.name, menu.price);\n",
+   "code": "const fs = require(\"fs\");\nconst text = fs.readFileSync(\"menu.json\", \"utf8\");\nconsole.log(typeof text);\nconst menu = JSON.parse(text);\nconsole.log(menu.name, menu.price);\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [
+      "string\n",
+      "라떼 \u001b[33m5000\u001b[39m\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {
+    "menu.json": "{\n  \"name\": \"라떼\",\n  \"price\": 5000,\n  \"hot\": true\n}\n"
+   },
+   "after": {
+    "menu.json": "{\n  \"name\": \"라떼\",\n  \"price\": 5000,\n  \"hot\": true\n}\n"
+   }
+  },
+  "fswrite": {
+   "raw": "const fs = require(\"fs\");\nconst menu = { name: \"라떼\", price: 5000, hot: true };\nfs.writeFileSync(\"menu.json\", JSON.stringify(menu, null, 2));\nconsole.log(\"menu.json에 저장했어요\");\n",
+   "code": "const fs = require(\"fs\");\nconst menu = { name: \"라떼\", price: 5000, hot: true };\nfs.writeFileSync(\"menu.json\", JSON.stringify(menu, null, 2));\nconsole.log(\"menu.json에 저장했어요\");\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [
+      "menu.json에 저장했어요\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {
+    "menu.json": "{\n  \"name\": \"라떼\",\n  \"price\": 5000,\n  \"hot\": true\n}"
+   }
+  },
+  "look": {
+   "raw": "const latte = { name: \"라떼\", price: 5000, hot: true };\nconst text = JSON.stringify(latte);\nconsole.log(latte);\nconsole.log(text);\nconsole.log(text[0]);\nconsole.log(text.length);\n",
+   "code": "const latte = { name: \"라떼\", price: 5000, hot: true };\nconst text = JSON.stringify(latte);\nconsole.log(latte);\nconsole.log(text);\nconsole.log(text[0]);\nconsole.log(text.length);\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [
+      "{ name: \u001b[32m'라떼'\u001b[39m, price: \u001b[33m5000\u001b[39m, hot: \u001b[33mtrue\u001b[39m }\n",
+      "{\"name\":\"라떼\",\"price\":5000,\"hot\":true}\n",
+      "{\n",
+      "\u001b[33m37\u001b[39m\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "parse": {
+   "raw": "const text = '{\"name\":\"라떼\",\"price\":5000}';\nconst latte = JSON.parse(text);\nconsole.log(latte);\nconsole.log(typeof latte);\nconsole.log(latte.price + 500);\n",
+   "code": "const text = '{\"name\":\"라떼\",\"price\":5000}';\nconst latte = JSON.parse(text);\nconsole.log(latte);\nconsole.log(typeof latte);\nconsole.log(latte.price + 500);\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [
+      "{ name: \u001b[32m'라떼'\u001b[39m, price: \u001b[33m5000\u001b[39m }\n",
+      "object\n",
+      "\u001b[33m5500\u001b[39m\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "parsearr": {
+   "raw": "const text = '[{\"name\":\"아메리카노\",\"price\":4500},{\"name\":\"라떼\",\"price\":5000},{\"name\":\"모카\",\"price\":5500}]';\nconst menus = JSON.parse(text);\nconsole.log(menus.length);\nconsole.log(menus[1].name);\nconst names = menus.filter((m) => m.price >= 5000).map((m) => m.name);\nconsole.log(names);\n",
+   "code": "const text =\n  '[{\"name\":\"아메리카노\",\"price\":4500},{\"name\":\"라떼\",\"price\":5000},{\"name\":\"모카\",\"price\":5500}]';\nconst menus = JSON.parse(text);\nconsole.log(menus.length);\nconsole.log(menus[1].name);\nconst names = menus.filter((m) => m.price >= 5000).map((m) => m.name);\nconsole.log(names);\n",
+   "changed": true,
+   "runs": [
+    {
+     "logs": [
+      "\u001b[33m3\u001b[39m\n",
+      "라떼\n",
+      "[ \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "pretty": {
+   "raw": "const order = {\n  menu: \"라떼\",\n  qty: 2,\n  hot: true,\n  memo: null,\n  options: [\"샷 추가\", \"시럽\"],\n};\nconsole.log(JSON.stringify(order));\nconsole.log(JSON.stringify(order, null, 2));\n",
+   "code": "const order = {\n  menu: \"라떼\",\n  qty: 2,\n  hot: true,\n  memo: null,\n  options: [\"샷 추가\", \"시럽\"],\n};\nconsole.log(JSON.stringify(order));\nconsole.log(JSON.stringify(order, null, 2));\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [
+      "{\"menu\":\"라떼\",\"qty\":2,\"hot\":true,\"memo\":null,\"options\":[\"샷 추가\",\"시럽\"]}\n",
+      "{\n  \"menu\": \"라떼\",\n  \"qty\": 2,\n  \"hot\": true,\n  \"memo\": null,\n  \"options\": [\n    \"샷 추가\",\n    \"시럽\"\n  ]\n}\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "pyjs": {
+   "raw": "const latte = { name: \"라떼\", price: 5000, hot: true, memo: null };\nconsole.log(latte);\nconsole.log(JSON.stringify(latte));\n",
+   "code": "const latte = { name: \"라떼\", price: 5000, hot: true, memo: null };\nconsole.log(latte);\nconsole.log(JSON.stringify(latte));\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [
+      "{ name: \u001b[32m'라떼'\u001b[39m, price: \u001b[33m5000\u001b[39m, hot: \u001b[33mtrue\u001b[39m, memo: \u001b[1mnull\u001b[22m }\n",
+      "{\"name\":\"라떼\",\"price\":5000,\"hot\":true,\"memo\":null}\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "small": {
+   "raw": "const latte = { name: \"라떼\", price: 5000 };\nconst text = JSON.stringify(latte);\nconsole.log(text);\nconsole.log(typeof text);\n",
+   "code": "const latte = { name: \"라떼\", price: 5000 };\nconst text = JSON.stringify(latte);\nconsole.log(text);\nconsole.log(typeof text);\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [
+      "{\"name\":\"라떼\",\"price\":5000}\n",
+      "string\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "vsobj": {
+   "raw": "const latte = {\n  name: \"라떼\", // 메뉴 이름\n  price: 5000,\n  hot: true,\n};\nconsole.log(JSON.stringify(latte, null, 2));\n",
+   "code": "const latte = {\n  name: \"라떼\", // 메뉴 이름\n  price: 5000,\n  hot: true,\n};\nconsole.log(JSON.stringify(latte, null, 2));\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [
+      "{\n  \"name\": \"라떼\",\n  \"price\": 5000,\n  \"hot\": true\n}\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "why": {
+   "raw": "const latte = { name: \"라떼\", price: 5000 };\nconsole.log(latte);\nconsole.log(\"주문: \" + latte);\nconsole.log(`주문: ${latte}`);\n",
+   "code": "const latte = { name: \"라떼\", price: 5000 };\nconsole.log(latte);\nconsole.log(\"주문: \" + latte);\nconsole.log(`주문: ${latte}`);\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [
+      "{ name: \u001b[32m'라떼'\u001b[39m, price: \u001b[33m5000\u001b[39m }\n",
+      "주문: [object Object]\n",
+      "주문: [object Object]\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "xapi": {
+   "raw": "const fs = require(\"fs\");\nconst data = JSON.parse(fs.readFileSync(\"orders.json\", \"utf8\"));\nconsole.log(data.shop);\nlet total = 0;\nfor (const o of data.orders) {\n  total = total + o.price * o.qty;\n}\nconsole.log(`주문 ${data.orders.length}건`);\nconsole.log(`합계 ${total}원`);\n",
+   "code": "const fs = require(\"fs\");\nconst data = JSON.parse(fs.readFileSync(\"orders.json\", \"utf8\"));\nconsole.log(data.shop);\nlet total = 0;\nfor (const o of data.orders) {\n  total = total + o.price * o.qty;\n}\nconsole.log(`주문 ${data.orders.length}건`);\nconsole.log(`합계 ${total}원`);\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [
+      "우리 카페\n",
+      "주문 3건\n",
+      "합계 29000원\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {
+    "orders.json": "{\n  \"shop\": \"우리 카페\",\n  \"orders\": [\n    { \"menu\": \"라떼\", \"qty\": 2, \"price\": 5000 },\n    { \"menu\": \"모카\", \"qty\": 1, \"price\": 5500 },\n    { \"menu\": \"아메리카노\", \"qty\": 3, \"price\": 4500 }\n  ]\n}\n"
+   },
+   "after": {
+    "orders.json": "{\n  \"shop\": \"우리 카페\",\n  \"orders\": [\n    { \"menu\": \"라떼\", \"qty\": 2, \"price\": 5000 },\n    { \"menu\": \"모카\", \"qty\": 1, \"price\": 5500 },\n    { \"menu\": \"아메리카노\", \"qty\": 3, \"price\": 4500 }\n  ]\n}\n"
+   }
+  },
+  "xcart": {
+   "raw": "const fs = require(\"fs\");\nlet cart = [];\nif (fs.existsSync(\"cart.json\")) {\n  cart = JSON.parse(fs.readFileSync(\"cart.json\", \"utf8\"));\n}\ncart.push({ name: \"라떼\", qty: 1 });\nfs.writeFileSync(\"cart.json\", JSON.stringify(cart));\nconsole.log(`장바구니 ${cart.length}개`);\n",
+   "code": "const fs = require(\"fs\");\nlet cart = [];\nif (fs.existsSync(\"cart.json\")) {\n  cart = JSON.parse(fs.readFileSync(\"cart.json\", \"utf8\"));\n}\ncart.push({ name: \"라떼\", qty: 1 });\nfs.writeFileSync(\"cart.json\", JSON.stringify(cart));\nconsole.log(`장바구니 ${cart.length}개`);\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [
+      "장바구니 1개\n"
+     ],
+     "stderr": "",
+     "status": 0
+    },
+    {
+     "logs": [
+      "장바구니 2개\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {
+    "cart.json": "[{\"name\":\"라떼\",\"qty\":1},{\"name\":\"라떼\",\"qty\":1}]"
+   }
+  },
+  "xsettings": {
+   "raw": "const fs = require(\"fs\");\nconst config = JSON.parse(fs.readFileSync(\"config.json\", \"utf8\"));\nconsole.log(config.openHour, config.closeHour);\nconfig.closeHour = 21;\nfs.writeFileSync(\"config.json\", JSON.stringify(config, null, 2));\nconsole.log(\"마감 시간을 바꿨어요\");\n",
+   "code": "const fs = require(\"fs\");\nconst config = JSON.parse(fs.readFileSync(\"config.json\", \"utf8\"));\nconsole.log(config.openHour, config.closeHour);\nconfig.closeHour = 21;\nfs.writeFileSync(\"config.json\", JSON.stringify(config, null, 2));\nconsole.log(\"마감 시간을 바꿨어요\");\n",
+   "changed": false,
+   "runs": [
+    {
+     "logs": [
+      "\u001b[33m9\u001b[39m \u001b[33m18\u001b[39m\n",
+      "마감 시간을 바꿨어요\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {
+    "config.json": "{\n  \"shop\": \"우리 카페\",\n  \"openHour\": 9,\n  \"closeHour\": 18,\n  \"delivery\": false\n}\n"
+   },
+   "after": {
+    "config.json": "{\n  \"shop\": \"우리 카페\",\n  \"openHour\": 9,\n  \"closeHour\": 21,\n  \"delivery\": false\n}"
+   }
+  }
+ },
+ "py": {
+  "dict": {
+   "code": "latte = {\"name\": \"라떼\", \"price\": 5000, \"hot\": True, \"memo\": None}\nprint(latte)\n",
+   "out": "{'name': '라떼', 'price': 5000, 'hot': True, 'memo': None}\n",
+   "stderr": ""
+  },
+  "dumps": {
+   "code": "import json\n\nlatte = {\"name\": \"라떼\", \"price\": 5000, \"hot\": True, \"memo\": None}\nprint(json.dumps(latte, ensure_ascii=False))\n",
+   "out": "{\"name\": \"라떼\", \"price\": 5000, \"hot\": true, \"memo\": null}\n",
+   "stderr": ""
+  }
+ },
+ "python": "Python 3.13.18"
+}
