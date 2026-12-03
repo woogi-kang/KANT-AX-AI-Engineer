@@ -1,0 +1,237 @@
+{
+ "node": "v22.23.5",
+ "cwd": "~/js-basics",
+ "snippets": {
+  "cmp1": {
+   "logs": [
+    "[ \u001b[32m'가'\u001b[39m, \u001b[32m'나'\u001b[39m, \u001b[32m'다'\u001b[39m, \u001b[32m'라'\u001b[39m ]\n",
+    "[ \u001b[32m'가'\u001b[39m, \u001b[32m'라'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "destr1": {
+   "logs": [
+    "아메리카노 라떼 모카\n",
+    "아메리카노 [ \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m, \u001b[32m'녹차'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "destr2": {
+   "logs": [
+    "라떼 \u001b[33m5000\u001b[39m\n",
+    "라떼 5000원\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "destr3": {
+   "logs": [
+    "아메리카노 2잔\n",
+    "라떼 1잔\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "efind": {
+   "logs": [
+    "\u001b[90mundefined\u001b[39m\n"
+   ],
+   "stderr": "/Users/haneul/js-basics/main.js:4\nconsole.log(hit.price);\n                ^\n\nTypeError: Cannot read properties of undefined (reading 'price')\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:4:17\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+   "status": 1
+  },
+  "ereduce": {
+   "logs": [
+    "\u001b[33m0\u001b[39m\n"
+   ],
+   "stderr": "/Users/haneul/js-basics/main.js:3\nconsole.log(prices.reduce((sum, p) => sum + p));\n                   ^\n\nTypeError: Reduce of empty array with no initial value\n    at Array.reduce (<anonymous>)\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:3:20\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+   "status": 1
+  },
+  "esort": {
+   "logs": [
+    "[ \u001b[33m5000\u001b[39m, \u001b[33m4500\u001b[39m, \u001b[33m900\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "esplice": {
+   "logs": [
+    "[ \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n",
+    "[ \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m, \u001b[32m'녹차'\u001b[39m ]\n",
+    "[ \u001b[32m'아메리카노'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "find": {
+   "logs": [
+    "{ name: \u001b[32m'라떼'\u001b[39m, price: \u001b[33m5000\u001b[39m }\n",
+    "[ { name: \u001b[32m'라떼'\u001b[39m, price: \u001b[33m5000\u001b[39m }, { name: \u001b[32m'모카'\u001b[39m, price: \u001b[33m5500\u001b[39m } ]\n",
+    "\u001b[90mundefined\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "reduce": {
+   "logs": [
+    "\u001b[33m15000\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "reducecart": {
+   "logs": [
+    "\u001b[33m19500\u001b[39m\n",
+    "\u001b[33m4\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "reducewhy": {
+   "logs": [
+    "\u001b[33m15000\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "slice1": {
+   "logs": [
+    "[ \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n",
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m, \u001b[32m'녹차'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "slice2": {
+   "logs": [
+    "[ \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m, \u001b[32m'녹차'\u001b[39m ]\n",
+    "[ \u001b[32m'모카'\u001b[39m, \u001b[32m'녹차'\u001b[39m ]\n",
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n",
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m, \u001b[32m'녹차'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "some": {
+   "logs": [
+    "\u001b[33mtrue\u001b[39m\n",
+    "\u001b[33mfalse\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "sort1": {
+   "logs": [
+    "[ \u001b[32m'녹차'\u001b[39m, \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m, \u001b[32m'아메리카노'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "sort2": {
+   "logs": [
+    "[ \u001b[33m10000\u001b[39m, \u001b[33m4500\u001b[39m, \u001b[33m5000\u001b[39m, \u001b[33m900\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "sort3": {
+   "logs": [
+    "[ \u001b[33m900\u001b[39m, \u001b[33m4500\u001b[39m, \u001b[33m5000\u001b[39m, \u001b[33m10000\u001b[39m ]\n",
+    "[ \u001b[33m10000\u001b[39m, \u001b[33m5000\u001b[39m, \u001b[33m4500\u001b[39m, \u001b[33m900\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "sort4": {
+   "logs": [
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "sort5": {
+   "logs": [
+    "[ \u001b[33m900\u001b[39m, \u001b[33m4500\u001b[39m, \u001b[33m5000\u001b[39m ]\n",
+    "\u001b[33mtrue\u001b[39m\n",
+    "[ \u001b[33m5000\u001b[39m, \u001b[33m4500\u001b[39m, \u001b[33m900\u001b[39m ]\n",
+    "[ \u001b[33m900\u001b[39m, \u001b[33m4500\u001b[39m, \u001b[33m5000\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "splice1": {
+   "logs": [
+    "[ \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n",
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'녹차'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "splice2": {
+   "logs": [
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'바닐라라떼'\u001b[39m, \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n",
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'바닐라라떼'\u001b[39m, \u001b[32m'카페라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "spread1": {
+   "logs": [
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m, \u001b[32m'에이드'\u001b[39m, \u001b[32m'스무디'\u001b[39m ]\n",
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "spread2": {
+   "logs": [
+    "[ \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m, \u001b[32m'녹차'\u001b[39m ]\n",
+    "[ \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "spread3": {
+   "logs": [
+    "\u001b[33m4500\u001b[39m \u001b[33m5000\u001b[39m \u001b[33m5500\u001b[39m\n",
+    "\u001b[33m5500\u001b[39m\n",
+    "\u001b[33mNaN\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "why": {
+   "logs": [
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "xpage": {
+   "logs": [
+    "\u001b[33m1\u001b[39m [ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n",
+    "\u001b[33m2\u001b[39m [ \u001b[32m'녹차'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "xtop3": {
+   "logs": [
+    "[ \u001b[32m'아메리카노 20잔'\u001b[39m, \u001b[32m'라떼 12잔'\u001b[39m, \u001b[32m'에이드 9잔'\u001b[39m ]\n",
+    "라떼\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "xtotal": {
+   "logs": [
+    "합계 19500원\n",
+    "가장 비싼 메뉴 모카\n"
+   ],
+   "stderr": "",
+   "status": 0
+  }
+ },
+ "nodeV": "v22.23.5\n"
+}
