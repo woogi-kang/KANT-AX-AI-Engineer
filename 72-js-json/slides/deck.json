@@ -1,0 +1,84 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-03T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "JS 7: JSON으로 데이터 저장하고 주고받기",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why",
+    "big",
+    "smallest",
+    "look",
+    "array",
+    "pretty",
+    "rules",
+    "vsobj",
+    "dropped",
+    "py",
+    "parse",
+    "parsearr",
+    "fswrite",
+    "fsread",
+    "e-noparse",
+    "e-quote",
+    "e-comma",
+    "e-object",
+    "e-nofile",
+    "x-api",
+    "x-settings",
+    "x-cart",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "객체를 글자로",
+      "start": "why"
+    },
+    "p3": {
+      "description": "parse로 되살리기",
+      "start": "parse"
+    },
+    "p4": {
+      "description": "파일에 저장하고 읽기",
+      "start": "fswrite"
+    },
+    "end": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p2": {
+      "description": "stringify 더 보기",
+      "start": "array"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e-noparse"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-api"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
