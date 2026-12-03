@@ -1,0 +1,338 @@
+{
+ "prettier": "3.8.1",
+ "snippets": {
+  "animal": {
+   "raw": "class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n\n  speak() {\n    console.log(`${this.name}가 소리를 내요`);\n  }\n}\n\nclass Dog extends Animal {\n  constructor(name, breed) {\n    super(name);\n    this.breed = breed;\n  }\n\n  speak() {\n    console.log(`${this.name}가 멍멍 짖어요`);\n  }\n}\n\nconst d = new Dog(\"초코\", \"푸들\");\nd.speak();\nconsole.log(d instanceof Animal);\n",
+   "code": "class Animal {\n  constructor(name) {\n    this.name = name;\n  }\n\n  speak() {\n    console.log(`${this.name}가 소리를 내요`);\n  }\n}\n\nclass Dog extends Animal {\n  constructor(name, breed) {\n    super(name);\n    this.breed = breed;\n  }\n\n  speak() {\n    console.log(`${this.name}가 멍멍 짖어요`);\n  }\n}\n\nconst d = new Dog(\"초코\", \"푸들\");\nd.speak();\nconsole.log(d instanceof Animal);\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "초코가 멍멍 짖어요\n",
+    "\u001b[33mtrue\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "arr": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  intro() {\n    console.log(`${this.name}는 ${this.price}원이에요`);\n  }\n}\n\nconst menus = [\n  new Menu(\"아메리카노\", 4500),\n  new Menu(\"라떼\", 5000),\n  new Menu(\"모카\", 5500),\n];\nfor (const m of menus) {\n  m.intro();\n}\nconsole.log(menus.filter((m) => m.price < 5000));\nconsole.log(menus.map((m) => m.name));\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  intro() {\n    console.log(`${this.name}는 ${this.price}원이에요`);\n  }\n}\n\nconst menus = [\n  new Menu(\"아메리카노\", 4500),\n  new Menu(\"라떼\", 5000),\n  new Menu(\"모카\", 5500),\n];\nfor (const m of menus) {\n  m.intro();\n}\nconsole.log(menus.filter((m) => m.price < 5000));\nconsole.log(menus.map((m) => m.name));\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "아메리카노는 4500원이에요\n",
+    "라떼는 5000원이에요\n",
+    "모카는 5500원이에요\n",
+    "[ Menu { name: \u001b[32m'아메리카노'\u001b[39m, price: \u001b[33m4500\u001b[39m } ]\n",
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "bread": {
+   "raw": "class Bread {\n  constructor(flavor, price) {\n    this.flavor = flavor;\n    this.price = price;\n  }\n\n  intro() {\n    console.log(this.flavor, \"붕어빵\", this.price, \"원\");\n  }\n}\n\nconst a = new Bread(\"팥\", 1000);\na.intro();\nconsole.log(a);\n",
+   "code": "class Bread {\n  constructor(flavor, price) {\n    this.flavor = flavor;\n    this.price = price;\n  }\n\n  intro() {\n    console.log(this.flavor, \"붕어빵\", this.price, \"원\");\n  }\n}\n\nconst a = new Bread(\"팥\", 1000);\na.intro();\nconsole.log(a);\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "팥 붕어빵 \u001b[33m1000\u001b[39m 원\n",
+    "Bread { flavor: \u001b[32m'팥'\u001b[39m, price: \u001b[33m1000\u001b[39m }\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "dflt": {
+   "raw": "class Menu {\n  constructor(name, price, size = \"M\") {\n    this.name = name;\n    this.price = price;\n    this.size = size;\n    this.sold = 0;\n  }\n}\n\nconst a = new Menu(\"라떼\", 5000);\nconst b = new Menu(\"라떼\", 5500, \"L\");\nconsole.log(a);\nconsole.log(b);\n",
+   "code": "class Menu {\n  constructor(name, price, size = \"M\") {\n    this.name = name;\n    this.price = price;\n    this.size = size;\n    this.sold = 0;\n  }\n}\n\nconst a = new Menu(\"라떼\", 5000);\nconst b = new Menu(\"라떼\", 5500, \"L\");\nconsole.log(a);\nconsole.log(b);\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "Menu { name: \u001b[32m'라떼'\u001b[39m, price: \u001b[33m5000\u001b[39m, size: \u001b[32m'M'\u001b[39m, sold: \u001b[33m0\u001b[39m }\n",
+    "Menu { name: \u001b[32m'라떼'\u001b[39m, price: \u001b[33m5500\u001b[39m, size: \u001b[32m'L'\u001b[39m, sold: \u001b[33m0\u001b[39m }\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "ebefore": {
+   "raw": "const latte = new Menu(\"라떼\", 5000);\nconsole.log(latte);\n\nclass Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n}\n",
+   "code": "const latte = new Menu(\"라떼\", 5000);\nconsole.log(latte);\n\nclass Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n}\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [],
+   "stderr": "/Users/haneul/js-basics/main.js:1\nconst latte = new Menu(\"라떼\", 5000);\n              ^\n\nReferenceError: Cannot access 'Menu' before initialization\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:1:15\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+   "status": 1
+  },
+  "ecomma": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  },\n\n  intro() {\n    console.log(this.name);\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000);\nlatte.intro();\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  },\n\n  intro() {\n    console.log(this.name);\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000);\nlatte.intro();\n",
+   "changed": false,
+   "prettierErr": "[error] main.js: SyntaxError: Unexpected token (5:4)\n[error]   3 |     this.name = name;\n[error]   4 |     this.price = price;\n[error] > 5 |   },\n[error]     |    ^\n[error]   6 |\n[error]   7 |   intro() {\n[error]   8 |     console.log(this.name);\n",
+   "logs": [],
+   "stderr": "/Users/haneul/js-basics/main.js:5\n  },\n   ^\n\nSyntaxError: Unexpected token ','\n\u001b[90m    at wrapSafe (node:internal/modules/cjs/loader:1713:18)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1755:20)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+   "status": 1
+  },
+  "efunc": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  function intro() {\n    console.log(this.name);\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000);\nlatte.intro();\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  function intro() {\n    console.log(this.name);\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000);\nlatte.intro();\n",
+   "changed": false,
+   "prettierErr": "[error] main.js: SyntaxError: Unexpected token (7:12)\n[error]    5 |   }\n[error]    6 |\n[error] >  7 |   function intro() {\n[error]      |            ^\n[error]    8 |     console.log(this.name);\n[error]    9 |   }\n[error]   10 | }\n",
+   "logs": [],
+   "stderr": "/Users/haneul/js-basics/main.js:7\n  function intro() {\n           ^^^^^\n\nSyntaxError: Unexpected identifier 'intro'\n\u001b[90m    at wrapSafe (node:internal/modules/cjs/loader:1713:18)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1755:20)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+   "status": 1
+  },
+  "enew": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n}\n\nconst latte = Menu(\"라떼\", 5000);\nconsole.log(latte);\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n}\n\nconst latte = Menu(\"라떼\", 5000);\nconsole.log(latte);\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [],
+   "stderr": "/Users/haneul/js-basics/main.js:8\nconst latte = Menu(\"라떼\", 5000);\n              ^\n\nTypeError: Class constructor Menu cannot be invoked without 'new'\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:8:15\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+   "status": 1
+  },
+  "eparen": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  total(qty) {\n    return this.price * qty;\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000);\nconsole.log(latte.total);\nconsole.log(latte.total(2));\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  total(qty) {\n    return this.price * qty;\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000);\nconsole.log(latte.total);\nconsole.log(latte.total(2));\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "\u001b[36m[Function: total]\u001b[39m\n",
+    "\u001b[33m10000\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "esuper": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n}\n\nclass Drink extends Menu {\n  constructor(name, price, hot) {\n    this.hot = hot;\n  }\n}\n\nconst latte = new Drink(\"라떼\", 5000, true);\nconsole.log(latte);\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n}\n\nclass Drink extends Menu {\n  constructor(name, price, hot) {\n    this.hot = hot;\n  }\n}\n\nconst latte = new Drink(\"라떼\", 5000, true);\nconsole.log(latte);\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [],
+   "stderr": "/Users/haneul/js-basics/main.js:10\n    this.hot = hot;\n    ^\n\nReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor\n    at new Drink \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:10:5\u001b[90m)\u001b[39m\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:14:15\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+   "status": 1
+  },
+  "ethis": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  total(qty) {\n    return price * qty;\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000);\nconsole.log(latte.total(2));\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  total(qty) {\n    return price * qty;\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000);\nconsole.log(latte.total(2));\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [],
+   "stderr": "/Users/haneul/js-basics/main.js:8\n    return price * qty;\n    ^\n\nReferenceError: price is not defined\n    at Menu.total \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:8:5\u001b[90m)\u001b[39m\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:13:19\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+   "status": 1
+  },
+  "extends": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  intro() {\n    console.log(`${this.name}는 ${this.price}원이에요`);\n  }\n}\n\nclass Drink extends Menu {\n  constructor(name, price, hot) {\n    super(name, price);\n    this.hot = hot;\n  }\n}\n\nconst latte = new Drink(\"라떼\", 5000, true);\nconsole.log(latte);\nlatte.intro();\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  intro() {\n    console.log(`${this.name}는 ${this.price}원이에요`);\n  }\n}\n\nclass Drink extends Menu {\n  constructor(name, price, hot) {\n    super(name, price);\n    this.hot = hot;\n  }\n}\n\nconst latte = new Drink(\"라떼\", 5000, true);\nconsole.log(latte);\nlatte.intro();\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "Drink { name: \u001b[32m'라떼'\u001b[39m, price: \u001b[33m5000\u001b[39m, hot: \u001b[33mtrue\u001b[39m }\n",
+    "라떼는 5000원이에요\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "flow": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    console.log(\"constructor 실행:\", name);\n    this.name = name;\n    this.price = price;\n  }\n}\n\nconst a = new Menu(\"아메리카노\", 4500);\nconst b = new Menu(\"라떼\", 5000);\nconsole.log(a);\nconsole.log(b);\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    console.log(\"constructor 실행:\", name);\n    this.name = name;\n    this.price = price;\n  }\n}\n\nconst a = new Menu(\"아메리카노\", 4500);\nconst b = new Menu(\"라떼\", 5000);\nconsole.log(a);\nconsole.log(b);\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "constructor 실행: 아메리카노\n",
+    "constructor 실행: 라떼\n",
+    "Menu { name: \u001b[32m'아메리카노'\u001b[39m, price: \u001b[33m4500\u001b[39m }\n",
+    "Menu { name: \u001b[32m'라떼'\u001b[39m, price: \u001b[33m5000\u001b[39m }\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "inhwhy": {
+   "raw": "class Drink {\n  constructor(name, price, hot) {\n    this.name = name;\n    this.price = price;\n    this.hot = hot;\n  }\n}\n\nclass Dessert {\n  constructor(name, price, pieces) {\n    this.name = name;\n    this.price = price;\n    this.pieces = pieces;\n  }\n}\n\nconsole.log(new Drink(\"라떼\", 5000, true));\nconsole.log(new Dessert(\"마카롱\", 6000, 3));\n",
+   "code": "class Drink {\n  constructor(name, price, hot) {\n    this.name = name;\n    this.price = price;\n    this.hot = hot;\n  }\n}\n\nclass Dessert {\n  constructor(name, price, pieces) {\n    this.name = name;\n    this.price = price;\n    this.pieces = pieces;\n  }\n}\n\nconsole.log(new Drink(\"라떼\", 5000, true));\nconsole.log(new Dessert(\"마카롱\", 6000, 3));\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "Drink { name: \u001b[32m'라떼'\u001b[39m, price: \u001b[33m5000\u001b[39m, hot: \u001b[33mtrue\u001b[39m }\n",
+    "Dessert { name: \u001b[32m'마카롱'\u001b[39m, price: \u001b[33m6000\u001b[39m, pieces: \u001b[33m3\u001b[39m }\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "instof": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n}\n\nclass Drink extends Menu {\n  constructor(name, price, hot) {\n    super(name, price);\n    this.hot = hot;\n  }\n}\n\nconst cake = new Menu(\"치즈케이크\", 6000);\nconst latte = new Drink(\"라떼\", 5000, true);\nconsole.log(latte instanceof Drink);\nconsole.log(latte instanceof Menu);\nconsole.log(cake instanceof Drink);\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n}\n\nclass Drink extends Menu {\n  constructor(name, price, hot) {\n    super(name, price);\n    this.hot = hot;\n  }\n}\n\nconst cake = new Menu(\"치즈케이크\", 6000);\nconst latte = new Drink(\"라떼\", 5000, true);\nconsole.log(latte instanceof Drink);\nconsole.log(latte instanceof Menu);\nconsole.log(cake instanceof Drink);\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "\u001b[33mtrue\u001b[39m\n",
+    "\u001b[33mtrue\u001b[39m\n",
+    "\u001b[33mfalse\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "method": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  intro() {\n    console.log(`${this.name}는 ${this.price}원이에요`);\n  }\n}\n\nconst a = new Menu(\"아메리카노\", 4500);\nconst b = new Menu(\"라떼\", 5000);\na.intro();\nb.intro();\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  intro() {\n    console.log(`${this.name}는 ${this.price}원이에요`);\n  }\n}\n\nconst a = new Menu(\"아메리카노\", 4500);\nconst b = new Menu(\"라떼\", 5000);\na.intro();\nb.intro();\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "아메리카노는 4500원이에요\n",
+    "라떼는 5000원이에요\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "override": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  intro() {\n    console.log(`${this.name}는 ${this.price}원이에요`);\n  }\n}\n\nclass Drink extends Menu {\n  constructor(name, price, hot) {\n    super(name, price);\n    this.hot = hot;\n  }\n\n  intro() {\n    super.intro();\n    console.log(this.hot ? \"  따뜻하게 나가요\" : \"  차갑게 나가요\");\n  }\n}\n\nconst cake = new Menu(\"치즈케이크\", 6000);\nconst latte = new Drink(\"라떼\", 5000, true);\nconst tea = new Drink(\"아이스티\", 4000, false);\ncake.intro();\nlatte.intro();\ntea.intro();\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  intro() {\n    console.log(`${this.name}는 ${this.price}원이에요`);\n  }\n}\n\nclass Drink extends Menu {\n  constructor(name, price, hot) {\n    super(name, price);\n    this.hot = hot;\n  }\n\n  intro() {\n    super.intro();\n    console.log(this.hot ? \"  따뜻하게 나가요\" : \"  차갑게 나가요\");\n  }\n}\n\nconst cake = new Menu(\"치즈케이크\", 6000);\nconst latte = new Drink(\"라떼\", 5000, true);\nconst tea = new Drink(\"아이스티\", 4000, false);\ncake.intro();\nlatte.intro();\ntea.intro();\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "치즈케이크는 6000원이에요\n",
+    "라떼는 5000원이에요\n",
+    "  따뜻하게 나가요\n",
+    "아이스티는 4000원이에요\n",
+    "  차갑게 나가요\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "ret": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  total(qty) {\n    return this.price * qty;\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000);\nconst sum = latte.total(3);\nconsole.log(sum);\nconsole.log(latte.total(2) + 4500);\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  total(qty) {\n    return this.price * qty;\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000);\nconst sum = latte.total(3);\nconsole.log(sum);\nconsole.log(latte.total(2) + 4500);\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "\u001b[33m15000\u001b[39m\n",
+    "\u001b[33m14500\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "smallest": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000);\nconsole.log(latte);\nconsole.log(latte.name);\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000);\nconsole.log(latte);\nconsole.log(latte.name);\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "Menu { name: \u001b[32m'라떼'\u001b[39m, price: \u001b[33m5000\u001b[39m }\n",
+    "라떼\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "state": {
+   "raw": "class Menu {\n  constructor(name, price, stock) {\n    this.name = name;\n    this.price = price;\n    this.stock = stock;\n  }\n\n  sell(qty) {\n    if (qty > this.stock) {\n      console.log(`${this.name} 재고가 모자라요 (남은 ${this.stock}잔)`);\n      return;\n    }\n    this.stock -= qty;\n    console.log(`${this.name} ${qty}잔 팔았어요, 남은 ${this.stock}잔`);\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000, 5);\nlatte.sell(2);\nlatte.sell(4);\nconsole.log(latte.stock);\n",
+   "code": "class Menu {\n  constructor(name, price, stock) {\n    this.name = name;\n    this.price = price;\n    this.stock = stock;\n  }\n\n  sell(qty) {\n    if (qty > this.stock) {\n      console.log(`${this.name} 재고가 모자라요 (남은 ${this.stock}잔)`);\n      return;\n    }\n    this.stock -= qty;\n    console.log(`${this.name} ${qty}잔 팔았어요, 남은 ${this.stock}잔`);\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000, 5);\nlatte.sell(2);\nlatte.sell(4);\nconsole.log(latte.stock);\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "라떼 2잔 팔았어요, 남은 3잔\n",
+    "라떼 재고가 모자라요 (남은 3잔)\n",
+    "\u001b[33m3\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "tostr0": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000);\nconsole.log(`오늘의 추천: ${latte}`);\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000);\nconsole.log(`오늘의 추천: ${latte}`);\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "오늘의 추천: [object Object]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "tostr1": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  toString() {\n    return `${this.name} ${this.price}원`;\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000);\nconsole.log(`오늘의 추천: ${latte}`);\nconsole.log(latte);\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  toString() {\n    return `${this.name} ${this.price}원`;\n  }\n}\n\nconst latte = new Menu(\"라떼\", 5000);\nconsole.log(`오늘의 추천: ${latte}`);\nconsole.log(latte);\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "오늘의 추천: 라떼 5000원\n",
+    "Menu { name: \u001b[32m'라떼'\u001b[39m, price: \u001b[33m5000\u001b[39m }\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "two": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n}\n\nconst a = new Menu(\"라떼\", 5000);\nconst b = new Menu(\"라떼\", 5000);\nb.price = 5500;\nconsole.log(a.price);\nconsole.log(b.price);\nconsole.log(a === b);\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n}\n\nconst a = new Menu(\"라떼\", 5000);\nconst b = new Menu(\"라떼\", 5000);\nb.price = 5500;\nconsole.log(a.price);\nconsole.log(b.price);\nconsole.log(a === b);\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "\u001b[33m5000\u001b[39m\n",
+    "\u001b[33m5500\u001b[39m\n",
+    "\u001b[33mfalse\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "why": {
+   "raw": "const americano = { name: \"아메리카노\", price: 4500, hot: true };\nconst latte = { name: \"라떼\", price: 5000, hot: true };\nconst mocha = { name: \"모카\", prcie: 5500, hot: true };\nconsole.log(americano.price);\nconsole.log(latte.price);\nconsole.log(mocha.price);\n",
+   "code": "const americano = { name: \"아메리카노\", price: 4500, hot: true };\nconst latte = { name: \"라떼\", price: 5000, hot: true };\nconst mocha = { name: \"모카\", prcie: 5500, hot: true };\nconsole.log(americano.price);\nconsole.log(latte.price);\nconsole.log(mocha.price);\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "\u001b[33m4500\u001b[39m\n",
+    "\u001b[33m5000\u001b[39m\n",
+    "\u001b[90mundefined\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "xboard": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  line() {\n    return `${this.name} ${this.price}원`;\n  }\n}\n\nclass Drink extends Menu {\n  constructor(name, price, hot) {\n    super(name, price);\n    this.hot = hot;\n  }\n\n  line() {\n    return `${super.line()} (${this.hot ? \"HOT\" : \"ICE\"})`;\n  }\n}\n\nconst board = [\n  new Drink(\"아메리카노\", 4500, true),\n  new Drink(\"아이스티\", 4000, false),\n  new Menu(\"치즈케이크\", 6000),\n];\nfor (const m of board) {\n  console.log(m.line());\n}\nconsole.log(board.filter((m) => m instanceof Drink).length);\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n\n  line() {\n    return `${this.name} ${this.price}원`;\n  }\n}\n\nclass Drink extends Menu {\n  constructor(name, price, hot) {\n    super(name, price);\n    this.hot = hot;\n  }\n\n  line() {\n    return `${super.line()} (${this.hot ? \"HOT\" : \"ICE\"})`;\n  }\n}\n\nconst board = [\n  new Drink(\"아메리카노\", 4500, true),\n  new Drink(\"아이스티\", 4000, false),\n  new Menu(\"치즈케이크\", 6000),\n];\nfor (const m of board) {\n  console.log(m.line());\n}\nconsole.log(board.filter((m) => m instanceof Drink).length);\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "아메리카노 4500원 (HOT)\n",
+    "아이스티 4000원 (ICE)\n",
+    "치즈케이크 6000원\n",
+    "\u001b[33m2\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "xcart": {
+   "raw": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n}\n\nclass Cart {\n  constructor() {\n    this.items = [];\n  }\n\n  add(menu, qty) {\n    this.items.push({ menu: menu, qty: qty });\n  }\n\n  total() {\n    let sum = 0;\n    for (const it of this.items) {\n      sum += it.menu.price * it.qty;\n    }\n    return sum;\n  }\n}\n\nconst cart = new Cart();\ncart.add(new Menu(\"아메리카노\", 4500), 2);\ncart.add(new Menu(\"라떼\", 5000), 1);\nconsole.log(cart.items.length);\nconsole.log(cart.total());\n",
+   "code": "class Menu {\n  constructor(name, price) {\n    this.name = name;\n    this.price = price;\n  }\n}\n\nclass Cart {\n  constructor() {\n    this.items = [];\n  }\n\n  add(menu, qty) {\n    this.items.push({ menu: menu, qty: qty });\n  }\n\n  total() {\n    let sum = 0;\n    for (const it of this.items) {\n      sum += it.menu.price * it.qty;\n    }\n    return sum;\n  }\n}\n\nconst cart = new Cart();\ncart.add(new Menu(\"아메리카노\", 4500), 2);\ncart.add(new Menu(\"라떼\", 5000), 1);\nconsole.log(cart.items.length);\nconsole.log(cart.total());\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "\u001b[33m2\u001b[39m\n",
+    "\u001b[33m14000\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "xstamp": {
+   "raw": "class StampCard {\n  constructor(owner) {\n    this.owner = owner;\n    this.stamps = 0;\n  }\n\n  stamp() {\n    this.stamps += 1;\n    if (this.stamps === 10) {\n      console.log(`${this.owner}님, 무료 음료 쿠폰이 나왔어요`);\n      this.stamps = 0;\n    }\n  }\n}\n\nconst card = new StampCard(\"하늘\");\nfor (let i = 0; i < 12; i++) {\n  card.stamp();\n}\nconsole.log(card.stamps);\n",
+   "code": "class StampCard {\n  constructor(owner) {\n    this.owner = owner;\n    this.stamps = 0;\n  }\n\n  stamp() {\n    this.stamps += 1;\n    if (this.stamps === 10) {\n      console.log(`${this.owner}님, 무료 음료 쿠폰이 나왔어요`);\n      this.stamps = 0;\n    }\n  }\n}\n\nconst card = new StampCard(\"하늘\");\nfor (let i = 0; i < 12; i++) {\n  card.stamp();\n}\nconsole.log(card.stamps);\n",
+   "changed": false,
+   "prettierErr": null,
+   "logs": [
+    "하늘님, 무료 음료 쿠폰이 나왔어요\n",
+    "\u001b[33m2\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  }
+ },
+ "py": {
+  "animal": {
+   "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        print(f\"{self.name}가 소리를 내요\")\n\nclass Dog(Animal):\n    def __init__(self, name, breed):\n        super().__init__(name)\n        self.breed = breed\n\n    def speak(self):\n        print(f\"{self.name}가 멍멍 짖어요\")\n\nd = Dog(\"초코\", \"푸들\")\nd.speak()\nprint(isinstance(d, Animal))\n",
+   "out": "초코가 멍멍 짖어요\nTrue\n",
+   "err": ""
+  },
+  "bread": {
+   "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n\n    def intro(self):\n        print(self.flavor, \"붕어빵\", self.price, \"원\")\n\na = Bread(\"팥\", 1000)\na.intro()\nprint(a)\n",
+   "out": "팥 붕어빵 1000 원\n<__main__.Bread object at 0x7fc723c8b0e0>\n",
+   "err": ""
+  }
+ },
+ "nodeV": "v22.23.5\n",
+ "python": "Python 3.13.18"
+}

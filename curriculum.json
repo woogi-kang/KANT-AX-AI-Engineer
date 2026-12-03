@@ -198,7 +198,10 @@
      "commands": "`function total(price, qty) { }` `return` `qty = 1` `(price, qty) => price * qty` `setTimeout(sayDone, 2000)`", "slides": "js-functions-slides.html"},
     {"dir": "70-js-arrays-objects", "title": "JS 5: 배열과 객체로 값 묶어 쓰기", "track": "웹",
      "goal": "메뉴 여러 개는 배열에, 메뉴 하나의 이름과 가격은 객체에 담고 map, filter와 객체 배열로 장바구니 영수증을 만들어요",
-     "commands": "`menus[0]` `menus.length` `menus.push(\"녹차\")` `menus.includes(\"라떼\")` `prices.map((p) => p + 500)` `prices.filter((p) => p >= 5000)` `latte.price` `Object.entries(latte)` `console.table(cart)`", "slides": "js-arrays-objects-slides.html"}
+     "commands": "`menus[0]` `menus.length` `menus.push(\"녹차\")` `menus.includes(\"라떼\")` `prices.map((p) => p + 500)` `prices.filter((p) => p >= 5000)` `latte.price` `Object.entries(latte)` `console.table(cart)`", "slides": "js-arrays-objects-slides.html"},
+    {"dir": "71-js-classes", "title": "JS 6: 클래스로 객체 찍어 내기", "track": "웹",
+     "goal": "class와 constructor로 메뉴 틀을 만들어 new로 객체를 찍고, 메서드와 extends로 장바구니와 메뉴판을 만들어요",
+     "commands": "`class Menu { }` `constructor(name, price) { }` `this.name = name;` `new Menu(\"라떼\", 5000)` `latte.intro()` `class Drink extends Menu { }` `super(name, price);` `latte instanceof Menu`", "slides": "js-classes-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
