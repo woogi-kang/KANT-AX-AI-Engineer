@@ -447,7 +447,7 @@ def pypanel(left, top, w, code, out, fs=26, title="파이썬 (19, 20)", tid=None
 o = [sec("cover", bg="#1D2330").replace(f"color:{INK}", "color:#F6F5F1").replace("padding:96px;display:flex;flex-direction:column", "padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px"),
      p("font-size:28px;font-weight:700;color:#F2C94C;letter-spacing:2px", "풀스택 AI/AX 엔지니어 · 69"),
      f'<h1 id="cov-h1" data-build-in="slam order 1" style="font-size:84px;font-weight:900;line-height:1.14;color:#F6F5F1">JS 함수로<br>한 번 쓰고 여러 번 부르기</h1>',
-     p("font-size:38px;line-height:1.45;color:#BFC6D4", "function, 화살표 함수, return<br>함수를 값처럼 넘기는 법까지 봐요")]
+     p("font-size:38px;line-height:1.45;color:#BFC6D4", "function, 화살표 함수, return, 호이스팅<br>함수를 값처럼 넘기는 법까지 봐요")]
 CV = ["const total = (price, qty) =>", "  price * qty;", "", "total(4500, 2);"]
 cv = Ed(1150, 300, 660, CV, fs=30, tid="cov-ed")
 o.append(cv.html())
@@ -789,7 +789,8 @@ o.append(label(1290, 590, "중괄호를 쓰면", INK, size=28, attrs=rise(5)))
 o.append(label(1290, 640, "return을 꼭 적어요", RED, size=30, attrs=rise(5)))
 o.append(label(1290, 730, "중괄호 없이 한 줄이면", INK, size=28, attrs=rise(5)))
 o.append(label(1290, 780, "그 식의 값이 돌아와요", GR, size=30, attrs=rise(5)))
-W("arrow", o, "세 번째 방법은 화살표 함수예요. function을 빼고 괄호와 중괄호 사이에 등호와 꺾쇠로 된 화살표를 써요. 1번 줄은 중괄호가 있어서 return을 직접 적었어요. 5번 줄처럼 본문이 식 하나면 중괄호와 return을 함께 빼요. 그러면 화살표 뒤의 식 값이 그대로 돌아와요. 두 줄 모두 9000이 나와요. 중괄호를 쓰면서 return을 빼먹는 실수는 오류 파트에서 다시 봐요." + REAL)
+o.append(caption("매개변수가 하나면 괄호를 빼도 되지만, 저장하면 Prettier가 (n) => n * 2처럼 괄호를 붙여요.", order=6))
+W("arrow", o, "세 번째 방법은 화살표 함수예요. function을 빼고 괄호와 중괄호 사이에 등호와 꺾쇠로 된 화살표를 써요. 1번 줄은 중괄호가 있어서 return을 직접 적었어요. 5번 줄처럼 본문이 식 하나면 중괄호와 return을 함께 빼요. 그러면 화살표 뒤의 식 값이 그대로 돌아와요. 두 줄 모두 9000이 나와요. 중괄호를 쓰면서 return을 빼먹는 실수는 오류 파트에서 다시 봐요. 매개변수가 하나면 괄호를 빼고 n => n * 2처럼 쓸 수도 있고 남의 코드에서 자주 보여요. 하지만 저장할 때 Prettier가 괄호를 다시 붙여서 수업 코드는 늘 (n) => n * 2로 적어요." + REAL)
 
 # =====================================================================================
 # shorten (morph through 4 stages)
@@ -810,32 +811,8 @@ o.append(caption("네 줄 모두 total(4500, 2)에 9000을 돌려줘요. 모양�
 W("shorten", o, "같은 함수를 단계별로 줄여 봐요. 1단계는 함수 선언이에요. 2단계는 이름을 const 변수로 옮긴 함수 표현식이에요. 3단계는 function을 지우고 화살표를 넣은 화살표 함수예요. 4단계는 본문이 return 한 줄뿐이라서 중괄호와 return을 지운 한 줄 화살표 함수예요. 네 함수에 4500과 2를 넣으면 모두 9000이 돌아와요. 남이 쓴 코드에서 네 모양을 다 만나니 같은 함수로 읽을 수 있으면 돼요.")
 
 # =====================================================================================
-# arrow1: params count
-o = [sec("arrow1")] + head("화살표 함수", "매개변수가 하나여도 Prettier는 괄호를 남겨요")
-L = sample("arrow1")
-ed = Ed(96, 200, 860, L, fs=36, tid="ed-a1")
-o.append(ed.html())
-x, y, w, h = ed.span(0, "const double = ", "(n)")
-o.append(box(1, x, y, w - 4, h, color=OR, width=4))
-o.append(tag(ed.left + ed.w + 20, ed.cy(0), "하나여도 (n)", OR, order=1, size=28))
-x, y, w, h = ed.span(1, "const hello = ", "()")
-o.append(box(2, x, y, w - 4, h, color=BL, width=4))
-o.append(tag(ed.left + ed.w + 20, ed.cy(1), "없으면 빈 ()", BL, order=2, size=28))
-con = Con(96, under(ed, 40), 860, None, CON["arrow1"], fs=32, tid="con-a1")
-o.append(con.html([3, 3]))
-o.append(rect(1250, 200, 574, 700, CARD, border=(2, LINE), r=18, attrs=rise(4)))
-o.append(label(1290, 230, "다른 사람 코드에서 보면", INK, size=28, attrs=rise(4)))
-o.append(label(1290, 300, "const double = n =&gt; n * 2;", SUB, size=26, mono=True, attrs=rise(4)))
-o.append(label(1290, 360, "괄호가 없어도 같은 함수예요.", INK, size=26, w=500, weight=500, attrs=rise(4)))
-o.append(label(1290, 470, "저장하면 Prettier가", INK, size=28, attrs=rise(5)))
-o.append(label(1290, 530, "const double = (n) =&gt; n * 2;", GR, size=26, mono=True, attrs=rise(5)))
-o.append(label(1290, 590, "로 괄호를 붙여요.", INK, size=26, w=500, weight=500, attrs=rise(5)))
-o.append(label(1290, 720, "수업 코드는 늘 괄호를 붙인 모양으로 적어요.", SUB, size=26, w=500, weight=500, attrs=rise(5)))
-W("arrow1", o, "매개변수가 하나면 괄호를 빼고 n => n * 2처럼 쓸 수도 있어요. 다른 사람 코드에서 자주 보여요. 하지만 저장할 때 Prettier가 기본 설정으로 괄호를 다시 붙여서 (n) => n * 2가 돼요. 그래서 수업 코드는 괄호를 붙인 모양으로 적어요. 매개변수가 없으면 빈 괄호를 써요. hello처럼 값을 바로 돌려주는 함수도 화살표 뒤에 그 값만 쓰면 돼요. Prettier 결과는 실제로 실행해서 확인했어요." + REAL)
-
-# =====================================================================================
 # hoist
-o = [sec("hoist")] + head("세 가지 모양의 차이", "선언은 위에서 불러도 되고, const에 담은 함수는 안 돼요")
+o = [sec("hoist")] + head("호이스팅 1", "함수 선언은 위에서 불러도 되고, const 함수는 안 돼요")
 L = sample("hoist")
 ed = Ed(96, 200, 1060, L, fs=26, tid="ed-ho")
 o.append(ed.html())
@@ -852,7 +829,85 @@ for k, (a, b, c) in enumerate(rows):
     o.append(label(1250, 310 + k * 110, e(a), c, size=30, attrs=rise(3)))
     o.append(label(1250, 356 + k * 110, e(b), SUB, size=26, attrs=rise(3), weight=500))
 o.append(label(1250, 660, "수업에서는 이름 있는 큰 함수는 선언으로, 짧은 계산과 넘겨줄 함수는 화살표로 써요.", INK, size=26, w=540, weight=500, attrs=rise(4)))
-W("hoist", o, "함수 선언으로 만든 add1은 정의가 아래에 있어도 1번 줄에서 불러져요. 자바스크립트가 실행 전에 선언을 먼저 훑어 두기 때문이에요. const에 담은 add2는 8번 줄에 와야 생겨서, 2번 줄에서 부르면 초기화 전에 쓸 수 없다는 ReferenceError가 나요. 오류가 나면 그 아래 줄은 실행되지 않아요. 헷갈리지 않으려면 함수는 부르는 줄보다 위에 만들어 두는 습관을 들여요. 수업에서는 이름 있는 큰 함수는 선언으로, 짧은 계산이나 다른 함수에 넘길 함수는 화살표로 써요." + REAL + ERRCUT)
+W("hoist", o, "함수 선언으로 만든 add1은 정의가 아래에 있어도 1번 줄에서 불러져요. 자바스크립트가 실행 전에 선언을 먼저 훑어 두기 때문이에요. const에 담은 add2는 8번 줄에 와야 생겨서, 2번 줄에서 부르면 초기화 전에 쓸 수 없다는 ReferenceError가 나요. 오류가 나면 그 아래 줄은 실행되지 않아요. 다음 장에서 왜 이런 차이가 나는지 봐요. 수업에서는 이름 있는 큰 함수는 선언으로, 짧은 계산이나 다른 함수에 넘길 함수는 화살표로 써요." + REAL + ERRCUT)
+
+# =====================================================================================
+# hoist-how: names are written down before the run
+o = [sec("hoist-how")] + head("호이스팅 2", "실행하기 전에 자바스크립트가 이름부터 훑어 둬요")
+L = sample("hoist-how")
+ed = Ed(96, 200, 900, L, fs=30, tid="ed-hh")
+o.append(ed.html())
+ax_, ay_, aw_, ah_ = ed.span(3, "function ", "menu")
+bx_, by_, bw_, bh_ = ed.span(7, "var ", "a")
+o.append(f'<div id="hh-menu" style="position:absolute;left:{ax_:.0f}px;top:{ay_:.0f}px;width:{aw_:.0f}px;height:{ah_:.0f}px"></div>')
+o.append(f'<div id="hh-a" style="position:absolute;left:{bx_:.0f}px;top:{by_:.0f}px;width:{bw_:.0f}px;height:{bh_:.0f}px"></div>')
+o.append(tint(1, *ed.band(3, 3), "#4C8DFF", 0.2))
+o.append(tint(1, *ed.band(7, 1), "#E3A008", 0.25))
+con = Con(96, under(ed), 900, None, CON["hoist-how"], fs=28, tid="con-hh")
+o.append(con.html([4, 5]))
+o.append(runl(4, ed, 0))
+o.append(runl(5, ed, 1))
+o.append(run_off(6))
+# the notepad on the right
+PX, PW = 1060, 764
+o.append(label(PX, 200, "1단계  실행 전에 훑어서 적어 둬요", BL, size=32, attrs=rise(1)))
+o.append(label(PX + 40, 276, "이름", SUB, size=24, attrs=rise(1), weight=500))
+o.append(label(PX + 270, 276, "적혀 있는 것", SUB, size=24, attrs=rise(1), weight=500))
+for k, (nm, val, c, bg, src) in enumerate([("menu", "function menu() { … }", BL, BLBG, "hh-menu"), ("a", "undefined", OR, ORBG, "hh-a")]):
+    y = 320 + k * 136
+    o.append(rect(PX, y, PW, 112, CARD, border=(2, LINE), r=16, attrs=rise(1)))
+    o.append(chip(PX + 30, y + 32, nm, c, bg, fs=30, attrs=fly(2, src)))
+    o.append(chip(PX + 250, y + 32, val, c, bg, fs=28, attrs=rise(3)))
+o.append(label(PX, 626, "2단계  위에서부터 한 줄씩 실행해요", GR, size=32, attrs=rise(4)))
+o.append(label(PX, 700, "1번 줄: 적어 둔 함수를 불러요", INK, size=28, attrs=rise(4), weight=500))
+o.append(label(PX, 764, "2번 줄: 적어 둔 undefined를 읽어요", INK, size=28, attrs=rise(5), weight=500))
+o.append(label(PX, 828, "값 1은 8번 줄에 실행이 와야 들어가요", SUB, size=26, attrs=rise(5), weight=500))
+o.append(caption("이름이 미리 적혀 있어서 위로 끌어올린 것처럼 보여요. 그래서 호이스팅(hoisting)이라고 불러요.", order=3))
+W("hoist-how", o, "자바스크립트는 코드를 실행하기 전에 한 번 훑으면서 이름을 먼저 적어 둬요. 4번 줄의 function menu는 함수 전체를 적어 두고, 8번 줄의 var a는 이름만 적고 값은 undefined로 둬요. 그래서 1번 줄에서 menu()를 부르면 아메리카노가 나오고, 2번 줄에서 a를 읽으면 오류 없이 undefined가 나와요. 값 1은 8번 줄에 실행이 와야 들어가요. 선언이 위로 끌어올려진 것처럼 보여서 호이스팅이라고 불러요. 코드가 실제로 옮겨지는 건 아니에요. var는 옛 코드에서 읽는 법만 봐요. 수업 코드는 let과 const만 써요." + REAL)
+
+# =====================================================================================
+# hoist-var: var gives undefined, let/const give an error
+o = [sec("hoist-var")] + head("호이스팅 3", "var는 undefined가 나오고, let과 const는 오류가 나요")
+EW = 828
+edv = Ed(96, 236, EW, sample("hoist-var"), fs=34, tid="ed-hv")
+edl = Ed(996, 236, EW, sample("hoist-let"), fs=34, tid="ed-hl")
+o.append(label(96, 184, "var  옛 코드에서 읽는 법", OR, size=28))
+o.append(label(996, 184, "let  (const도 같아요)", GR, size=28))
+o.append(edv.html())
+o.append(edl.html())
+o.append(hl(edv, 0, "note", order=1, word="값은 아직 없어요"))
+cv_ = Con(96, under(edv, 32), EW, None, CON["hoist-var"], fs=30, tid="con-hv")
+o.append(cv_.html([1, 1]))
+o.append(label(96, cv_.top + cv_.h + 36, "이름이 undefined로 적혀 있어서 오류가 나지 않아요", SUB, size=28, attrs=rise(1), weight=500, w=820))
+o.append(hl(edl, 0, "err", order=2, word="쓸 수 없는 구간"))
+cl_ = Con(996, under(edl, 32), EW, None, CON["hoist-let"], fs=30, tid="con-hl")
+o.append(cl_.html([2]))
+mx, my = cl_.left + 16, cl_.ry(0) + 7 + 3.5 * cl_.lh
+o.append(box(2, mx, my - 4, cl_.w - 32, 2 * cl_.lh + 8, color="#F85149", width=4))
+o.append(hl(edl, 1, "run", order=3, word="여기서 값이 정해져요"))
+o.append(caption("let과 const는 값을 담는 줄 전에는 쓸 수 없어요. 이 구간을 임시 사각지대(TDZ)라고 불러요.", order=4))
+W("hoist-var", o, "같은 코드로 var와 let을 비교해요. var는 이름이 undefined로 적혀 있어서 값을 담기 전에 읽어도 오류 없이 undefined가 나와요. let과 const도 이름은 적어 두지만, 값을 담는 줄이 올 때까지 쓰지 못하게 막아 둬요. 이 구간을 임시 사각지대(TDZ)라고 불러요. 이 구간에서 읽으면 Cannot access before initialization이라는 ReferenceError가 나요. 오류 없이 undefined가 나오는 var가 더 위험해요. 어느 줄이 틀렸는지 알려 주지 않기 때문이에요. 그래서 수업에서는 let과 const만 써요." + REAL + ERRCUT)
+
+# =====================================================================================
+# hoist-late: what matters is when the function is called
+o = [sec("hoist-late")] + head("호이스팅 4", "함수 안의 코드는 부를 때 실행돼서, 부르는 시점이 중요해요")
+eo = Ed(96, 236, EW, sample("hoist-late"), fs=30, tid="ed-lo")
+ee = Ed(996, 236, EW, sample("hoist-late-err"), fs=30, tid="ed-le")
+o.append(label(96, 184, "부르는 줄이 아래", GR, size=28))
+o.append(label(996, 184, "부르는 줄이 위", RED, size=28))
+o.append(eo.html())
+o.append(ee.html())
+o.append(hl(eo, 3, "run", order=1, word="먼저 만들어요"))
+o.append(hl(eo, 4, "mark", order=1, word="그다음 불러요"))
+co_ = Con(96, under(eo, 32), EW, None, CON["hoist-late"], fs=26, tid="con-lo")
+o.append(co_.html([1]))
+o.append(label(96, co_.top + co_.h + 36, "고치려면 showMenu();를 맨 아래로 내려요", GR, size=28, attrs=rise(3), weight=700, w=820))
+o.append(hl(ee, 3, "err", order=2, word="먼저 불러요"))
+o.append(hl(ee, 4, "skip", order=2, word="아직 안 만들었어요"))
+ce_ = Con(996, under(ee, 32), EW, None, CON["hoist-late-err"], fs=26, tid="con-le")
+o.append(ce_.html([2]))
+o.append(caption("함수를 정의한 순서가 아니라, 부르는 순간에 const가 만들어져 있는지가 중요해요.", order=3))
+W("hoist-late", o, "함수 안의 코드는 함수를 부를 때 실행돼요. 왼쪽 showMenu는 아래에 만든 getPrice를 쓰지만 문제없어요. showMenu()를 부르는 5번 줄에서는 getPrice가 이미 만들어져 있기 때문이에요. 오른쪽은 4번 줄에서 showMenu()를 먼저 불러서 getPrice가 아직 없고, 안쪽 2번 줄에서 오류가 나요. 오류가 난 곳은 부른 줄이 아니라 getPrice를 쓰는 안쪽 줄이에요. 정의한 순서보다 부르는 순서가 중요해요. 헷갈리면 함수는 모두 위에서 만들고, 부르는 줄을 맨 아래에 둬요." + REAL + ERRCUT)
 
 # =====================================================================================
 # py compare
@@ -1171,7 +1226,7 @@ o = [sec("trouble")] + head("막힐 때", "터미널에 이런 게 보이면 여
 TR = [("[Function: 이름]", "부를 때 () 를 빼먹었어요", "이름 뒤에 () 붙이기"),
       ("undefined, NaN", "인자를 빼먹었거나 return이 없어요", "인자 개수 세기, 기본값, return 확인"),
       ("x is not defined", "함수나 블록 밖에서 썼거나 오타예요", "만든 블록 안에서 쓰기, 대소문자 맞추기"),
-      ("Cannot access 'x' before initialization", "const 함수를 만들기 전에 불렀어요", "부르는 줄보다 위로 옮기기"),
+      ("Cannot access 'x' before initialization", "let, const, 함수 표현식을 만들기 전에 썼어요", "만드는 줄을 쓰는 줄보다 위로 옮기기"),
       ("Identifier 'x' has already been declared", "같은 이름을 두 번 만들었어요", "결과 변수에 다른 이름 붙이기"),
       ("must be of type function", "setTimeout에 () 를 붙여 넘겼어요", "이름만 넘기거나 () => 로 감싸기")]
 for k, row in enumerate([("터미널에 보이는 것", "원인", "고치기")] + TR):
@@ -1181,7 +1236,7 @@ for k, row in enumerate([("터미널에 보이는 것", "원인", "고치기")] 
              + p(f"width:660px;padding-left:16px;font-family:{SANS if hdr else MONO};font-size:{26 if hdr else 25}px;font-weight:700;color:{INK if hdr else RED};word-break:keep-all", e(row[0]))
              + p(f"width:520px;font-size:26px;font-weight:{700 if hdr else 500};color:{INK}", e(row[1]))
              + p(f"width:500px;font-size:26px;font-weight:{700 if hdr else 500};color:{INK if hdr else GR}", e(row[2])) + '</div>')
-W("trouble", o, "막히면 이 표를 봐요. 터미널에 [Function: 이름]이 찍히면 부르는 괄호가 빠진 거예요. undefined나 NaN이면 인자 개수와 return을 확인해요. is not defined는 블록 밖에서 썼거나 이름이 틀린 경우예요. before initialization은 const에 담은 함수를 만들기 전에 부른 거예요. already been declared는 같은 이름을 두 번 만든 거예요. must be of type function이 나오면 setTimeout에 함수를 넘길 때 괄호를 붙였는지 봐요. 오류 줄 위의 경로 끝 숫자가 오류가 난 줄 번호예요.")
+W("trouble", o, "막히면 이 표를 봐요. 터미널에 [Function: 이름]이 찍히면 부르는 괄호가 빠진 거예요. undefined나 NaN이면 인자 개수와 return을 확인해요. is not defined는 블록 밖에서 썼거나 이름이 틀린 경우예요. before initialization은 let이나 const, const에 담은 함수를 만들기 전에 쓴 거예요. 호이스팅 장에서 본 임시 사각지대예요. var는 같은 실수가 오류 없이 undefined로 나와요. already been declared는 같은 이름을 두 번 만든 거예요. must be of type function이 나오면 setTimeout에 함수를 넘길 때 괄호를 붙였는지 봐요. 오류 줄 위의 경로 끝 숫자가 오류가 난 줄 번호예요.")
 
 # =====================================================================================
 # recap
@@ -1191,36 +1246,37 @@ RC = [("같은 계산이 두 번 넘게 나오면", "함수로 묶기", "functio
       ("계산한 값을 밖에서 또 쓰면", "return", "return price * qty;", GR),
       ("짧은 계산, 넘겨줄 함수", "화살표 함수", "const double = (n) => n * 2;", MAG),
       ("함수 밖에서 값이 필요하면", "return으로 돌려받기", "stamps = addStamp(stamps);", PUR),
-      ("할 일을 나중에 맡기려면", "콜백 넘기기", "setTimeout(sayDone, 2000);", OR)]
+      ("할 일을 나중에 맡기려면", "콜백 넘기기", "setTimeout(sayDone, 2000);", OR),
+      ("정의를 아래로 내리고 싶으면", "함수 선언", "main(); function main() { ... }", BL)]
 for k, (a, b, c, col) in enumerate(RC):
-    y = 200 + k * 108
-    o.append(f'<div{rise(1 + k) if False else STAGGER(1)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:108px;border-bottom:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:24px">'
+    y = 200 + k * 96
+    o.append(f'<div{rise(1 + k) if False else STAGGER(1)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:96px;border-bottom:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:24px">'
              + p(f"width:560px;padding-left:16px;font-size:28px;font-weight:500;color:{SUB}", e(a))
              + p(f"width:340px;font-size:30px;font-weight:700;color:{col}", e(b))
              + p(f"width:780px;font-family:{MONO};font-size:27px;color:{INK};white-space:nowrap", e(c)) + '</div>')
 o.append(caption("다음 70에서는 배열과 객체를 배우고, 오늘 넘긴 콜백을 map과 filter에 넘겨요.", order=2))
-W("recap", o, "같은 계산이 두 번 넘게 나오면 함수로 묶어요. 자주 빼먹는 인자는 기본값으로 막고, 계산한 값을 또 쓰면 return으로 돌려받아요. 짧은 계산과 다른 함수에 넘길 함수는 화살표 함수로 써요. 함수 밖에서 값이 필요하면 바깥 변수를 바꾸지 말고 return으로 돌려받아 담아요. 할 일을 나중에 맡기려면 콜백으로 넘겨요. 다음 70에서 배열의 map과 filter에 콜백을 넘겨 봐요.")
+W("recap", o, "같은 계산이 두 번 넘게 나오면 함수로 묶어요. 자주 빼먹는 인자는 기본값으로 막고, 계산한 값을 또 쓰면 return으로 돌려받아요. 짧은 계산과 다른 함수에 넘길 함수는 화살표 함수로 써요. 함수 밖에서 값이 필요하면 바깥 변수를 바꾸지 말고 return으로 돌려받아 담아요. 할 일을 나중에 맡기려면 콜백으로 넘겨요. 함수 선언은 부르는 줄보다 아래에 정의해도 되고, const 함수는 위에 만들어야 해요. 다음 70에서 배열의 map과 filter에 콜백을 넘겨 봐요.")
 
 # =====================================================================================
 # cheatsheet
 o = [sec("cheatsheet")] + head("한 장 요약", "복사해서 바로 쓰는 함수 모양")
-SHEET = ["// 함수 선언: 어디서든 불러요", "function total(price, qty = 1) {", "  return price * qty;", "}", "",
+SHEET = ["// 함수 선언: 위에서 불러도 돼요", "function total(price, qty = 1) {", "  return price * qty;", "}", "",
          "// 화살표 함수: 담은 줄 아래에서", "const double = (n) => n * 2;", "const hello = () => \"어서 오세요\";", "",
          "// 함수를 값으로 넘기기 (콜백)", "setTimeout(() => {", "  console.log(\"라떼 나왔어요\");", "}, 2000);"]
 ed = Ed(96, 190, 1100, SHEET, fs=28, tid="ed-sheet", h=720)
 o.append(ed.html())
 o.append(rect(1250, 190, 574, 720, CARD, border=(2, LINE), r=18))
-o.append(label(1290, 220, "기억할 네 가지", INK, size=32))
-for k, (a, b) in enumerate([("부르기", "이름 뒤에 ()"), ("넘기기", "() 없이 이름만"), ("{ } 를 쓰면", "return을 꼭 적어요"), ("let, const", "만든 { } 안에서만")]):
-    o.append(label(1290, 300 + k * 150, e(a), [OR, OR, RED, PUR][k], size=30, attrs=STAGGER(1) if False else rise(1)))
-    o.append(label(1290, 350 + k * 150, e(b), INK, size=28, weight=500, attrs=rise(1)))
-W("cheatsheet", o, "오늘 쓴 모양을 한 장에 모았어요. 이름 있는 함수는 함수 선언으로, 짧은 계산은 화살표 함수로 써요. 함수를 넘길 때는 괄호 없이 이름만 쓰거나 그 자리에서 화살표 함수를 만들어 넘겨요. 중괄호를 쓴 화살표 함수에는 return을 꼭 적어요. let과 const는 만든 중괄호 안에서만 쓸 수 있어요. 다음 70에서는 배열과 객체를 배워요.")
+o.append(label(1290, 220, "기억할 다섯 가지", INK, size=32))
+for k, (a, b) in enumerate([("부르기", "이름 뒤에 ()"), ("넘기기", "() 없이 이름만"), ("{ } 를 쓰면", "return을 꼭 적어요"), ("let, const", "만든 { } 안에서만"), ("const 함수", "만든 줄 아래에서 불러요")]):
+    o.append(label(1290, 290 + k * 120, e(a), [OR, OR, RED, PUR, MAG][k], size=30, attrs=STAGGER(1) if False else rise(1)))
+    o.append(label(1290, 340 + k * 120, e(b), INK, size=28, weight=500, attrs=rise(1)))
+W("cheatsheet", o, "오늘 쓴 모양을 한 장에 모았어요. 이름 있는 함수는 함수 선언으로, 짧은 계산은 화살표 함수로 써요. 함수를 넘길 때는 괄호 없이 이름만 쓰거나 그 자리에서 화살표 함수를 만들어 넘겨요. 중괄호를 쓴 화살표 함수에는 return을 꼭 적어요. let과 const는 만든 중괄호 안에서만 쓸 수 있어요. const에 담은 함수는 만든 줄 아래에서 불러요. 다음 70에서는 배열과 객체를 배워요.")
 
 # ---------- order and toc ----------
 want = ["cover", "toc", "setup",
         "why", "big", "smallest", "anatomy",
         "flow", "params", "count", "default", "return", "logret", "stop",
-        "expr", "arrow", "shorten", "arrow1", "hoist", "pycomp",
+        "expr", "arrow", "shorten", "pycomp", "hoist", "hoist-how", "hoist-var", "hoist-late",
         "local", "block", "outer",
         "value", "pass", "callback", "timeout",
         "e-parens", "e-braces", "e-nan", "e-timeout", "e-names",
@@ -1230,13 +1286,13 @@ ORDER[:] = want
 SECTIONS.update({"intro": {"description": "들어가기", "start": "cover"},
                  "p1": {"description": "왜 필요한가와 첫 함수", "start": "why"},
                  "p2": {"description": "매개변수와 return", "start": "flow"},
-                 "p3": {"description": "함수를 만드는 세 가지 모양", "start": "expr"},
+                 "p3": {"description": "함수를 만드는 모양과 호이스팅", "start": "expr"},
                  "p4": {"description": "변수가 보이는 범위", "start": "local"},
                  "p5": {"description": "함수를 값으로 넘기기", "start": "value"},
                  "p6": {"description": "오류와 함정", "start": "e-parens"},
                  "end": {"description": "실제 상황과 정리", "start": "x-order"}})
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
-parts_ = [("Lightbulb", BL, "왜 필요한가와 첫 함수", "why", "anatomy"), ("Archive", GR, "매개변수와 return", "flow", "stop"), ("Code", MAG, "함수를 만드는 세 가지 모양", "expr", "pycomp"),
+parts_ = [("Lightbulb", BL, "왜 필요한가와 첫 함수", "why", "anatomy"), ("Archive", GR, "매개변수와 return", "flow", "stop"), ("Code", MAG, "함수를 만드는 모양과 호이스팅", "expr", "hoist-late"),
           ("Lock", PUR, "변수가 보이는 범위", "local", "outer"), ("PaperPlane", OR, "함수를 값으로 넘기기", "value", "timeout"), ("Warning", RED, "오류와 함정", "e-parens", "e-names")]
 t = [f'<section id="toc" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
@@ -1247,7 +1303,7 @@ for i, (ic, c, h, a, b) in enumerate(parts_):
              f'<p style="flex:1;font-size:38px;font-weight:700;color:{INK};word-break:keep-all">{e(h)}</p><p style="font-size:28px;color:{GRAY};white-space:nowrap">{page[a]}–{page[b]}쪽</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["setup"]}쪽은 준비, {page["x-order"]}–{page["x-bell"]}쪽은 카페 예제 셋, {page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 정리예요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 함수가 왜 필요한지와 가장 작은 함수를 보고, 2파트에서 매개변수, 기본값, return을 다뤄요. 3파트는 함수 표현식과 화살표 함수, 4파트는 변수가 보이는 범위예요. 5파트에서 함수를 다른 함수에 값으로 넘기고, 6파트에서 자주 나는 오류를 봐요. 끝에서 카페 예제 세 개로 정리해요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 함수가 왜 필요한지와 가장 작은 함수를 보고, 2파트에서 매개변수, 기본값, return을 다뤄요. 3파트는 함수 표현식과 화살표 함수, 그리고 호이스팅이에요. 4파트는 변수가 보이는 범위예요. 5파트에서 함수를 다른 함수에 값으로 넘기고, 6파트에서 자주 나는 오류를 봐요. 끝에서 카페 예제 세 개로 정리해요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-02T09:00:00Z"}, "lists": "js", "title": "JS 4: 함수", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
