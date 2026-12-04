@@ -204,7 +204,10 @@
      "commands": "`menus.slice(1, 3)` `menus.splice(1, 2)` `prices.sort((a, b) => a - b)` `cart.find((m) => m.price >= 5000)` `prices.reduce((s, p) => s + p, 0)` `[...a, ...b]` `const [x, y] = xs;`", "slides": "js-arrays-2-slides.html"},
     {"dir": "72-js-json", "title": "JS 7: JSON으로 데이터 저장하고 주고받기", "track": "웹",
      "goal": "객체를 JSON.stringify로 글자로 바꿔 파일에 저장하고, 읽은 글자를 JSON.parse로 되살려 껐다 켜도 남는 장바구니를 만들어요",
-     "commands": "`JSON.stringify(latte)` `JSON.stringify(latte, null, 2)` `JSON.parse(text)` `fs.writeFileSync(\"menu.json\", text)` `fs.readFileSync(\"menu.json\", \"utf8\")`", "slides": "js-json-slides.html"}
+     "commands": "`JSON.stringify(latte)` `JSON.stringify(latte, null, 2)` `JSON.parse(text)` `fs.writeFileSync(\"menu.json\", text)` `fs.readFileSync(\"menu.json\", \"utf8\")`", "slides": "js-json-slides.html"},
+    {"dir": "74-js-dom", "title": "JS 9: DOM으로 화면 바꾸기", "track": "웹",
+     "goal": "브라우저에서 querySelector로 태그를 찾아 textContent와 classList로 바꾸고, createElement와 append로 메뉴 배열을 메뉴판 목록으로 그려요",
+     "commands": "`document.querySelector(\"#today\")` `today.textContent = \"오늘의 메뉴: 모카\";` `li.classList.add(\"soldout\");` `document.createElement(\"li\")` `menuList.append(li);`", "slides": "js-dom-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
