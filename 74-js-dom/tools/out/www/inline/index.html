@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>우리 카페</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>우리 카페</h1>
+    <ul id="menu"></ul>
+    <script>
+      const menus = [
+        { name: "아메리카노", price: 4500 },
+        { name: "라떼", price: 5500 },
+        { name: "모카", price: 5500 },
+      ];
+      const menuList = document.querySelector("#menu");
+      for (const m of menus) {
+        const li = document.createElement("li");
+        li.textContent = `${m.name} ${m.price}원`;
+        menuList.append(li);
+      }
+    </script>
+  </body>
+</html>
