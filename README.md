@@ -76,6 +76,7 @@
 | [70 · JS 5: 배열과 객체로 값 묶어 쓰기](./70-js-arrays-objects) | 웹 | 메뉴 여러 개는 배열에, 메뉴 하나의 이름과 가격은 객체에 담고 map, filter와 객체 배열로 장바구니 영수증을 만들어요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/70-js-arrays-objects/js-arrays-objects-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/70-js-arrays-objects/js-arrays-objects-slides.pdf) |
 | [71 · JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기)](./71-js-arrays-2) | 웹 | slice, splice, sort, find, reduce로 배열을 자르고 세우고 합치고 점 세 개와 구조 분해로 풀어 써서 인기 메뉴 순위와 장바구니 합계를 만들어요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/71-js-arrays-2/js-arrays-2-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/71-js-arrays-2/js-arrays-2-slides.pdf) |
 | [72 · JS 7: JSON으로 데이터 저장하고 주고받기](./72-js-json) | 웹 | 객체를 JSON.stringify로 글자로 바꿔 파일에 저장하고, 읽은 글자를 JSON.parse로 되살려 껐다 켜도 남는 장바구니를 만들어요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/72-js-json/js-json-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/72-js-json/js-json-slides.pdf) |
+| [77 · JS 12: 펼치기 2와 값이 없을 때 (?., ??)](./77-js-spread-nullish) | 웹 | 객체 펼치기와 나머지 매개변수로 기본 주문을 덮어쓰고 인자를 몇 개든 받으며, ?.와 ??로 값이 없는 회원도 멈추지 않고 기본값을 채워요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/77-js-spread-nullish/js-spread-nullish-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/77-js-spread-nullish/js-spread-nullish-slides.pdf) |
 
 <!-- /curriculum:chapters -->
 

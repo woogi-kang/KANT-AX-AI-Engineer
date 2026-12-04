@@ -1,0 +1,239 @@
+{
+ "node": "v22.23.5",
+ "cwd": "~/js-basics",
+ "snippets": {
+  "combo": {
+   "logs": [
+    "하늘 서울\n",
+    "바다 주소 미등록\n",
+    "구름 주소 미등록\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "defparam": {
+   "logs": [
+    "라떼 1잔\n",
+    "라떼 1잔\n",
+    "라떼 null잔\n",
+    "라떼 1잔\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "emix": {
+   "logs": [],
+   "stderr": "/Users/haneul/js-basics/main.js:2\nconst qty = order.qty || order.count ?? 1;\n                                     ^^\n\nSyntaxError: Unexpected token '??'\n\u001b[90m    at wrapSafe (node:internal/modules/cjs/loader:1713:18)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1755:20)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+   "status": 1
+  },
+  "eopt": {
+   "logs": [
+    "\u001b[90mundefined\u001b[39m\n"
+   ],
+   "stderr": "/Users/haneul/js-basics/main.js:3\nconsole.log(sea?.address.city);\n                        ^\n\nTypeError: Cannot read properties of undefined (reading 'city')\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:3:25\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+   "status": 1
+  },
+  "erest": {
+   "logs": [],
+   "stderr": "/Users/haneul/js-basics/main.js:1\nfunction receipt(...menus, name) {\n                         ^\n\nSyntaxError: Rest parameter must be last formal parameter\n\u001b[90m    at wrapSafe (node:internal/modules/cjs/loader:1713:18)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1755:20)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+   "status": 1
+  },
+  "eshallow": {
+   "logs": [
+    "{ syrup: \u001b[33m2\u001b[39m }\n",
+    "{ syrup: \u001b[33m2\u001b[39m }\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "nullish1": {
+   "logs": [
+    "수량 \u001b[33m0\u001b[39m\n",
+    "할인 \u001b[33m0\u001b[39m %\n",
+    "M\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "obj1": {
+   "logs": [
+    "{ menu: \u001b[32m'라떼'\u001b[39m, size: \u001b[32m'L'\u001b[39m, shot: \u001b[33m1\u001b[39m }\n",
+    "{ menu: \u001b[32m'라떼'\u001b[39m, size: \u001b[32m'M'\u001b[39m, shot: \u001b[33m1\u001b[39m }\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "obj2": {
+   "logs": [
+    "{ menu: \u001b[32m'라떼'\u001b[39m, size: \u001b[32m'L'\u001b[39m, shot: \u001b[33m1\u001b[39m }\n",
+    "{ size: \u001b[32m'M'\u001b[39m, menu: \u001b[32m'라떼'\u001b[39m, shot: \u001b[33m1\u001b[39m }\n",
+    "{ menu: \u001b[32m'라떼'\u001b[39m, size: \u001b[32m'M'\u001b[39m, shot: \u001b[33m1\u001b[39m, ice: \u001b[33mtrue\u001b[39m }\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "obj3": {
+   "logs": [
+    "{ menu: \u001b[32m'라떼'\u001b[39m, size: \u001b[32m'L'\u001b[39m, shot: \u001b[33m1\u001b[39m, milk: \u001b[32m'귀리'\u001b[39m }\n",
+    "{ menu: \u001b[32m'라떼'\u001b[39m, size: \u001b[32m'M'\u001b[39m, shot: \u001b[33m1\u001b[39m, milk: \u001b[32m'우유'\u001b[39m }\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "opt1": {
+   "logs": [
+    "하늘 서울\n",
+    "바다 \u001b[90mundefined\u001b[39m\n",
+    "구름 부산\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "opt2": {
+   "logs": [
+    "5678\n",
+    "\u001b[90mundefined\u001b[39m\n",
+    "\u001b[90mundefined\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "or1": {
+   "logs": [
+    "하늘 전화: 010-1234-5678\n",
+    "바다 전화: 미등록\n",
+    "구름 전화: 미등록\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "ortrap": {
+   "logs": [
+    "수량 \u001b[33m1\u001b[39m\n",
+    "할인 \u001b[33m10\u001b[39m %\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "recap": {
+   "logs": [
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m, \u001b[32m'에이드'\u001b[39m ]\n",
+    "[ \u001b[32m'아메리카노'\u001b[39m, \u001b[32m'라떼'\u001b[39m ]\n",
+    "\u001b[33m5500\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "rest1": {
+   "logs": [
+    "[ \u001b[33m4500\u001b[39m, \u001b[33m5000\u001b[39m ]\n",
+    "\u001b[33m9500\u001b[39m\n",
+    "[ \u001b[33m4500\u001b[39m, \u001b[33m5000\u001b[39m, \u001b[33m5500\u001b[39m, \u001b[33m4800\u001b[39m ]\n",
+    "\u001b[33m19800\u001b[39m\n",
+    "[]\n",
+    "\u001b[33m0\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "rest2": {
+   "logs": [
+    "하늘님 주문 3잔\n",
+    "[ \u001b[32m'라떼'\u001b[39m, \u001b[32m'모카'\u001b[39m, \u001b[32m'녹차'\u001b[39m ]\n",
+    "바다님 주문 1잔\n",
+    "[ \u001b[32m'아메리카노'\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "restspread": {
+   "logs": [
+    "\u001b[33m15000\u001b[39m\n",
+    "04500,5000,5500\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "table": {
+   "logs": [
+    "[ \u001b[32m'기본'\u001b[39m, \u001b[32m'기본'\u001b[39m ]\n",
+    "[ \u001b[32m'기본'\u001b[39m, \u001b[32m'기본'\u001b[39m ]\n",
+    "[ \u001b[32m'기본'\u001b[39m, \u001b[33m0\u001b[39m ]\n",
+    "[ \u001b[32m'기본'\u001b[39m, \u001b[32m''\u001b[39m ]\n",
+    "[ \u001b[32m'기본'\u001b[39m, \u001b[33mfalse\u001b[39m ]\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "whycopy": {
+   "logs": [
+    "{ menu: \u001b[32m'라떼'\u001b[39m, size: \u001b[32m'L'\u001b[39m, shot: \u001b[33m1\u001b[39m }\n",
+    "{ menu: \u001b[32m'라떼'\u001b[39m, size: \u001b[32m'L'\u001b[39m, shot: \u001b[33m1\u001b[39m }\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "whycrash": {
+   "logs": [
+    "하늘 서울\n"
+   ],
+   "stderr": "/Users/haneul/js-basics/main.js:7\n  console.log(m.name, m.address.city);\n                                ^\n\nTypeError: Cannot read properties of undefined (reading 'city')\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:7:33\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+   "status": 1
+  },
+  "whydefault": {
+   "logs": [
+    "하늘 전화: 010-1234-5678\n",
+    "바다 전화: undefined\n",
+    "구름 전화: null\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "whyif": {
+   "logs": [
+    "하늘 서울\n",
+    "바다 \u001b[90mundefined\u001b[39m\n",
+    "구름 부산\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "whyrest": {
+   "logs": [
+    "\u001b[33m15000\u001b[39m\n",
+    "\u001b[33mNaN\u001b[39m\n",
+    "\u001b[33m15000\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "xmembers": {
+   "logs": [
+    "하늘 | 010-1234-5678 | 서울\n",
+    "바다 | 미등록 | -\n",
+    "구름 | 미등록 | 부산\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "xorder": {
+   "logs": [
+    "라떼 M 샷1 우유\n",
+    "라떼 L 샷1 귀리\n",
+    "모카 M 샷2 우유\n"
+   ],
+   "stderr": "",
+   "status": 0
+  },
+  "xpay": {
+   "logs": [
+    "\u001b[33m8550\u001b[39m\n",
+    "\u001b[33m9500\u001b[39m\n",
+    "\u001b[33m15000\u001b[39m\n"
+   ],
+   "stderr": "",
+   "status": 0
+  }
+ },
+ "nodeV": "v22.23.5\n"
+}
