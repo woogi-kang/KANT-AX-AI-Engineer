@@ -1,0 +1,89 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-03T09:00:00Z"
+  },
+  "lists": "js",
+  "title": "JS 14: 클래스로 객체 찍어 내기",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why",
+    "big",
+    "smallest",
+    "flow",
+    "this",
+    "method",
+    "ret",
+    "state",
+    "dflt",
+    "tostr",
+    "arr",
+    "inh-why",
+    "extends",
+    "override",
+    "instof",
+    "py-class",
+    "py-inherit",
+    "py-table",
+    "e-new",
+    "e-this",
+    "e-comma",
+    "e-func",
+    "e-super",
+    "e-before",
+    "x-cart",
+    "x-stamp",
+    "x-board",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "틀 만들고 객체 찍기",
+      "start": "why"
+    },
+    "p2": {
+      "description": "메서드",
+      "start": "method"
+    },
+    "p3": {
+      "description": "상속",
+      "start": "inh-why"
+    },
+    "p4": {
+      "description": "파이썬과 비교",
+      "start": "py-class"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e-new"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-cart"
+    },
+    "end": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

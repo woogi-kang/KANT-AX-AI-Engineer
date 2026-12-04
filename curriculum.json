@@ -219,7 +219,10 @@
      "commands": "`{ ...base, ...custom }` `function total(...prices)` `m.address?.city` `m.phone ?? \"미등록\"`", "slides": "js-spread-nullish-slides.html"},
     {"dir": "78-js-async", "title": "JS 13: 동기와 비동기, 기다리는 일을 순서대로", "track": "웹",
      "goal": "Promise로 기다리는 일을 진동벨처럼 돌려받고 async와 await로 주문 접수, 제조, 픽업 순서를 맞추고 실패한 주문은 try catch로 받아요",
-     "commands": "`new Promise((resolve, reject) => ...)` `bell.then(...).catch(...).finally(...)` `async function order() { }` `await makeCoffee(\"라떼\")` `await Promise.all([a, b])`", "slides": "js-async-slides.html"}
+     "commands": "`new Promise((resolve, reject) => ...)` `bell.then(...).catch(...).finally(...)` `async function order() { }` `await makeCoffee(\"라떼\")` `await Promise.all([a, b])`", "slides": "js-async-slides.html"},
+    {"dir": "79-js-classes", "title": "JS 14: 클래스로 객체 찍어 내기", "track": "웹",
+     "goal": "class와 constructor로 메뉴 틀을 만들어 new로 객체를 찍고, 메서드와 extends로 장바구니와 메뉴판을 만들어요",
+     "commands": "`class Menu { }` `constructor(name, price) { }` `this.name = name;` `new Menu(\"라떼\", 5000)` `latte.intro()` `class Drink extends Menu { }` `super(name, price);` `latte instanceof Menu`", "slides": "js-classes-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
