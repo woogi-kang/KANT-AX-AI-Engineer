@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>우리 카페</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>우리 카페</h1>
+    <form id="order">
+      <label for="menu">메뉴</label>
+      <select id="menu" name="menu">
+        <option value="아메리카노">아메리카노</option>
+        <option value="모카">모카</option>
+        <option value="녹차">녹차</option>
+      </select>
+      <label for="qty">잔 수</label>
+      <input id="qty" name="qty" type="number" min="1" max="10" required />
+      <button>주문하기</button>
+    </form>
+    <p id="result">아직 주문이 없어요</p>
+    <ol id="orders"></ol>
+    <script src="main.js"></script>
+  </body>
+</html>

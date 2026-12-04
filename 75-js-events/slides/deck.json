@@ -1,0 +1,92 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-04T09:00:00Z"
+  },
+  "lists": "js",
+  "title": "JS 10: 이벤트로 버튼에 반응하기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "setup",
+    "big",
+    "smallest",
+    "read",
+    "order",
+    "lab",
+    "counter",
+    "minus",
+    "named",
+    "eventobj",
+    "target",
+    "input",
+    "submitwhy",
+    "prevent",
+    "required",
+    "three",
+    "onclick",
+    "compare",
+    "eparen",
+    "enull",
+    "ename",
+    "eprevent",
+    "estring",
+    "xcart",
+    "xorder",
+    "xsearch",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "누르면 실행하기",
+      "start": "why"
+    },
+    "p2": {
+      "description": "클릭으로 화면 바꾸기",
+      "start": "counter"
+    },
+    "p3": {
+      "description": "이벤트 객체와 target",
+      "start": "eventobj"
+    },
+    "p4": {
+      "description": "입력과 보내기",
+      "start": "input"
+    },
+    "p5": {
+      "description": "앞에서 배운 것과 비교",
+      "start": "onclick"
+    },
+    "p6": {
+      "description": "오류와 함정",
+      "start": "eparen"
+    },
+    "p7": {
+      "description": "실제 상황",
+      "start": "xcart"
+    },
+    "end": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

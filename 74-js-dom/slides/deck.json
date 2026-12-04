@@ -1,0 +1,90 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-04T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "JS 9: DOM으로 화면 바꾸기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "split",
+    "node",
+    "big",
+    "setup",
+    "smallest",
+    "source",
+    "tree",
+    "qs",
+    "qsfirst",
+    "contry",
+    "textread",
+    "textwrite",
+    "classadd",
+    "classrm",
+    "create",
+    "append",
+    "loop",
+    "soldout",
+    "hand",
+    "ehead",
+    "ehash",
+    "enoappend",
+    "edot",
+    "esrc",
+    "xcount",
+    "xtoday",
+    "xfinal",
+    "vs",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "브라우저에서 JS 돌리기",
+      "start": "why"
+    },
+    "p2": {
+      "description": "요소 찾기",
+      "start": "tree"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "xcount"
+    },
+    "end": {
+      "description": "정리",
+      "start": "vs"
+    },
+    "p3": {
+      "description": "글자와 class 바꾸기",
+      "start": "textread"
+    },
+    "p4": {
+      "description": "요소 만들어 붙이기",
+      "start": "create"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "ehead"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

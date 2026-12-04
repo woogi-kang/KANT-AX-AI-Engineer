@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/76-js-try-catch/js-try-catch-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/76-js-try-catch/js-try-catch-slides.pdf) | [72 · JS 7: JSON으로 데이터 저장하고 주고받기](../72-js-json) | 준비 중 |
+| [브라우저로 열기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/76-js-try-catch/js-try-catch-slides.html) · [PDF 받기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/76-js-try-catch/js-try-catch-slides.pdf) | [75 · JS 10: 이벤트로 버튼에 반응하기](../75-js-events) | 준비 중 |
 
 <!-- /curriculum:top -->
 
@@ -337,6 +337,6 @@ node ../tools/export.js slides js-try-catch-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 72 · JS 7: JSON으로 데이터 저장하고 주고받기](../72-js-json) · [커리큘럼](../README.md)
+[← 이전: 75 · JS 10: 이벤트로 버튼에 반응하기](../75-js-events) · [커리큘럼](../README.md)
 
 <!-- /curriculum:nav -->
