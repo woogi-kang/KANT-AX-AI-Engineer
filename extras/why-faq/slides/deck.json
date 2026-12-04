@@ -1,0 +1,76 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-04T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "왜 이렇게 하나요?",
+  "order": [
+    "cover",
+    "toc",
+    "intro",
+    "terminal",
+    "git",
+    "add-commit",
+    "github",
+    "branch",
+    "conflict",
+    "uv",
+    "function",
+    "class",
+    "import",
+    "pandas",
+    "split",
+    "docker",
+    "database",
+    "sql",
+    "join",
+    "transaction",
+    "three",
+    "css-file",
+    "js-file",
+    "node",
+    "json",
+    "try-catch",
+    "async",
+    "index"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "터미널과 Git",
+      "start": "terminal"
+    },
+    "p2": {
+      "description": "파이썬과 머신러닝",
+      "start": "uv"
+    },
+    "p3": {
+      "description": "Docker와 데이터베이스",
+      "start": "docker"
+    },
+    "p4": {
+      "description": "웹",
+      "start": "three"
+    },
+    "end": {
+      "description": "찾아보기",
+      "start": "index"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

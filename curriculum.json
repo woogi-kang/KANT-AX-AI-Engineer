@@ -227,7 +227,10 @@
      "slides": "terminal-path-help-slides.html"},
     {"dir": "agent-harness", "title": "AI 에이전트 하네스 만들기", "related": ["09-python-uv"],
      "summary": "Claude Code로 보는 규칙 파일(CLAUDE.md, AGENTS.md), 도구와 MCP, 권한과 훅, 검사, 스킬, 서브에이전트. 프롬프트, 컨텍스트, 루프, 그래프로 넓어진 AI 엔지니어링의 흐름",
-     "slides": "agent-harness-slides.html"}
+     "slides": "agent-harness-slides.html"},
+    {"dir": "why-faq", "title": "왜 이렇게 하나요?", "related": ["02-git-basics", "09-python-uv", "29-docker-basics", "74-js-dom"],
+     "summary": "수업에서 나온 \"왜?\" 질문 24개(터미널, Git, uv, 함수, 클래스, Docker, 데이터베이스, SQL, CSS 파일, JS 파일, Node, JSON, 비동기 등)를 도구 없이 해 보면 막히는 장면과 도구를 쓴 장면으로 나란히 풀어요",
+     "slides": "why-faq-slides.html"}
   ],
   "updates": [
     {"dir": "2026-11-28-copyright", "date": "2026-11-28", "title": "슬라이드와 PDF에 저작권 안내가 추가되었어요",
