@@ -1,0 +1,8894 @@
+{
+ "prettier": "3.8.1",
+ "chromium": "158.0.8127.88",
+ "node": "v22.23.5",
+ "pages": {
+  "inline": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <ul id=\"menu\"></ul>\n    <script>\n      const menus = [\n        { name: \"아메리카노\", price: 4500 },\n        { name: \"라떼\", price: 5500 },\n        { name: \"모카\", price: 5500 },\n      ];\n      const menuList = document.querySelector(\"#menu\");\n      for (const m of menus) {\n        const li = document.createElement(\"li\");\n        li.textContent = `${m.name} ${m.price}원`;\n        menuList.append(li);\n      }\n    </script>\n  </body>\n</html>\n",
+    "menu.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페 메뉴</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>메뉴 안내</h1>\n    <ul id=\"menu\"></ul>\n    <script>\n      const menus = [\n        { name: \"아메리카노\", price: 4500 },\n        { name: \"라떼\", price: 5000 },\n        { name: \"모카\", price: 5500 },\n      ];\n      const menuList = document.querySelector(\"#menu\");\n      for (const m of menus) {\n        const li = document.createElement(\"li\");\n        li.textContent = `${m.name} ${m.price}원`;\n        menuList.append(li);\n      }\n    </script>\n  </body>\n</html>\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "inline-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             94.0625,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             98.0625,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "라떼 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             119.65625,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             123.65625,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             145.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             149.25,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "\n      const menus = [\n        { name: \"아메리카노\", price: 4500 },\n        { name: \"라떼\", price: 5500 },\n        { name: \"모카\", price: 5500 },\n      ];\n      const menuList = document.querySelector(\"#menu\");\n      for (const m of menus) {\n        const li = document.createElement(\"li\");\n        li.textContent = `${m.name} ${m.price}원`;\n        menuList.append(li);\n      }\n    "
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         149.40625
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       186.84375
+      ]
+     },
+     "evals": []
+    },
+    "menu.html": {
+     "shot": "inline-menu.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페 메뉴"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "메뉴 안내"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             94.0625,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             98.0625,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             119.65625,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             123.65625,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             145.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             149.25,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "\n      const menus = [\n        { name: \"아메리카노\", price: 4500 },\n        { name: \"라떼\", price: 5000 },\n        { name: \"모카\", price: 5500 },\n      ];\n      const menuList = document.querySelector(\"#menu\");\n      for (const m of menus) {\n        const li = document.createElement(\"li\");\n        li.textContent = `${m.name} ${m.price}원`;\n        menuList.append(li);\n      }\n    "
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         149.40625
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       186.84375
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "split": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <ul id=\"menu\"></ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "const menus = [\n  { name: \"아메리카노\", price: 4500 },\n  { name: \"라떼\", price: 5500 },\n  { name: \"모카\", price: 5500 },\n];\nconst menuList = document.querySelector(\"#menu\");\nfor (const m of menus) {\n  const li = document.createElement(\"li\");\n  li.textContent = `${m.name} ${m.price}원`;\n  menuList.append(li);\n}\n",
+    "menu.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페 메뉴</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>메뉴 안내</h1>\n    <ul id=\"menu\"></ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "split-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             94.0625,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             98.0625,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "라떼 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             119.65625,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             123.65625,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             145.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             149.25,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         149.40625
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       186.84375
+      ]
+     },
+     "evals": []
+    },
+    "menu.html": {
+     "shot": "split-menu.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페 메뉴"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "메뉴 안내"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             94.0625,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             98.0625,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "라떼 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             119.65625,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             123.65625,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             145.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             149.25,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         149.40625
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       186.84375
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "small": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"notice\">매일 아침 9시에 열어요</p>\n    <p id=\"today\">오늘의 메뉴: 라떼</p>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li id=\"latte\">라떼 5000원</li>\n      <li>모카 5500원</li>\n    </ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "document.querySelector(\"h1\").textContent = \"우리 카페 메뉴판\";\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "small-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페 메뉴판"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           241.78125,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 라떼"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         232.59375
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.03125
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "small-before": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"notice\">매일 아침 9시에 열어요</p>\n    <p id=\"today\">오늘의 메뉴: 라떼</p>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li id=\"latte\">라떼 5000원</li>\n      <li>모카 5500원</li>\n    </ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "document.querySelector(\"h1\").textContent = \"우리 카페 메뉴판\";\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "small-before-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 라떼"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         232.59375
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.03125
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "tree": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"notice\">매일 아침 9시에 열어요</p>\n    <p id=\"today\">오늘의 메뉴: 라떼</p>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li id=\"latte\">라떼 5000원</li>\n      <li>모카 5500원</li>\n    </ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "tree-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 라떼"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         232.59375
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.03125
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "qs": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"notice\">매일 아침 9시에 열어요</p>\n    <p id=\"today\">오늘의 메뉴: 라떼</p>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li id=\"latte\">라떼 5000원</li>\n      <li>모카 5500원</li>\n    </ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "console.log(document.querySelector(\"h1\"));\nconsole.log(document.querySelector(\".notice\"));\nconsole.log(document.querySelector(\"#today\"));\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "qs-index.png",
+     "logs": [
+      {
+       "kind": "log",
+       "line": 1,
+       "url": "http://127.0.0.1:3000/main.js",
+       "args": [
+        {
+         "type": "object",
+         "subtype": "node",
+         "className": "HTMLHeadingElement",
+         "description": "h1",
+         "objectId": "5760126991073085205.3.1",
+         "preview": {
+          "type": "object",
+          "subtype": "node",
+          "description": "h1",
+          "overflow": true,
+          "properties": [
+           {
+            "name": "align",
+            "type": "string",
+            "value": ""
+           },
+           {
+            "name": "title",
+            "type": "string",
+            "value": ""
+           },
+           {
+            "name": "lang",
+            "type": "string",
+            "value": ""
+           },
+           {
+            "name": "translate",
+            "type": "boolean",
+            "value": "true"
+           },
+           {
+            "name": "dir",
+            "type": "string",
+            "value": ""
+           }
+          ]
+         },
+         "html": "<h1>우리 카페</h1>"
+        }
+       ]
+      },
+      {
+       "kind": "log",
+       "line": 2,
+       "url": "http://127.0.0.1:3000/main.js",
+       "args": [
+        {
+         "type": "object",
+         "subtype": "node",
+         "className": "HTMLParagraphElement",
+         "description": "p.notice",
+         "objectId": "5760126991073085205.3.2",
+         "preview": {
+          "type": "object",
+          "subtype": "node",
+          "description": "p.notice",
+          "overflow": true,
+          "properties": [
+           {
+            "name": "align",
+            "type": "string",
+            "value": ""
+           },
+           {
+            "name": "title",
+            "type": "string",
+            "value": ""
+           },
+           {
+            "name": "lang",
+            "type": "string",
+            "value": ""
+           },
+           {
+            "name": "translate",
+            "type": "boolean",
+            "value": "true"
+           },
+           {
+            "name": "dir",
+            "type": "string",
+            "value": ""
+           }
+          ]
+         },
+         "html": "<p class=\"notice\">매일 아침 9시에 열어요</p>"
+        }
+       ]
+      },
+      {
+       "kind": "log",
+       "line": 3,
+       "url": "http://127.0.0.1:3000/main.js",
+       "args": [
+        {
+         "type": "object",
+         "subtype": "node",
+         "className": "HTMLParagraphElement",
+         "description": "p#today",
+         "objectId": "5760126991073085205.3.3",
+         "preview": {
+          "type": "object",
+          "subtype": "node",
+          "description": "p#today",
+          "overflow": true,
+          "properties": [
+           {
+            "name": "align",
+            "type": "string",
+            "value": ""
+           },
+           {
+            "name": "title",
+            "type": "string",
+            "value": ""
+           },
+           {
+            "name": "lang",
+            "type": "string",
+            "value": ""
+           },
+           {
+            "name": "translate",
+            "type": "boolean",
+            "value": "true"
+           },
+           {
+            "name": "dir",
+            "type": "string",
+            "value": ""
+           }
+          ]
+         },
+         "html": "<p id=\"today\">오늘의 메뉴: 라떼</p>"
+        }
+       ]
+      }
+     ],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 라떼"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         232.59375
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.03125
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "qsfirst": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"notice\">매일 아침 9시에 열어요</p>\n    <p id=\"today\">오늘의 메뉴: 라떼</p>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li id=\"latte\">라떼 5000원</li>\n      <li>모카 5500원</li>\n    </ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "console.log(document.querySelector(\"li\"));\nconsole.log(document.querySelector(\"#coupon\"));\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "qsfirst-index.png",
+     "logs": [
+      {
+       "kind": "log",
+       "line": 1,
+       "url": "http://127.0.0.1:3000/main.js",
+       "args": [
+        {
+         "type": "object",
+         "subtype": "node",
+         "className": "HTMLLIElement",
+         "description": "li",
+         "objectId": "3936228079831695713.3.1",
+         "preview": {
+          "type": "object",
+          "subtype": "node",
+          "description": "li",
+          "overflow": true,
+          "properties": [
+           {
+            "name": "value",
+            "type": "number",
+            "value": "0"
+           },
+           {
+            "name": "type",
+            "type": "string",
+            "value": ""
+           },
+           {
+            "name": "title",
+            "type": "string",
+            "value": ""
+           },
+           {
+            "name": "lang",
+            "type": "string",
+            "value": ""
+           },
+           {
+            "name": "translate",
+            "type": "boolean",
+            "value": "true"
+           }
+          ]
+         },
+         "html": "<li>아메리카노 4500원</li>"
+        }
+       ]
+      },
+      {
+       "kind": "log",
+       "line": 2,
+       "url": "http://127.0.0.1:3000/main.js",
+       "args": [
+        {
+         "type": "object",
+         "subtype": "null",
+         "value": null,
+         "html": null
+        }
+       ]
+      }
+     ],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 라떼"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         232.59375
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.03125
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "contry": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"notice\">매일 아침 9시에 열어요</p>\n    <p id=\"today\">오늘의 메뉴: 라떼</p>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li id=\"latte\">라떼 5000원</li>\n      <li>모카 5500원</li>\n    </ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "contry-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 라떼"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         232.59375
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.03125
+      ]
+     },
+     "evals": [
+      {
+       "expr": "document.querySelector(\"#today\")",
+       "result": {
+        "type": "object",
+        "subtype": "node",
+        "className": "HTMLParagraphElement",
+        "description": "p#today",
+        "objectId": "8720303968008840500.3.1",
+        "preview": {
+         "type": "object",
+         "subtype": "node",
+         "description": "p#today",
+         "overflow": true,
+         "properties": [
+          {
+           "name": "align",
+           "type": "string",
+           "value": ""
+          },
+          {
+           "name": "title",
+           "type": "string",
+           "value": ""
+          },
+          {
+           "name": "lang",
+           "type": "string",
+           "value": ""
+          },
+          {
+           "name": "translate",
+           "type": "boolean",
+           "value": "true"
+          },
+          {
+           "name": "dir",
+           "type": "string",
+           "value": ""
+          }
+         ]
+        },
+        "html": "<p id=\"today\">오늘의 메뉴: 라떼</p>"
+       }
+      },
+      {
+       "expr": "document.querySelector(\"#today\").textContent",
+       "result": {
+        "type": "string",
+        "value": "오늘의 메뉴: 라떼",
+        "html": null
+       }
+      },
+      {
+       "expr": "document.querySelector(\"h1\").textContent = \"어서 오세요\"",
+       "result": {
+        "type": "string",
+        "value": "어서 오세요",
+        "html": null
+       }
+      }
+     ],
+     "shotAfter": "contry-index-after.png",
+     "domAfter": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "어서 오세요"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           168.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 라떼"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         232.59375
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.03125
+      ]
+     }
+    }
+   }
+  },
+  "textread": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"notice\">매일 아침 9시에 열어요</p>\n    <p id=\"today\">오늘의 메뉴: 라떼</p>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li id=\"latte\">라떼 5000원</li>\n      <li>모카 5500원</li>\n    </ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "const today = document.querySelector(\"#today\");\nconsole.log(today.textContent);\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "textread-index.png",
+     "logs": [
+      {
+       "kind": "log",
+       "line": 2,
+       "url": "http://127.0.0.1:3000/main.js",
+       "args": [
+        {
+         "type": "string",
+         "value": "오늘의 메뉴: 라떼",
+         "html": null
+        }
+       ]
+      }
+     ],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 라떼"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         232.59375
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.03125
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "textwrite": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"notice\">매일 아침 9시에 열어요</p>\n    <p id=\"today\">오늘의 메뉴: 라떼</p>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li id=\"latte\">라떼 5000원</li>\n      <li>모카 5500원</li>\n    </ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "const today = document.querySelector(\"#today\");\nconst pick = \"모카\";\ntoday.textContent = `오늘의 메뉴: ${pick}`;\nconsole.log(today.textContent);\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "textwrite-index.png",
+     "logs": [
+      {
+       "kind": "log",
+       "line": 4,
+       "url": "http://127.0.0.1:3000/main.js",
+       "args": [
+        {
+         "type": "string",
+         "value": "오늘의 메뉴: 모카",
+         "html": null
+        }
+       ]
+      }
+     ],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 모카"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         232.59375
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.03125
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "classadd": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"notice\">매일 아침 9시에 열어요</p>\n    <p id=\"today\">오늘의 메뉴: 라떼</p>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li id=\"latte\">라떼 5000원</li>\n      <li>모카 5500원</li>\n    </ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "const latte = document.querySelector(\"#latte\");\nlatte.classList.add(\"soldout\");\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "classadd-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 라떼"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ],
+             [
+              "class",
+              "soldout"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         232.59375
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.03125
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "classrm": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"notice\">매일 아침 9시에 열어요</p>\n    <p id=\"today\">오늘의 메뉴: 라떼</p>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li id=\"latte\" class=\"soldout\">라떼 5000원</li>\n      <li>모카 5500원</li>\n    </ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "const latte = document.querySelector(\"#latte\");\nlatte.classList.remove(\"soldout\");\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "classrm-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 라떼"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ],
+             [
+              "class",
+              ""
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         232.59375
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.03125
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "classrm-before": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"notice\">매일 아침 9시에 열어요</p>\n    <p id=\"today\">오늘의 메뉴: 라떼</p>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li id=\"latte\" class=\"soldout\">라떼 5000원</li>\n      <li>모카 5500원</li>\n    </ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "classrm-before-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 라떼"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ],
+             [
+              "class",
+              "soldout"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         232.59375
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.03125
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "create": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"notice\">매일 아침 9시에 열어요</p>\n    <p id=\"today\">오늘의 메뉴: 라떼</p>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li id=\"latte\">라떼 5000원</li>\n      <li>모카 5500원</li>\n    </ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "const li = document.createElement(\"li\");\nli.textContent = \"녹차 4800원\";\nconsole.log(li);\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "create-index.png",
+     "logs": [
+      {
+       "kind": "log",
+       "line": 3,
+       "url": "http://127.0.0.1:3000/main.js",
+       "args": [
+        {
+         "type": "object",
+         "subtype": "node",
+         "className": "HTMLLIElement",
+         "description": "li",
+         "objectId": "1034189587882004523.3.1",
+         "preview": {
+          "type": "object",
+          "subtype": "node",
+          "description": "li",
+          "overflow": true,
+          "properties": [
+           {
+            "name": "value",
+            "type": "number",
+            "value": "0"
+           },
+           {
+            "name": "type",
+            "type": "string",
+            "value": ""
+           },
+           {
+            "name": "title",
+            "type": "string",
+            "value": ""
+           },
+           {
+            "name": "lang",
+            "type": "string",
+            "value": ""
+           },
+           {
+            "name": "translate",
+            "type": "boolean",
+            "value": "true"
+           }
+          ]
+         },
+         "html": "<li>녹차 4800원</li>"
+        }
+       ]
+      }
+     ],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 라떼"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         232.59375
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.03125
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "append": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"notice\">매일 아침 9시에 열어요</p>\n    <p id=\"today\">오늘의 메뉴: 라떼</p>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li id=\"latte\">라떼 5000원</li>\n      <li>모카 5500원</li>\n    </ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "const li = document.createElement(\"li\");\nli.textContent = \"녹차 4800원\";\n\nconst menuList = document.querySelector(\"#menu\");\nmenuList.append(li);\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "append-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 라떼"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "녹차 4800원"
+             }
+            ],
+            "rect": [
+             48,
+             254.03125,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             258.03125,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           102.375
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         258.1875
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       295.625
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "loop": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <h2>메뉴판</h2>\n    <ul id=\"menu\"></ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "const menus = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldOut: false },\n];\n\nconst menuList = document.querySelector(\"#menu\");\n\nfor (const m of menus) {\n  const li = document.createElement(\"li\");\n  li.textContent = `${m.name} ${m.price}원`;\n  menuList.append(li);\n}\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "loop-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "h2",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "메뉴판"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           38.390625
+          ],
+          "trect": [
+           8,
+           99.0625,
+           72,
+           27
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             152.359375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             156.359375,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             177.953125,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.953125,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             203.546875,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             207.546875,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "녹차 4800원"
+             }
+            ],
+            "rect": [
+             48,
+             229.140625,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             233.140625,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           152.359375,
+           424,
+           102.375
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         233.296875
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.734375
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "soldout": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <h2>메뉴판</h2>\n    <ul id=\"menu\"></ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "const menus = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldOut: false },\n];\n\nconst menuList = document.querySelector(\"#menu\");\n\nfor (const m of menus) {\n  const li = document.createElement(\"li\");\n  li.textContent = `${m.name} ${m.price}원`;\n  if (m.soldOut) {\n    li.classList.add(\"soldout\");\n  }\n  menuList.append(li);\n}\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "soldout-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "h2",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "메뉴판"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           38.390625
+          ],
+          "trect": [
+           8,
+           99.0625,
+           72,
+           27
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             152.359375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             156.359375,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "class",
+              "soldout"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             177.953125,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.953125,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             203.546875,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             207.546875,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "녹차 4800원"
+             }
+            ],
+            "rect": [
+             48,
+             229.140625,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             233.140625,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           152.359375,
+           424,
+           102.375
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         233.296875
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.734375
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "hand": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <h2>메뉴판</h2>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li>라떼 5000원</li>\n      <li>모카 5500원</li>\n      <li>녹차 4800원</li>\n    </ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "hand-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "h2",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "메뉴판"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           38.390625
+          ],
+          "trect": [
+           8,
+           99.0625,
+           72,
+           27
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             152.359375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             156.359375,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             177.953125,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.953125,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             203.546875,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             207.546875,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "녹차 4800원"
+             }
+            ],
+            "rect": [
+             48,
+             229.140625,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             233.140625,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           152.359375,
+           424,
+           102.375
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         233.296875
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.734375
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "ehead": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n    <script src=\"main.js\"></script>\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"notice\">매일 아침 9시에 열어요</p>\n    <p id=\"today\">오늘의 메뉴: 라떼</p>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li id=\"latte\">라떼 5000원</li>\n      <li>모카 5500원</li>\n    </ul>\n  </body>\n</html>\n",
+    "main.js": "document.querySelector(\"h1\").textContent = \"우리 카페 메뉴판\";\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "ehead-index.png",
+     "logs": [
+      {
+       "kind": "error",
+       "text": "TypeError: Cannot set properties of null (setting 'textContent')\n    at http://127.0.0.1:3000/main.js:1:42",
+       "line": 1,
+       "col": 42,
+       "url": "http://127.0.0.1:3000/main.js"
+      }
+     ],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 라떼"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           76.78125
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         232.59375
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.03125
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "ehash": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"notice\">매일 아침 9시에 열어요</p>\n    <p id=\"today\">오늘의 메뉴: 라떼</p>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li id=\"latte\">라떼 5000원</li>\n      <li>모카 5500원</li>\n    </ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "const today = document.querySelector(\"today\");\ntoday.textContent = \"오늘의 메뉴: 모카\";\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "ehash-index.png",
+     "logs": [
+      {
+       "kind": "error",
+       "text": "TypeError: Cannot set properties of null (setting 'textContent')\n    at http://127.0.0.1:3000/main.js:2:19",
+       "line": 2,
+       "col": 19,
+       "url": "http://127.0.0.1:3000/main.js"
+      }
+     ],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 라떼"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         232.59375
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.03125
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "enoappend": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <h2>메뉴판</h2>\n    <ul id=\"menu\"></ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "const menus = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldOut: false },\n];\n\nconst menuList = document.querySelector(\"#menu\");\n\nfor (const m of menus) {\n  const li = document.createElement(\"li\");\n  li.textContent = `${m.name} ${m.price}원`;\n}\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "enoappend-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "h2",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "메뉴판"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           38.390625
+          ],
+          "trect": [
+           8,
+           99.0625,
+           72,
+           27
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           8,
+           152.359375,
+           424,
+           0
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         111.015625
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       152.359375
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "edot": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"notice\">매일 아침 9시에 열어요</p>\n    <p id=\"today\">오늘의 메뉴: 라떼</p>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li id=\"latte\">라떼 5000원</li>\n      <li>모카 5500원</li>\n    </ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "const latte = document.querySelector(\"#latte\");\nlatte.classList.add(\".soldout\");\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "edot-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 라떼"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ],
+             [
+              "class",
+              ".soldout"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         232.59375
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.03125
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "esrc": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"notice\">매일 아침 9시에 열어요</p>\n    <p id=\"today\">오늘의 메뉴: 라떼</p>\n    <ul id=\"menu\">\n      <li>아메리카노 4500원</li>\n      <li id=\"latte\">라떼 5000원</li>\n      <li>모카 5500원</li>\n    </ul>\n    <script src=\"mian.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "document.querySelector(\"h1\").textContent = \"우리 카페 메뉴판\";\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "esrc-index.png",
+     "logs": [
+      {
+       "kind": "net",
+       "level": "error",
+       "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+       "url": "http://127.0.0.1:3000/mian.js"
+      }
+     ],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "class",
+            "notice"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "매일 아침 9시에 열어요"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           166.234375,
+           17
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 라떼"
+           }
+          ],
+          "rect": [
+           8,
+           135.65625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           139.65625,
+           125.34375,
+           17
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             177.25,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             181.25,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "id",
+              "latte"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             202.84375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             206.84375,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             228.4375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             232.4375,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           177.25,
+           424,
+           76.78125
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "mian.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         232.59375
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       270.03125
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "xboard": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p id=\"today\">오늘의 메뉴: 준비 중</p>\n    <h2>메뉴판</h2>\n    <ul id=\"menu\"></ul>\n    <p id=\"count\"></p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "const menus = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldOut: false },\n];\n\nconst menuList = document.querySelector(\"#menu\");\n\nfor (const m of menus) {\n  const li = document.createElement(\"li\");\n  li.textContent = `${m.name} ${m.price}원`;\n  if (m.soldOut) {\n    li.classList.add(\"soldout\");\n  }\n  menuList.append(li);\n}\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "xboard-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 준비 중"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           145.78125,
+           17
+          ]
+         },
+         {
+          "tag": "h2",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "메뉴판"
+           }
+          ],
+          "rect": [
+           8,
+           139.5625,
+           424,
+           38.390625
+          ],
+          "trect": [
+           8,
+           144.5625,
+           72,
+           27
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             197.859375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             201.859375,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "class",
+              "soldout"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             223.453125,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             227.453125,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             249.046875,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             253.046875,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "녹차 4800원"
+             }
+            ],
+            "rect": [
+             48,
+             274.640625,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             278.640625,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           197.859375,
+           424,
+           102.375
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "count"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           8,
+           316.234375,
+           424,
+           0
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         278.796875
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       316.234375
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "xcount": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p id=\"today\">오늘의 메뉴: 준비 중</p>\n    <h2>메뉴판</h2>\n    <ul id=\"menu\"></ul>\n    <p id=\"count\"></p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "const menus = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldOut: false },\n];\n\nconst menuList = document.querySelector(\"#menu\");\n\nfor (const m of menus) {\n  const li = document.createElement(\"li\");\n  li.textContent = `${m.name} ${m.price}원`;\n  if (m.soldOut) {\n    li.classList.add(\"soldout\");\n  }\n  menuList.append(li);\n}\n\nconst ready = menus.filter((m) => !m.soldOut);\nconst sold = menus.filter((m) => m.soldOut);\nconst count = document.querySelector(\"#count\");\ncount.textContent = `주문 가능 ${ready.length}개 · 품절 ${sold.length}개`;\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "xcount-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 준비 중"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           145.78125,
+           17
+          ]
+         },
+         {
+          "tag": "h2",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "메뉴판"
+           }
+          ],
+          "rect": [
+           8,
+           139.5625,
+           424,
+           38.390625
+          ],
+          "trect": [
+           8,
+           144.5625,
+           72,
+           27
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             197.859375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             201.859375,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "class",
+              "soldout"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             223.453125,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             227.453125,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             249.046875,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             253.046875,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "녹차 4800원"
+             }
+            ],
+            "rect": [
+             48,
+             274.640625,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             278.640625,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           197.859375,
+           424,
+           102.375
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "count"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "주문 가능 3개 · 품절 1개"
+           }
+          ],
+          "rect": [
+           8,
+           316.234375,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           320.234375,
+           173.359375,
+           17
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         320.390625
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       357.828125
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "xtoday2": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p id=\"today\">오늘의 메뉴: 준비 중</p>\n    <h2>메뉴판</h2>\n    <ul id=\"menu\"></ul>\n    <p id=\"count\"></p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "const menus = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldOut: false },\n];\n\nconst pick = menus[2];\nconst today = document.querySelector(\"#today\");\ntoday.textContent = `오늘의 메뉴: ${pick.name} ${pick.price}원`;\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "xtoday2-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 모카 5500원"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           181.375,
+           17
+          ]
+         },
+         {
+          "tag": "h2",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "메뉴판"
+           }
+          ],
+          "rect": [
+           8,
+           139.5625,
+           424,
+           38.390625
+          ],
+          "trect": [
+           8,
+           144.5625,
+           72,
+           27
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           8,
+           197.859375,
+           424,
+           0
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "count"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           8,
+           197.859375,
+           424,
+           0
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         156.515625
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       197.859375
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "xtoday3": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p id=\"today\">오늘의 메뉴: 준비 중</p>\n    <h2>메뉴판</h2>\n    <ul id=\"menu\"></ul>\n    <p id=\"count\"></p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "const menus = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldOut: false },\n];\n\nconst pick = menus[3];\nconst today = document.querySelector(\"#today\");\ntoday.textContent = `오늘의 메뉴: ${pick.name} ${pick.price}원`;\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "xtoday3-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 녹차 4800원"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           181.375,
+           17
+          ]
+         },
+         {
+          "tag": "h2",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "메뉴판"
+           }
+          ],
+          "rect": [
+           8,
+           139.5625,
+           424,
+           38.390625
+          ],
+          "trect": [
+           8,
+           144.5625,
+           72,
+           27
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           8,
+           197.859375,
+           424,
+           0
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "count"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           8,
+           197.859375,
+           424,
+           0
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         156.515625
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       197.859375
+      ]
+     },
+     "evals": []
+    }
+   }
+  },
+  "final": {
+   "files": {
+    "index.html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p id=\"today\">오늘의 메뉴: 준비 중</p>\n    <h2>메뉴판</h2>\n    <ul id=\"menu\"></ul>\n    <p id=\"count\"></p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+    "main.js": "const menus = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldOut: false },\n];\n\nconst menuList = document.querySelector(\"#menu\");\n\nfor (const m of menus) {\n  const li = document.createElement(\"li\");\n  li.textContent = `${m.name} ${m.price}원`;\n  if (m.soldOut) {\n    li.classList.add(\"soldout\");\n  }\n  menuList.append(li);\n}\n\nconst ready = menus.filter((m) => !m.soldOut);\nconst sold = menus.filter((m) => m.soldOut);\nconst count = document.querySelector(\"#count\");\ncount.textContent = `주문 가능 ${ready.length}개 · 품절 ${sold.length}개`;\n\nconst pick = menus[2];\nconst today = document.querySelector(\"#today\");\ntoday.textContent = `오늘의 메뉴: ${pick.name} ${pick.price}원`;\n",
+    "style.css": "body {\n  font-family: sans-serif;\n  line-height: 1.6;\n}\n\n.soldout {\n  color: gray;\n  text-decoration: line-through;\n}\n"
+   },
+   "pages": {
+    "index.html": {
+     "shot": "final-index.png",
+     "logs": [],
+     "dom": {
+      "tag": "html",
+      "attrs": [
+       [
+        "lang",
+        "ko"
+       ]
+      ],
+      "kids": [
+       {
+        "tag": "head",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "meta",
+          "attrs": [
+           [
+            "charset",
+            "UTF-8"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "title",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ],
+          "trect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         {
+          "tag": "link",
+          "attrs": [
+           [
+            "rel",
+            "stylesheet"
+           ],
+           [
+            "href",
+            "style.css"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       {
+        "tag": "body",
+        "attrs": [],
+        "kids": [
+         {
+          "tag": "h1",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "우리 카페"
+           }
+          ],
+          "rect": [
+           8,
+           21.4375,
+           424,
+           51.1875
+          ],
+          "trect": [
+           8,
+           28.4375,
+           136.890625,
+           36
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "today"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "오늘의 메뉴: 모카 5500원"
+           }
+          ],
+          "rect": [
+           8,
+           94.0625,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           98.0625,
+           181.375,
+           17
+          ]
+         },
+         {
+          "tag": "h2",
+          "attrs": [],
+          "kids": [
+           {
+            "text": "메뉴판"
+           }
+          ],
+          "rect": [
+           8,
+           139.5625,
+           424,
+           38.390625
+          ],
+          "trect": [
+           8,
+           144.5625,
+           72,
+           27
+          ]
+         },
+         {
+          "tag": "ul",
+          "attrs": [
+           [
+            "id",
+            "menu"
+           ]
+          ],
+          "kids": [
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "아메리카노 4500원"
+             }
+            ],
+            "rect": [
+             48,
+             197.859375,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             201.859375,
+             136.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [
+             [
+              "class",
+              "soldout"
+             ]
+            ],
+            "kids": [
+             {
+              "text": "라떼 5000원"
+             }
+            ],
+            "rect": [
+             48,
+             223.453125,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             227.453125,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "모카 5500원"
+             }
+            ],
+            "rect": [
+             48,
+             249.046875,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             253.046875,
+             88.046875,
+             17
+            ]
+           },
+           {
+            "tag": "li",
+            "attrs": [],
+            "kids": [
+             {
+              "text": "녹차 4800원"
+             }
+            ],
+            "rect": [
+             48,
+             274.640625,
+             384,
+             25.59375
+            ],
+            "trect": [
+             48,
+             278.640625,
+             88.046875,
+             17
+            ]
+           }
+          ],
+          "rect": [
+           8,
+           197.859375,
+           424,
+           102.375
+          ]
+         },
+         {
+          "tag": "p",
+          "attrs": [
+           [
+            "id",
+            "count"
+           ]
+          ],
+          "kids": [
+           {
+            "text": "주문 가능 3개 · 품절 1개"
+           }
+          ],
+          "rect": [
+           8,
+           316.234375,
+           424,
+           25.59375
+          ],
+          "trect": [
+           8,
+           320.234375,
+           173.359375,
+           17
+          ]
+         },
+         {
+          "tag": "script",
+          "attrs": [
+           [
+            "src",
+            "main.js"
+           ]
+          ],
+          "kids": [],
+          "rect": [
+           0,
+           0,
+           0,
+           0
+          ]
+         }
+        ],
+        "rect": [
+         8,
+         21.4375,
+         424,
+         320.390625
+        ]
+       }
+      ],
+      "rect": [
+       0,
+       0,
+       440,
+       357.828125
+      ]
+     },
+     "evals": []
+    }
+   }
+  }
+ },
+ "nodeRun": {
+  "code": "document.querySelector(\"h1\").textContent = \"우리 카페 메뉴판\";\n",
+  "stdout": "",
+  "stderr": "/Users/haneul/js-web/main.js:1\ndocument.querySelector(\"h1\").textContent = \"우리 카페 메뉴판\";\n^\n\nReferenceError: document is not defined\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-web/\u001b[39mmain.js:1:1\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+  "status": 1
+ }
+}
