@@ -1,0 +1,88 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-04T05:00:00Z"
+  },
+  "lists": "js",
+  "title": "JS 13: 동기와 비동기, 기다리는 일을 순서대로",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why-block",
+    "why-tangle",
+    "why-pyramid",
+    "big",
+    "order",
+    "timers",
+    "noreturn",
+    "bell",
+    "promise",
+    "then",
+    "catch",
+    "finally",
+    "chain",
+    "awaitmin",
+    "asyncret",
+    "awaitflow",
+    "compare",
+    "trycatch",
+    "all",
+    "e-nowait",
+    "e-notasync",
+    "e-uncaught",
+    "e-trynoawait",
+    "x-serve",
+    "x-fail",
+    "x-group",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "기다리는 일이 끼면",
+      "start": "why-block"
+    },
+    "p2": {
+      "description": "비동기 순서 읽기",
+      "start": "order"
+    },
+    "p3": {
+      "description": "Promise",
+      "start": "bell"
+    },
+    "p4": {
+      "description": "async와 await",
+      "start": "awaitmin"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-serve"
+    },
+    "end": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e-nowait"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

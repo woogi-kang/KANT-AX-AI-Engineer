@@ -76,6 +76,7 @@
 | [70 · JS 5: 배열과 객체로 값 묶어 쓰기](./70-js-arrays-objects) | 웹 | 메뉴 여러 개는 배열에, 메뉴 하나의 이름과 가격은 객체에 담고 map, filter와 객체 배열로 장바구니 영수증을 만들어요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/70-js-arrays-objects/js-arrays-objects-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/70-js-arrays-objects/js-arrays-objects-slides.pdf) |
 | [71 · JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기)](./71-js-arrays-2) | 웹 | slice, splice, sort, find, reduce로 배열을 자르고 세우고 합치고 점 세 개와 구조 분해로 풀어 써서 인기 메뉴 순위와 장바구니 합계를 만들어요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/71-js-arrays-2/js-arrays-2-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/71-js-arrays-2/js-arrays-2-slides.pdf) |
 | [72 · JS 7: JSON으로 데이터 저장하고 주고받기](./72-js-json) | 웹 | 객체를 JSON.stringify로 글자로 바꿔 파일에 저장하고, 읽은 글자를 JSON.parse로 되살려 껐다 켜도 남는 장바구니를 만들어요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/72-js-json/js-json-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/72-js-json/js-json-slides.pdf) |
+| [78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로](./78-js-async) | 웹 | Promise로 기다리는 일을 진동벨처럼 돌려받고 async와 await로 주문 접수, 제조, 픽업 순서를 맞추고 실패한 주문은 try catch로 받아요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/78-js-async/js-async-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/78-js-async/js-async-slides.pdf) |
 
 <!-- /curriculum:chapters -->
 
@@ -177,6 +178,7 @@ PDF는 애니메이션이 모두 끝난 화면을 한 장에 한 쪽씩 담았�
 | NumPy와 pandas | 45에서 `uv add numpy pandas`로 넣고 VS Code 노트북에서 써요. 배열은 칸마다 계산하고, 표는 `spend[조건]`으로 행을 골라요. 조건 두 개는 `and` 대신 `(조건1) & (조건2)`로 이어요 |
 | 자바스크립트 | 66부터 Node.js를 설치하고(Mac `brew install node`, Windows `winget install -e --id OpenJS.NodeJS.LTS`) `~/js-basics`의 `main.js`를 VS Code 터미널에서 `node main.js`로 실행해 결과를 터미널에서 봐요. 한 줄씩 확인할 때는 `node`(나올 때 `.exit`)를 써요. 화면을 바꾸는 브라우저 실습은 70에서 해요. `alert`, `prompt`는 쓰지 않아요. 변수는 `const`를 먼저, 바꿀 값만 `let`으로 쓰고 `var`는 읽기만 해요. 글자는 큰따옴표, 문장 끝은 `;`로 적어요(저장할 때 Prettier) |
 | 자바스크립트 반복 | 68에서 18의 파이썬 반복을 `for (let i = 0; i < 5; i++) { }`, `while (조건) { }`, `break;`, `continue;`로 옮겨요. 반복할 범위는 들여쓰기가 아니라 `{ }`로 정하고, 한 줄이라도 감싸요. 무한 반복은 `Ctrl+C`로 멈춘 뒤 고쳐서 다시 실행해요 |
+| 자바스크립트 비동기 | 78에서 기다리는 일을 `new Promise`로 돌려주고 `then` `catch` `finally`로 받거나, `async` 함수 안에서 `await`로 기다려요. `await`의 실패는 `try` `catch`로 받고, 서로 기다릴 필요 없는 일은 `await Promise.all([...])`로 같이 기다려요. `fetch`는 백엔드 수업에서 다뤄요 |
 | 브랜치 이름 | `feature/login`, `fix/12-login-error`, `docs/login-guide`처럼 `타입/하는-일` |
 
 ## 저장소 구조
