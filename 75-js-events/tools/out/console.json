@@ -1,0 +1,1162 @@
+{
+ "prettier": "3.8.1",
+ "samples": {
+  "counter": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <button id=\"add\">라떼 한 잔 추가</button>\n    <p id=\"count\">0잔</p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const addButton = document.querySelector(\"#add\");\nconst countText = document.querySelector(\"#count\");\nlet count = 0;\n\naddButton.addEventListener(\"click\", () => {\n  count++;\n  countText.textContent = `${count}잔`;\n});\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   ],
+   "shots": {
+    "c0": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "c1": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "c2": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "c3": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "BUTTON",
+     "id": "add",
+     "text": "라떼 한 잔 추가",
+     "x": 8,
+     "y": 86.875,
+     "w": 107.078125,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "ename": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <button id=\"add\">라떼 한 잔 추가</button>\n    <p id=\"count\">0잔</p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const addButton = document.querySelector(\"#add\");\nconst countText = document.querySelector(\"#count\");\nlet count = 0;\n\naddButton.addEventListener(\"onclick\", () => {\n  count++;\n  countText.textContent = `${count}잔`;\n});\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   ],
+   "shots": {
+    "c3": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "BUTTON",
+     "id": "add",
+     "text": "라떼 한 잔 추가",
+     "x": 8,
+     "y": 86.875,
+     "w": 107.078125,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "enull": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <button id=\"add\">라떼 한 잔 추가</button>\n    <p id=\"count\">0잔</p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const addButton = document.querySelector(\"#ad\");\nconst countText = document.querySelector(\"#count\");\nlet count = 0;\n\naddButton.addEventListener(\"click\", () => {\n  count++;\n  countText.textContent = `${count}잔`;\n});\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    {
+     "kind": "error",
+     "text": "TypeError: Cannot read properties of null (reading 'addEventListener')\n    at http://127.0.0.1:3000/main.js:5:11",
+     "line": 5,
+     "col": 11
+    }
+   ],
+   "shots": {
+    "load": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "c1": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "BUTTON",
+     "id": "add",
+     "text": "라떼 한 잔 추가",
+     "x": 8,
+     "y": 86.875,
+     "w": 107.078125,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "eparen": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <button id=\"add\">라떼 한 잔 추가</button>\n    <p id=\"count\">0잔</p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const addButton = document.querySelector(\"#add\");\nconst countText = document.querySelector(\"#count\");\nlet count = 0;\n\nfunction addOne() {\n  count++;\n  countText.textContent = `${count}잔`;\n}\n\naddButton.addEventListener(\"click\", addOne());\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   ],
+   "shots": {
+    "load": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "c3": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "BUTTON",
+     "id": "add",
+     "text": "라떼 한 잔 추가",
+     "x": 8,
+     "y": 86.875,
+     "w": 107.078125,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "eprevent": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <form id=\"order\">\n      <label for=\"menu\">메뉴</label>\n      <select id=\"menu\" name=\"menu\">\n        <option value=\"아메리카노\">아메리카노</option>\n        <option value=\"모카\">모카</option>\n        <option value=\"녹차\">녹차</option>\n      </select>\n      <label for=\"qty\">잔 수</label>\n      <input id=\"qty\" name=\"qty\" type=\"number\" min=\"1\" max=\"10\" required />\n      <button>주문하기</button>\n    </form>\n    <p id=\"result\"></p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const form = document.querySelector(\"#order\");\nconst result = document.querySelector(\"#result\");\n\nform.addEventListener(\"submit\", (event) => {\n  event.preventdefault();\n  result.textContent = \"주문 받았어요\";\n});\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    {
+     "kind": "error",
+     "text": "TypeError: event.preventdefault is not a function\n    at HTMLFormElement.<anonymous> (http://127.0.0.1:3000/main.js:5:9)",
+     "line": 5,
+     "col": 9
+    },
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html?menu=모카&qty=2"
+    }
+   ],
+   "shots": {
+    "after": {
+     "url": "http://127.0.0.1:3000/index.html?menu=모카&qty=2"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "SELECT",
+     "id": "menu",
+     "text": "\n        아메리카노\n        모카\n        녹차\n      ",
+     "x": 44.796875,
+     "y": 88.875,
+     "w": 89,
+     "h": 19
+    },
+    {
+     "tag": "INPUT",
+     "id": "qty",
+     "text": "",
+     "x": 180.1875,
+     "y": 87.875,
+     "w": 56,
+     "h": 21
+    },
+    {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "주문하기",
+     "x": 240.984375,
+     "y": 86.875,
+     "w": 69.3125,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html?menu=모카&qty=2"
+  },
+  "estring": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p id=\"count\">1잔</p>\n    <label for=\"more\">더 담을 잔 수</label>\n    <input id=\"more\" type=\"number\" value=\"2\" />\n    <button id=\"add\">더 담기</button>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const countText = document.querySelector(\"#count\");\nconst moreInput = document.querySelector(\"#more\");\nconst addButton = document.querySelector(\"#add\");\nlet count = 1;\n\naddButton.addEventListener(\"click\", () => {\n  count = count + moreInput.value;\n  countText.textContent = `${count}잔`;\n  console.log(typeof moreInput.value, count);\n});\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 9,
+     "args": [
+      {
+       "type": "string",
+       "value": "string"
+      },
+      {
+       "type": "string",
+       "value": "12"
+      }
+     ]
+    }
+   ],
+   "shots": {
+    "load": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "c1": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "INPUT",
+     "id": "more",
+     "text": "",
+     "x": 107.1875,
+     "y": 124.875,
+     "w": 185,
+     "h": 21
+    },
+    {
+     "tag": "BUTTON",
+     "id": "add",
+     "text": "더 담기",
+     "x": 296.984375,
+     "y": 123.875,
+     "w": 59.6875,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "estringfix": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p id=\"count\">1잔</p>\n    <label for=\"more\">더 담을 잔 수</label>\n    <input id=\"more\" type=\"number\" value=\"2\" />\n    <button id=\"add\">더 담기</button>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const countText = document.querySelector(\"#count\");\nconst moreInput = document.querySelector(\"#more\");\nconst addButton = document.querySelector(\"#add\");\nlet count = 1;\n\naddButton.addEventListener(\"click\", () => {\n  count = count + Number(moreInput.value);\n  countText.textContent = `${count}잔`;\n  console.log(typeof moreInput.value, count);\n});\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 9,
+     "args": [
+      {
+       "type": "string",
+       "value": "string"
+      },
+      {
+       "type": "number",
+       "value": 3,
+       "description": "3"
+      }
+     ]
+    }
+   ],
+   "shots": {
+    "c1": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "INPUT",
+     "id": "more",
+     "text": "",
+     "x": 107.1875,
+     "y": 124.875,
+     "w": 185,
+     "h": 21
+    },
+    {
+     "tag": "BUTTON",
+     "id": "add",
+     "text": "더 담기",
+     "x": 296.984375,
+     "y": 123.875,
+     "w": 59.6875,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "eventobj": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <button id=\"add\">라떼 한 잔 추가</button>\n    <p id=\"count\">0잔</p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const button = document.querySelector(\"#add\");\n\nbutton.addEventListener(\"click\", (event) => {\n  console.log(event);\n  console.log(event.type);\n  console.log(event.target);\n});\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 4,
+     "args": [
+      {
+       "type": "object",
+       "description": "PointerEvent",
+       "className": "PointerEvent",
+       "preview": {
+        "type": "object",
+        "description": "PointerEvent",
+        "overflow": true,
+        "properties": [
+         {
+          "name": "isTrusted",
+          "type": "boolean",
+          "value": "true"
+         },
+         {
+          "name": "pointerId",
+          "type": "number",
+          "value": "1"
+         },
+         {
+          "name": "width",
+          "type": "number",
+          "value": "1"
+         },
+         {
+          "name": "height",
+          "type": "number",
+          "value": "1"
+         },
+         {
+          "name": "pressure",
+          "type": "number",
+          "value": "0"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 5,
+     "args": [
+      {
+       "type": "string",
+       "value": "click"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 6,
+     "args": [
+      {
+       "type": "node",
+       "html": "<button id=\"add\">라떼 한 잔 추가</button>",
+       "description": "button#add"
+      }
+     ]
+    }
+   ],
+   "shots": {
+    "c1": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "BUTTON",
+     "id": "add",
+     "text": "라떼 한 잔 추가",
+     "x": 8,
+     "y": 86.875,
+     "w": 107.078125,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "input": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <label for=\"nick\">닉네임</label>\n    <input id=\"nick\" />\n    <p id=\"hello\">안녕하세요</p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const nickInput = document.querySelector(\"#nick\");\nconst hello = document.querySelector(\"#hello\");\n\nnickInput.addEventListener(\"input\", () => {\n  hello.textContent = `안녕하세요, ${nickInput.value}님`;\n  console.log(nickInput.value);\n});\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 6,
+     "args": [
+      {
+       "type": "string",
+       "value": "h"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 6,
+     "args": [
+      {
+       "type": "string",
+       "value": "ha"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 6,
+     "args": [
+      {
+       "type": "string",
+       "value": "han"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 6,
+     "args": [
+      {
+       "type": "string",
+       "value": "hane"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 6,
+     "args": [
+      {
+       "type": "string",
+       "value": "haneu"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 6,
+     "args": [
+      {
+       "type": "string",
+       "value": "haneul"
+      }
+     ]
+    }
+   ],
+   "shots": {
+    "han": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "haneul": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "INPUT",
+     "id": "nick",
+     "text": "",
+     "x": 60.796875,
+     "y": 86.875,
+     "w": 185,
+     "h": 21
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "minus": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <button id=\"add\">라떼 한 잔 추가</button>\n    <button id=\"sub\">한 잔 빼기</button>\n    <p id=\"count\">0잔</p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const addButton = document.querySelector(\"#add\");\nconst subButton = document.querySelector(\"#sub\");\nconst countText = document.querySelector(\"#count\");\nlet count = 0;\n\naddButton.addEventListener(\"click\", () => {\n  count++;\n  countText.textContent = `${count}잔`;\n});\n\nsubButton.addEventListener(\"click\", () => {\n  if (count > 0) {\n    count--;\n  }\n  countText.textContent = `${count}잔`;\n});\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   ],
+   "shots": {
+    "a2": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "s1": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "s3": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "BUTTON",
+     "id": "add",
+     "text": "라떼 한 잔 추가",
+     "x": 8,
+     "y": 86.875,
+     "w": 107.078125,
+     "h": 24
+    },
+    {
+     "tag": "BUTTON",
+     "id": "sub",
+     "text": "한 잔 빼기",
+     "x": 119.875,
+     "y": 86.875,
+     "w": 76.71875,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "named": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <button id=\"add\">라떼 한 잔 추가</button>\n    <p id=\"count\">0잔</p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const addButton = document.querySelector(\"#add\");\nconst countText = document.querySelector(\"#count\");\nlet count = 0;\n\nfunction addOne() {\n  count++;\n  countText.textContent = `${count}잔`;\n}\n\naddButton.addEventListener(\"click\", addOne);\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   ],
+   "shots": {
+    "c2": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "BUTTON",
+     "id": "add",
+     "text": "라떼 한 잔 추가",
+     "x": 8,
+     "y": 86.875,
+     "w": 107.078125,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "onclick": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <button id=\"add\" onclick=\"addOne()\">라떼 한 잔 추가</button>\n    <p id=\"count\">0잔</p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const countText = document.querySelector(\"#count\");\nlet count = 0;\n\nfunction addOne() {\n  count++;\n  countText.textContent = `${count}잔`;\n}\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   ],
+   "shots": {
+    "c2": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "BUTTON",
+     "id": "add",
+     "text": "라떼 한 잔 추가",
+     "x": 8,
+     "y": 86.875,
+     "w": 107.078125,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "order": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <button id=\"add\">라떼 한 잔 추가</button>\n    <p id=\"count\">0잔</p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "console.log(\"1. 시작\");\nconst button = document.querySelector(\"#add\");\n\nbutton.addEventListener(\"click\", () => {\n  console.log(\"2. 눌렀어요\");\n});\n\nconsole.log(\"3. 끝\");\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 1,
+     "args": [
+      {
+       "type": "string",
+       "value": "1. 시작"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 8,
+     "args": [
+      {
+       "type": "string",
+       "value": "3. 끝"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 5,
+     "args": [
+      {
+       "type": "string",
+       "value": "2. 눌렀어요"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 5,
+     "args": [
+      {
+       "type": "string",
+       "value": "2. 눌렀어요"
+      }
+     ]
+    }
+   ],
+   "shots": {
+    "c2": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "BUTTON",
+     "id": "add",
+     "text": "라떼 한 잔 추가",
+     "x": 8,
+     "y": 86.875,
+     "w": 107.078125,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "prevent": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <form id=\"order\">\n      <label for=\"menu\">메뉴</label>\n      <select id=\"menu\" name=\"menu\">\n        <option value=\"아메리카노\">아메리카노</option>\n        <option value=\"모카\">모카</option>\n        <option value=\"녹차\">녹차</option>\n      </select>\n      <label for=\"qty\">잔 수</label>\n      <input id=\"qty\" name=\"qty\" type=\"number\" min=\"1\" max=\"10\" required />\n      <button>주문하기</button>\n    </form>\n    <p id=\"result\"></p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const form = document.querySelector(\"#order\");\nconst menuSelect = document.querySelector(\"#menu\");\nconst qtyInput = document.querySelector(\"#qty\");\nconst result = document.querySelector(\"#result\");\n\nform.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  result.textContent = `${menuSelect.value} ${qtyInput.value}잔 주문 받았어요`;\n  console.log(menuSelect.value, qtyInput.value);\n});\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 9,
+     "args": [
+      {
+       "type": "string",
+       "value": "모카"
+      },
+      {
+       "type": "string",
+       "value": "2"
+      }
+     ]
+    }
+   ],
+   "shots": {
+    "filled": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "after": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "SELECT",
+     "id": "menu",
+     "text": "\n        아메리카노\n        모카\n        녹차\n      ",
+     "x": 44.796875,
+     "y": 88.875,
+     "w": 89,
+     "h": 19
+    },
+    {
+     "tag": "INPUT",
+     "id": "qty",
+     "text": "",
+     "x": 180.1875,
+     "y": 87.875,
+     "w": 56,
+     "h": 21
+    },
+    {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "주문하기",
+     "x": 240.984375,
+     "y": 86.875,
+     "w": 69.3125,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "required": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <form id=\"order\">\n      <label for=\"menu\">메뉴</label>\n      <select id=\"menu\" name=\"menu\">\n        <option value=\"아메리카노\">아메리카노</option>\n        <option value=\"모카\">모카</option>\n        <option value=\"녹차\">녹차</option>\n      </select>\n      <label for=\"qty\">잔 수</label>\n      <input id=\"qty\" name=\"qty\" type=\"number\" min=\"1\" max=\"10\" required />\n      <button>주문하기</button>\n    </form>\n    <p id=\"result\"></p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const form = document.querySelector(\"#order\");\nconst result = document.querySelector(\"#result\");\n\nform.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  result.textContent = \"주문 받았어요\";\n  console.log(\"submit\");\n});\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 7,
+     "args": [
+      {
+       "type": "string",
+       "value": "submit"
+      }
+     ]
+    }
+   ],
+   "shots": {
+    "empty": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "enter": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "validation": "이 입력란을 작성하세요.",
+   "boxes": [
+    {
+     "tag": "SELECT",
+     "id": "menu",
+     "text": "\n        아메리카노\n        모카\n        녹차\n      ",
+     "x": 44.796875,
+     "y": 88.875,
+     "w": 89,
+     "h": 19
+    },
+    {
+     "tag": "INPUT",
+     "id": "qty",
+     "text": "",
+     "x": 180.1875,
+     "y": 87.875,
+     "w": 56,
+     "h": 21
+    },
+    {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "주문하기",
+     "x": 240.984375,
+     "y": 86.875,
+     "w": 69.3125,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "smallest": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <button id=\"add\">라떼 한 잔 추가</button>\n    <p id=\"count\">0잔</p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const button = document.querySelector(\"#add\");\n\nbutton.addEventListener(\"click\", () => {\n  console.log(\"눌렀어요\");\n});\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 4,
+     "args": [
+      {
+       "type": "string",
+       "value": "눌렀어요"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 4,
+     "args": [
+      {
+       "type": "string",
+       "value": "눌렀어요"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 4,
+     "args": [
+      {
+       "type": "string",
+       "value": "눌렀어요"
+      }
+     ]
+    }
+   ],
+   "shots": {
+    "load": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "c1": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "c3": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "BUTTON",
+     "id": "add",
+     "text": "라떼 한 잔 추가",
+     "x": 8,
+     "y": 86.875,
+     "w": 107.078125,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "submitwhy": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <form id=\"order\">\n      <label for=\"menu\">메뉴</label>\n      <select id=\"menu\" name=\"menu\">\n        <option value=\"아메리카노\">아메리카노</option>\n        <option value=\"모카\">모카</option>\n        <option value=\"녹차\">녹차</option>\n      </select>\n      <label for=\"qty\">잔 수</label>\n      <input id=\"qty\" name=\"qty\" type=\"number\" min=\"1\" max=\"10\" required />\n      <button>주문하기</button>\n    </form>\n    <p id=\"result\"></p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const form = document.querySelector(\"#order\");\n\nform.addEventListener(\"submit\", () => {\n  console.log(\"주문서를 보냈어요\");\n});\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 4,
+     "args": [
+      {
+       "type": "string",
+       "value": "주문서를 보냈어요"
+      }
+     ]
+    },
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html?menu=모카&qty=2"
+    }
+   ],
+   "shots": {
+    "filled": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "after": {
+     "url": "http://127.0.0.1:3000/index.html?menu=모카&qty=2"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "SELECT",
+     "id": "menu",
+     "text": "\n        아메리카노\n        모카\n        녹차\n      ",
+     "x": 44.796875,
+     "y": 88.875,
+     "w": 89,
+     "h": 19
+    },
+    {
+     "tag": "INPUT",
+     "id": "qty",
+     "text": "",
+     "x": 180.1875,
+     "y": 87.875,
+     "w": 56,
+     "h": 21
+    },
+    {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "주문하기",
+     "x": 240.984375,
+     "y": 86.875,
+     "w": 69.3125,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html?menu=모카&qty=2"
+  },
+  "target": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <button class=\"menu\">아메리카노</button>\n    <button class=\"menu\">라떼</button>\n    <button class=\"menu\">모카</button>\n    <p id=\"picked\">고른 메뉴: 없음</p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const buttons = document.querySelectorAll(\".menu\");\nconst picked = document.querySelector(\"#picked\");\n\nfor (const button of buttons) {\n  button.addEventListener(\"click\", (event) => {\n    picked.textContent = `고른 메뉴: ${event.target.textContent}`;\n    console.log(event.target.textContent);\n  });\n}\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 7,
+     "args": [
+      {
+       "type": "string",
+       "value": "라떼"
+      }
+     ]
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 7,
+     "args": [
+      {
+       "type": "string",
+       "value": "모카"
+      }
+     ]
+    }
+   ],
+   "shots": {
+    "load": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "latte": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "mocha": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "아메리카노",
+     "x": 8,
+     "y": 86.875,
+     "w": 82.640625,
+     "h": 24
+    },
+    {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "라떼",
+     "x": 95.4375,
+     "y": 86.875,
+     "w": 42.65625,
+     "h": 24
+    },
+    {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "모카",
+     "x": 142.890625,
+     "y": 86.875,
+     "w": 42.65625,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "why": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <button id=\"add\">라떼 한 잔 추가</button>\n    <p id=\"count\">0잔</p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const button = document.querySelector(\"#add\");\nconst countText = document.querySelector(\"#count\");\nlet count = 0;\n\ncount++;\ncountText.textContent = `${count}잔`;\nconsole.log(\"count:\", count);\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    {
+     "kind": "log",
+     "type": "log",
+     "line": 7,
+     "args": [
+      {
+       "type": "string",
+       "value": "count:"
+      },
+      {
+       "type": "number",
+       "value": 1,
+       "description": "1"
+      }
+     ]
+    }
+   ],
+   "shots": {
+    "load": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "after3": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "BUTTON",
+     "id": "add",
+     "text": "라떼 한 잔 추가",
+     "x": 8,
+     "y": 86.875,
+     "w": 107.078125,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "xcart": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <button class=\"add\">아메리카노</button>\n    <button class=\"add\">모카</button>\n    <button class=\"add\">녹차</button>\n    <button id=\"undo\">마지막 빼기</button>\n    <p id=\"items\">담은 메뉴: 없음</p>\n    <p id=\"total\">합계: 0원</p>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const menus = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldOut: false },\n];\nconst cart = [];\nconst itemsText = document.querySelector(\"#items\");\nconst totalText = document.querySelector(\"#total\");\n\nfunction render() {\n  const names = cart.map((m) => m.name);\n  const total = cart.reduce((sum, m) => sum + m.price, 0);\n  itemsText.textContent = `담은 메뉴: ${cart.length ? names.join(\", \") : \"없음\"}`;\n  totalText.textContent = `합계: ${total}원`;\n}\n\nfor (const button of document.querySelectorAll(\".add\")) {\n  button.addEventListener(\"click\", (event) => {\n    const menu = menus.find((m) => m.name === event.target.textContent);\n    cart.push(menu);\n    render();\n  });\n}\n\ndocument.querySelector(\"#undo\").addEventListener(\"click\", () => {\n  cart.pop();\n  render();\n});\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   ],
+   "shots": {
+    "three": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "undo": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "아메리카노",
+     "x": 8,
+     "y": 86.875,
+     "w": 82.640625,
+     "h": 24
+    },
+    {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "모카",
+     "x": 95.4375,
+     "y": 86.875,
+     "w": 42.65625,
+     "h": 24
+    },
+    {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "녹차",
+     "x": 142.890625,
+     "y": 86.875,
+     "w": 42.65625,
+     "h": 24
+    },
+    {
+     "tag": "BUTTON",
+     "id": "undo",
+     "text": "마지막 빼기",
+     "x": 190.34375,
+     "y": 86.875,
+     "w": 86.34375,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "xorder": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <form id=\"order\">\n      <label for=\"menu\">메뉴</label>\n      <select id=\"menu\" name=\"menu\">\n        <option value=\"아메리카노\">아메리카노</option>\n        <option value=\"모카\">모카</option>\n        <option value=\"녹차\">녹차</option>\n      </select>\n      <label for=\"qty\">잔 수</label>\n      <input id=\"qty\" name=\"qty\" type=\"number\" min=\"1\" max=\"10\" required />\n      <button>주문하기</button>\n    </form>\n    <p id=\"result\">아직 주문이 없어요</p>\n    <ol id=\"orders\"></ol>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const menus = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldOut: false },\n];\nconst form = document.querySelector(\"#order\");\nconst menuSelect = document.querySelector(\"#menu\");\nconst qtyInput = document.querySelector(\"#qty\");\nconst result = document.querySelector(\"#result\");\nconst ordersList = document.querySelector(\"#orders\");\n\nform.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const menu = menus.find((m) => m.name === menuSelect.value);\n  const qty = Number(qtyInput.value);\n  const li = document.createElement(\"li\");\n  li.textContent = `${menu.name} ${qty}잔 ${menu.price * qty}원`;\n  ordersList.append(li);\n  result.textContent = `${menu.name} ${qty}잔 주문 받았어요`;\n});\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   ],
+   "shots": {
+    "one": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "two": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "SELECT",
+     "id": "menu",
+     "text": "\n        아메리카노\n        모카\n        녹차\n      ",
+     "x": 44.796875,
+     "y": 88.875,
+     "w": 89,
+     "h": 19
+    },
+    {
+     "tag": "INPUT",
+     "id": "qty",
+     "text": "",
+     "x": 180.1875,
+     "y": 87.875,
+     "w": 56,
+     "h": 21
+    },
+    {
+     "tag": "BUTTON",
+     "id": "",
+     "text": "주문하기",
+     "x": 240.984375,
+     "y": 86.875,
+     "w": 69.3125,
+     "h": 24
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  },
+  "xsearch": {
+   "html": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <label for=\"search\">메뉴 찾기</label>\n    <input id=\"search\" placeholder=\"예: 라\" />\n    <p id=\"found\">4개</p>\n    <ul id=\"menu\"></ul>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n",
+   "js": "const menus = [\n  { name: \"아메리카노\", price: 4500, soldOut: false },\n  { name: \"라떼\", price: 5000, soldOut: true },\n  { name: \"모카\", price: 5500, soldOut: false },\n  { name: \"녹차\", price: 4800, soldOut: false },\n];\nconst searchInput = document.querySelector(\"#search\");\nconst found = document.querySelector(\"#found\");\nconst list = document.querySelector(\"#menu\");\n\nfunction show(items) {\n  list.textContent = \"\";\n  for (const m of items) {\n    const li = document.createElement(\"li\");\n    li.textContent = `${m.name} ${m.price}원`;\n    if (m.soldOut) {\n      li.classList.add(\"soldout\");\n    }\n    list.append(li);\n  }\n  found.textContent = `${items.length}개`;\n}\n\nsearchInput.addEventListener(\"input\", () => {\n  const word = searchInput.value;\n  show(menus.filter((m) => m.name.includes(word)));\n});\n\nshow(menus);\n",
+   "logs": [
+    {
+     "kind": "nav",
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   ],
+   "shots": {
+    "load": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "ra": {
+     "url": "http://127.0.0.1:3000/index.html"
+    },
+    "ka": {
+     "url": "http://127.0.0.1:3000/index.html"
+    }
+   },
+   "boxes": [
+    {
+     "tag": "INPUT",
+     "id": "search",
+     "text": "",
+     "x": 81.59375,
+     "y": 87.375,
+     "w": 185,
+     "h": 21
+    }
+   ],
+   "url": "http://127.0.0.1:3000/index.html"
+  }
+ },
+ "chromium": "158.0.8127.88"
+}
