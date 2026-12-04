@@ -1,0 +1,36 @@
+{
+ "prettier": "3.8.1",
+ "raw": {
+  "combo": "const members = [\n  { name: \"하늘\", address: { city: \"서울\" } },\n  { name: \"바다\" },\n  { name: \"구름\", address: {} },\n];\nfor (const m of members) {\n  const city = m.address?.city ?? \"주소 미등록\";\n  console.log(m.name, city);\n}\n",
+  "defparam": "function order(menu, qty = 1) {\n  return `${menu} ${qty}잔`;\n}\nconsole.log(order(\"라떼\"));\nconsole.log(order(\"라떼\", undefined));\nconsole.log(order(\"라떼\", null));\nconsole.log(order(\"라떼\", null ?? 1));\n",
+  "emix": "const order = { qty: 0 };\nconst qty = order.qty || order.count ?? 1;\nconsole.log(qty);\n",
+  "eopt": "const sea = { name: \"바다\" };\nconsole.log(sea?.address?.city);\nconsole.log(sea?.address.city);\n",
+  "erest": "function receipt(...menus, name) {\n  console.log(name, menus);\n}\nreceipt(\"라떼\", \"모카\", \"하늘\");\n",
+  "eshallow": "const base = { menu: \"라떼\", extra: { syrup: 0 } };\nconst mine = { ...base };\nmine.extra.syrup = 2;\nconsole.log(mine.extra);\nconsole.log(base.extra);\n",
+  "nullish1": "const order = { menu: \"라떼\", qty: 0, discount: 0 };\nconst qty = order.qty ?? 1;\nconst discount = order.discount ?? 10;\nconsole.log(\"수량\", qty);\nconsole.log(\"할인\", discount, \"%\");\nconsole.log(order.size ?? \"M\");\n",
+  "obj1": "const base = { menu: \"라떼\", size: \"M\", shot: 1 };\nconst myOrder = { ...base };\nmyOrder.size = \"L\";\nconsole.log(myOrder);\nconsole.log(base);\n",
+  "obj2": "const base = { menu: \"라떼\", size: \"M\", shot: 1 };\nconst a = { ...base, size: \"L\" };\nconst b = { size: \"L\", ...base };\nconst c = { ...base, ice: true };\nconsole.log(a);\nconsole.log(b);\nconsole.log(c);\n",
+  "obj3": "const base = { menu: \"라떼\", size: \"M\", shot: 1, milk: \"우유\" };\nconst custom = { size: \"L\", milk: \"귀리\" };\nconst order = { ...base, ...custom };\nconsole.log(order);\nconsole.log(base);\n",
+  "opt1": "const members = [\n  { name: \"하늘\", address: { city: \"서울\" } },\n  { name: \"바다\" },\n  { name: \"구름\", address: { city: \"부산\" } },\n];\nfor (const m of members) {\n  console.log(m.name, m.address?.city);\n}\n",
+  "opt2": "const sky = { name: \"하늘\", phone: \"010-1234-5678\" };\nconst sea = { name: \"바다\" };\nconsole.log(sky.phone?.slice(-4));\nconsole.log(sea.phone?.slice(-4));\nconst orders = [\"라떼\", \"모카\"];\nconsole.log(orders[5]?.length);\n",
+  "or1": "const members = [\n  { name: \"하늘\", phone: \"010-1234-5678\" },\n  { name: \"바다\" },\n  { name: \"구름\", phone: null },\n];\nfor (const m of members) {\n  console.log(`${m.name} 전화: ${m.phone || \"미등록\"}`);\n}\n",
+  "ortrap": "const order = { menu: \"라떼\", qty: 0, discount: 0 };\nconst qty = order.qty || 1;\nconst discount = order.discount || 10;\nconsole.log(\"수량\", qty);\nconsole.log(\"할인\", discount, \"%\");\n",
+  "recap": "const hot = [\"아메리카노\", \"라떼\"];\nconst cold = [\"에이드\"];\nconsole.log([...hot, ...cold]);\nconst copy = [...hot];\nconsole.log(copy);\nconst prices = [4500, 5000, 5500];\nconsole.log(Math.max(...prices));\n",
+  "rest1": "function total(...prices) {\n  console.log(prices);\n  return prices.reduce((sum, p) => sum + p, 0);\n}\nconsole.log(total(4500, 5000));\nconsole.log(total(4500, 5000, 5500, 4800));\nconsole.log(total());\n",
+  "rest2": "function receipt(name, ...menus) {\n  console.log(`${name}님 주문 ${menus.length}잔`);\n  console.log(menus);\n}\nreceipt(\"하늘\", \"라떼\", \"모카\", \"녹차\");\nreceipt(\"바다\", \"아메리카노\");\n",
+  "restspread": "function total(...prices) {\n  return prices.reduce((sum, p) => sum + p, 0);\n}\nconst cart = [4500, 5000, 5500];\nconsole.log(total(...cart));\nconsole.log(total(cart));\n",
+  "table": "console.log([undefined || \"기본\", undefined ?? \"기본\"]);\nconsole.log([null || \"기본\", null ?? \"기본\"]);\nconsole.log([0 || \"기본\", 0 ?? \"기본\"]);\nconsole.log([\"\" || \"기본\", \"\" ?? \"기본\"]);\nconsole.log([false || \"기본\", false ?? \"기본\"]);\n",
+  "whycopy": "const base = { menu: \"라떼\", size: \"M\", shot: 1 };\nconst myOrder = base;\nmyOrder.size = \"L\";\nconsole.log(myOrder);\nconsole.log(base);\n",
+  "whycrash": "const members = [\n  { name: \"하늘\", address: { city: \"서울\" } },\n  { name: \"바다\" },\n  { name: \"구름\", address: { city: \"부산\" } },\n];\nfor (const m of members) {\n  console.log(m.name, m.address.city);\n}\n",
+  "whydefault": "const members = [\n  { name: \"하늘\", phone: \"010-1234-5678\" },\n  { name: \"바다\" },\n  { name: \"구름\", phone: null },\n];\nfor (const m of members) {\n  console.log(`${m.name} 전화: ${m.phone}`);\n}\n",
+  "whyif": "const members = [\n  { name: \"하늘\", address: { city: \"서울\" } },\n  { name: \"바다\" },\n  { name: \"구름\", address: { city: \"부산\" } },\n];\nfor (const m of members) {\n  let city = undefined;\n  if (m.address) {\n    city = m.address.city;\n  }\n  console.log(m.name, city);\n}\n",
+  "whyrest": "function total(a, b, c) {\n  return a + b + c;\n}\nconsole.log(total(4500, 5000, 5500));\nconsole.log(total(4500, 5000));\nconsole.log(total(4500, 5000, 5500, 4800));\n",
+  "xmembers": "const members = [\n  { name: \"하늘\", phone: \"010-1234-5678\", address: { city: \"서울\" } },\n  { name: \"바다\", phone: null },\n  { name: \"구름\", address: { city: \"부산\" } },\n];\nfor (const m of members) {\n  const phone = m.phone ?? \"미등록\";\n  const city = m.address?.city ?? \"-\";\n  console.log(`${m.name} | ${phone} | ${city}`);\n}\n",
+  "xorder": "const base = { size: \"M\", shot: 1, milk: \"우유\" };\nconst requests = [\n  { menu: \"라떼\" },\n  { menu: \"라떼\", size: \"L\", milk: \"귀리\" },\n  { menu: \"모카\", shot: 2 },\n];\nconst orders = requests.map((r) => ({ ...base, ...r }));\nfor (const o of orders) {\n  console.log(`${o.menu} ${o.size} 샷${o.shot} ${o.milk}`);\n}\n",
+  "xpay": "function pay(coupon, ...prices) {\n  const sum = prices.reduce((s, p) => s + p, 0);\n  const rate = coupon?.rate ?? 0;\n  return sum - (sum * rate) / 100;\n}\nconsole.log(pay({ rate: 10 }, 4500, 5000));\nconsole.log(pay({ rate: 0 }, 4500, 5000));\nconsole.log(pay(null, 4500, 5000, 5500));\n"
+ },
+ "prettierErr": {
+  "emix": "[error] out/emix.js: SyntaxError: Nullish coalescing operator(??) requires parens when mixing with logical operators. (2:38)\n[error]   1 | const order = { qty: 0 };\n[error] > 2 | const qty = order.qty || order.count ?? 1;\n[error]     |                                      ^\n[error]   3 | console.log(qty);\n[error]   4 |\n",
+  "erest": "[error] out/erest.js: SyntaxError: Rest element must be last element. (1:26)\n[error] > 1 | function receipt(...menus, name) {\n[error]     |                          ^\n[error]   2 |   console.log(name, menus);\n[error]   3 | }\n[error]   4 | receipt(\"라떼\", \"모카\", \"하늘\");\n"
+ }
+}
