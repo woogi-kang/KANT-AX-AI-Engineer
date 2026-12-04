@@ -1,0 +1,81 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-04T05:00:00Z"
+  },
+  "lists": "js",
+  "title": "JS 11: 예외 처리 (try, catch, finally, throw)",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why",
+    "ifcheck",
+    "big",
+    "smallest",
+    "flow",
+    "errobj",
+    "kinds",
+    "finally",
+    "finret",
+    "loop",
+    "noerr",
+    "newerr",
+    "throw",
+    "catchthrow",
+    "vsreturn",
+    "vsif",
+    "e-scope",
+    "e-swallow",
+    "e-throwstr",
+    "e-syntax",
+    "x-config",
+    "x-cart",
+    "x-order",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "오류가 나면 멈춰요",
+      "start": "why"
+    },
+    "p2": {
+      "description": "try와 catch 하나씩",
+      "start": "flow"
+    },
+    "p3": {
+      "description": "throw로 직접 오류 내기",
+      "start": "noerr"
+    },
+    "p4": {
+      "description": "오류와 함정",
+      "start": "e-scope"
+    },
+    "end": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p5": {
+      "description": "실제 상황",
+      "start": "x-config"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
