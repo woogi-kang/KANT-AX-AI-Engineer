@@ -216,7 +216,10 @@
      "commands": "`try { } catch (error) { }` `error.message` `finally { }` `throw new Error(\"설명\")`", "slides": "js-try-catch-slides.html"},
     {"dir": "77-js-spread-nullish", "title": "JS 12: 펼치기 2와 값이 없을 때 (?., ??)", "track": "웹",
      "goal": "객체 펼치기와 나머지 매개변수로 기본 주문을 덮어쓰고 인자를 몇 개든 받으며, ?.와 ??로 값이 없는 회원도 멈추지 않고 기본값을 채워요",
-     "commands": "`{ ...base, ...custom }` `function total(...prices)` `m.address?.city` `m.phone ?? \"미등록\"`", "slides": "js-spread-nullish-slides.html"}
+     "commands": "`{ ...base, ...custom }` `function total(...prices)` `m.address?.city` `m.phone ?? \"미등록\"`", "slides": "js-spread-nullish-slides.html"},
+    {"dir": "78-js-async", "title": "JS 13: 동기와 비동기, 기다리는 일을 순서대로", "track": "웹",
+     "goal": "Promise로 기다리는 일을 진동벨처럼 돌려받고 async와 await로 주문 접수, 제조, 픽업 순서를 맞추고 실패한 주문은 try catch로 받아요",
+     "commands": "`new Promise((resolve, reject) => ...)` `bell.then(...).catch(...).finally(...)` `async function order() { }` `await makeCoffee(\"라떼\")` `await Promise.all([a, b])`", "slides": "js-async-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],

@@ -1,0 +1,531 @@
+{
+ "node": "v22.23.5",
+ "nodeV": "v22.23.5\n",
+ "prettier": "3.8.1",
+ "snippets": {
+  "all": {
+   "raw": "function makeCoffee(menu) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      resolve(`${menu} 완성`);\n    }, 2000);\n  });\n}\n\nasync function main() {\n  const a = await makeCoffee(\"라떼\");\n  const b = await makeCoffee(\"아메리카노\");\n  console.log(\"한 잔씩:\", a, b);\n\n  const [c, d] = await Promise.all([\n    makeCoffee(\"라떼\"),\n    makeCoffee(\"아메리카노\"),\n  ]);\n  console.log(\"동시에:\", c, d);\n}\n\nmain();\n",
+   "code": "function makeCoffee(menu) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      resolve(`${menu} 완성`);\n    }, 2000);\n  });\n}\n\nasync function main() {\n  const a = await makeCoffee(\"라떼\");\n  const b = await makeCoffee(\"아메리카노\");\n  console.log(\"한 잔씩:\", a, b);\n\n  const [c, d] = await Promise.all([\n    makeCoffee(\"라떼\"),\n    makeCoffee(\"아메리카노\"),\n  ]);\n  console.log(\"동시에:\", c, d);\n}\n\nmain();\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "한 잔씩: 라떼 완성 아메리카노 완성\n",
+     "t": 4.008266495
+    },
+    {
+     "s": "동시에: 라떼 완성 아메리카노 완성\n",
+     "t": 6.011417374
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 6.032
+  },
+  "asyncret": {
+   "raw": "async function getMenu() {\n  return \"라떼\";\n}\n\nconsole.log(getMenu());\ngetMenu().then((menu) => console.log(menu));\n",
+   "code": "async function getMenu() {\n  return \"라떼\";\n}\n\nconsole.log(getMenu());\ngetMenu().then((menu) => console.log(menu));\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "Promise { \u001b[32m'라떼'\u001b[39m }\n",
+     "t": 0.003385825
+    },
+    {
+     "s": "라떼\n",
+     "t": 0.003884752
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 0.025
+  },
+  "awaitflow": {
+   "raw": "function step(seconds, text) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      console.log(text);\n      resolve();\n    }, seconds * 1000);\n  });\n}\n\nasync function serve() {\n  await step(1, \"라떼 주문 접수\");\n  await step(2, \"라떼 제조 완료\");\n  await step(1, \"12번 진동벨이 울려요\");\n  console.log(\"픽업 완료\");\n}\n\nserve();\n",
+   "code": "function step(seconds, text) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      console.log(text);\n      resolve();\n    }, seconds * 1000);\n  });\n}\n\nasync function serve() {\n  await step(1, \"라떼 주문 접수\");\n  await step(2, \"라떼 제조 완료\");\n  await step(1, \"12번 진동벨이 울려요\");\n  console.log(\"픽업 완료\");\n}\n\nserve();\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "라떼 주문 접수\n",
+     "t": 1.003192392
+    },
+    {
+     "s": "라떼 제조 완료\n",
+     "t": 3.006238304
+    },
+    {
+     "s": "12번 진동벨이 울려요\n",
+     "t": 4.007943392
+    },
+    {
+     "s": "픽업 완료\n",
+     "t": 4.008143506
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 4.032
+  },
+  "awaitmin": {
+   "raw": "function makeCoffee(menu) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      resolve(`${menu} 완성`);\n    }, 2000);\n  });\n}\n\nasync function order() {\n  console.log(\"라떼 주문했어요\");\n  const coffee = await makeCoffee(\"라떼\");\n  console.log(coffee, \"받아 가세요\");\n}\n\norder();\nconsole.log(\"다음 손님 받을게요\");\n",
+   "code": "function makeCoffee(menu) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      resolve(`${menu} 완성`);\n    }, 2000);\n  });\n}\n\nasync function order() {\n  console.log(\"라떼 주문했어요\");\n  const coffee = await makeCoffee(\"라떼\");\n  console.log(coffee, \"받아 가세요\");\n}\n\norder();\nconsole.log(\"다음 손님 받을게요\");\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "라떼 주문했어요\n",
+     "t": 0.002781994
+    },
+    {
+     "s": "다음 손님 받을게요\n",
+     "t": 0.003259407
+    },
+    {
+     "s": "라떼 완성 받아 가세요\n",
+     "t": 2.005396416
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 2.027
+  },
+  "block": {
+   "raw": "function brew(menu, seconds) {\n  const end = Date.now() + seconds * 1000;\n  while (Date.now() < end) {} // 다 될 때까지 여기서 기다려요\n  console.log(`${menu} 나왔어요`);\n}\n\nconsole.log(\"1번 손님 주문: 라떼\");\nbrew(\"라떼\", 3);\nconsole.log(\"2번 손님 주문: 아메리카노\");\nbrew(\"아메리카노\", 2);\nconsole.log(\"3번 손님 주문 받았어요\");\n",
+   "code": "function brew(menu, seconds) {\n  const end = Date.now() + seconds * 1000;\n  while (Date.now() < end) {} // 다 될 때까지 여기서 기다려요\n  console.log(`${menu} 나왔어요`);\n}\n\nconsole.log(\"1번 손님 주문: 라떼\");\nbrew(\"라떼\", 3);\nconsole.log(\"2번 손님 주문: 아메리카노\");\nbrew(\"아메리카노\", 2);\nconsole.log(\"3번 손님 주문 받았어요\");\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "1번 손님 주문: 라떼\n",
+     "t": 0.002878292
+    },
+    {
+     "s": "라떼 나왔어요\n",
+     "t": 3.003364011
+    },
+    {
+     "s": "2번 손님 주문: 아메리카노\n",
+     "t": 3.003450097
+    },
+    {
+     "s": "아메리카노 나왔어요\n",
+     "t": 5.003364902
+    },
+    {
+     "s": "3번 손님 주문 받았어요\n",
+     "t": 5.003455632
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 5.025
+  },
+  "catch": {
+   "raw": "function makeCoffee(menu) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (menu === \"딸기라떼\") {\n        reject(new Error(`${menu} 재료가 떨어졌어요`));\n      } else {\n        resolve(`${menu} 완성`);\n      }\n    }, 2000);\n  });\n}\n\nmakeCoffee(\"딸기라떼\")\n  .then((coffee) => console.log(coffee, \"받아 가세요\"))\n  .catch((error) => console.log(\"실패:\", error.message));\n",
+   "code": "function makeCoffee(menu) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (menu === \"딸기라떼\") {\n        reject(new Error(`${menu} 재료가 떨어졌어요`));\n      } else {\n        resolve(`${menu} 완성`);\n      }\n    }, 2000);\n  });\n}\n\nmakeCoffee(\"딸기라떼\")\n  .then((coffee) => console.log(coffee, \"받아 가세요\"))\n  .catch((error) => console.log(\"실패:\", error.message));\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "실패: 딸기라떼 재료가 떨어졌어요\n",
+     "t": 2.004933126
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 2.026
+  },
+  "chain": {
+   "raw": "function step(seconds, text) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      console.log(text);\n      resolve();\n    }, seconds * 1000);\n  });\n}\n\nstep(1, \"라떼 주문 접수\")\n  .then(() => step(2, \"라떼 제조 완료\"))\n  .then(() => step(1, \"12번 진동벨이 울려요\"))\n  .then(() => console.log(\"픽업 완료\"));\n",
+   "code": "function step(seconds, text) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      console.log(text);\n      resolve();\n    }, seconds * 1000);\n  });\n}\n\nstep(1, \"라떼 주문 접수\")\n  .then(() => step(2, \"라떼 제조 완료\"))\n  .then(() => step(1, \"12번 진동벨이 울려요\"))\n  .then(() => console.log(\"픽업 완료\"));\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "라떼 주문 접수\n",
+     "t": 1.004424303
+    },
+    {
+     "s": "라떼 제조 완료\n",
+     "t": 3.007383963
+    },
+    {
+     "s": "12번 진동벨이 울려요\n",
+     "t": 4.009071409
+    },
+    {
+     "s": "픽업 완료\n",
+     "t": 4.009419816
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 4.035
+  },
+  "e-notasync": {
+   "raw": "function makeCoffee(menu) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      resolve(`${menu} 완성`);\n    }, 2000);\n  });\n}\n\nfunction order() {\n  const coffee = await makeCoffee(\"라떼\");\n  console.log(coffee, \"받아 가세요\");\n}\n\norder();\n",
+   "code": "function makeCoffee(menu) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      resolve(`${menu} 완성`);\n    }, 2000);\n  });\n}\n\nfunction order() {\n  const coffee = await makeCoffee(\"라떼\");\n  console.log(coffee, \"받아 가세요\");\n}\n\norder();\n",
+   "changed": false,
+   "prettierErr": "[error] out/e-notasync.js: SyntaxError: 'await' is only allowed within async functions and at the top levels of modules. (10:18)\n[error]    8 |\n[error]    9 | function order() {\n[error] > 10 |   const coffee = await makeCoffee(\"라떼\");\n[error]      |                  ^\n[error]   11 |   console.log(coffee, \"받아 가세요\");\n[error]   12 | }\n[error]   13 |\n",
+   "logs": [],
+   "stderr": "/Users/haneul/js-basics/main.js:10\n  const coffee = await makeCoffee(\"라떼\");\n                 ^^^^^\n\nSyntaxError: await is only valid in async functions and the top level bodies of modules\n\u001b[90m    at wrapSafe (node:internal/modules/cjs/loader:1713:18)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1755:20)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+   "status": 1,
+   "total": 0.023
+  },
+  "e-nowait": {
+   "raw": "function makeCoffee(menu) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      resolve(`${menu} 완성`);\n    }, 2000);\n  });\n}\n\nasync function order() {\n  const coffee = makeCoffee(\"라떼\");\n  console.log(`${coffee} 받아 가세요`);\n}\n\norder();\n",
+   "code": "function makeCoffee(menu) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      resolve(`${menu} 완성`);\n    }, 2000);\n  });\n}\n\nasync function order() {\n  const coffee = makeCoffee(\"라떼\");\n  console.log(`${coffee} 받아 가세요`);\n}\n\norder();\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "[object Promise] 받아 가세요\n",
+     "t": 0.005334794
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 2.038
+  },
+  "e-trynoawait": {
+   "raw": "function makeCoffee(menu) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (menu === \"딸기라떼\") {\n        reject(new Error(`${menu} 재료가 떨어졌어요`));\n      } else {\n        resolve(`${menu} 완성`);\n      }\n    }, 2000);\n  });\n}\n\nasync function order() {\n  try {\n    makeCoffee(\"딸기라떼\");\n  } catch (error) {\n    console.log(\"실패:\", error.message);\n  }\n  console.log(\"주문 처리 끝\");\n}\n\norder();\n",
+   "code": "function makeCoffee(menu) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (menu === \"딸기라떼\") {\n        reject(new Error(`${menu} 재료가 떨어졌어요`));\n      } else {\n        resolve(`${menu} 완성`);\n      }\n    }, 2000);\n  });\n}\n\nasync function order() {\n  try {\n    makeCoffee(\"딸기라떼\");\n  } catch (error) {\n    console.log(\"실패:\", error.message);\n  }\n  console.log(\"주문 처리 끝\");\n}\n\norder();\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "주문 처리 끝\n",
+     "t": 0.002871113
+    }
+   ],
+   "stderr": "/Users/haneul/js-basics/main.js:5\n        reject(new Error(`${menu} 재료가 떨어졌어요`));\n               ^\n\nError: 딸기라떼 재료가 떨어졌어요\n    at Timeout._onTimeout \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:5:16\u001b[90m)\u001b[39m\n\u001b[90m    at listOnTimeout (node:internal/timers:585:17)\u001b[39m\n\u001b[90m    at process.processTimers (node:internal/timers:521:7)\u001b[39m\n\nNode.js v22.23.5\n",
+   "status": 1,
+   "total": 2.03
+  },
+  "e-uncaught": {
+   "raw": "function makeCoffee(menu) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (menu === \"딸기라떼\") {\n        reject(new Error(`${menu} 재료가 떨어졌어요`));\n      } else {\n        resolve(`${menu} 완성`);\n      }\n    }, 2000);\n  });\n}\n\nmakeCoffee(\"딸기라떼\").then((coffee) => {\n  console.log(coffee, \"받아 가세요\");\n});\nconsole.log(\"다음 손님 받을게요\");\n",
+   "code": "function makeCoffee(menu) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (menu === \"딸기라떼\") {\n        reject(new Error(`${menu} 재료가 떨어졌어요`));\n      } else {\n        resolve(`${menu} 완성`);\n      }\n    }, 2000);\n  });\n}\n\nmakeCoffee(\"딸기라떼\").then((coffee) => {\n  console.log(coffee, \"받아 가세요\");\n});\nconsole.log(\"다음 손님 받을게요\");\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "다음 손님 받을게요\n",
+     "t": 0.002886265
+    }
+   ],
+   "stderr": "/Users/haneul/js-basics/main.js:5\n        reject(new Error(`${menu} 재료가 떨어졌어요`));\n               ^\n\nError: 딸기라떼 재료가 떨어졌어요\n    at Timeout._onTimeout \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:5:16\u001b[90m)\u001b[39m\n\u001b[90m    at listOnTimeout (node:internal/timers:585:17)\u001b[39m\n\u001b[90m    at process.processTimers (node:internal/timers:521:7)\u001b[39m\n\nNode.js v22.23.5\n",
+   "status": 1,
+   "total": 2.027
+  },
+  "finally": {
+   "raw": "function makeCoffee(menu) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (menu === \"딸기라떼\") {\n        reject(new Error(`${menu} 재료가 떨어졌어요`));\n      } else {\n        resolve(`${menu} 완성`);\n      }\n    }, 2000);\n  });\n}\n\nmakeCoffee(\"라떼\")\n  .then((coffee) => console.log(coffee, \"받아 가세요\"))\n  .catch((error) => console.log(\"실패:\", error.message))\n  .finally(() => console.log(\"12번 진동벨 반납\"));\n\nmakeCoffee(\"딸기라떼\")\n  .then((coffee) => console.log(coffee, \"받아 가세요\"))\n  .catch((error) => console.log(\"실패:\", error.message))\n  .finally(() => console.log(\"13번 진동벨 반납\"));\n",
+   "code": "function makeCoffee(menu) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (menu === \"딸기라떼\") {\n        reject(new Error(`${menu} 재료가 떨어졌어요`));\n      } else {\n        resolve(`${menu} 완성`);\n      }\n    }, 2000);\n  });\n}\n\nmakeCoffee(\"라떼\")\n  .then((coffee) => console.log(coffee, \"받아 가세요\"))\n  .catch((error) => console.log(\"실패:\", error.message))\n  .finally(() => console.log(\"12번 진동벨 반납\"));\n\nmakeCoffee(\"딸기라떼\")\n  .then((coffee) => console.log(coffee, \"받아 가세요\"))\n  .catch((error) => console.log(\"실패:\", error.message))\n  .finally(() => console.log(\"13번 진동벨 반납\"));\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "라떼 완성 받아 가세요\n",
+     "t": 2.005889768
+    },
+    {
+     "s": "12번 진동벨 반납\n",
+     "t": 2.006398002
+    },
+    {
+     "s": "실패: 딸기라떼 재료가 떨어졌어요\n",
+     "t": 2.006546429
+    },
+    {
+     "s": "13번 진동벨 반납\n",
+     "t": 2.006590997
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 2.031
+  },
+  "noreturn": {
+   "raw": "function brew(menu) {\n  setTimeout(() => {\n    return `${menu} 완성`;\n  }, 2000);\n}\n\nconst coffee = brew(\"라떼\");\nconsole.log(\"받은 커피:\", coffee);\n",
+   "code": "function brew(menu) {\n  setTimeout(() => {\n    return `${menu} 완성`;\n  }, 2000);\n}\n\nconst coffee = brew(\"라떼\");\nconsole.log(\"받은 커피:\", coffee);\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "받은 커피: \u001b[90mundefined\u001b[39m\n",
+     "t": 0.003287239
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 2.028
+  },
+  "order": {
+   "raw": "console.log(\"A 주문 받기\");\n\nsetTimeout(() => {\n  console.log(\"B 진동벨 울리기\");\n}, 0);\n\nconsole.log(\"C 다음 손님 받기\");\n",
+   "code": "console.log(\"A 주문 받기\");\n\nsetTimeout(() => {\n  console.log(\"B 진동벨 울리기\");\n}, 0);\n\nconsole.log(\"C 다음 손님 받기\");\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "A 주문 받기\n",
+     "t": 0.002857706
+    },
+    {
+     "s": "C 다음 손님 받기\n",
+     "t": 0.003669135
+    },
+    {
+     "s": "B 진동벨 울리기\n",
+     "t": 0.00503506
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 0.027
+  },
+  "promise": {
+   "raw": "function makeCoffee(menu) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      resolve(`${menu} 완성`);\n    }, 2000);\n  });\n}\n\nconst bell = makeCoffee(\"라떼\");\nconsole.log(bell);\n\nsetTimeout(() => {\n  console.log(bell);\n}, 3000);\n",
+   "code": "function makeCoffee(menu) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      resolve(`${menu} 완성`);\n    }, 2000);\n  });\n}\n\nconst bell = makeCoffee(\"라떼\");\nconsole.log(bell);\n\nsetTimeout(() => {\n  console.log(bell);\n}, 3000);\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "Promise { \u001b[36m<pending>\u001b[39m }\n",
+     "t": 0.003496225
+    },
+    {
+     "s": "Promise { \u001b[32m'라떼 완성'\u001b[39m }\n",
+     "t": 3.00490612
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 3.024
+  },
+  "pyramid": {
+   "raw": "function step(seconds, text, next) {\n  setTimeout(() => {\n    console.log(text);\n    next();\n  }, seconds * 1000);\n}\n\nstep(1, \"라떼 주문 접수\", () => {\n  step(2, \"라떼 제조 완료\", () => {\n    step(1, \"12번 진동벨이 울려요\", () => {\n      console.log(\"픽업 완료\");\n    });\n  });\n});\n",
+   "code": "function step(seconds, text, next) {\n  setTimeout(() => {\n    console.log(text);\n    next();\n  }, seconds * 1000);\n}\n\nstep(1, \"라떼 주문 접수\", () => {\n  step(2, \"라떼 제조 완료\", () => {\n    step(1, \"12번 진동벨이 울려요\", () => {\n      console.log(\"픽업 완료\");\n    });\n  });\n});\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "라떼 주문 접수\n",
+     "t": 1.005215857
+    },
+    {
+     "s": "라떼 제조 완료\n",
+     "t": 3.008039897
+    },
+    {
+     "s": "12번 진동벨이 울려요\n",
+     "t": 4.00948858
+    },
+    {
+     "s": "픽업 완료\n",
+     "t": 4.009657874
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 4.037
+  },
+  "tangle": {
+   "raw": "function brew(menu, seconds) {\n  setTimeout(() => {\n    console.log(`${menu} 나왔어요`);\n  }, seconds * 1000);\n}\n\nconsole.log(\"1번 손님 주문: 라떼\");\nbrew(\"라떼\", 3);\nconsole.log(\"1번 손님, 라떼 받아 가세요\");\nconsole.log(\"2번 손님 주문: 아메리카노\");\n",
+   "code": "function brew(menu, seconds) {\n  setTimeout(() => {\n    console.log(`${menu} 나왔어요`);\n  }, seconds * 1000);\n}\n\nconsole.log(\"1번 손님 주문: 라떼\");\nbrew(\"라떼\", 3);\nconsole.log(\"1번 손님, 라떼 받아 가세요\");\nconsole.log(\"2번 손님 주문: 아메리카노\");\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "1번 손님 주문: 라떼\n",
+     "t": 0.003516587
+    },
+    {
+     "s": "1번 손님, 라떼 받아 가세요\n",
+     "t": 0.004093619
+    },
+    {
+     "s": "2번 손님 주문: 아메리카노\n",
+     "t": 0.004148686
+    },
+    {
+     "s": "라떼 나왔어요\n",
+     "t": 3.007593773
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 3.032
+  },
+  "then": {
+   "raw": "function makeCoffee(menu) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      resolve(`${menu} 완성`);\n    }, 2000);\n  });\n}\n\nmakeCoffee(\"라떼\").then((coffee) => {\n  console.log(coffee, \"받아 가세요\");\n});\nconsole.log(\"다음 손님 받을게요\");\n",
+   "code": "function makeCoffee(menu) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      resolve(`${menu} 완성`);\n    }, 2000);\n  });\n}\n\nmakeCoffee(\"라떼\").then((coffee) => {\n  console.log(coffee, \"받아 가세요\");\n});\nconsole.log(\"다음 손님 받을게요\");\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "다음 손님 받을게요\n",
+     "t": 0.002556543
+    },
+    {
+     "s": "라떼 완성 받아 가세요\n",
+     "t": 2.005962719
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 2.025
+  },
+  "timers": {
+   "raw": "function callBell(number, seconds) {\n  setTimeout(() => {\n    console.log(`${number}번 진동벨이 울려요`);\n  }, seconds * 1000);\n}\n\ncallBell(12, 3);\ncallBell(13, 1);\ncallBell(14, 2);\nconsole.log(\"주문을 다 받았어요\");\n",
+   "code": "function callBell(number, seconds) {\n  setTimeout(() => {\n    console.log(`${number}번 진동벨이 울려요`);\n  }, seconds * 1000);\n}\n\ncallBell(12, 3);\ncallBell(13, 1);\ncallBell(14, 2);\nconsole.log(\"주문을 다 받았어요\");\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "주문을 다 받았어요\n",
+     "t": 0.002801017
+    },
+    {
+     "s": "13번 진동벨이 울려요\n",
+     "t": 1.004629335
+    },
+    {
+     "s": "14번 진동벨이 울려요\n",
+     "t": 2.004006985
+    },
+    {
+     "s": "12번 진동벨이 울려요\n",
+     "t": 3.004499124
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 3.025
+  },
+  "trycatch": {
+   "raw": "function makeCoffee(menu) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (menu === \"딸기라떼\") {\n        reject(new Error(`${menu} 재료가 떨어졌어요`));\n      } else {\n        resolve(`${menu} 완성`);\n      }\n    }, 2000);\n  });\n}\n\nasync function order(menu) {\n  try {\n    const coffee = await makeCoffee(menu);\n    console.log(coffee, \"받아 가세요\");\n  } catch (error) {\n    console.log(\"실패:\", error.message);\n  } finally {\n    console.log(\"진동벨 반납\");\n  }\n}\n\norder(\"딸기라떼\");\n",
+   "code": "function makeCoffee(menu) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (menu === \"딸기라떼\") {\n        reject(new Error(`${menu} 재료가 떨어졌어요`));\n      } else {\n        resolve(`${menu} 완성`);\n      }\n    }, 2000);\n  });\n}\n\nasync function order(menu) {\n  try {\n    const coffee = await makeCoffee(menu);\n    console.log(coffee, \"받아 가세요\");\n  } catch (error) {\n    console.log(\"실패:\", error.message);\n  } finally {\n    console.log(\"진동벨 반납\");\n  }\n}\n\norder(\"딸기라떼\");\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "실패: 딸기라떼 재료가 떨어졌어요\n",
+     "t": 2.004981584
+    },
+    {
+     "s": "진동벨 반납\n",
+     "t": 2.00543855
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 2.033
+  },
+  "x-fail": {
+   "raw": "function makeCoffee(menu) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (menu === \"딸기라떼\") {\n        reject(new Error(`${menu} 재료가 떨어졌어요`));\n      } else {\n        resolve(`${menu} 완성`);\n      }\n    }, 2000);\n  });\n}\n\nconst orders = [\n  { bell: 12, menu: \"라떼\" },\n  { bell: 13, menu: \"딸기라떼\" },\n  { bell: 14, menu: \"아메리카노\" },\n];\n\nasync function run() {\n  for (const order of orders) {\n    try {\n      const coffee = await makeCoffee(order.menu);\n      console.log(`${order.bell}번: ${coffee}`);\n    } catch (error) {\n      console.log(`${order.bell}번: ${error.message}. 다른 메뉴를 골라 주세요`);\n    } finally {\n      console.log(`${order.bell}번 진동벨 반납`);\n    }\n  }\n  console.log(\"오늘 주문 끝\");\n}\n\nrun();\n",
+   "code": "function makeCoffee(menu) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => {\n      if (menu === \"딸기라떼\") {\n        reject(new Error(`${menu} 재료가 떨어졌어요`));\n      } else {\n        resolve(`${menu} 완성`);\n      }\n    }, 2000);\n  });\n}\n\nconst orders = [\n  { bell: 12, menu: \"라떼\" },\n  { bell: 13, menu: \"딸기라떼\" },\n  { bell: 14, menu: \"아메리카노\" },\n];\n\nasync function run() {\n  for (const order of orders) {\n    try {\n      const coffee = await makeCoffee(order.menu);\n      console.log(`${order.bell}번: ${coffee}`);\n    } catch (error) {\n      console.log(`${order.bell}번: ${error.message}. 다른 메뉴를 골라 주세요`);\n    } finally {\n      console.log(`${order.bell}번 진동벨 반납`);\n    }\n  }\n  console.log(\"오늘 주문 끝\");\n}\n\nrun();\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "12번: 라떼 완성\n",
+     "t": 2.005216257
+    },
+    {
+     "s": "12번 진동벨 반납\n",
+     "t": 2.005751068
+    },
+    {
+     "s": "13번: 딸기라떼 재료가 떨어졌어요. 다른 메뉴를 골라 주세요\n",
+     "t": 4.008229408
+    },
+    {
+     "s": "13번 진동벨 반납\n",
+     "t": 4.008354775
+    },
+    {
+     "s": "14번: 아메리카노 완성\n",
+     "t": 6.010675716
+    },
+    {
+     "s": "14번 진동벨 반납\n",
+     "t": 6.010857783
+    },
+    {
+     "s": "오늘 주문 끝\n",
+     "t": 6.010883912
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 6.032
+  },
+  "x-group": {
+   "raw": "function makeCoffee(menu, seconds) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      console.log(`  ${menu} 완성 (${seconds}초)`);\n      resolve(menu);\n    }, seconds * 1000);\n  });\n}\n\nasync function groupOrder() {\n  console.log(\"단체 주문 세 잔 시작\");\n  const cups = await Promise.all([\n    makeCoffee(\"라떼\", 3),\n    makeCoffee(\"아메리카노\", 1),\n    makeCoffee(\"바닐라라떼\", 2),\n  ]);\n  console.log(\"한 번에 내보내요:\", cups.join(\", \"));\n}\n\ngroupOrder();\n",
+   "code": "function makeCoffee(menu, seconds) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      console.log(`  ${menu} 완성 (${seconds}초)`);\n      resolve(menu);\n    }, seconds * 1000);\n  });\n}\n\nasync function groupOrder() {\n  console.log(\"단체 주문 세 잔 시작\");\n  const cups = await Promise.all([\n    makeCoffee(\"라떼\", 3),\n    makeCoffee(\"아메리카노\", 1),\n    makeCoffee(\"바닐라라떼\", 2),\n  ]);\n  console.log(\"한 번에 내보내요:\", cups.join(\", \"));\n}\n\ngroupOrder();\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "단체 주문 세 잔 시작\n",
+     "t": 0.002893043
+    },
+    {
+     "s": "  아메리카노 완성 (1초)\n",
+     "t": 1.00477157
+    },
+    {
+     "s": "  바닐라라떼 완성 (2초)\n",
+     "t": 2.004128814
+    },
+    {
+     "s": "  라떼 완성 (3초)\n",
+     "t": 3.004547155
+    },
+    {
+     "s": "한 번에 내보내요: 라떼, 아메리카노, 바닐라라떼\n",
+     "t": 3.005394676
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 3.029
+  },
+  "x-serve": {
+   "raw": "function step(seconds, text) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      console.log(text);\n      resolve();\n    }, seconds * 1000);\n  });\n}\n\nasync function serve(bell, menu, seconds) {\n  await step(1, `${bell}번 ${menu} 주문 접수`);\n  await step(seconds, `${bell}번 ${menu} 제조 완료`);\n  await step(1, `${bell}번 진동벨이 울려요`);\n}\n\nserve(12, \"라떼\", 3);\nserve(13, \"아메리카노\", 1);\n",
+   "code": "function step(seconds, text) {\n  return new Promise((resolve) => {\n    setTimeout(() => {\n      console.log(text);\n      resolve();\n    }, seconds * 1000);\n  });\n}\n\nasync function serve(bell, menu, seconds) {\n  await step(1, `${bell}번 ${menu} 주문 접수`);\n  await step(seconds, `${bell}번 ${menu} 제조 완료`);\n  await step(1, `${bell}번 진동벨이 울려요`);\n}\n\nserve(12, \"라떼\", 3);\nserve(13, \"아메리카노\", 1);\n",
+   "changed": false,
+   "prettierErr": "",
+   "logs": [
+    {
+     "s": "12번 라떼 주문 접수\n",
+     "t": 1.004435187
+    },
+    {
+     "s": "13번 아메리카노 주문 접수\n",
+     "t": 1.005347085
+    },
+    {
+     "s": "13번 아메리카노 제조 완료\n",
+     "t": 2.006656317
+    },
+    {
+     "s": "13번 진동벨이 울려요\n",
+     "t": 3.008106945
+    },
+    {
+     "s": "12번 라떼 제조 완료\n",
+     "t": 4.006512108
+    },
+    {
+     "s": "12번 진동벨이 울려요\n",
+     "t": 5.00813969
+    }
+   ],
+   "stderr": "",
+   "status": 0,
+   "total": 5.032
+  }
+ }
+}
