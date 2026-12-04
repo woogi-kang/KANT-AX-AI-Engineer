@@ -1,0 +1,489 @@
+{
+ "node": "v22.23.5",
+ "nodeV": "v22.23.5\n",
+ "prettier": "3.8.1",
+ "snippets": {
+  "catchthrow": {
+   "raw": "function orderPrice(price, qty) {\n  if (qty < 1) {\n    throw new Error(\"수량은 1 이상이어야 해요\");\n  }\n  console.log(\"계산해요\");\n  return price * qty;\n}\ntry {\n  const total = orderPrice(5000, 0);\n  console.log(\"합계:\", total);\n} catch (error) {\n  console.log(\"주문 실패:\", error.message);\n}\nconsole.log(\"다음 주문\");\n",
+   "code": "function orderPrice(price, qty) {\n  if (qty < 1) {\n    throw new Error(\"수량은 1 이상이어야 해요\");\n  }\n  console.log(\"계산해요\");\n  return price * qty;\n}\ntry {\n  const total = orderPrice(5000, 0);\n  console.log(\"합계:\", total);\n} catch (error) {\n  console.log(\"주문 실패:\", error.message);\n}\nconsole.log(\"다음 주문\");\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "주문 실패: 수량은 1 이상이어야 해요\n",
+      "다음 주문\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "errobj": {
+   "raw": "try {\n  JSON.parse(\"{'shop': '우리 카페'}\");\n} catch (error) {\n  console.log(typeof error);\n  console.log(error.name);\n  console.log(error.message);\n  console.log(error);\n}\n",
+   "code": "try {\n  JSON.parse(\"{'shop': '우리 카페'}\");\n} catch (error) {\n  console.log(typeof error);\n  console.log(error.name);\n  console.log(error.message);\n  console.log(error);\n}\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "object\n",
+      "SyntaxError\n",
+      "Expected property name or '}' in JSON at position 1 (line 1 column 2)\n",
+      "SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)\n    at JSON.parse (<anonymous>)\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:2:8\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "escope": {
+   "raw": "const fs = require(\"fs\");\ntry {\n  const text = fs.readFileSync(\"cart.json\", \"utf8\");\n  const cart = JSON.parse(text);\n} catch (error) {\n  console.log(\"장바구니 파일이 없어요\");\n}\nconsole.log(cart.length);\n",
+   "code": "const fs = require(\"fs\");\ntry {\n  const text = fs.readFileSync(\"cart.json\", \"utf8\");\n  const cart = JSON.parse(text);\n} catch (error) {\n  console.log(\"장바구니 파일이 없어요\");\n}\nconsole.log(cart.length);\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "장바구니 파일이 없어요\n"
+     ],
+     "stderr": "/Users/haneul/js-basics/main.js:8\nconsole.log(cart.length);\n            ^\n\nReferenceError: cart is not defined\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:8:13\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+     "status": 1
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "escopefix": {
+   "raw": "const fs = require(\"fs\");\nlet cart = [];\ntry {\n  const text = fs.readFileSync(\"cart.json\", \"utf8\");\n  cart = JSON.parse(text);\n} catch (error) {\n  console.log(\"장바구니 파일이 없어요\");\n}\nconsole.log(cart.length);\n",
+   "code": "const fs = require(\"fs\");\nlet cart = [];\ntry {\n  const text = fs.readFileSync(\"cart.json\", \"utf8\");\n  cart = JSON.parse(text);\n} catch (error) {\n  console.log(\"장바구니 파일이 없어요\");\n}\nconsole.log(cart.length);\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "장바구니 파일이 없어요\n",
+      "\u001b[33m0\u001b[39m\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "eswallow": {
+   "raw": "const text = '{\"shop\": \"우리 카페\"}';\ntry {\n  const config = JSON.prase(text);\n  console.log(config.shop);\n} catch (error) {\n  console.log(\"설정 파일이 깨졌어요\");\n}\n",
+   "code": "const text = '{\"shop\": \"우리 카페\"}';\ntry {\n  const config = JSON.prase(text);\n  console.log(config.shop);\n} catch (error) {\n  console.log(\"설정 파일이 깨졌어요\");\n}\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "설정 파일이 깨졌어요\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "eswallowfix": {
+   "raw": "const text = '{\"shop\": \"우리 카페\"}';\ntry {\n  const config = JSON.prase(text);\n  console.log(config.shop);\n} catch (error) {\n  console.log(\"못 읽었어요:\", error.message);\n}\n",
+   "code": "const text = '{\"shop\": \"우리 카페\"}';\ntry {\n  const config = JSON.prase(text);\n  console.log(config.shop);\n} catch (error) {\n  console.log(\"못 읽었어요:\", error.message);\n}\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "못 읽었어요: JSON.prase is not a function\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "esyntax": {
+   "raw": "console.log(\"우리 카페 프로그램을 켜요\");\ntry {\n  const config = JSON.parse('{\"shop\": \"우리 카페\"}');\n  console.log(config.shop);\ncatch (error) {\n  console.log(\"설정 파일이 깨졌어요\");\n}\n",
+   "code": "console.log(\"우리 카페 프로그램을 켜요\");\ntry {\n  const config = JSON.parse('{\"shop\": \"우리 카페\"}');\n  console.log(config.shop);\ncatch (error) {\n  console.log(\"설정 파일이 깨졌어요\");\n}\n",
+   "changed": false,
+   "prettierError": "[error] tools/out/esyntax.js: SyntaxError: Unexpected token (5:1)\n[error]   3 |   const config = JSON.parse('{\"shop\": \"우리 카페\"}');\n[error]   4 |   console.log(config.shop);\n[error] > 5 | catch (error) {\n[error]     | ^\n[error]   6 |   console.log(\"설정 파일이 깨졌어요\");\n[error]   7 | }\n[error]   8 |",
+   "runs": [
+    {
+     "logs": [],
+     "stderr": "/Users/haneul/js-basics/main.js:5\ncatch (error) {\n^^^^^\n\nSyntaxError: Unexpected token 'catch'\n\u001b[90m    at wrapSafe (node:internal/modules/cjs/loader:1713:18)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1755:20)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+     "status": 1
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "ethrowstr": {
+   "raw": "function orderPrice(price, qty) {\n  if (qty < 1) {\n    throw \"수량은 1 이상이어야 해요\";\n  }\n  return price * qty;\n}\ntry {\n  orderPrice(5000, 0);\n} catch (error) {\n  console.log(\"주문 실패:\", error.message);\n}\n",
+   "code": "function orderPrice(price, qty) {\n  if (qty < 1) {\n    throw \"수량은 1 이상이어야 해요\";\n  }\n  return price * qty;\n}\ntry {\n  orderPrice(5000, 0);\n} catch (error) {\n  console.log(\"주문 실패:\", error.message);\n}\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "주문 실패: \u001b[90mundefined\u001b[39m\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "finally": {
+   "raw": "function loadMenu(text) {\n  try {\n    const menu = JSON.parse(text);\n    console.log(\"메뉴:\", menu.name);\n  } catch (error) {\n    console.log(\"못 읽었어요:\", error.message);\n  } finally {\n    console.log(\"읽기 끝\");\n  }\n}\nloadMenu('{\"name\": \"라떼\"}');\nloadMenu(\"\");\n",
+   "code": "function loadMenu(text) {\n  try {\n    const menu = JSON.parse(text);\n    console.log(\"메뉴:\", menu.name);\n  } catch (error) {\n    console.log(\"못 읽었어요:\", error.message);\n  } finally {\n    console.log(\"읽기 끝\");\n  }\n}\nloadMenu('{\"name\": \"라떼\"}');\nloadMenu(\"\");\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "메뉴: 라떼\n",
+      "읽기 끝\n",
+      "못 읽었어요: Unexpected end of JSON input\n",
+      "읽기 끝\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "finret": {
+   "raw": "function menuName(text) {\n  try {\n    const menu = JSON.parse(text);\n    return menu.name;\n  } catch (error) {\n    return \"기본 메뉴\";\n  } finally {\n    console.log(\"읽기 끝\");\n  }\n}\nconsole.log(menuName('{\"name\": \"라떼\"}'));\nconsole.log(menuName(\"{name: 라떼}\"));\n",
+   "code": "function menuName(text) {\n  try {\n    const menu = JSON.parse(text);\n    return menu.name;\n  } catch (error) {\n    return \"기본 메뉴\";\n  } finally {\n    console.log(\"읽기 끝\");\n  }\n}\nconsole.log(menuName('{\"name\": \"라떼\"}'));\nconsole.log(menuName(\"{name: 라떼}\"));\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "읽기 끝\n",
+      "라떼\n",
+      "읽기 끝\n",
+      "기본 메뉴\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "flowbad": {
+   "raw": "const text = '{\"shop\": \"우리 카페\",}';\nconsole.log(\"1. 읽기 시작\");\ntry {\n  const config = JSON.parse(text);\n  console.log(\"2. 가게 이름:\", config.shop);\n} catch (error) {\n  console.log(\"3. catch로 왔어요\");\n}\nconsole.log(\"4. try 다음 줄\");\n",
+   "code": "const text = '{\"shop\": \"우리 카페\",}';\nconsole.log(\"1. 읽기 시작\");\ntry {\n  const config = JSON.parse(text);\n  console.log(\"2. 가게 이름:\", config.shop);\n} catch (error) {\n  console.log(\"3. catch로 왔어요\");\n}\nconsole.log(\"4. try 다음 줄\");\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "1. 읽기 시작\n",
+      "3. catch로 왔어요\n",
+      "4. try 다음 줄\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "flowok": {
+   "raw": "const text = '{\"shop\": \"우리 카페\"}';\nconsole.log(\"1. 읽기 시작\");\ntry {\n  const config = JSON.parse(text);\n  console.log(\"2. 가게 이름:\", config.shop);\n} catch (error) {\n  console.log(\"3. catch로 왔어요\");\n}\nconsole.log(\"4. try 다음 줄\");\n",
+   "code": "const text = '{\"shop\": \"우리 카페\"}';\nconsole.log(\"1. 읽기 시작\");\ntry {\n  const config = JSON.parse(text);\n  console.log(\"2. 가게 이름:\", config.shop);\n} catch (error) {\n  console.log(\"3. catch로 왔어요\");\n}\nconsole.log(\"4. try 다음 줄\");\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "1. 읽기 시작\n",
+      "2. 가게 이름: 우리 카페\n",
+      "4. try 다음 줄\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "ifcheck": {
+   "raw": "const fs = require(\"fs\");\nconsole.log(\"파일이 있나요?\", fs.existsSync(\"config.json\"));\nconst text = fs.readFileSync(\"config.json\", \"utf8\");\nconsole.log(\"글자가 몇 개?\", text.length);\nconst config = JSON.parse(text);\nconsole.log(\"주문을 받아요\");\n",
+   "code": "const fs = require(\"fs\");\nconsole.log(\"파일이 있나요?\", fs.existsSync(\"config.json\"));\nconst text = fs.readFileSync(\"config.json\", \"utf8\");\nconsole.log(\"글자가 몇 개?\", text.length);\nconst config = JSON.parse(text);\nconsole.log(\"주문을 받아요\");\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "파일이 있나요? \u001b[33mtrue\u001b[39m\n",
+      "글자가 몇 개? \u001b[33m59\u001b[39m\n"
+     ],
+     "stderr": "<anonymous_script>:5\n}\n^\n\nSyntaxError: Expected double-quoted property name in JSON at position 57 (line 5 column 1)\n    at JSON.parse (<anonymous>)\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:5:21\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+     "status": 1
+    }
+   ],
+   "before": {
+    "config.json": "{\n  \"shop\": \"우리 카페\",\n  \"openHour\": 9,\n  \"closeHour\": 21,\n}\n"
+   },
+   "after": {
+    "config.json": "{\n  \"shop\": \"우리 카페\",\n  \"openHour\": 9,\n  \"closeHour\": 21,\n}\n"
+   }
+  },
+  "inloop": {
+   "raw": "const texts = ['{\"name\": \"라떼\"}', \"{name: 모카}\", '{\"name\": \"아메리카노\"}'];\nfor (const text of texts) {\n  try {\n    const menu = JSON.parse(text);\n    console.log(\"메뉴:\", menu.name);\n  } catch (error) {\n    console.log(\"건너뛰어요:\", text);\n  }\n}\nconsole.log(\"끝\");\n",
+   "code": "const texts = ['{\"name\": \"라떼\"}', \"{name: 모카}\", '{\"name\": \"아메리카노\"}'];\nfor (const text of texts) {\n  try {\n    const menu = JSON.parse(text);\n    console.log(\"메뉴:\", menu.name);\n  } catch (error) {\n    console.log(\"건너뛰어요:\", text);\n  }\n}\nconsole.log(\"끝\");\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "메뉴: 라떼\n",
+      "건너뛰어요: {name: 모카}\n",
+      "메뉴: 아메리카노\n",
+      "끝\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "kinds": {
+   "raw": "const menu = { name: \"라떼\" };\ntry {\n  JSON.parse(\"\");\n} catch (error) {\n  console.log(error.name, \"|\", error.message);\n}\ntry {\n  console.log(menu.size.length);\n} catch (error) {\n  console.log(error.name, \"|\", error.message);\n}\ntry {\n  console.log(price);\n} catch (error) {\n  console.log(error.name, \"|\", error.message);\n}\n",
+   "code": "const menu = { name: \"라떼\" };\ntry {\n  JSON.parse(\"\");\n} catch (error) {\n  console.log(error.name, \"|\", error.message);\n}\ntry {\n  console.log(menu.size.length);\n} catch (error) {\n  console.log(error.name, \"|\", error.message);\n}\ntry {\n  console.log(price);\n} catch (error) {\n  console.log(error.name, \"|\", error.message);\n}\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "SyntaxError | Unexpected end of JSON input\n",
+      "TypeError | Cannot read properties of undefined (reading 'length')\n",
+      "ReferenceError | price is not defined\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "newerr": {
+   "raw": "const err = new Error(\"수량은 1 이상이어야 해요\");\nconsole.log(typeof err);\nconsole.log(err.name);\nconsole.log(err.message);\n",
+   "code": "const err = new Error(\"수량은 1 이상이어야 해요\");\nconsole.log(typeof err);\nconsole.log(err.name);\nconsole.log(err.message);\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "object\n",
+      "Error\n",
+      "수량은 1 이상이어야 해요\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "noerr": {
+   "raw": "function orderPrice(price, qty) {\n  return price * qty;\n}\nconsole.log(orderPrice(5000, 2));\nconsole.log(orderPrice(5000, 0));\nconsole.log(orderPrice(5000, -2));\n",
+   "code": "function orderPrice(price, qty) {\n  return price * qty;\n}\nconsole.log(orderPrice(5000, 2));\nconsole.log(orderPrice(5000, 0));\nconsole.log(orderPrice(5000, -2));\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "\u001b[33m10000\u001b[39m\n",
+      "\u001b[33m0\u001b[39m\n",
+      "\u001b[33m-10000\u001b[39m\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "outloop": {
+   "raw": "const texts = ['{\"name\": \"라떼\"}', \"{name: 모카}\", '{\"name\": \"아메리카노\"}'];\ntry {\n  for (const text of texts) {\n    const menu = JSON.parse(text);\n    console.log(\"메뉴:\", menu.name);\n  }\n} catch (error) {\n  console.log(\"멈췄어요:\", error.name);\n}\nconsole.log(\"끝\");\n",
+   "code": "const texts = ['{\"name\": \"라떼\"}', \"{name: 모카}\", '{\"name\": \"아메리카노\"}'];\ntry {\n  for (const text of texts) {\n    const menu = JSON.parse(text);\n    console.log(\"메뉴:\", menu.name);\n  }\n} catch (error) {\n  console.log(\"멈췄어요:\", error.name);\n}\nconsole.log(\"끝\");\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "메뉴: 라떼\n",
+      "멈췄어요: SyntaxError\n",
+      "끝\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "small": {
+   "raw": "const text = '{\"shop\": \"우리 카페\",}';\ntry {\n  const config = JSON.parse(text);\n  console.log(\"가게 이름:\", config.shop);\n} catch (error) {\n  console.log(\"설정이 깨져서 건너뛰어요\");\n}\nconsole.log(\"주문을 받아요\");\n",
+   "code": "const text = '{\"shop\": \"우리 카페\",}';\ntry {\n  const config = JSON.parse(text);\n  console.log(\"가게 이름:\", config.shop);\n} catch (error) {\n  console.log(\"설정이 깨져서 건너뛰어요\");\n}\nconsole.log(\"주문을 받아요\");\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "설정이 깨져서 건너뛰어요\n",
+      "주문을 받아요\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "throw": {
+   "raw": "function orderPrice(price, qty) {\n  if (qty < 1) {\n    throw new Error(\"수량은 1 이상이어야 해요\");\n  }\n  return price * qty;\n}\nconsole.log(orderPrice(5000, 2));\nconsole.log(orderPrice(5000, 0));\nconsole.log(\"다음 주문\");\n",
+   "code": "function orderPrice(price, qty) {\n  if (qty < 1) {\n    throw new Error(\"수량은 1 이상이어야 해요\");\n  }\n  return price * qty;\n}\nconsole.log(orderPrice(5000, 2));\nconsole.log(orderPrice(5000, 0));\nconsole.log(\"다음 주문\");\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "\u001b[33m10000\u001b[39m\n"
+     ],
+     "stderr": "/Users/haneul/js-basics/main.js:3\n    throw new Error(\"수량은 1 이상이어야 해요\");\n    ^\n\nError: 수량은 1 이상이어야 해요\n    at orderPrice \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:3:11\u001b[90m)\u001b[39m\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:8:13\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+     "status": 1
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "vsreturn": {
+   "raw": "function orderPrice(price, qty) {\n  if (qty < 1) {\n    return -1;\n  }\n  return price * qty;\n}\nlet total = 0;\ntotal += orderPrice(5000, 2);\ntotal += orderPrice(4500, 0);\nconsole.log(\"합계:\", total);\n",
+   "code": "function orderPrice(price, qty) {\n  if (qty < 1) {\n    return -1;\n  }\n  return price * qty;\n}\nlet total = 0;\ntotal += orderPrice(5000, 2);\ntotal += orderPrice(4500, 0);\nconsole.log(\"합계:\", total);\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "합계: \u001b[33m9999\u001b[39m\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  },
+  "why": {
+   "raw": "const fs = require(\"fs\");\nconsole.log(\"우리 카페 프로그램을 켜요\");\nconst text = fs.readFileSync(\"config.json\", \"utf8\");\nconst config = JSON.parse(text);\nconsole.log(\"영업 시간:\", config.openHour, \"~\", config.closeHour);\nconsole.log(\"주문을 받아요\");\n",
+   "code": "const fs = require(\"fs\");\nconsole.log(\"우리 카페 프로그램을 켜요\");\nconst text = fs.readFileSync(\"config.json\", \"utf8\");\nconst config = JSON.parse(text);\nconsole.log(\"영업 시간:\", config.openHour, \"~\", config.closeHour);\nconsole.log(\"주문을 받아요\");\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "우리 카페 프로그램을 켜요\n"
+     ],
+     "stderr": "<anonymous_script>:5\n}\n^\n\nSyntaxError: Expected double-quoted property name in JSON at position 57 (line 5 column 1)\n    at JSON.parse (<anonymous>)\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:4:21\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1781:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:1913:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1505:32)\u001b[39m\n\u001b[90m    at Function._load (node:internal/modules/cjs/loader:1309:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\u001b[39m\n\u001b[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:36:49\u001b[39m\n\nNode.js v22.23.5\n",
+     "status": 1
+    }
+   ],
+   "before": {
+    "config.json": "{\n  \"shop\": \"우리 카페\",\n  \"openHour\": 9,\n  \"closeHour\": 21,\n}\n"
+   },
+   "after": {
+    "config.json": "{\n  \"shop\": \"우리 카페\",\n  \"openHour\": 9,\n  \"closeHour\": 21,\n}\n"
+   }
+  },
+  "xcart": {
+   "raw": "const fs = require(\"fs\");\nlet cart = [];\ntry {\n  cart = JSON.parse(fs.readFileSync(\"cart.json\", \"utf8\"));\n  console.log(\"장바구니를 이어서 써요\");\n} catch (error) {\n  console.log(\"새 장바구니로 시작해요\");\n  console.log(error.message);\n}\ncart.push({ name: \"라떼\", qty: 1 });\nfs.writeFileSync(\"cart.json\", JSON.stringify(cart, null, 2));\nconsole.log(`담은 메뉴 ${cart.length}개`);\n",
+   "code": "const fs = require(\"fs\");\nlet cart = [];\ntry {\n  cart = JSON.parse(fs.readFileSync(\"cart.json\", \"utf8\"));\n  console.log(\"장바구니를 이어서 써요\");\n} catch (error) {\n  console.log(\"새 장바구니로 시작해요\");\n  console.log(error.message);\n}\ncart.push({ name: \"라떼\", qty: 1 });\nfs.writeFileSync(\"cart.json\", JSON.stringify(cart, null, 2));\nconsole.log(`담은 메뉴 ${cart.length}개`);\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "새 장바구니로 시작해요\n",
+      "ENOENT: no such file or directory, open 'cart.json'\n",
+      "담은 메뉴 1개\n"
+     ],
+     "stderr": "",
+     "status": 0
+    },
+    {
+     "logs": [
+      "장바구니를 이어서 써요\n",
+      "담은 메뉴 2개\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {
+    "cart.json": "[\n  {\n    \"name\": \"라떼\",\n    \"qty\": 1\n  },\n  {\n    \"name\": \"라떼\",\n    \"qty\": 1\n  }\n]"
+   }
+  },
+  "xconfig": {
+   "raw": "const fs = require(\"fs\");\nlet config = { shop: \"우리 카페\", openHour: 9, closeHour: 21 };\ntry {\n  const text = fs.readFileSync(\"config.json\", \"utf8\");\n  config = JSON.parse(text);\n} catch (error) {\n  console.log(\"설정을 못 읽어서 기본 설정으로 켜요\");\n  console.log(\"까닭:\", error.message);\n}\nconsole.log(`${config.shop} ${config.openHour}시 ~ ${config.closeHour}시`);\nconsole.log(\"주문을 받아요\");\n",
+   "code": "const fs = require(\"fs\");\nlet config = { shop: \"우리 카페\", openHour: 9, closeHour: 21 };\ntry {\n  const text = fs.readFileSync(\"config.json\", \"utf8\");\n  config = JSON.parse(text);\n} catch (error) {\n  console.log(\"설정을 못 읽어서 기본 설정으로 켜요\");\n  console.log(\"까닭:\", error.message);\n}\nconsole.log(`${config.shop} ${config.openHour}시 ~ ${config.closeHour}시`);\nconsole.log(\"주문을 받아요\");\n",
+   "changed": false,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "설정을 못 읽어서 기본 설정으로 켜요\n",
+      "까닭: Expected double-quoted property name in JSON at position 57 (line 5 column 1)\n",
+      "우리 카페 9시 ~ 21시\n",
+      "주문을 받아요\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {
+    "config.json": "{\n  \"shop\": \"우리 카페\",\n  \"openHour\": 9,\n  \"closeHour\": 21,\n}\n"
+   },
+   "after": {
+    "config.json": "{\n  \"shop\": \"우리 카페\",\n  \"openHour\": 9,\n  \"closeHour\": 21,\n}\n"
+   }
+  },
+  "xorder": {
+   "raw": "const prices = { 아메리카노: 4500, 라떼: 5000 };\nfunction orderPrice(name, qty) {\n  if (!(name in prices)) {\n    throw new Error(`${name}는 메뉴에 없어요`);\n  }\n  if (qty < 1) {\n    throw new Error(`${name} 수량은 1 이상이어야 해요`);\n  }\n  return prices[name] * qty;\n}\nconst orders = [[\"라떼\", 2], [\"모카\", 1], [\"라떼\", 0], [\"아메리카노\", 3]];\nlet total = 0;\nfor (const [name, qty] of orders) {\n  try {\n    total += orderPrice(name, qty);\n    console.log(\"받았어요:\", name, qty);\n  } catch (error) {\n    console.log(\"못 받았어요:\", error.message);\n  }\n}\nconsole.log(\"합계:\", total);\n",
+   "code": "const prices = { 아메리카노: 4500, 라떼: 5000 };\nfunction orderPrice(name, qty) {\n  if (!(name in prices)) {\n    throw new Error(`${name}는 메뉴에 없어요`);\n  }\n  if (qty < 1) {\n    throw new Error(`${name} 수량은 1 이상이어야 해요`);\n  }\n  return prices[name] * qty;\n}\nconst orders = [\n  [\"라떼\", 2],\n  [\"모카\", 1],\n  [\"라떼\", 0],\n  [\"아메리카노\", 3],\n];\nlet total = 0;\nfor (const [name, qty] of orders) {\n  try {\n    total += orderPrice(name, qty);\n    console.log(\"받았어요:\", name, qty);\n  } catch (error) {\n    console.log(\"못 받았어요:\", error.message);\n  }\n}\nconsole.log(\"합계:\", total);\n",
+   "changed": true,
+   "prettierError": null,
+   "runs": [
+    {
+     "logs": [
+      "받았어요: 라떼 \u001b[33m2\u001b[39m\n",
+      "못 받았어요: 모카는 메뉴에 없어요\n",
+      "못 받았어요: 라떼 수량은 1 이상이어야 해요\n",
+      "받았어요: 아메리카노 \u001b[33m3\u001b[39m\n",
+      "합계: \u001b[33m23500\u001b[39m\n"
+     ],
+     "stderr": "",
+     "status": 0
+    }
+   ],
+   "before": {},
+   "after": {}
+  }
+ }
+}
