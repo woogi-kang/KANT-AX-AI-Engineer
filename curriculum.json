@@ -213,7 +213,10 @@
      "commands": "`button.addEventListener(\"click\", () => { })` `event.target` `input.value` `form.addEventListener(\"submit\", (event) => { })` `event.preventDefault()`", "slides": "js-events-slides.html"},
     {"dir": "76-js-try-catch", "title": "JS 11: 예외 처리 (try, catch, finally, throw)", "track": "웹",
      "goal": "실패할 수 있는 줄을 try로 감싸고 catch에서 다른 길로 보내, 파일이 깨지거나 없어도 멈추지 않는 프로그램을 만들어요",
-     "commands": "`try { } catch (error) { }` `error.message` `finally { }` `throw new Error(\"설명\")`", "slides": "js-try-catch-slides.html"}
+     "commands": "`try { } catch (error) { }` `error.message` `finally { }` `throw new Error(\"설명\")`", "slides": "js-try-catch-slides.html"},
+    {"dir": "77-js-spread-nullish", "title": "JS 12: 펼치기 2와 값이 없을 때 (?., ??)", "track": "웹",
+     "goal": "객체 펼치기와 나머지 매개변수로 기본 주문을 덮어쓰고 인자를 몇 개든 받으며, ?.와 ??로 값이 없는 회원도 멈추지 않고 기본값을 채워요",
+     "commands": "`{ ...base, ...custom }` `function total(...prices)` `m.address?.city` `m.phone ?? \"미등록\"`", "slides": "js-spread-nullish-slides.html"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],

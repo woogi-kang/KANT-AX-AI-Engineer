@@ -79,6 +79,7 @@
 | [74 · JS 9: DOM으로 화면 바꾸기](./74-js-dom) | 웹 | 브라우저에서 querySelector로 태그를 찾아 textContent와 classList로 바꾸고, createElement와 append로 메뉴 배열을 메뉴판 목록으로 그려요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/74-js-dom/js-dom-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/74-js-dom/js-dom-slides.pdf) |
 | [75 · JS 10: 이벤트로 버튼에 반응하기](./75-js-events) | 웹 | addEventListener로 누르고, 치고, 보낼 때 함수를 실행해 페이지 이동 없이 주문을 받는 화면을 만들어요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/75-js-events/js-events-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/75-js-events/js-events-slides.pdf) |
 | [76 · JS 11: 예외 처리 (try, catch, finally, throw)](./76-js-try-catch) | 웹 | 실패할 수 있는 줄을 try로 감싸고 catch에서 다른 길로 보내, 파일이 깨지거나 없어도 멈추지 않는 프로그램을 만들어요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/76-js-try-catch/js-try-catch-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/76-js-try-catch/js-try-catch-slides.pdf) |
+| [77 · JS 12: 펼치기 2와 값이 없을 때 (?., ??)](./77-js-spread-nullish) | 웹 | 객체 펼치기와 나머지 매개변수로 기본 주문을 덮어쓰고 인자를 몇 개든 받으며, ?.와 ??로 값이 없는 회원도 멈추지 않고 기본값을 채워요 | [열&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/77-js-spread-nullish/js-spread-nullish-slides.html) | [받&#8288;기](https://woogi-kang.github.io/fullstack-ax-ai-engineer/77-js-spread-nullish/js-spread-nullish-slides.pdf) |
 
 <!-- /curriculum:chapters -->
 

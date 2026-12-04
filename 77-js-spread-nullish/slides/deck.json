@@ -1,0 +1,89 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-04T05:00:00Z"
+  },
+  "lists": "js",
+  "title": "JS 12: 펼치기 2와 값이 없을 때 (?., ??)",
+  "order": [
+    "cover",
+    "toc",
+    "setup",
+    "why-copy",
+    "recap71",
+    "obj1",
+    "obj2",
+    "obj3",
+    "why-rest",
+    "rest1",
+    "rest2",
+    "restspread",
+    "why-crash",
+    "why-if",
+    "opt1",
+    "opt2",
+    "why-default",
+    "or1",
+    "or-trap",
+    "nullish1",
+    "table",
+    "combo",
+    "cmp",
+    "e-rest",
+    "e-shallow",
+    "e-opt",
+    "e-mix",
+    "x-order",
+    "x-members",
+    "x-pay",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "객체 펼치기",
+      "start": "why-copy"
+    },
+    "p2": {
+      "description": "나머지 매개변수",
+      "start": "why-rest"
+    },
+    "p3": {
+      "description": "?. 옵셔널 체이닝",
+      "start": "why-crash"
+    },
+    "p4": {
+      "description": "?? 기본값",
+      "start": "why-default"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "e-rest"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x-order"
+    },
+    "end": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
